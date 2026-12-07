@@ -1,0 +1,12 @@
+node_modules/
+server/data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.claude/settings.local.json
+
+# Ảnh gốc truyện tranh (đã cắt vào public/assets/img/stories)
+tranh-truyen/*.png
+tranh-truyen/*.jp*g
+tranh-truyen/*.webp

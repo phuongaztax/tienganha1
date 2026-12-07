@@ -1,0 +1,86 @@
+# CLAUDE.md
+
+Hướng dẫn cho Claude Code khi làm việc trong dự án này.
+
+## Tổng quan
+
+**Tiếng Anh A1 Mỗi Ngày**: website học tiếng Anh trình độ A1 cho người Việt, **chạy độc lập, không phụ thuộc WordPress**.
+Người học đăng nhập bằng email + mật khẩu; tiến độ, điểm (XP) và thứ hạng lưu trên máy chủ.
+
+## Công nghệ
+
+- Máy chủ: **Node.js ≥ 22.13** (ESM), chỉ dùng module có sẵn: `node:http`, `node:sqlite`, `node:crypto`. **Không có thư viện ngoài**, đừng thêm khi chưa được đồng ý.
+- Cơ sở dữ liệu: **SQLite**, file mặc định `server/data/app.db`.
+- Giao diện: HTML/CSS/JavaScript thuần, không build step. Các file JS là script thường (không phải module), dùng chung đối tượng `window.TA1APP`.
+
+## Lệnh
+
+```bash
+npm start       # chạy máy chủ: http://localhost:3000
+npm run dev     # chạy và tự khởi động lại khi sửa code máy chủ
+npm test        # kiểm thử API (node:test)
+npm run tranh   # cắt ảnh truyện tranh trong tranh-truyen/ thành từng trang
+```
+
+Cấu hình qua biến môi trường hoặc file `.env` (mẫu: `.env.example`).
+
+## Cấu trúc thư mục
+
+```
+tieng-anh-a1-vscode/
+├─ CLAUDE.md · README.md · package.json · .env.example
+├─ docs/specs/               ← đặc tả
+├─ server/
+│  ├─ server.js              ← khởi động, đọc biến môi trường
+│  ├─ app.js                 ← toàn bộ API + phục vụ file tĩnh + chèn cấu hình vào index.html
+│  ├─ auth.js                ← băm mật khẩu (scrypt), mã phiên, giới hạn số lần thử
+│  ├─ db.js                  ← mở SQLite, tạo bảng
+│  └─ data/                  ← file CSDL (không đưa lên Git)
+├─ public/                   ← mọi thứ trình duyệt tải về
+│  ├─ index.html             ← có chỗ <!--TA1_CFG--> để máy chủ chèn window.TA1
+│  └─ assets/
+│     ├─ app.css
+│     ├─ data/               ← vocab-*.js, images.js, content.js, story-pics.js, scene-bg.js, emoji-img.js
+│     ├─ img/emoji/          ← hình 3D Microsoft Fluent Emoji (.webp 192px, giấy phép MIT, xem LICENSE)
+│     └─ js/                 ← core.js, fun.js, views-learn.js, views-play.js, views-social.js
+├─ tests/                    ← *.test.js
+├─ .claude/                  ← settings.json; agents/ commands/ skills/ hooks/ rules/ (đang trống)
+│
+│  ── Bản cũ (WordPress), chỉ để tham khảo, không sửa ──
+├─ index.html
+└─ tieng-anh-a1/
+```
+
+## Kiến trúc
+
+- `GET /` trả `public/index.html`, chèn `window.TA1 = { rest, loggedIn, userId, userName, userEmail, title, tutor }`.
+- API dưới `/api/` (chi tiết trong đặc tả 01). Lỗi trả `{ code, message }`, `message` bằng tiếng Việt để hiện thẳng cho người dùng.
+- Phiên đăng nhập: cookie `ta1_sid` (HttpOnly, SameSite=Lax, Secure khi production); bảng `sessions` chỉ lưu SHA-256 của mã.
+- Chống CSRF: API ghi bắt buộc `Content-Type: application/json` và kiểm tra header `Origin`.
+- Giao diện lưu tiến độ vào localStorage ngay, rồi gửi `POST /api/progress` sau 1,5 giây (`core.js` → `scheduleRemote`/`flush`).
+- Khi đăng nhập: tiến độ trên máy chủ và tiến độ khách được so sánh, giữ bản nhiều XP hơn (`loadRemote`).
+
+## Quy ước
+
+- Giao diện, thông báo lỗi, chú thích code: tiếng Việt.
+- Thứ tự nạp JS: data → `core.js` → `fun.js` → `views-learn.js` → `views-play.js` → `views-social.js` (file cuối gọi `A.mount`).
+- `fun.js` bọc `A.save`, `A.addXp`, `A.learn` để tính nhiệm vụ, huy hiệu, lên cấp. Khi thêm hoạt động mới: gọi `A.answer(đúng/sai)` cho mỗi câu trả lời và `A.track(loại)` khi xong hoạt động.
+- Màu chủ đề: `A.tstyle(topicId)` trả về biến CSS `--tc`/`--tcs`; mục mới trong menu thêm vào `VIEWS` và `GROUPS` trong `core.js`.
+- Nút đăng nhập/đăng ký/đăng xuất: dùng thuộc tính `data-auth="login|register|logout"`, không viết link riêng.
+- Truyện ngắn (`A1_STORIES` trong `content.js`): `{id, ic, title, vi, topics, s:[[en, vi]…], q:[[hỏi, [đáp án…], vị trí đúng]…]}`. Truyện mới nên có `bonus:1` (đọc thêm): truyện không có `bonus` được gắn vào lộ trình theo chủ đề, thêm vào sẽ đổi nhiệm vụ của những ngày người học đã xong. Mỗi truyện cần tranh trong `data/story-pics.js`: mỗi câu một chuỗi `nền|nhân vật chính|đồ vật phụ` (nền vẽ bằng SVG trong `data/scene-bg.js`; emoji cách nhau bằng dấu cách). Emoji hiện bằng hình 3D nếu có trong `data/emoji-img.js`, không thì dùng emoji của máy; dùng emoji mới thì tải thêm hình Fluent tương ứng vào `img/emoji/`. Tranh vẽ thật (ChatGPT…): lưu ảnh nhiều khung vào `tranh-truyen/<id>.png` (câu lệnh mẫu: `tranh-truyen/CAU-LENH-VE.md`), chạy `npm run tranh` (`tools/cat-tranh.mjs`, cần Chrome) để cắt thành `img/stories/<id>/<trang>.webp` và cập nhật `data/story-img.js`; có ảnh thật thì web dùng ảnh thay tranh ghép. Nút "Tải PDF" dựng bản in (`A.buildPrint`) rồi gọi hộp thoại in của trình duyệt.
+- Dữ liệu từ vựng: mỗi dòng `từ|/phiên âm/|nghĩa|câu ví dụ|dịch câu`; hình minh họa trong `images.js` (`từ=emoji;`).
+- Mọi câu SQL dùng tham số `?`, không ghép chuỗi từ dữ liệu người dùng.
+- Khóa API, mật khẩu, file `.env`, file CSDL không đưa vào mã nguồn hay Git.
+- Sửa API thì cập nhật `tests/api.test.js` và chạy `npm test`.
+
+## Đặc tả
+
+- [01: Tài khoản, tiến độ học, điểm và xếp hạng](docs/specs/01-tai-khoan-tien-do-xep-hang.md): đã làm, trừ quên mật khẩu.
+- [02: Làm giao diện hấp dẫn hơn](docs/specs/02-giao-dien-hap-dan.md): đã làm (linh vật, cấp độ, huy hiệu, nhiệm vụ, giải đấu, menu mới).
+- [03: Tạo truyện ngắn có tranh bằng Gemini](docs/specs/03-tao-truyen-bang-gemini.md): tạm dừng (cần khóa API trả phí; đã chọn làm tranh miễn phí bằng hình 3D + nền SVG).
+
+## Chưa làm
+
+- Quên mật khẩu qua email (cần chọn dịch vụ gửi mail).
+- Gia sư AI (bản cũ gọi API Anthropic từ PHP; cần chuyển sang `server/`).
+- Trang quản trị.
