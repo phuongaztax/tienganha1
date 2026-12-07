@@ -73,6 +73,14 @@ tieng-anh-a1-vscode/
 - Khóa API, mật khẩu, file `.env`, file CSDL không đưa vào mã nguồn hay Git.
 - Sửa API thì cập nhật `tests/api.test.js` và chạy `npm test`.
 
+## Triển khai
+
+- Chạy thật: https://tienganha1.soft-az.online (VPS Ubuntu 22.04, 1 GB RAM). Máy chủ **dùng chung với dự án khác** (caulongaz, coffeepos chạy bằng Docker): không cài Nginx, không đụng cổng 80/443.
+- Ứng dụng: dịch vụ systemd `tienganha1`, người dùng `tienganh`, mã ở `/opt/tienganha1/app`, `.env` ở đó (`HOST=172.18.0.1`, `PORT=3010`). CSDL `/var/lib/tienganha1/app.db`, sao lưu 2h30 hằng ngày vào `/var/backups/tienganha1` (giữ 14 ngày).
+- HTTPS: Caddy của caulongaz (container `caulongaz-caddy-1`) chuyển tên miền tới `172.18.0.1:3010`; khối cấu hình nằm cuối `/opt/caulongaz/deploy/Caddyfile`. Sửa xong: `docker exec caulongaz-caddy-1 caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile`.
+- Cập nhật bản mới (sau khi push lên GitHub): `bash /opt/tienganha1/app/deploy/update.sh` trên máy chủ (tự sao lưu trước).
+- Cài mới trên máy chủ khác: `deploy/setup.sh` (mặc định cài Nginx + Let's Encrypt; `PROXY=none` nếu đã có proxy).
+
 ## Đặc tả
 
 - [01: Tài khoản, tiến độ học, điểm và xếp hạng](docs/specs/01-tai-khoan-tien-do-xep-hang.md): đã làm, trừ quên mật khẩu.
