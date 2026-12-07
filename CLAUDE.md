@@ -4,7 +4,7 @@ Hướng dẫn cho Claude Code khi làm việc trong dự án này.
 
 ## Tổng quan
 
-**Tiếng Anh A1 Mỗi Ngày**: website học tiếng Anh trình độ A1 và A2 cho người Việt, **chạy độc lập, không phụ thuộc WordPress**.
+**Tiếng Anh A1 Mỗi Ngày**: website học tiếng Anh trình độ A1, A2, B1 cho người Việt, **chạy độc lập, không phụ thuộc WordPress**.
 Người học đăng nhập bằng email + mật khẩu; tiến độ, điểm (XP) và thứ hạng lưu trên máy chủ.
 
 ## Công nghệ
@@ -40,7 +40,7 @@ tieng-anh-a1-vscode/
 │  ├─ index.html             ← có chỗ <!--TA1_CFG--> để máy chủ chèn window.TA1
 │  └─ assets/
 │     ├─ app.css
-│     ├─ data/               ← A1: vocab-1..3.js, content.js · A2: vocab-a2-*.js, content-a2.js · grammar.js · images.js, story-pics.js, scene-bg.js, emoji-img.js
+│     ├─ data/               ← A1: vocab-1..3.js, content.js · A2: vocab-a2-*.js, content-a2.js · B1: vocab-b1-*.js, content-b1.js · grammar-units*.js, grammar.js · images.js, story-pics.js, scene-bg.js, emoji-img.js
 │     ├─ img/emoji/          ← hình 3D Microsoft Fluent Emoji (.webp 192px, giấy phép MIT, xem LICENSE)
 │     └─ js/                 ← core.js, fun.js, views-learn.js, views-play.js, views-grammar.js, views-social.js
 ├─ tests/                    ← *.test.js
@@ -63,10 +63,11 @@ tieng-anh-a1-vscode/
 ## Quy ước
 
 - Giao diện, thông báo lỗi, chú thích code: tiếng Việt.
-- Trình độ: `core.js` đọc `localStorage['ta1-level']` ('a1' | 'a2', mặc định a1) rồi đặt `A.LV`/`A.LVN`; `A.TOPICS`, `A.ALLW`, `A.STORIES`, `A.DIALOGUES`, `A.PRON` chỉ chứa nội dung của trình độ đang học (`A.BYLV` có cả hai). `A.WMAP`, `A.TMAP`, `A.BY_EN` gồm mọi trình độ (ôn tập, tra từ). Đổi trình độ bằng `A.setLevel(lv)`: lưu tiến độ rồi tải lại trang. Lộ trình mỗi trình độ có thứ tự riêng (`ORDER_A1`/`ORDER_A2` trong `views-learn.js`). Bộ đếm dùng cho ngày ôn tập phải tách theo trình độ bằng `A.LK(khóa)` (vd `A.bump(A.LK('quizAll'))`).
+- Trình độ: `core.js` đọc `localStorage['ta1-level']` ('a1' | 'a2' | 'b1', mặc định a1) rồi đặt `A.LV`/`A.LVN`; `A.TOPICS`, `A.ALLW`, `A.STORIES`, `A.DIALOGUES`, `A.PRON` chỉ chứa nội dung của trình độ đang học (`A.BYLV` có mọi trình độ). `A.WMAP`, `A.TMAP`, `A.BY_EN` gồm mọi trình độ (ôn tập, tra từ). Đổi trình độ bằng `A.setLevel(lv)`: lưu tiến độ rồi tải lại trang. Lộ trình mỗi trình độ có thứ tự riêng (`ORDERS` trong `views-learn.js`; `#n` đánh dấu chặng). Bộ đếm dùng cho ngày ôn tập phải tách theo trình độ bằng `A.LK(khóa)` (vd `A.bump(A.LK('quizAll'))`).
 - Nội dung A2: từ vựng `window.A2_RAW` (id chủ đề bắt đầu bằng `a2-`, **không trùng từ đã có ở A1**), hội thoại/truyện/phát âm/mẹo: `A2_DIALOGUES`, `A2_STORIES`, `A2_PRON`, `A2_TIPS` và tranh truyện A2 trong `content-a2.js` (nạp sau `story-pics.js`). Id truyện, hội thoại A2 bắt đầu bằng `a2-`.
+- Nội dung B1: như A2 nhưng tiền tố `B1_`/`b1-`, file `vocab-b1-1.js`, `vocab-b1-2.js` (25 chủ đề × 20 từ, **không trùng A1/A2**) và `content-b1.js`. Thêm trình độ mới (B2…): khai báo dữ liệu `<MÃ>_RAW/_DIALOGUES/_STORIES/_PRON/_TIPS`, thêm vào `LEVELS` + `LVDESC` (`core.js`), `ORDERS` + `PATH_TITLE` + `SNAMES` (`views-learn.js`), huy hiệu `wall*`/`dall*` (`fun.js`), nạp script trong `index.html`. Trình độ không có dữ liệu tự ẩn khỏi hộp chọn; `A.NEXT` là trình độ kế tiếp có dữ liệu. Phát âm gồm bài của trình độ đang học rồi các trình độ dưới; mẹo cộng dồn từ A1.
 - Thứ tự nạp JS: data → `core.js` → `fun.js` → `views-learn.js` → `views-play.js` → `views-grammar.js` → `views-social.js` (file cuối gọi `A.mount`).
-- Ngữ pháp (`data/grammar.js`, màn hình `views-grammar.js`, menu Học → Ngữ pháp): `A1_GRAMMAR` / `A2_GRAMMAR`, mỗi bài `{id, ic, title, sum, rules:[…**đậm**…], table?, ex:[[en, vi]…], q:[[câu có ___, [lựa chọn…], vị trí đúng, giải thích]…]}`, đúng 6 câu, mỗi câu một chỗ `___`. Id bài A1 bắt đầu `g-`, A2 bắt đầu `g2-`. Xong bài (đúng ≥ 5/6) ghi `A.S.fin['gram:'+id]`. Bài ngữ pháp không gắn vào lộ trình.
+- Ngữ pháp (màn hình `views-grammar.js`, menu Học → Ngữ pháp) **dùng chung cho mọi trình độ**, hiện như mục lục sách: các nhóm trong `A.GRAMMAR_SECS` (`core.js`), đánh số liên tục. Thứ tự: `GRAMMAR_UNITS` (Unit 1–145 theo mục lục sách, id `u01`…`u145`: `data/grammar-units.js` Unit 1–25 thì; `grammar-units-2.js` 26–52 Modals, if and wish, Passive, Reported speech, Questions; `grammar-units-3.js` 53–77 -ing and to, Articles and nouns; `grammar-units-4.js` 78–97 (78–81 nối vào nhóm Articles and nouns), Pronouns and determiners, Relative clauses; `grammar-units-5.js` 98–120 Adjectives and adverbs, Conjunctions and prepositions; `grammar-units-6.js` 121–145 Prepositions, Phrasal verbs; các file sau `push` thêm nhóm) rồi nhóm "Nền tảng" (`A1_GRAMMAR`, id `g-`) và "Mở rộng" (`A2_GRAMMAR`, id `g2-`) trong `data/grammar.js`. Mỗi bài `{id, ic, title (được dùng **đậm**), sum, rules:[…**đậm**…], table?, ex:[[en, vi]…], q:[[câu có ___, [lựa chọn…], vị trí đúng, giải thích]…]}`, đúng 6 câu, mỗi câu một chỗ `___`; ghi chú tiếng Việt cho câu hỏi đặt trong ngoặc ở cuối câu (hiện ra nhưng không đọc); lựa chọn `—` = không điền từ nào. Mỗi bài có nhãn trình độ A1/A2/B1/B2 trong `data/grammar-levels.js` (`GRAMMAR_LV`, nạp sau `grammar.js`; core.js gán vào `x.lv`, thiếu thì là b1): **thêm bài mới phải thêm id vào bảng này**. Màn Ngữ pháp có nút lọc theo trình độ (nhớ trong `localStorage['ta1-gram-lv']`), "Bài tiếp" đi tới bài kế tiếp cùng trình độ đang lọc. Xong bài (đúng ≥ 5/6) ghi `A.S.fin['gram:'+id]`. Bài ngữ pháp không gắn vào lộ trình.
 - `fun.js` bọc `A.save`, `A.addXp`, `A.learn` để tính nhiệm vụ, huy hiệu, lên cấp. Khi thêm hoạt động mới: gọi `A.answer(đúng/sai)` cho mỗi câu trả lời và `A.track(loại)` khi xong hoạt động.
 - Màu chủ đề: `A.tstyle(topicId)` trả về biến CSS `--tc`/`--tcs`; mục mới trong menu thêm vào `VIEWS` và `GROUPS` trong `core.js`.
 - Nút đăng nhập/đăng ký/đăng xuất: dùng thuộc tính `data-auth="login|register|logout"`, không viết link riêng.

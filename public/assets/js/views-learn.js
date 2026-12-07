@@ -7,7 +7,7 @@
   A.bump = (k) => { A.S.flags[k] = (A.S.flags[k] || 0) + 1; A.save(); };
   const cnt = (k) => A.S.flags[k] || 0;
 
-  /* ---------- Lộ trình (A1 hoặc A2, theo trình độ đang học) ---------- */
+  /* ---------- Lộ trình (theo trình độ đang học) ---------- */
   // Thứ tự học: từ cơ bản nhất (chào hỏi, đại từ, số) tới mở rộng; xen 3 ngày ôn tập và 1 ngày tổng kết.
   const ORDER_A1 = ['chao-hoi', 'dai-tu', 'so-dem', 'mau-sac', 'gia-dinh', 'quoc-gia', 'thoi-gian', 'thang-nam', 'co-the', 'quan-ao', '#1',
     'do-an', 'do-uong', 'nha-cua', 'dong-tu-1', 'thoi-tiet', 'thanh-pho', 'giao-thong', 'nghe-nghiep', 'truong-hoc', 'van-phong', '#2',
@@ -18,7 +18,13 @@
     'a2-mua-sam', 'a2-tien-bac', 'a2-chi-duong', 'a2-thanh-pho', 'a2-giao-thong', 'a2-du-lich', 'a2-qua-khu-2', '#2',
     'a2-suc-khoe', 'a2-the-thao', 'a2-cam-xuc', 'a2-so-sanh', 'a2-quan-he', 'a2-moi-truong', '#3',
     'a2-cong-viec', 'a2-hoc-tap', 'a2-cong-nghe', 'a2-truyen-thong', 'a2-cum-dong-tu', 'a2-tu-noi', '#4'];
-  const ORDER = (A.LV === 'a2' ? ORDER_A2 : ORDER_A1).slice();
+  // B1: con người, cảm xúc và ý kiến trước; rồi học tập – công việc; xã hội; cuối cùng sức khỏe, nghệ thuật và từ nối
+  const ORDER_B1 = ['b1-tinh-cach', 'b1-cam-xuc', 'b1-quan-he', 'b1-giao-tiep', 'b1-loi-song', 'b1-y-kien', '#1',
+    'b1-giao-duc', 'b1-nghe-nghiep', 'b1-noi-lam-viec', 'b1-kinh-doanh', 'b1-cong-nghe', 'b1-khoa-hoc', '#2',
+    'b1-moi-truong', 'b1-thien-tai', 'b1-nha-cua', 'b1-du-lich', 'b1-van-hoa', 'b1-tin-tuc', 'b1-phap-luat', '#3',
+    'b1-suc-khoe', 'b1-am-thuc', 'b1-nghe-thuat', 'b1-the-thao', 'b1-cum-dong-tu', 'b1-tu-noi', '#4'];
+  const ORDERS = { a1: ORDER_A1, a2: ORDER_A2, b1: ORDER_B1 };
+  const ORDER = (ORDERS[A.LV] || A.TOPICS.map((t) => t.id).concat('#4')).slice();
   A.TOPICS.forEach((t) => { if (!ORDER.includes(t.id)) ORDER.splice(ORDER.length - 1, 0, t.id); });
   const usedStories = new Set();
   const PATH = [];
@@ -86,7 +92,7 @@
     }
     const doneN = PATH.filter(dayDone).length;
     main.innerHTML = `<div class="view">
-      <div class="sec-h"><div><div class="eyebrow">Lộ trình ${PATH.length} ngày</div><h2>${A.LV === 'a2' ? 'Từ A1 vững vàng lên A2' : 'Hành trình từ con số 0 đến A1'}</h2></div><span class="pill">🏁 ${doneN}/${PATH.length} ngày</span></div>
+      <div class="sec-h"><div><div class="eyebrow">Lộ trình ${PATH.length} ngày</div><h2>${PATH_TITLE[A.LV] || 'Lộ trình ' + A.LVN}</h2></div><span class="pill">🏁 ${doneN}/${PATH.length} ngày</span></div>
       <div class="prog big"><i style="width:${doneN / PATH.length * 100}%"></i></div>
       <p class="muted">Mỗi ngày 4 việc nhỏ, khoảng 15 phút. Xong ngày này thì ngày sau mở ra. Cuối mỗi chặng có một trạm ôn tập 🏆.</p>
       ${stages().map((s, i) => stageHtml(s, i, cur)).join('')}
@@ -95,9 +101,12 @@
     const c = main.querySelector('.node.cur'); if (c) setTimeout(() => { const r = c.getBoundingClientRect(); if (r.top > innerHeight - 80) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 50);
   };
   // Chia lộ trình thành các chặng, mỗi chặng kết thúc bằng một ngày ôn tập
-  const STAGES = A.LV === 'a2'
-    ? [['Kể về bản thân', '#FF7A1A', '#FFF0E3'], ['Đi đây đi đó', '#16A36F', '#E1F6EC'], ['Sống khỏe, sống vui', '#4D6BFE', '#EAEEFF'], ['Công việc & thế giới số', '#9156E8', '#F2EAFE']]
-    : [['Làm quen', '#FF7A1A', '#FFF0E3'], ['Cuộc sống hằng ngày', '#16A36F', '#E1F6EC'], ['Thế giới quanh ta', '#4D6BFE', '#EAEEFF'], ['Tự tin giao tiếp', '#9156E8', '#F2EAFE']];
+  const PATH_TITLE = { a1: 'Hành trình từ con số 0 đến A1', a2: 'Từ A1 vững vàng lên A2', b1: 'Từ A2 tiến lên B1' };
+  const SCOL = [['#FF7A1A', '#FFF0E3'], ['#16A36F', '#E1F6EC'], ['#4D6BFE', '#EAEEFF'], ['#9156E8', '#F2EAFE']];
+  const SNAMES = { a1: ['Làm quen', 'Cuộc sống hằng ngày', 'Thế giới quanh ta', 'Tự tin giao tiếp'],
+    a2: ['Kể về bản thân', 'Đi đây đi đó', 'Sống khỏe, sống vui', 'Công việc & thế giới số'],
+    b1: ['Con người & cảm xúc', 'Học tập & sự nghiệp', 'Xã hội & thế giới', 'Sống trọn vẹn'] };
+  const STAGES = (SNAMES[A.LV] || ['Chặng 1', 'Chặng 2', 'Chặng 3', 'Chặng 4']).map((n, i) => [n, ...SCOL[i % SCOL.length]]);
   function stages() {
     const out = []; let cur = [];
     PATH.forEach((p) => { cur.push(p); if (p.review) { out.push(cur); cur = []; } });
@@ -161,8 +170,8 @@
             <div class="linfo"><div class="eyebrow">Bài hôm nay · Ngày ${cd}/${PATH.length}</div><h2>${esc(p.title)}</h2>
               <div class="ltasks">${ts.map((x) => `<span class="lt${x.ok ? ' ok' : ''}" title="${esc(x.label)}">${x.ok ? '✓' : ''}</span>`).join('')}<span class="note">${nOk}/${ts.length} việc</span></div></div></div>
           <button class="btn primary big cta" data-x="today">${nOk ? 'Học tiếp' : 'Bắt đầu học'} <span aria-hidden="true">→</span></button>`
-        : `<div class="lesson"><div class="ltile" aria-hidden="true">👑</div><div class="linfo"><h2>Bạn đã xong lộ trình ${A.LVN}!</h2><p class="muted">${A.LV === 'a1' ? 'Sẵn sàng lên A2: thêm hơn 500 từ mới, thì quá khứ, so sánh và kể chuyện.' : 'Tiếp tục ôn tập và chơi trò chơi mỗi ngày để giữ từ vựng.'}</p></div></div>
-          ${A.LV === 'a1' && A.BYLV.a2.length ? '<button class="btn primary big cta" data-x="to-a2">Học tiếp A2 <span aria-hidden="true">→</span></button>' : ''}`}
+        : `<div class="lesson"><div class="ltile" aria-hidden="true">👑</div><div class="linfo"><h2>Bạn đã xong lộ trình ${A.LVN}!</h2><p class="muted">${A.NEXT ? `Sẵn sàng lên ${A.LEVELS[A.NEXT]}: ${esc(A.LVDESC[A.NEXT].toLowerCase())}, thêm ${A.BYLV[A.NEXT].reduce((s, t) => s + t.words.length, 0)} từ mới.` : 'Tiếp tục ôn tập và chơi trò chơi mỗi ngày để giữ từ vựng.'}</p></div></div>
+          ${A.NEXT ? `<button class="btn primary big cta" data-x="to-next">Học tiếp ${A.LEVELS[A.NEXT]} <span aria-hidden="true">→</span></button>` : ''}`}
       </section>
       <section class="card side">
         <div class="goal">
@@ -187,7 +196,7 @@
     ${A.synth ? '' : '<div class="warn">Trình duyệt này không hỗ trợ giọng đọc. Hãy dùng Chrome, Edge hoặc Safari bản mới.</div>'}
     </div>`;
     const b = main.querySelector('[data-x="today"]'); if (b) b.onclick = () => { openDay = cd; A.go('lo-trinh'); };
-    const up = main.querySelector('[data-x="to-a2"]'); if (up) up.onclick = () => A.setLevel('a2');
+    const up = main.querySelector('[data-x="to-next"]'); if (up) up.onclick = () => A.setLevel(A.NEXT);
     main.querySelector('[data-x="tip"]').onclick = () => { tipI = (tipI + 1) % A.TIPS.length; A.R['hom-nay'](main); };
   };
 

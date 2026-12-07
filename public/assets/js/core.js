@@ -1,4 +1,4 @@
-/* Tiếng Anh A1–A2 – lõi: dữ liệu, trạng thái, giọng đọc, khung giao diện */
+/* Tiếng Anh A1–B1 – lõi: dữ liệu, trạng thái, giọng đọc, khung giao diện */
 (function () {
   'use strict';
   const CFG = window.TA1 || {};
@@ -8,8 +8,10 @@
   /* ---------- dữ liệu ---------- */
   const IMG = {};
   Object.entries(window.A1_IMG || {}).forEach(([t, s]) => s.split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) IMG[t + '/' + p.slice(0, i)] = p.slice(i + 1); }));
-  // Trình độ đang học: 'a1' hoặc 'a2' (lưu riêng trên máy; đổi trình độ thì tải lại trang).
-  const LEVELS = { a1: 'A1', a2: 'A2' };
+  // Trình độ đang học (lưu riêng trên máy; đổi trình độ thì tải lại trang). Thêm trình độ mới: thêm vào LEVELS và
+  // nạp dữ liệu window.<MÃ>_RAW, <MÃ>_DIALOGUES, <MÃ>_STORIES, <MÃ>_PRON, <MÃ>_TIPS (vd B1_RAW).
+  const LEVELS = { a1: 'A1', a2: 'A2', b1: 'B1' };
+  const LVDESC = { a1: 'Mới bắt đầu', a2: 'Sơ cấp: quá khứ, so sánh, kể chuyện', b1: 'Trung cấp: công việc, xã hội, nêu ý kiến' };
   let LV = 'a1'; try { const v = localStorage.getItem('ta1-level'); if (LEVELS[v]) LV = v; } catch (e) {}
   const mkTopics = (raw, lv) => (raw || []).map(([id, name, icon, txt]) => ({
     id, name, icon, lv,
@@ -19,8 +21,9 @@
       return { key: id + '/' + en, en, ipa, vi, ex, exvi, topic: id, lv, img: im || IMG[id + '/' + en] || icon };
     })
   }));
-  const BYLV = { a1: mkTopics(window.A1_RAW, 'a1'), a2: mkTopics(window.A2_RAW, 'a2') };
-  const ALL_TOPICS = [...BYLV.a1, ...BYLV.a2];
+  const LVKEYS = Object.keys(LEVELS);
+  const BYLV = Object.fromEntries(LVKEYS.map((k) => [k, mkTopics(window[k.toUpperCase() + '_RAW'], k)]));
+  const ALL_TOPICS = Object.values(BYLV).flat();
   const TOPICS = BYLV[LV];
   const ALLW = TOPICS.flatMap((t) => t.words);
   const EVERYW = ALL_TOPICS.flatMap((t) => t.words);
@@ -34,15 +37,23 @@
     ['#0096B7', '#DFF5FA'], ['#E0499A', '#FDE9F3'], ['#5E8A0E', '#EEF6DC'], ['#C9642A', '#FBEDE2'], ['#3550D6', '#E6EBFC'], ['#0E9E92', '#DFF4F2']];
   Object.values(BYLV).forEach((ts) => ts.forEach((t, i) => { t.c = PAL[i % PAL.length]; }));
   A.tstyle = (tid) => { const t = TMAP[tid]; return t ? `--tc:${t.c[0]};--tcs:${t.c[1]}` : ''; };
-  const W = window, isA2 = LV === 'a2';
-  Object.assign(A, { LV, LVN: LEVELS[LV], LEVELS, BYLV, ALL_TOPICS, TOPICS, ALLW, WMAP, BY_EN, TMAP,
-    DIALOGUES: (isA2 ? W.A2_DIALOGUES : W.A1_DIALOGUES) || [],
-    PRON: isA2 ? [...(W.A2_PRON || []), ...(W.A1_PRON || [])] : (W.A1_PRON || []),
-    STORIES: (isA2 ? W.A2_STORIES : W.A1_STORIES) || [],
-    GRAMMAR: (isA2 ? W.A2_GRAMMAR : W.A1_GRAMMAR) || [],
-    TIPS: [...(W.A1_TIPS || []), ...(isA2 ? W.A2_TIPS || [] : [])] });
+  const W = window, U = LV.toUpperCase(), upTo = LVKEYS.slice(0, LVKEYS.indexOf(LV) + 1).map((k) => k.toUpperCase());
+  // Trình độ kế tiếp (có dữ liệu) để mời học tiếp khi xong lộ trình
+  const NEXT = LVKEYS.slice(LVKEYS.indexOf(LV) + 1).find((k) => BYLV[k].length) || null;
+  Object.assign(A, { LV, LVN: LEVELS[LV], LEVELS, LVDESC, BYLV, NEXT, ALL_TOPICS, TOPICS, ALLW, WMAP, BY_EN, TMAP,
+    DIALOGUES: W[U + '_DIALOGUES'] || [],
+    // phát âm: bài của trình độ hiện tại trước, rồi bài các trình độ dưới
+    PRON: upTo.slice().reverse().flatMap((u) => W[u + '_PRON'] || []),
+    STORIES: W[U + '_STORIES'] || [],
+    TIPS: upTo.flatMap((u) => W[u + '_TIPS'] || []) });
+  // Ngữ pháp: chung cho mọi trình độ, chia nhóm (Unit 1–25 theo thì, rồi các chủ điểm A1, A2), đánh số liên tục
+  A.GRAMMAR_SECS = [...(W.GRAMMAR_UNITS || []), { t: 'Basics', vi: 'Nền tảng', units: W.A1_GRAMMAR || [] },
+    { t: 'More grammar', vi: 'Mở rộng', units: W.A2_GRAMMAR || [] }].filter((x) => x.units.length);
+  A.GRAMMAR = A.GRAMMAR_SECS.flatMap((x) => x.units);
+  // nhãn trình độ của từng bài (data/grammar-levels.js), dùng để lọc ở màn Ngữ pháp
+  A.GRAMMAR.forEach((x) => (x.lv = (W.GRAMMAR_LV || {})[x.id] || 'b1'));
   // Khóa đếm riêng cho từng trình độ (ngày ôn tập của lộ trình A2 không tính lượt đã làm ở A1)
-  A.LK = (k) => isA2 ? k + ':a2' : k;
+  A.LK = (k) => LV === 'a1' ? k : k + ':' + LV;
   A.setLevel = (lv) => {
     if (!LEVELS[lv] || lv === LV) return;
     try { localStorage.setItem('ta1-level', lv); } catch (e) {}
@@ -327,8 +338,8 @@
       <dialog data-x="level">
         <h2 style="font-size:1.2rem;margin-bottom:6px">Chọn trình độ</h2>
         <p class="muted" style="margin-bottom:12px">Mỗi trình độ có lộ trình, từ vựng, truyện và hội thoại riêng. Điểm XP, chuỗi ngày và những từ đã thuộc vẫn giữ nguyên khi đổi.</p>
-        <div class="lvpick">${Object.entries(LEVELS).map(([k, n]) => { const ts = BYLV[k], nw = ts.reduce((s, t) => s + t.words.length, 0);
-          return `<button class="lvopt${k === LV ? ' on' : ''}" data-lv="${k}"><b>${n}</b><span>${k === 'a1' ? 'Mới bắt đầu' : 'Sơ cấp: quá khứ, so sánh, kể chuyện'}</span><small>${ts.length} chủ đề · ${nw} từ</small>${k === LV ? '<i>Đang học</i>' : ''}</button>`; }).join('')}</div>
+        <div class="lvpick">${Object.entries(LEVELS).filter(([k]) => BYLV[k].length).map(([k, n]) => { const ts = BYLV[k], nw = ts.reduce((s, t) => s + t.words.length, 0);
+          return `<button class="lvopt${k === LV ? ' on' : ''}" data-lv="${k}"><b>${n}</b><span>${LVDESC[k]}</span><small>${ts.length} chủ đề · ${nw} từ</small>${k === LV ? '<i>Đang học</i>' : ''}</button>`; }).join('')}</div>
         <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-x="close-level">Đóng</button></div>
       </dialog>
       <dialog data-x="auth">
