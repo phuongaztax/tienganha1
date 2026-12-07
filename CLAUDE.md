@@ -40,9 +40,9 @@ tieng-anh-a1-vscode/
 │  ├─ index.html             ← có chỗ <!--TA1_CFG--> để máy chủ chèn window.TA1
 │  └─ assets/
 │     ├─ app.css
-│     ├─ data/               ← A1: vocab-1..3.js, content.js · A2: vocab-a2-*.js, content-a2.js · images.js, story-pics.js, scene-bg.js, emoji-img.js
+│     ├─ data/               ← A1: vocab-1..3.js, content.js · A2: vocab-a2-*.js, content-a2.js · grammar.js · images.js, story-pics.js, scene-bg.js, emoji-img.js
 │     ├─ img/emoji/          ← hình 3D Microsoft Fluent Emoji (.webp 192px, giấy phép MIT, xem LICENSE)
-│     └─ js/                 ← core.js, fun.js, views-learn.js, views-play.js, views-social.js
+│     └─ js/                 ← core.js, fun.js, views-learn.js, views-play.js, views-grammar.js, views-social.js
 ├─ tests/                    ← *.test.js
 ├─ .claude/                  ← settings.json; agents/ commands/ skills/ hooks/ rules/ (đang trống)
 │
@@ -65,7 +65,8 @@ tieng-anh-a1-vscode/
 - Giao diện, thông báo lỗi, chú thích code: tiếng Việt.
 - Trình độ: `core.js` đọc `localStorage['ta1-level']` ('a1' | 'a2', mặc định a1) rồi đặt `A.LV`/`A.LVN`; `A.TOPICS`, `A.ALLW`, `A.STORIES`, `A.DIALOGUES`, `A.PRON` chỉ chứa nội dung của trình độ đang học (`A.BYLV` có cả hai). `A.WMAP`, `A.TMAP`, `A.BY_EN` gồm mọi trình độ (ôn tập, tra từ). Đổi trình độ bằng `A.setLevel(lv)`: lưu tiến độ rồi tải lại trang. Lộ trình mỗi trình độ có thứ tự riêng (`ORDER_A1`/`ORDER_A2` trong `views-learn.js`). Bộ đếm dùng cho ngày ôn tập phải tách theo trình độ bằng `A.LK(khóa)` (vd `A.bump(A.LK('quizAll'))`).
 - Nội dung A2: từ vựng `window.A2_RAW` (id chủ đề bắt đầu bằng `a2-`, **không trùng từ đã có ở A1**), hội thoại/truyện/phát âm/mẹo: `A2_DIALOGUES`, `A2_STORIES`, `A2_PRON`, `A2_TIPS` và tranh truyện A2 trong `content-a2.js` (nạp sau `story-pics.js`). Id truyện, hội thoại A2 bắt đầu bằng `a2-`.
-- Thứ tự nạp JS: data → `core.js` → `fun.js` → `views-learn.js` → `views-play.js` → `views-social.js` (file cuối gọi `A.mount`).
+- Thứ tự nạp JS: data → `core.js` → `fun.js` → `views-learn.js` → `views-play.js` → `views-grammar.js` → `views-social.js` (file cuối gọi `A.mount`).
+- Ngữ pháp (`data/grammar.js`, màn hình `views-grammar.js`, menu Học → Ngữ pháp): `A1_GRAMMAR` / `A2_GRAMMAR`, mỗi bài `{id, ic, title, sum, rules:[…**đậm**…], table?, ex:[[en, vi]…], q:[[câu có ___, [lựa chọn…], vị trí đúng, giải thích]…]}`, đúng 6 câu, mỗi câu một chỗ `___`. Id bài A1 bắt đầu `g-`, A2 bắt đầu `g2-`. Xong bài (đúng ≥ 5/6) ghi `A.S.fin['gram:'+id]`. Bài ngữ pháp không gắn vào lộ trình.
 - `fun.js` bọc `A.save`, `A.addXp`, `A.learn` để tính nhiệm vụ, huy hiệu, lên cấp. Khi thêm hoạt động mới: gọi `A.answer(đúng/sai)` cho mỗi câu trả lời và `A.track(loại)` khi xong hoạt động.
 - Màu chủ đề: `A.tstyle(topicId)` trả về biến CSS `--tc`/`--tcs`; mục mới trong menu thêm vào `VIEWS` và `GROUPS` trong `core.js`.
 - Nút đăng nhập/đăng ký/đăng xuất: dùng thuộc tính `data-auth="login|register|logout"`, không viết link riêng.

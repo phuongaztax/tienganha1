@@ -39,6 +39,7 @@
     DIALOGUES: (isA2 ? W.A2_DIALOGUES : W.A1_DIALOGUES) || [],
     PRON: isA2 ? [...(W.A2_PRON || []), ...(W.A1_PRON || [])] : (W.A1_PRON || []),
     STORIES: (isA2 ? W.A2_STORIES : W.A1_STORIES) || [],
+    GRAMMAR: (isA2 ? W.A2_GRAMMAR : W.A1_GRAMMAR) || [],
     TIPS: [...(W.A1_TIPS || []), ...(isA2 ? W.A2_TIPS || [] : [])] });
   // Khóa đếm riêng cho từng trình độ (ngày ôn tập của lộ trình A2 không tính lượt đã làm ở A1)
   A.LK = (k) => isA2 ? k + ':a2' : k;
@@ -173,7 +174,7 @@
 
   /* ---------- khung giao diện ---------- */
   const VIEWS = [
-    ['hom-nay', 'Hôm nay'], ['lo-trinh', 'Lộ trình'], ['tu-vung', 'Từ vựng'], ['tro-choi', 'Trò chơi'],
+    ['hom-nay', 'Hôm nay'], ['lo-trinh', 'Lộ trình'], ['tu-vung', 'Từ vựng'], ['ngu-phap', 'Ngữ pháp'], ['tro-choi', 'Trò chơi'],
     ['nghe', 'Nghe hiểu'], ['chinh-ta', 'Chính tả'], ['truyen', 'Truyện ngắn'], ['giao-tiep', 'Giao tiếp'],
     ['phat-am', 'Phát âm'], ['gia-su', 'Gia sư AI'], ['on-tap', 'Ôn tập'], ['xep-hang', 'Xếp hạng'], ['thanh-tich', 'Thành tích']
   ];
@@ -181,7 +182,7 @@
   const VNAME = Object.fromEntries(VIEWS);
   // Menu chính 4 nhóm; mỗi nhóm có các mục con
   const GROUPS = [
-    { id: 'hoc', name: 'Học', ic: '📘', views: ['hom-nay', 'lo-trinh', 'tu-vung', 'on-tap'] },
+    { id: 'hoc', name: 'Học', ic: '📘', views: ['hom-nay', 'lo-trinh', 'tu-vung', 'ngu-phap', 'on-tap'] },
     { id: 'luyen', name: 'Luyện', ic: '🎧', views: ['nghe', 'chinh-ta', 'phat-am', 'truyen', 'giao-tiep', 'gia-su'] },
     { id: 'choi', name: 'Chơi', ic: '🎮', views: ['tro-choi'] },
     { id: 'vang', name: 'Bảng vàng', ic: '🏆', views: ['xep-hang', 'thanh-tich'] }

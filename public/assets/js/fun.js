@@ -165,6 +165,7 @@
     { id: 'dict100', ic: '✍️', name: 'Chính tả chuẩn', desc: 'Chép đúng 100% một câu', ok: () => !!F().dict100 },
     { id: 'combo10', ic: '⚡', name: 'Combo 10', desc: 'Trả lời đúng 10 câu liên tiếp', ok: () => cnt('bestCombo') >= 10 },
     { id: 'reader', ic: '📖', name: 'Mọt sách', desc: 'Đọc hết các truyện ngắn', ok: () => A.STORIES.length > 0 && A.STORIES.every((s) => A.S.fin['story:' + s.id]) },
+    { id: 'grammar', ic: '📐', name: 'Vững ngữ pháp', desc: 'Xong mọi bài ngữ pháp của một trình độ', ok: () => A.GRAMMAR.length > 0 && A.GRAMMAR.every((g) => A.S.fin['gram:' + g.id]) },
     { id: 'talker', ic: '💬', name: 'Nói chuyện giỏi', desc: 'Luyện hết các hội thoại', ok: () => A.DIALOGUES.length > 0 && A.DIALOGUES.every((d) => A.S.fin['dlg:' + d.id]) },
     { id: 'quest', ic: '🎁', name: 'Chăm chỉ', desc: 'Xong cả 3 nhiệm vụ trong một ngày', ok: () => !!F().questAll },
     { id: 'l10', ic: '🌳', name: 'Cấp 10', desc: 'Đạt cấp 10', ok: () => A.levelOf(A.S.xp).L >= 10 },
