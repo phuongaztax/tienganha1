@@ -8,9 +8,9 @@ BRANCH="${BRANCH:-main}"
 
 [ -x /usr/local/bin/$SERVICE-backup ] && [ -f /var/lib/tienganha1/app.db ] && /usr/local/bin/$SERVICE-backup && echo "Đã sao lưu CSDL trước khi cập nhật."
 sudo -u tienganh git -C $APP_DIR fetch -q origin $BRANCH
-echo "Bản hiện tại: $(git -C $APP_DIR log -1 --format='%h %s')"
+echo "Bản hiện tại: $(sudo -u tienganh git -C $APP_DIR log -1 --format='%h %s')"
 sudo -u tienganh git -C $APP_DIR reset -q --hard origin/$BRANCH
-echo "Bản mới:      $(git -C $APP_DIR log -1 --format='%h %s')"
+echo "Bản mới:      $(sudo -u tienganh git -C $APP_DIR log -1 --format='%h %s')"
 systemctl restart $SERVICE
 PORT=$(grep -E '^PORT=' $APP_DIR/.env | cut -d= -f2)
 HOST=$(grep -E '^HOST=' $APP_DIR/.env | cut -d= -f2); HOST=${HOST:-127.0.0.1}
