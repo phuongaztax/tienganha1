@@ -20,4 +20,6 @@ const app = createApp({
 });
 
 const port = Number(env.PORT) || 3000;
-createServer(app).listen(port, () => console.log(`Tiếng Anh A1 đang chạy: http://localhost:${port}`));
+// HOST: chỉ nghe trên một địa chỉ (vd 127.0.0.1 hoặc cổng mạng Docker của proxy). Bỏ trống = mọi địa chỉ.
+const host = env.HOST || undefined;
+createServer(app).listen(port, host, () => console.log(`Tiếng Anh A1 đang chạy: http://${host || 'localhost'}:${port}`));

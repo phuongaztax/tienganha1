@@ -13,5 +13,6 @@ sudo -u tienganh git -C $APP_DIR reset -q --hard origin/$BRANCH
 echo "Bản mới:      $(git -C $APP_DIR log -1 --format='%h %s')"
 systemctl restart $SERVICE
 PORT=$(grep -E '^PORT=' $APP_DIR/.env | cut -d= -f2)
-for i in $(seq 1 20); do curl -fs -o /dev/null "http://127.0.0.1:$PORT/" && { echo "Đã chạy bản mới."; exit 0; }; sleep 0.5; done
+HOST=$(grep -E '^HOST=' $APP_DIR/.env | cut -d= -f2); HOST=${HOST:-127.0.0.1}
+for i in $(seq 1 20); do curl -fs -o /dev/null "http://$HOST:$PORT/" && { echo "Đã chạy bản mới."; exit 0; }; sleep 0.5; done
 journalctl -u $SERVICE -n 30 --no-pager; echo "Ứng dụng không khởi động được!"; exit 1

@@ -2,10 +2,14 @@
 # Cài Tiếng Anh A1 lên máy chủ Ubuntu/Debian (chạy bằng root). Chạy lại nhiều lần vẫn an toàn.
 #   DOMAIN=tienganha1.soft-az.online bash setup.sh
 # Biến tùy chọn: APP_PORT (mặc định 3010), EMAIL (email nhận thông báo chứng chỉ HTTPS), REPO, BRANCH
+#   PROXY=nginx (mặc định: cài Nginx + HTTPS) hoặc PROXY=none (máy chủ đã có proxy khác như Caddy/Traefik: không cài Nginx)
+#   BIND_HOST: địa chỉ ứng dụng nghe (mặc định 127.0.0.1; dùng IP cổng mạng Docker nếu proxy chạy trong Docker)
 set -euo pipefail
 
 DOMAIN="${DOMAIN:?Cần đặt DOMAIN, vd DOMAIN=tienganha1.soft-az.online}"
 APP_PORT="${APP_PORT:-3010}"
+PROXY="${PROXY:-nginx}"
+BIND_HOST="${BIND_HOST:-127.0.0.1}"
 REPO="${REPO:-https://github.com/phuongaztax/tienganha1.git}"
 BRANCH="${BRANCH:-main}"
 APP_USER=tienganh
@@ -27,7 +31,8 @@ fi
 log "Cài gói hệ thống"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q
-apt-get install -y -q curl ca-certificates git nginx sqlite3 certbot python3-certbot-nginx
+apt-get install -y -q curl ca-certificates git sqlite3
+[ "$PROXY" = nginx ] && apt-get install -y -q nginx certbot python3-certbot-nginx
 
 log "Cài Node.js 24 (cần >= 22.13)"
 need_node=1
@@ -59,6 +64,7 @@ log "Tạo file cấu hình .env (giữ nguyên nếu đã có)"
 if [ ! -f $APP_DIR/.env ]; then
   cat > $APP_DIR/.env <<EOF
 PORT=$APP_PORT
+HOST=$BIND_HOST
 NODE_ENV=production
 TRUST_PROXY=1
 DB_PATH=$DATA_DIR/app.db
@@ -67,12 +73,13 @@ EOF
   chown $APP_USER:$APP_USER $APP_DIR/.env; chmod 600 $APP_DIR/.env
 fi
 APP_PORT=$(grep -E '^PORT=' $APP_DIR/.env | cut -d= -f2)
+BIND_HOST=$(grep -E '^HOST=' $APP_DIR/.env | cut -d= -f2); BIND_HOST=${BIND_HOST:-127.0.0.1}
 
 log "Dịch vụ systemd '$SERVICE'"
 cat > /etc/systemd/system/$SERVICE.service <<EOF
 [Unit]
 Description=Tieng Anh A1 Moi Ngay
-After=network.target
+After=network.target docker.service
 
 [Service]
 User=$APP_USER
@@ -93,10 +100,11 @@ EOF
 systemctl daemon-reload
 systemctl enable -q $SERVICE
 systemctl restart $SERVICE
-for i in $(seq 1 20); do curl -fs -o /dev/null "http://127.0.0.1:$APP_PORT/" && break; sleep 0.5; done
-curl -fs -o /dev/null "http://127.0.0.1:$APP_PORT/" || { journalctl -u $SERVICE -n 30 --no-pager; echo "Ứng dụng không chạy được."; exit 1; }
+for i in $(seq 1 20); do curl -fs -o /dev/null "http://$BIND_HOST:$APP_PORT/" && break; sleep 0.5; done
+curl -fs -o /dev/null "http://$BIND_HOST:$APP_PORT/" || { journalctl -u $SERVICE -n 30 --no-pager; echo "Ứng dụng không chạy được."; exit 1; }
 echo "Ứng dụng chạy ở cổng $APP_PORT"
 
+if [ "$PROXY" = nginx ]; then
 log "Nginx cho $DOMAIN"
 SITE=/etc/nginx/sites-available/$SERVICE
 if [ ! -f $SITE ] || ! grep -q "proxy_pass http://127.0.0.1:$APP_PORT;" $SITE; then
@@ -134,6 +142,10 @@ log "Chứng chỉ HTTPS (Let's Encrypt)"
 if [ -n "${EMAIL:-}" ]; then MAILOPT=(--email "$EMAIL"); else MAILOPT=(--register-unsafely-without-email); fi
 certbot --nginx -d "$DOMAIN" --non-interactive --agree-tos "${MAILOPT[@]}" --redirect --keep-until-expiring \
   || echo "!! Chưa lấy được chứng chỉ HTTPS. Kiểm tra tên miền đã trỏ về máy chủ và cổng 80 đã mở, rồi chạy lại script."
+
+else
+  log "Bỏ qua Nginx/HTTPS (PROXY=$PROXY): hãy trỏ proxy sẵn có tới http://$BIND_HOST:$APP_PORT"
+fi
 
 log "Sao lưu tự động hằng ngày (giữ 14 ngày)"
 cat > /usr/local/bin/$SERVICE-backup <<EOF
