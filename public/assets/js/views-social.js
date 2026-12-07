@@ -18,7 +18,7 @@
     hideGloss();
     const w = lookup(word);
     glossEl = document.createElement('div'); glossEl.className = 'gloss';
-    glossEl.innerHTML = w ? `${A.pic(w, 'md')} <b>${esc(w.en)}</b> <span style="opacity:.75">${esc(w.ipa)}</span><br>${esc(w.vi)}` : `<b>${esc(word)}</b><br>Từ này chưa có trong bộ A1.`;
+    glossEl.innerHTML = w ? `${A.pic(w, 'md')} <b>${esc(w.en)}</b> <span style="opacity:.75">${esc(w.ipa)}</span><br>${esc(w.vi)}` : `<b>${esc(word)}</b><br>Từ này chưa có trong bộ từ vựng.`;
     document.getElementById('ta1-app').appendChild(glossEl);
     const r = target.getBoundingClientRect();
     glossEl.style.left = Math.max(8, Math.min(window.innerWidth - 270, r.left)) + 'px';
@@ -60,7 +60,7 @@
     document.getElementById('ta1-print')?.remove();
     const root = document.createElement('div'); root.id = 'ta1-print'; root.className = 'ta1 pr';
     root.innerHTML = list.map((s) => `<article class="pr-story">
-      <header class="pr-head"><div class="pr-ic">${emo(s.ic || '📖')}</div><div><h1>${esc(s.title)}</h1><p>${esc(s.vi)}</p><small>Truyện ngắn A1 · Tiếng Anh mỗi ngày</small></div></header>
+      <header class="pr-head"><div class="pr-ic">${emo(s.ic || '📖')}</div><div><h1>${esc(s.title)}</h1><p>${esc(s.vi)}</p><small>Truyện ngắn ${A.LVN} · Tiếng Anh mỗi ngày</small></div></header>
       <div class="pr-grid">${s.s.map(([en, vi], i) => `<figure class="pr-panel">${scene(s, i)}<figcaption><b>${i + 1}.</b> ${esc(en)}<span>${esc(vi)}</span></figcaption></figure>`).join('')}</div>
       <section class="pr-q"><h2>Câu hỏi đọc hiểu</h2>${s.q.map(([q, opts], i) => `<p><b>${i + 1}. ${esc(q)}</b><br>${opts.map((o, j) => `<span>☐ ${'abc'[j]}. ${esc(o)}</span>`).join('')}</p>`).join('')}
         <p class="pr-key">Đáp án: ${s.q.map((q, i) => `${i + 1}${'abc'[q[2]]}`).join(' · ')}</p></section></article>`).join('');
@@ -85,7 +85,7 @@
       const nRead = A.STORIES.filter(isRead).length, total = A.STORIES.length;
       const list = A.STORIES.filter((s) => ST.filter === 'all' || (ST.filter === 'new') !== isRead(s));
       const FL = [['all', 'Tất cả'], ['new', 'Chưa đọc'], ['read', 'Đã đọc']];
-      main.innerHTML = `<div class="view"><div class="sec-h"><div><div class="eyebrow">Truyện ngắn A1</div><h2>Đọc, nghe và hiểu</h2></div>
+      main.innerHTML = `<div class="view"><div class="sec-h"><div><div class="eyebrow">Truyện ngắn ${A.LVN}</div><h2>Đọc, nghe và hiểu</h2></div>
         <div class="story-prog"><b>${nRead}/${total}</b> truyện đã đọc<div class="bar"><i style="width:${Math.round(nRead / total * 100)}%"></i></div></div></div>
       <p class="muted">Mỗi truyện có giọng đọc AI. Bấm vào bất kỳ từ nào để xem nghĩa. Trả lời đúng câu hỏi cuối truyện được <b>+15 XP</b>.</p>
       <div class="row" style="justify-content:space-between;margin:4px 0 14px"><div class="seg" style="max-width:360px;flex:1">${FL.map(([k, l]) => `<button data-f="${k}" aria-pressed="${ST.filter === k}">${l}</button>`).join('')}</div>
@@ -95,7 +95,7 @@
         <b>${esc(s.title)}</b><span class="muted" style="font-size:.88rem">${esc(s.vi)}</span>
         <span class="smeta">${s.s.length} câu · ${s.bonus ? 'Đọc thêm' : 'Trong lộ trình'}${isRead(s) ? ' · <span class="done">✓ Đã đọc</span>' : ''}</span></button>`).join('')
         || `<p class="muted">${ST.filter === 'new' ? '🎉 Bạn đã đọc hết các truyện!' : 'Chưa đọc truyện nào. Chọn một truyện để bắt đầu nhé.'}</p>`}</div></div>`;
-      main.querySelector('[data-x="pdfall"]').onclick = () => printStories(A.STORIES, 'Truyen-ngan-A1-tron-bo');
+      main.querySelector('[data-x="pdfall"]').onclick = () => printStories(A.STORIES, 'Truyen-ngan-' + A.LVN + '-tron-bo');
       main.querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => { ST.filter = b.dataset.f; rr(); }));
       main.querySelectorAll('[data-st]').forEach((b) => (b.onclick = () => { open(b.dataset.st); rr(); scrollTo(0, 0); })); return;
     }
@@ -115,7 +115,7 @@
       </section></div>`;
     main.querySelector('[data-x="back"]').onclick = () => { ST.cur = null; ST.tok++; A.stopSpeak(); rr(); };
     main.querySelector('[data-x="vi"]').onclick = () => { ST.vi = !ST.vi; rr(); };
-    main.querySelector('[data-x="pdf"]').onclick = () => { ST.tok++; A.stopSpeak(); printStories([s], 'Truyen-A1-' + slug(s.title)); };
+    main.querySelector('[data-x="pdf"]').onclick = () => { ST.tok++; A.stopSpeak(); printStories([s], 'Truyen-' + A.LVN + '-' + slug(s.title)); };
     main.querySelectorAll('[data-m]').forEach((b) => (b.onclick = () => { ST.mode = b.dataset.m; ST.tok++; A.stopSpeak(); rr(); }));
     const bindWords = (root) => root.querySelectorAll('[data-w]').forEach((el) => (el.onclick = (e) => { e.stopPropagation(); showGloss(el, el.dataset.w); }));
     bindWords(main);

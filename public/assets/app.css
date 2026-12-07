@@ -64,7 +64,7 @@
 .ta1 .tab[aria-current="page"]{background:var(--ink);color:#fff}
 .ta1 .badge{display:inline-block;min-width:19px;margin-left:5px;padding:0 5px;border-radius:10px;background:var(--bad);color:#fff;font-size:.7rem;line-height:19px;text-align:center;font-weight:700;font-family:var(--f-body)}
 
-@media (max-width:1120px){
+@media (max-width:1240px){
   .ta1 .brand .bt{display:none}
   .ta1 .gtab{padding:8px 11px}
   .ta1 .hide-s,.ta1 .lvmini,.ta1 .pills .hide-m{display:none!important}
@@ -313,7 +313,7 @@
 .ta1 .story{display:grid;gap:8px}
 .ta1 .sline{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:14px}
 .ta1 .sline p .w{cursor:pointer;border-radius:4px}
-.ta1 .sline p .w:hover{background:var(--hl);color:var(--hl-ink)}
+.ta1 .sline p .w:hover{background:var(--hl);color:var(--accent)}
 .ta1 .sline .vi{font-size:.88rem;color:var(--muted)}
 .ta1 .gloss{position:fixed;z-index:99999;background:var(--ink);color:#fff;border-radius:12px;padding:9px 13px;font-size:.9rem;max-width:260px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
 .ta1 .gloss b{font-family:var(--f-display)}
@@ -542,7 +542,7 @@
 .ta1 .scene.mini span{font-size:26px;line-height:1}
 .ta1 .scene.mini::before{display:none}
 .ta1 .bk-en .w{cursor:pointer;border-radius:4px}
-.ta1 .bk-en .w:hover{background:var(--hl);color:var(--hl-ink)}
+.ta1 .bk-en .w:hover{background:var(--hl);color:var(--accent)}
 .ta1 .scard .sic.scene{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:auto}
 .ta1 .scard .sic.scene::before{display:none}
 
@@ -608,3 +608,16 @@
 .ta1 .scard .sic.sic-ph img{width:100%;height:100%;object-fit:cover;object-position:top}
 .ta1.pr .scene.photo{aspect-ratio:var(--ar,1.6);background:#fff}
 .ta1.pr .scene.photo .ph-bg{display:none}
+
+/* Nút và hộp chọn trình độ A1/A2 */
+.ta1 button.lvl{cursor:pointer;font-size:.8rem;padding:3px 9px;border:0;transition:transform .15s,filter .15s}
+.ta1 button.lvl:hover{transform:translateY(-1px);filter:brightness(.97)}
+.ta1 .lvpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ta1 .lvopt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--surface);cursor:pointer;transition:border-color .15s,transform .15s}
+.ta1 .lvopt:hover{border-color:var(--accent);transform:translateY(-2px)}
+.ta1 .lvopt.on{border-color:var(--accent);background:var(--soft)}
+.ta1 .lvopt b{font-family:var(--f-display);font-size:1.6rem;line-height:1}
+.ta1 .lvopt span{font-weight:600;font-size:.92rem}
+.ta1 .lvopt small{color:var(--muted);font-size:.8rem}
+.ta1 .lvopt i{position:absolute;top:10px;right:10px;font-style:normal;font-size:.72rem;font-weight:700;color:var(--accent)}
+@media (max-width:420px){.ta1 .lvpick{grid-template-columns:1fr}}

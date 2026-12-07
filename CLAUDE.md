@@ -4,7 +4,7 @@ Hướng dẫn cho Claude Code khi làm việc trong dự án này.
 
 ## Tổng quan
 
-**Tiếng Anh A1 Mỗi Ngày**: website học tiếng Anh trình độ A1 cho người Việt, **chạy độc lập, không phụ thuộc WordPress**.
+**Tiếng Anh A1 Mỗi Ngày**: website học tiếng Anh trình độ A1 và A2 cho người Việt, **chạy độc lập, không phụ thuộc WordPress**.
 Người học đăng nhập bằng email + mật khẩu; tiến độ, điểm (XP) và thứ hạng lưu trên máy chủ.
 
 ## Công nghệ
@@ -40,7 +40,7 @@ tieng-anh-a1-vscode/
 │  ├─ index.html             ← có chỗ <!--TA1_CFG--> để máy chủ chèn window.TA1
 │  └─ assets/
 │     ├─ app.css
-│     ├─ data/               ← vocab-*.js, images.js, content.js, story-pics.js, scene-bg.js, emoji-img.js
+│     ├─ data/               ← A1: vocab-1..3.js, content.js · A2: vocab-a2-*.js, content-a2.js · images.js, story-pics.js, scene-bg.js, emoji-img.js
 │     ├─ img/emoji/          ← hình 3D Microsoft Fluent Emoji (.webp 192px, giấy phép MIT, xem LICENSE)
 │     └─ js/                 ← core.js, fun.js, views-learn.js, views-play.js, views-social.js
 ├─ tests/                    ← *.test.js
@@ -63,12 +63,14 @@ tieng-anh-a1-vscode/
 ## Quy ước
 
 - Giao diện, thông báo lỗi, chú thích code: tiếng Việt.
+- Trình độ: `core.js` đọc `localStorage['ta1-level']` ('a1' | 'a2', mặc định a1) rồi đặt `A.LV`/`A.LVN`; `A.TOPICS`, `A.ALLW`, `A.STORIES`, `A.DIALOGUES`, `A.PRON` chỉ chứa nội dung của trình độ đang học (`A.BYLV` có cả hai). `A.WMAP`, `A.TMAP`, `A.BY_EN` gồm mọi trình độ (ôn tập, tra từ). Đổi trình độ bằng `A.setLevel(lv)`: lưu tiến độ rồi tải lại trang. Lộ trình mỗi trình độ có thứ tự riêng (`ORDER_A1`/`ORDER_A2` trong `views-learn.js`). Bộ đếm dùng cho ngày ôn tập phải tách theo trình độ bằng `A.LK(khóa)` (vd `A.bump(A.LK('quizAll'))`).
+- Nội dung A2: từ vựng `window.A2_RAW` (id chủ đề bắt đầu bằng `a2-`, **không trùng từ đã có ở A1**), hội thoại/truyện/phát âm/mẹo: `A2_DIALOGUES`, `A2_STORIES`, `A2_PRON`, `A2_TIPS` và tranh truyện A2 trong `content-a2.js` (nạp sau `story-pics.js`). Id truyện, hội thoại A2 bắt đầu bằng `a2-`.
 - Thứ tự nạp JS: data → `core.js` → `fun.js` → `views-learn.js` → `views-play.js` → `views-social.js` (file cuối gọi `A.mount`).
 - `fun.js` bọc `A.save`, `A.addXp`, `A.learn` để tính nhiệm vụ, huy hiệu, lên cấp. Khi thêm hoạt động mới: gọi `A.answer(đúng/sai)` cho mỗi câu trả lời và `A.track(loại)` khi xong hoạt động.
 - Màu chủ đề: `A.tstyle(topicId)` trả về biến CSS `--tc`/`--tcs`; mục mới trong menu thêm vào `VIEWS` và `GROUPS` trong `core.js`.
 - Nút đăng nhập/đăng ký/đăng xuất: dùng thuộc tính `data-auth="login|register|logout"`, không viết link riêng.
 - Truyện ngắn (`A1_STORIES` trong `content.js`): `{id, ic, title, vi, topics, s:[[en, vi]…], q:[[hỏi, [đáp án…], vị trí đúng]…]}`. Truyện mới nên có `bonus:1` (đọc thêm): truyện không có `bonus` được gắn vào lộ trình theo chủ đề, thêm vào sẽ đổi nhiệm vụ của những ngày người học đã xong. Mỗi truyện cần tranh trong `data/story-pics.js`: mỗi câu một chuỗi `nền|nhân vật chính|đồ vật phụ` (nền vẽ bằng SVG trong `data/scene-bg.js`; emoji cách nhau bằng dấu cách). Emoji hiện bằng hình 3D nếu có trong `data/emoji-img.js`, không thì dùng emoji của máy; dùng emoji mới thì tải thêm hình Fluent tương ứng vào `img/emoji/`. Tranh vẽ thật (ChatGPT…): lưu ảnh nhiều khung vào `tranh-truyen/<id>.png` (câu lệnh mẫu: `tranh-truyen/CAU-LENH-VE.md`), chạy `npm run tranh` (`tools/cat-tranh.mjs`, cần Chrome) để cắt thành `img/stories/<id>/<trang>.webp` và cập nhật `data/story-img.js`; có ảnh thật thì web dùng ảnh thay tranh ghép. Nút "Tải PDF" dựng bản in (`A.buildPrint`) rồi gọi hộp thoại in của trình duyệt.
-- Dữ liệu từ vựng: mỗi dòng `từ|/phiên âm/|nghĩa|câu ví dụ|dịch câu`; hình minh họa trong `images.js` (`từ=emoji;`).
+- Dữ liệu từ vựng: mỗi dòng `từ|/phiên âm/|nghĩa|câu ví dụ|dịch câu|hình`; trường hình (emoji) không bắt buộc, A1 lấy hình từ `images.js` (`từ=emoji;`).
 - Mọi câu SQL dùng tham số `?`, không ghép chuỗi từ dữ liệu người dùng.
 - Khóa API, mật khẩu, file `.env`, file CSDL không đưa vào mã nguồn hay Git.
 - Sửa API thì cập nhật `tests/api.test.js` và chạy `npm test`.

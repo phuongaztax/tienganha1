@@ -7,19 +7,25 @@
   A.bump = (k) => { A.S.flags[k] = (A.S.flags[k] || 0) + 1; A.save(); };
   const cnt = (k) => A.S.flags[k] || 0;
 
-  /* ---------- Lộ trình A1 ---------- */
+  /* ---------- Lộ trình (A1 hoặc A2, theo trình độ đang học) ---------- */
   // Thứ tự học: từ cơ bản nhất (chào hỏi, đại từ, số) tới mở rộng; xen 3 ngày ôn tập và 1 ngày tổng kết.
-  const ORDER = ['chao-hoi', 'dai-tu', 'so-dem', 'mau-sac', 'gia-dinh', 'quoc-gia', 'thoi-gian', 'thang-nam', 'co-the', 'quan-ao', '#1',
+  const ORDER_A1 = ['chao-hoi', 'dai-tu', 'so-dem', 'mau-sac', 'gia-dinh', 'quoc-gia', 'thoi-gian', 'thang-nam', 'co-the', 'quan-ao', '#1',
     'do-an', 'do-uong', 'nha-cua', 'dong-tu-1', 'thoi-tiet', 'thanh-pho', 'giao-thong', 'nghe-nghiep', 'truong-hoc', 'van-phong', '#2',
     'mua-sam', 'so-thich', 'dong-tu-2', 'dong-vat', 'thien-nhien', 'cam-xuc', 'suc-khoe', 'tinh-tu', 'gioi-tu', 'trang-tu', '#3',
     'giai-tri', 'hoc-tap-2', 'cuoc-song', 'dong-tu-3', 'tinh-tu-2', 'giao-tiep-y-kien', 'do-an-2', '#4'];
+  // A2: kể chuyện quá khứ sớm (động từ bất quy tắc), rồi đi lại, sức khỏe, công việc
+  const ORDER_A2 = ['a2-ngoai-hinh', 'a2-tinh-cach', 'a2-qua-khu-1', 'a2-nha-o', 'a2-nau-an', 'a2-nha-hang', '#1',
+    'a2-mua-sam', 'a2-tien-bac', 'a2-chi-duong', 'a2-thanh-pho', 'a2-giao-thong', 'a2-du-lich', 'a2-qua-khu-2', '#2',
+    'a2-suc-khoe', 'a2-the-thao', 'a2-cam-xuc', 'a2-so-sanh', 'a2-quan-he', 'a2-moi-truong', '#3',
+    'a2-cong-viec', 'a2-hoc-tap', 'a2-cong-nghe', 'a2-truyen-thong', 'a2-cum-dong-tu', 'a2-tu-noi', '#4'];
+  const ORDER = (A.LV === 'a2' ? ORDER_A2 : ORDER_A1).slice();
   A.TOPICS.forEach((t) => { if (!ORDER.includes(t.id)) ORDER.splice(ORDER.length - 1, 0, t.id); });
   const usedStories = new Set();
   const PATH = [];
   let dlgI = 0;
   ORDER.forEach((id) => {
-    if (id[0] === '#') { const n = +id.slice(1); PATH.push({ day: PATH.length + 1, review: n, title: n === 4 ? 'Tổng kết A1' : 'Ôn tập tổng hợp ' + n }); return; }
-    const t = A.TMAP[id]; if (!t) return;
+    if (id[0] === '#') { const n = +id.slice(1); PATH.push({ day: PATH.length + 1, review: n, title: n === 4 ? 'Tổng kết ' + A.LVN : 'Ôn tập tổng hợp ' + n }); return; }
+    const t = A.TMAP[id]; if (!t || t.lv !== A.LV) return;
     let extra;
     // Truyện "bonus" là truyện đọc thêm, không gắn vào lộ trình (để ngày đã xong của người học cũ không bị đổi nhiệm vụ)
     const st = A.STORIES.find((s) => !s.bonus && s.topics.includes(t.id) && !usedStories.has(s.id));
@@ -33,9 +39,9 @@
     if (p.review) {
       const n = p.review;
       return [
-        { label: `Nghe hiểu tổng hợp (lần ${n})`, desc: 'Một lượt Nghe hiểu chủ đề "Tất cả", đúng từ 7/10', ok: cnt('quizAll') >= n, go: 'nghe', topic: 'all' },
-        { label: `Trò chơi tổng hợp (lần ${n})`, desc: 'Chơi một trò bất kỳ với chủ đề "Tất cả"', ok: cnt('gameAll') >= n, go: 'tro-choi', topic: 'all' },
-        { label: `Chép chính tả (lần ${n})`, desc: 'Hoàn thành một lượt chép chính tả', ok: cnt('dict') >= n, go: 'chinh-ta' },
+        { label: `Nghe hiểu tổng hợp (lần ${n})`, desc: 'Một lượt Nghe hiểu chủ đề "Tất cả", đúng từ 7/10', ok: cnt(A.LK('quizAll')) >= n, go: 'nghe', topic: 'all' },
+        { label: `Trò chơi tổng hợp (lần ${n})`, desc: 'Chơi một trò bất kỳ với chủ đề "Tất cả"', ok: cnt(A.LK('gameAll')) >= n, go: 'tro-choi', topic: 'all' },
+        { label: `Chép chính tả (lần ${n})`, desc: 'Hoàn thành một lượt chép chính tả', ok: cnt(A.LK('dict')) >= n, go: 'chinh-ta' },
         { label: 'Ôn hết từ đến hạn', desc: 'Không còn từ nào chờ ôn trong hộp Leitner', ok: Object.keys(A.S.learned).length > 0 && A.dueWords().length === 0, go: 'on-tap' }
       ];
     }
@@ -64,7 +70,7 @@
         <section class="card dayhead" style="${p.topic ? A.tstyle(p.topic) : ''}"><div class="ltile" aria-hidden="true">${p.topic ? A.TMAP[p.topic].icon : '🏆'}</div>
           <div style="flex:1"><div class="eyebrow">Ngày ${p.day} / ${PATH.length}</div><h2>${esc(p.title)}</h2><div class="prog" style="margin-top:8px"><i style="width:${nOk / ts.length * 100}%"></i></div><span class="note">${nOk}/${ts.length} việc đã xong</span></div></section>
         <div style="display:grid;gap:10px">${ts.map((t, i) => `<div class="task${t.ok ? ' ok' : ''}"><span class="tic" aria-hidden="true">${TIC[t.go] || '⭐'}</span><div class="tx"><b>${esc(t.label)}</b><span>${esc(t.desc)}</span></div>${t.ok ? '<span class="ck" aria-label="Đã xong">✓</span>' : ''}<button class="btn${t.ok ? '' : ' primary'}" data-task="${i}">${t.ok ? 'Làm lại' : 'Làm ngay'}</button></div>`).join('')}</div>
-        ${dayDone(p) ? `<div class="banner good"><span aria-hidden="true">🎉</span><span>Xong ngày ${p.day}! ${p.day < PATH.length ? 'Ngày tiếp theo đã mở.' : 'Bạn đã hoàn thành lộ trình A1.'}</span>${p.day < PATH.length ? `<button class="btn sm" data-x="nextday">Sang ngày ${p.day + 1}</button>` : ''}</div>` : ''}
+        ${dayDone(p) ? `<div class="banner good"><span aria-hidden="true">🎉</span><span>Xong ngày ${p.day}! ${p.day < PATH.length ? 'Ngày tiếp theo đã mở.' : 'Bạn đã hoàn thành lộ trình ' + A.LVN + '.'}</span>${p.day < PATH.length ? `<button class="btn sm" data-x="nextday">Sang ngày ${p.day + 1}</button>` : ''}</div>` : ''}
       </div>`;
       const nd = main.querySelector('[data-x="nextday"]');
       if (nd) nd.onclick = () => { if (p.day + 1 > A.currentDay()) { A.toast('Hoàn thành ngày ' + A.currentDay() + ' trước nhé'); return; } openDay = p.day + 1; A.route(); };
@@ -80,7 +86,7 @@
     }
     const doneN = PATH.filter(dayDone).length;
     main.innerHTML = `<div class="view">
-      <div class="sec-h"><div><div class="eyebrow">Lộ trình ${PATH.length} ngày</div><h2>Hành trình từ con số 0 đến A1</h2></div><span class="pill">🏁 ${doneN}/${PATH.length} ngày</span></div>
+      <div class="sec-h"><div><div class="eyebrow">Lộ trình ${PATH.length} ngày</div><h2>${A.LV === 'a2' ? 'Từ A1 vững vàng lên A2' : 'Hành trình từ con số 0 đến A1'}</h2></div><span class="pill">🏁 ${doneN}/${PATH.length} ngày</span></div>
       <div class="prog big"><i style="width:${doneN / PATH.length * 100}%"></i></div>
       <p class="muted">Mỗi ngày 4 việc nhỏ, khoảng 15 phút. Xong ngày này thì ngày sau mở ra. Cuối mỗi chặng có một trạm ôn tập 🏆.</p>
       ${stages().map((s, i) => stageHtml(s, i, cur)).join('')}
@@ -89,7 +95,9 @@
     const c = main.querySelector('.node.cur'); if (c) setTimeout(() => { const r = c.getBoundingClientRect(); if (r.top > innerHeight - 80) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 50);
   };
   // Chia lộ trình thành các chặng, mỗi chặng kết thúc bằng một ngày ôn tập
-  const STAGES = [['Làm quen', '#FF7A1A', '#FFF0E3'], ['Cuộc sống hằng ngày', '#16A36F', '#E1F6EC'], ['Thế giới quanh ta', '#4D6BFE', '#EAEEFF'], ['Tự tin giao tiếp', '#9156E8', '#F2EAFE']];
+  const STAGES = A.LV === 'a2'
+    ? [['Kể về bản thân', '#FF7A1A', '#FFF0E3'], ['Đi đây đi đó', '#16A36F', '#E1F6EC'], ['Sống khỏe, sống vui', '#4D6BFE', '#EAEEFF'], ['Công việc & thế giới số', '#9156E8', '#F2EAFE']]
+    : [['Làm quen', '#FF7A1A', '#FFF0E3'], ['Cuộc sống hằng ngày', '#16A36F', '#E1F6EC'], ['Thế giới quanh ta', '#4D6BFE', '#EAEEFF'], ['Tự tin giao tiếp', '#9156E8', '#F2EAFE']];
   function stages() {
     const out = []; let cur = [];
     PATH.forEach((p) => { cur.push(p); if (p.review) { out.push(cur); cur = []; } });
@@ -153,7 +161,8 @@
             <div class="linfo"><div class="eyebrow">Bài hôm nay · Ngày ${cd}/${PATH.length}</div><h2>${esc(p.title)}</h2>
               <div class="ltasks">${ts.map((x) => `<span class="lt${x.ok ? ' ok' : ''}" title="${esc(x.label)}">${x.ok ? '✓' : ''}</span>`).join('')}<span class="note">${nOk}/${ts.length} việc</span></div></div></div>
           <button class="btn primary big cta" data-x="today">${nOk ? 'Học tiếp' : 'Bắt đầu học'} <span aria-hidden="true">→</span></button>`
-        : `<div class="lesson"><div class="ltile" aria-hidden="true">👑</div><div class="linfo"><h2>Bạn đã xong lộ trình A1!</h2><p class="muted">Tiếp tục ôn tập và chơi trò chơi mỗi ngày để giữ từ vựng.</p></div></div>`}
+        : `<div class="lesson"><div class="ltile" aria-hidden="true">👑</div><div class="linfo"><h2>Bạn đã xong lộ trình ${A.LVN}!</h2><p class="muted">${A.LV === 'a1' ? 'Sẵn sàng lên A2: thêm hơn 500 từ mới, thì quá khứ, so sánh và kể chuyện.' : 'Tiếp tục ôn tập và chơi trò chơi mỗi ngày để giữ từ vựng.'}</p></div></div>
+          ${A.LV === 'a1' && A.BYLV.a2.length ? '<button class="btn primary big cta" data-x="to-a2">Học tiếp A2 <span aria-hidden="true">→</span></button>' : ''}`}
       </section>
       <section class="card side">
         <div class="goal">
@@ -178,6 +187,7 @@
     ${A.synth ? '' : '<div class="warn">Trình duyệt này không hỗ trợ giọng đọc. Hãy dùng Chrome, Edge hoặc Safari bản mới.</div>'}
     </div>`;
     const b = main.querySelector('[data-x="today"]'); if (b) b.onclick = () => { openDay = cd; A.go('lo-trinh'); };
+    const up = main.querySelector('[data-x="to-a2"]'); if (up) up.onclick = () => A.setLevel('a2');
     main.querySelector('[data-x="tip"]').onclick = () => { tipI = (tipI + 1) % A.TIPS.length; A.R['hom-nay'](main); };
   };
 
@@ -227,7 +237,7 @@
     const q = FC.q.trim().toLowerCase();
     const res = q ? A.ALLW.filter((w) => w.en.toLowerCase().includes(q) || w.vi.toLowerCase().includes(q)).slice(0, 30) : [];
     main.innerHTML = `<div class="view">
-      <div class="sec-h"><div><div class="eyebrow">Từ vựng A1</div><h2>${A.TOPICS.length} chủ đề · ${A.ALLW.length} từ</h2></div><span class="muted">${Object.keys(A.S.learned).length} từ đã thuộc</span></div>
+      <div class="sec-h"><div><div class="eyebrow">Từ vựng ${A.LVN}</div><h2>${A.TOPICS.length} chủ đề · ${A.ALLW.length} từ</h2></div><span class="muted">${Object.keys(A.S.learned).length} từ đã thuộc</span></div>
       <div class="card search"><label class="eyebrow" for="ta1-q">Tra từ nhanh</label><input id="ta1-q" type="text" placeholder="Gõ tiếng Anh hoặc tiếng Việt, ví dụ: coffee, bệnh viện" value="${esc(FC.q)}" style="margin-top:6px">
         ${q ? `<div class="results">${res.length ? res.map((w) => `<div class="row" style="flex-wrap:nowrap;gap:4px"><button class="wi" data-open="${esc(w.key)}"><span class="dot${A.S.learned[w.key] ? ' on' : ''}"></span>${A.pic(w, 'sm')}<span class="en">${esc(w.en)}</span><span class="ipa" style="font-size:.85rem">${esc(w.ipa)}</span><span class="vv">${esc(w.vi)} · ${esc(A.TMAP[w.topic].name)}</span></button>${playBtn(w.en)}</div>`).join('') : '<p class="muted">Không tìm thấy từ này trong bộ A1.</p>'}</div>` : ''}
       </div>

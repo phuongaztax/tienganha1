@@ -7,7 +7,7 @@
   const topicSel = (cur) => `<label class="tsel"><span class="eyebrow">Chủ đề</span><select data-tsel><option value="all"${cur === 'all' ? ' selected' : ''}>🌈 Tất cả chủ đề</option>${A.TOPICS.map((t) => `<option value="${t.id}"${cur === t.id ? ' selected' : ''}>${t.icon} ${esc(t.name)} (${A.topicLearned(t.id)}/${t.words.length})</option>`).join('')}</select></label>`;
   const onTopic = (main, set) => { main.querySelector('[data-tsel]').onchange = (e) => set(e.target.value); };
   const uniqBy = (arr, f) => { const s = new Set(); return arr.filter((x) => { const k = f(x); if (s.has(k)) return false; s.add(k); return true; }); };
-  const gameDone = (tid) => { if (tid === 'all') A.bump('gameAll'); else A.flag('game:' + tid); };
+  const gameDone = (tid) => { if (tid === 'all') A.bump(A.LK('gameAll')); else A.flag('game:' + tid); };
 
   /* ---------- Nghe hiểu ---------- */
   const Q = { topic: 'all', qs: null, i: 0, right: 0, answered: false };
@@ -66,7 +66,7 @@
     main.querySelector('[data-x="next"]').onclick = () => {
       Q.i++; Q.answered = false;
       if (Q.i >= Q.qs.length) { A.track('quiz'); if (Q.right === Q.qs.length) A.S.flags.perfectQuiz = 1; if (Q.right >= 7) { A.sfx('win'); A.confetti(Q.right === Q.qs.length ? 160 : 90); } }
-      if (Q.i >= Q.qs.length && Q.right >= 7) { if (Q.topic === 'all') A.bump('quizAll'); else A.flag('quiz:' + Q.topic); }
+      if (Q.i >= Q.qs.length && Q.right >= 7) { if (Q.topic === 'all') A.bump(A.LK('quizAll')); else A.flag('quiz:' + Q.topic); }
       rr(); if (Q.i < Q.qs.length) A.speak(Q.qs[Q.i].say);
     };
   };
@@ -301,7 +301,7 @@
       const r = diff(it.en, v); D.checked = { ...r, input: v }; D.scores.push(r.pct);
       A.answer(r.pct >= 90); A.track('dict'); if (r.pct === 100) A.S.flags.dict100 = 1;
       if (r.pct >= 90) A.addXp(8, 'chính tả'); else if (r.pct >= 60) A.addXp(4);
-      if (D.scores.length === D.items.length) A.bump('dict');
+      if (D.scores.length === D.items.length) A.bump(A.LK('dict'));
       rr(); };
     if (!D.checked) { inp.focus(); inp.onkeydown = (e) => { if (e.key === 'Enter') doCheck(); }; main.querySelector('[data-x="check"]').onclick = doCheck; }
     else main.querySelector('[data-x="next"]').onclick = () => { D.i++; D.checked = null; rr(); if (D.i < D.items.length) A.speak(D.items[D.i].en); };

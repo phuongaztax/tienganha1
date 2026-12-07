@@ -1,4 +1,4 @@
-/* Tiếng Anh A1 – động lực học: linh vật Bé Mầm, âm thanh, pháo giấy, cấp độ, huy hiệu,
+/* Tiếng Anh A1–A2 – động lực học: linh vật Bé Mầm, âm thanh, pháo giấy, cấp độ, huy hiệu,
    nhiệm vụ hằng ngày, combo, màn chúc mừng, màn chào mừng người mới, màn Thành tích.
    Nạp sau core.js, trước các file views-*.js. */
 (function (A) {
@@ -95,7 +95,7 @@
     const nx = L < LV_MAX ? need(L) : 0;
     return { L, cur: xp - base, need: nx, pct: nx ? (xp - base) / nx : 1 };
   };
-  const RANKS = [[1, 'Mầm non', '🌱'], [5, 'Chồi xanh', '🌿'], [10, 'Cây non', '🌳'], [15, 'Hoa nở', '🌸'], [20, 'Quả ngọt', '🍎'], [25, 'Ngôi sao', '⭐'], [30, 'Bậc thầy A1', '👑']];
+  const RANKS = [[1, 'Mầm non', '🌱'], [5, 'Chồi xanh', '🌿'], [10, 'Cây non', '🌳'], [15, 'Hoa nở', '🌸'], [20, 'Quả ngọt', '🍎'], [25, 'Ngôi sao', '⭐'], [30, 'Bậc thầy', '👑']];
   A.rankOf = (L) => RANKS.filter((r) => L >= r[0]).pop();
   A.nextRank = (L) => RANKS.find((r) => r[0] > L) || null;
 
@@ -143,6 +143,8 @@
   const nWords = () => Object.keys(A.S.learned).length;
   const best = () => Math.max(F().bestStreak || 0, A.curStreak());
   const daysDone = () => (A.currentDay ? A.currentDay() - 1 : 0);
+  const lvAll = (lv) => A.BYLV[lv].every((t) => t.words.every((w) => A.S.learned[w.key]));
+  const DSEEN = A.LK('daySeen'); // số ngày lộ trình đã chúc mừng, riêng cho từng trình độ
   const cnt = (k) => F()[k] || 0;
   const BADGES = [
     { id: 'first', ic: '🎉', name: 'Khởi đầu', desc: 'Kiếm những điểm XP đầu tiên', ok: () => A.S.xp > 0 },
@@ -152,10 +154,12 @@
     { id: 'w10', ic: '📗', name: 'Mười từ đầu tiên', desc: 'Thuộc 10 từ', ok: () => nWords() >= 10 },
     { id: 'w100', ic: '📚', name: 'Trăm từ', desc: 'Thuộc 100 từ', ok: () => nWords() >= 100 },
     { id: 'w500', ic: '🧠', name: 'Kho từ vựng', desc: 'Thuộc 500 từ', ok: () => nWords() >= 500 },
-    { id: 'wall', ic: '🏅', name: 'Trọn bộ A1', desc: 'Thuộc toàn bộ từ A1', ok: () => nWords() >= A.ALLW.length },
+    { id: 'wall', ic: '🏅', name: 'Trọn bộ A1', desc: 'Thuộc toàn bộ từ A1', ok: () => lvAll('a1') },
+    { id: 'wall2', ic: '🎖️', name: 'Trọn bộ A2', desc: 'Thuộc toàn bộ từ A2', ok: () => A.BYLV.a2.length > 0 && lvAll('a2') },
     { id: 'd1', ic: '👣', name: 'Bước đầu tiên', desc: 'Xong ngày 1 của lộ trình', ok: () => daysDone() >= 1 },
     { id: 'd11', ic: '🗺️', name: 'Qua chặng 1', desc: 'Xong 11 ngày đầu lộ trình', ok: () => daysDone() >= 11 },
-    { id: 'dall', ic: '🏆', name: 'Về đích A1', desc: 'Xong cả lộ trình', ok: () => !!A.PATH && daysDone() >= A.PATH.length },
+    { id: 'dall', ic: '🏆', name: 'Về đích A1', desc: 'Xong cả lộ trình A1', ok: () => A.LV === 'a1' && !!A.PATH && daysDone() >= A.PATH.length },
+    { id: 'dall2', ic: '🚀', name: 'Về đích A2', desc: 'Xong cả lộ trình A2', ok: () => A.LV === 'a2' && !!A.PATH && daysDone() >= A.PATH.length },
     { id: 'g10', ic: '🎮', name: 'Game thủ', desc: 'Chơi 10 lượt trò chơi', ok: () => cnt('games') >= 10 },
     { id: 'perfect', ic: '💯', name: 'Tai thính', desc: 'Nghe hiểu đúng 10/10', ok: () => !!F().perfectQuiz },
     { id: 'dict100', ic: '✍️', name: 'Chính tả chuẩn', desc: 'Chép đúng 100% một câu', ok: () => !!F().dict100 },
@@ -205,7 +209,7 @@
       f.bestStreak = Math.max(f.bestStreak || 0, A.curStreak());
       // lần đầu chạy (người dùng cũ): ghi nhận những gì đã đạt, không chúc mừng dồn dập
       if (!f.funInit) {
-        f.funInit = 1; f.lvSeen = A.levelOf(A.S.xp).L; f.daySeen = daysDone();
+        f.funInit = 1; f.lvSeen = A.levelOf(A.S.xp).L; f[DSEEN] = daysDone();
         BADGES.forEach((b) => { if (b.ok()) f['b:' + b.id] = d; });
         changed = true;
       }
@@ -224,9 +228,10 @@
       }
       // xong một ngày lộ trình
       const dd = daysDone();
-      if (dd > (f.daySeen || 0)) {
-        const p = A.PATH && A.PATH[dd - 1]; f.daySeen = dd; changed = true;
-        A.celebrate({ mood: 'yay', eyebrow: 'Lộ trình A1', title: `Xong ngày ${dd}!`, text: p ? `"${esc(p.title)}" đã hoàn thành. ${dd < A.PATH.length ? 'Ngày tiếp theo đã mở khóa.' : 'Bạn đã đi hết lộ trình A1!'}` : '', btn: 'Đi tiếp' });
+      if (f[DSEEN] == null) { f[DSEEN] = dd; changed = true; } // lần đầu mở trình độ này
+      if (dd > (f[DSEEN] || 0)) {
+        const p = A.PATH && A.PATH[dd - 1]; f[DSEEN] = dd; changed = true;
+        A.celebrate({ mood: 'yay', eyebrow: 'Lộ trình ' + A.LVN, title: `Xong ngày ${dd}!`, text: p ? `"${esc(p.title)}" đã hoàn thành. ${dd < A.PATH.length ? 'Ngày tiếp theo đã mở khóa.' : 'Bạn đã đi hết lộ trình ' + A.LVN + '!'}` : '', btn: 'Đi tiếp' });
       }
       // lên cấp
       const lv = A.levelOf(A.S.xp).L;
@@ -278,20 +283,22 @@
     const finish = () => { F().onboarded = 1; origSave(); el.remove(); A.route(); };
     const render = () => {
       let body;
-      if (step === 0) body = `${A.mascot('hi', 120)}<h2>Chào bạn! Mình là Bé Mầm 🌱</h2><p>Mình sẽ cùng bạn học tiếng Anh A1 mỗi ngày, từ con số 0. Bạn muốn học bao nhiêu mỗi ngày?</p>
+      if (step === 0) body = `${A.mascot('hi', 120)}<h2>Chào bạn! Mình là Bé Mầm 🌱</h2><p>Mình sẽ cùng bạn học tiếng Anh mỗi ngày, từ con số 0 tới A2. Bạn muốn học bao nhiêu mỗi ngày?</p>
         <div class="goalpick">${[[30, '🐢', 'Thong thả', '5 phút mỗi ngày'], [50, '🐇', 'Vừa phải', '10 phút mỗi ngày'], [100, '🚀', 'Chăm chỉ', '20 phút mỗi ngày']]
-          .map(([g, ic, n, d]) => `<button class="gp" data-goal="${g}"><span aria-hidden="true">${ic}</span><b>${n}</b><small>${d} · ${g} XP</small></button>`).join('')}</div>`;
+          .map(([g, ic, n, d]) => `<button class="gp" data-goal="${g}"><span aria-hidden="true">${ic}</span><b>${n}</b><small>${d} · ${g} XP</small></button>`).join('')}</div>
+        ${A.LV === 'a1' && A.BYLV.a2.length ? '<button class="btn ghost sm" data-x="onb-a2" style="margin-top:10px">Đã biết tiếng Anh cơ bản? Học thẳng A2 →</button>' : ''}`;
       else if (step === 1) { const w = words[wi];
         body = `<div class="eyebrow">Học thử · từ ${wi + 1}/${words.length}</div><div class="onb-pic">${A.pic(w, 'xl')}</div><div class="onb-word">${esc(w.en)}</div>
           <div class="row" style="justify-content:center">${A.playBtn(w.en)}<span class="ipa">${esc(w.ipa)}</span></div>
           <p class="onb-vi"><span class="mark">${esc(w.vi)}</span></p><p class="muted">${esc(w.ex)}<br>${esc(w.exvi)}</p>
           <button class="btn primary big" data-x="next">${wi < words.length - 1 ? 'Từ tiếp theo' : 'Xong!'}</button>`; }
-      else body = `${A.mascot('yay', 120)}<h2>Giỏi quá! Bạn vừa học 5 từ đầu tiên</h2><p>Mỗi ngày có một bài nhỏ trong <b>Lộ trình 41 ngày</b>. Làm nhiệm vụ, giữ chuỗi ngày học 🔥 và lên cấp nhé!</p>
+      else body = `${A.mascot('yay', 120)}<h2>Giỏi quá! Bạn vừa học 5 từ đầu tiên</h2><p>Mỗi ngày có một bài nhỏ trong <b>Lộ trình ${A.LVN} ${A.PATH ? A.PATH.length : ''} ngày</b>. Làm nhiệm vụ, giữ chuỗi ngày học 🔥 và lên cấp nhé!</p>
           ${A.CFG.loggedIn ? '<button class="btn primary big" data-x="go">Bắt đầu lộ trình</button>'
             : '<p class="note">Tạo tài khoản miễn phí để lưu tiến độ và lên bảng xếp hạng.</p><div class="row" style="justify-content:center"><button class="btn primary big" data-x="reg">Tạo tài khoản</button><button class="btn big" data-x="go">Để sau</button></div>'}`;
       el.innerHTML = `<div class="cele-card">${step < 2 ? '<button class="onb-skip" data-x="skip">Bỏ qua</button>' : ''}<div class="dots3">${[0, 1, 2].map((i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>${body}</div>`;
       const $ = (s) => el.querySelector(s);
       if ($('[data-x="skip"]')) $('[data-x="skip"]').onclick = finish;
+      if ($('[data-x="onb-a2"]')) $('[data-x="onb-a2"]').onclick = () => { F().onboarded = 1; origSave(); A.setLevel('a2'); };
       el.querySelectorAll('[data-goal]').forEach((b) => (b.onclick = () => { A.S.goal = +b.dataset.goal; step = 1; render(); A.speak(words[0].en); }));
       if ($('[data-x="next"]')) $('[data-x="next"]').onclick = () => {
         if (wi < words.length - 1) { wi++; render(); A.speak(words[wi].en); return; }

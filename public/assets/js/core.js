@@ -1,4 +1,4 @@
-/* Tiếng Anh A1 – lõi: dữ liệu, trạng thái, giọng đọc, khung giao diện */
+/* Tiếng Anh A1–A2 – lõi: dữ liệu, trạng thái, giọng đọc, khung giao diện */
 (function () {
   'use strict';
   const CFG = window.TA1 || {};
@@ -8,26 +8,45 @@
   /* ---------- dữ liệu ---------- */
   const IMG = {};
   Object.entries(window.A1_IMG || {}).forEach(([t, s]) => s.split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) IMG[t + '/' + p.slice(0, i)] = p.slice(i + 1); }));
-  const TOPICS = (window.A1_RAW || []).map(([id, name, icon, txt]) => ({
-    id, name, icon,
+  // Trình độ đang học: 'a1' hoặc 'a2' (lưu riêng trên máy; đổi trình độ thì tải lại trang).
+  const LEVELS = { a1: 'A1', a2: 'A2' };
+  let LV = 'a1'; try { const v = localStorage.getItem('ta1-level'); if (LEVELS[v]) LV = v; } catch (e) {}
+  const mkTopics = (raw, lv) => (raw || []).map(([id, name, icon, txt]) => ({
+    id, name, icon, lv,
     words: txt.trim().split('\n').map((l) => {
-      const [en, ipa, vi, ex, exvi] = l.split('|');
-      return { key: id + '/' + en, en, ipa, vi, ex, exvi, topic: id, img: IMG[id + '/' + en] || icon };
+      // dòng có thể thêm trường thứ 6: hình minh họa (emoji) của từ
+      const [en, ipa, vi, ex, exvi, im] = l.split('|');
+      return { key: id + '/' + en, en, ipa, vi, ex, exvi, topic: id, lv, img: im || IMG[id + '/' + en] || icon };
     })
   }));
+  const BYLV = { a1: mkTopics(window.A1_RAW, 'a1'), a2: mkTopics(window.A2_RAW, 'a2') };
+  const ALL_TOPICS = [...BYLV.a1, ...BYLV.a2];
+  const TOPICS = BYLV[LV];
   const ALLW = TOPICS.flatMap((t) => t.words);
-  const WMAP = Object.fromEntries(ALLW.map((w) => [w.key, w]));
+  const EVERYW = ALL_TOPICS.flatMap((t) => t.words);
+  // Tra từ (ôn tập, chú giải trong truyện) dùng chung mọi trình độ
+  const WMAP = Object.fromEntries(EVERYW.map((w) => [w.key, w]));
   const BY_EN = {};
-  ALLW.forEach((w) => { const k = w.en.toLowerCase(); (BY_EN[k] = BY_EN[k] || []).push(w); });
-  const TMAP = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
+  EVERYW.forEach((w) => { const k = w.en.toLowerCase(); (BY_EN[k] = BY_EN[k] || []).push(w); });
+  const TMAP = Object.fromEntries(ALL_TOPICS.map((t) => [t.id, t]));
   // Mỗi chủ đề một màu (màu đậm, màu nhạt) để dễ phân biệt
   const PAL = [['#FF7A1A', '#FFF0E3'], ['#4D6BFE', '#EAEEFF'], ['#16A36F', '#E1F6EC'], ['#E5484D', '#FDECEC'], ['#9156E8', '#F2EAFE'], ['#D99A00', '#FFF6D9'],
     ['#0096B7', '#DFF5FA'], ['#E0499A', '#FDE9F3'], ['#5E8A0E', '#EEF6DC'], ['#C9642A', '#FBEDE2'], ['#3550D6', '#E6EBFC'], ['#0E9E92', '#DFF4F2']];
-  TOPICS.forEach((t, i) => { t.c = PAL[i % PAL.length]; });
+  Object.values(BYLV).forEach((ts) => ts.forEach((t, i) => { t.c = PAL[i % PAL.length]; }));
   A.tstyle = (tid) => { const t = TMAP[tid]; return t ? `--tc:${t.c[0]};--tcs:${t.c[1]}` : ''; };
-  Object.assign(A, { TOPICS, ALLW, WMAP, BY_EN, TMAP,
-    DIALOGUES: window.A1_DIALOGUES || [], PRON: window.A1_PRON || [],
-    STORIES: window.A1_STORIES || [], TIPS: window.A1_TIPS || [] });
+  const W = window, isA2 = LV === 'a2';
+  Object.assign(A, { LV, LVN: LEVELS[LV], LEVELS, BYLV, ALL_TOPICS, TOPICS, ALLW, WMAP, BY_EN, TMAP,
+    DIALOGUES: (isA2 ? W.A2_DIALOGUES : W.A1_DIALOGUES) || [],
+    PRON: isA2 ? [...(W.A2_PRON || []), ...(W.A1_PRON || [])] : (W.A1_PRON || []),
+    STORIES: (isA2 ? W.A2_STORIES : W.A1_STORIES) || [],
+    TIPS: [...(W.A1_TIPS || []), ...(isA2 ? W.A2_TIPS || [] : [])] });
+  // Khóa đếm riêng cho từng trình độ (ngày ôn tập của lộ trình A2 không tính lượt đã làm ở A1)
+  A.LK = (k) => isA2 ? k + ':a2' : k;
+  A.setLevel = (lv) => {
+    if (!LEVELS[lv] || lv === LV) return;
+    try { localStorage.setItem('ta1-level', lv); } catch (e) {}
+    (A.flushNow ? A.flushNow() : Promise.resolve()).finally(() => location.reload());
+  };
 
   /* ---------- tiện ích ---------- */
   const pad = (n) => String(n).padStart(2, '0');
@@ -108,6 +127,7 @@
     } catch (e) { A.syncNote = 'Chưa lưu được tiến độ lên tài khoản (' + e.message + '). Tiến độ vẫn được giữ trên máy này.'; }
     writing = false; if (again) { again = false; flush(); }
   }
+  A.flushNow = async () => { if (rTimer) { clearTimeout(rTimer); await flush(); } };
   async function loadRemote() {
     if (!REMOTE || !CFG.loggedIn) return;
     try {
@@ -266,7 +286,8 @@
     root.innerHTML = `
       <div class="top"><div class="inner">
         <div class="bar">
-          <button class="brand" data-go="hom-nay" aria-label="Về trang Hôm nay">${A.mascot ? A.mascot('hi', 38) : ''}<span class="bt">${esc(CFG.title || 'Tiếng Anh mỗi ngày')}</span><span class="lvl">A1</span></button>
+          <button class="brand" data-go="hom-nay" aria-label="Về trang Hôm nay">${A.mascot ? A.mascot('hi', 38) : ''}<span class="bt">${esc(CFG.title || 'Tiếng Anh mỗi ngày')}</span></button>
+          <button class="lvl" data-x="open-level" title="Đổi trình độ" aria-label="Trình độ ${A.LVN}, bấm để đổi">${A.LVN}<span aria-hidden="true"> ▾</span></button>
           <nav class="gnav" aria-label="Mục chính"></nav>
           <div class="pills">
             <span class="pill fire" data-x="streak-pill" title="Chuỗi ngày học liên tiếp"><span aria-hidden="true">🔥</span><span data-x="streak">0</span></span>
@@ -301,6 +322,13 @@
           <button class="btn ghost" data-x="reset" style="color:var(--bad)">Xóa toàn bộ tiến độ</button>
           <div data-x="reset-confirm" hidden class="row" style="margin-top:8px"><span class="note">Chắc chắn xóa? Không khôi phục được.</span><button class="btn" data-x="reset-yes" style="color:var(--bad)">Xóa</button><button class="btn" data-x="reset-no">Thôi</button></div>
         </div>
+      </dialog>
+      <dialog data-x="level">
+        <h2 style="font-size:1.2rem;margin-bottom:6px">Chọn trình độ</h2>
+        <p class="muted" style="margin-bottom:12px">Mỗi trình độ có lộ trình, từ vựng, truyện và hội thoại riêng. Điểm XP, chuỗi ngày và những từ đã thuộc vẫn giữ nguyên khi đổi.</p>
+        <div class="lvpick">${Object.entries(LEVELS).map(([k, n]) => { const ts = BYLV[k], nw = ts.reduce((s, t) => s + t.words.length, 0);
+          return `<button class="lvopt${k === LV ? ' on' : ''}" data-lv="${k}"><b>${n}</b><span>${k === 'a1' ? 'Mới bắt đầu' : 'Sơ cấp: quá khứ, so sánh, kể chuyện'}</span><small>${ts.length} chủ đề · ${nw} từ</small>${k === LV ? '<i>Đang học</i>' : ''}</button>`; }).join('')}</div>
+        <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-x="close-level">Đóng</button></div>
       </dialog>
       <dialog data-x="auth">
         <form data-x="auth-form" novalidate>
@@ -341,6 +369,11 @@
       if (CFG.loggedIn) { A.$('#ta1-acc-name').value = CFG.userName || ''; A.$('[data-x="acc-msg"]').textContent = ''; }
       dlg.showModal(); };
     bindAuth();
+    const ldlg = A.$('[data-x="level"]');
+    A.openLevel = () => ldlg.showModal();
+    A.$('[data-x="open-level"]').onclick = A.openLevel;
+    A.$('[data-x="close-level"]').onclick = () => ldlg.close();
+    A.$$('[data-lv]').forEach((b) => (b.onclick = () => { if (b.dataset.lv === LV) ldlg.close(); else A.setLevel(b.dataset.lv); }));
     A.$('#ta1-voice').onchange = (e) => { A.S.voice = e.target.value; saveLocal(); };
     A.$$('[data-x="rate"] button').forEach((b) => (b.onclick = () => { A.S.rate = +b.dataset.r; syncSeg(); saveLocal(); }));
     A.$$('[data-x="goal"] button').forEach((b) => (b.onclick = () => { A.S.goal = +b.dataset.g; syncSeg(); A.save(); }));
