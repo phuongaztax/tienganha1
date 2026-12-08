@@ -9,7 +9,7 @@
   const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   const done = (g) => !!A.S.fin['gram:' + g.id];
   const plain = (s) => s.replace(/\*\*/g, '');
-  // lọc bài theo trình độ (nhãn lv từ data/grammar-levels.js), nhớ lựa chọn trên máy
+  // lọc bài theo trình độ (nhãn lv từ data/ngu-phap/grammar-levels.js), nhớ lựa chọn trên máy
   const GLVS = ['a1', 'a2', 'b1', 'b2'];
   const LVKEY = 'ta1-gram-lv';
   const getLv = () => { try { const v = localStorage.getItem(LVKEY); return GLVS.includes(v) ? v : 'all'; } catch (e) { return 'all'; } };

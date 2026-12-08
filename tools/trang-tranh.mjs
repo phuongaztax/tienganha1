@@ -4,13 +4,13 @@
 //           node tools/trang-tranh.mjs <thư mục ảnh> <id truyện>   (một truyện, vd truyen-ngan-a1/Nam-bi-om bi-om)
 // Tên thư mục = id truyện; cũng nhận tên truyện viết không dấu ("Sinh-nhat-be-Na" → sinh-nhat) hoặc tên kết thúc bằng id ("Nam-bi-om" → bi-om).
 // Ảnh xếp theo tên file (01, 02, …). Kết quả: public/assets/img/stories/<id>/1.webp … n.webp (rộng tối đa 960px)
-// và cập nhật public/assets/data/story-img.js. Cần Chrome (dùng canvas của Chrome để chuyển sang WebP).
+// và cập nhật public/assets/data/chung/story-img.js. Cần Chrome (dùng canvas của Chrome để chuyển sang WebP).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs'; import path from 'node:path'; import { tmpdir } from 'node:os'; import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA = path.join(ROOT, 'public/assets/data/story-img.js');
+const DATA = path.join(ROOT, 'public/assets/data/chung/story-img.js');
 const IMGS = (dir) => fs.readdirSync(dir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 
 // ---- danh sách việc cần làm ----
@@ -22,10 +22,10 @@ if (ARG_SRC) {
   JOBS.push([ARG_SRC, ARG_ID]);
 } else {
   const w = {}; w.window = w; vm.createContext(w); const D = path.join(ROOT, 'public/assets/data');
-  for (const f of ['content.js', 'content-a2.js', 'content-b1.js', 'content-st.js', 'content-mv.js', 'content-fl.js'])
+  for (const f of ['a1/content.js', 'a2/content-a2.js', 'b1/content-b1.js', 'b2/content-b2.js', 'starters/content-st.js', 'movers/content-mv.js', 'flyers/content-fl.js', 'toeic/content-toeic.js'])
     if (fs.existsSync(path.join(D, f))) vm.runInContext(fs.readFileSync(path.join(D, f), 'utf8'), w);
   const LEN = {}, BYTITLE = {}; const slug = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  for (const k of ['A1', 'A2', 'B1', 'ST', 'MV', 'FL']) for (const s of w[k + '_STORIES'] || []) { LEN[s.id] = s.s.length; BYTITLE[slug(s.title)] = s.id; }
+  for (const k of ['A1', 'A2', 'B1', 'B2', 'ST', 'MV', 'FL', 'TOEIC']) for (const s of w[k + '_STORIES'] || []) { LEN[s.id] = s.s.length; BYTITLE[slug(s.title)] = s.id; }
   const ALIAS = { 'linh-o-cong-vien': 'so-thich' }; // thư mục đặt tên tự do trước khi có AGENTS.md
   const ids = Object.keys(LEN).sort((a, b) => b.length - a.length);
   for (const top of fs.readdirSync(ROOT).filter((d) => /^truyen-ngan-/.test(d) && fs.statSync(path.join(ROOT, d)).isDirectory()))

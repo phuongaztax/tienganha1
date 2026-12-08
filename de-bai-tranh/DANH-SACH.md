@@ -1,7 +1,7 @@
 # Danh sách truyện cần vẽ tranh
 
 Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
-Đã có tranh: **17/64** truyện.
+Đã có tranh: **32/78** truyện.
 
 
 ## A1 (24 truyện)
@@ -25,26 +25,26 @@ Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
 | ✅ | 🏫 Cô giáo mới (`co-giao`, 8 trang) | [a1/co-giao.md](a1/co-giao.md) | `truyen-ngan-a1/co-giao/` |
 | ✅ | 🧧 Tết ở quê (`tet`, 8 trang) | [a1/tet.md](a1/tet.md) | `truyen-ngan-a1/tet/` |
 | ✅ | 🏊 Học bơi (`hoc-boi`, 8 trang) | [a1/hoc-boi.md](a1/hoc-boi.md) | `truyen-ngan-a1/hoc-boi/` |
-| ⬜ | 👵 Bà hàng xóm (`hang-xom`, 8 trang) | [a1/hang-xom.md](a1/hang-xom.md) | `truyen-ngan-a1/hang-xom/` |
-| ⬜ | ⏰ Buổi sáng bận rộn (`buoi-sang-ban-ron`, 8 trang) | [a1/buoi-sang-ban-ron.md](a1/buoi-sang-ban-ron.md) | `truyen-ngan-a1/buoi-sang-ban-ron/` |
-| ⬜ | 🦁 Một ngày ở sở thú (`vuon-thu`, 8 trang) | [a1/vuon-thu.md](a1/vuon-thu.md) | `truyen-ngan-a1/vuon-thu/` |
-| ⬜ | 🎁 Món quà cho mẹ (`mon-qua`, 8 trang) | [a1/mon-qua.md](a1/mon-qua.md) | `truyen-ngan-a1/mon-qua/` |
-| ⬜ | 🐕 Chú chó đi lạc (`tro-ve-nha`, 8 trang) | [a1/tro-ve-nha.md](a1/tro-ve-nha.md) | `truyen-ngan-a1/tro-ve-nha/` |
-| ⬜ | 🎵 Buổi hòa nhạc (`buoi-hoa-nhac`, 8 trang) | [a1/buoi-hoa-nhac.md](a1/buoi-hoa-nhac.md) | `truyen-ngan-a1/buoi-hoa-nhac/` |
-| ⬜ | 📱 Mười phút mỗi ngày (`tieng-anh-moi-ngay`, 8 trang) | [a1/tieng-anh-moi-ngay.md](a1/tieng-anh-moi-ngay.md) | `truyen-ngan-a1/tieng-anh-moi-ngay/` |
+| ✅ | 👵 Bà hàng xóm (`hang-xom`, 8 trang) | [a1/hang-xom.md](a1/hang-xom.md) | `truyen-ngan-a1/hang-xom/` |
+| ✅ | ⏰ Buổi sáng bận rộn (`buoi-sang-ban-ron`, 8 trang) | [a1/buoi-sang-ban-ron.md](a1/buoi-sang-ban-ron.md) | `truyen-ngan-a1/buoi-sang-ban-ron/` |
+| ✅ | 🦁 Một ngày ở sở thú (`vuon-thu`, 8 trang) | [a1/vuon-thu.md](a1/vuon-thu.md) | `truyen-ngan-a1/vuon-thu/` |
+| ✅ | 🎁 Món quà cho mẹ (`mon-qua`, 8 trang) | [a1/mon-qua.md](a1/mon-qua.md) | `truyen-ngan-a1/mon-qua/` |
+| ✅ | 🐕 Chú chó đi lạc (`tro-ve-nha`, 8 trang) | [a1/tro-ve-nha.md](a1/tro-ve-nha.md) | `truyen-ngan-a1/tro-ve-nha/` |
+| ✅ | 🎵 Buổi hòa nhạc (`buoi-hoa-nhac`, 8 trang) | [a1/buoi-hoa-nhac.md](a1/buoi-hoa-nhac.md) | `truyen-ngan-a1/buoi-hoa-nhac/` |
+| ✅ | 📱 Mười phút mỗi ngày (`tieng-anh-moi-ngay`, 8 trang) | [a1/tieng-anh-moi-ngay.md](a1/tieng-anh-moi-ngay.md) | `truyen-ngan-a1/tieng-anh-moi-ngay/` |
 
 ## A2 (8 truyện)
 
 | | Truyện | Đề bài | Lưu ảnh vào |
 |---|---|---|---|
-| ⬜ | 🏯 Chuyến đi Huế (`a2-chuyen-di-hue`, 9 trang) | [a2/a2-chuyen-di-hue.md](a2/a2-chuyen-di-hue.md) | `truyen-ngan-a2/a2-chuyen-di-hue/` |
-| ⬜ | 🧹 Ngày dọn nhà (`a2-don-nha`, 9 trang) | [a2/a2-don-nha.md](a2/a2-don-nha.md) | `truyen-ngan-a2/a2-don-nha/` |
-| ⬜ | 🍲 Lần đầu nấu phở (`a2-nau-pho`, 9 trang) | [a2/a2-nau-pho.md](a2/a2-nau-pho.md) | `truyen-ngan-a2/a2-nau-pho/` |
-| ⬜ | 👛 Chiếc ví bị mất (`a2-chiec-vi`, 9 trang) | [a2/a2-chiec-vi.md](a2/a2-chiec-vi.md) | `truyen-ngan-a2/a2-chiec-vi/` |
-| ⬜ | 🗺️ Lạc đường ở Hội An (`a2-lac-duong`, 9 trang) | [a2/a2-lac-duong.md](a2/a2-lac-duong.md) | `truyen-ngan-a2/a2-lac-duong/` |
-| ⬜ | 🏸 Trận cầu lông (`a2-tran-cau-long`, 9 trang) | [a2/a2-tran-cau-long.md](a2/a2-tran-cau-long.md) | `truyen-ngan-a2/a2-tran-cau-long/` |
-| ⬜ | 🤒 Ốm trước kỳ thi (`a2-om-truoc-thi`, 9 trang) | [a2/a2-om-truoc-thi.md](a2/a2-om-truoc-thi.md) | `truyen-ngan-a2/a2-om-truoc-thi/` |
-| ⬜ | 👔 Buổi phỏng vấn (`a2-buoi-phong-van`, 9 trang) | [a2/a2-buoi-phong-van.md](a2/a2-buoi-phong-van.md) | `truyen-ngan-a2/a2-buoi-phong-van/` |
+| ✅ | 🏯 Chuyến đi Huế (`a2-chuyen-di-hue`, 9 trang) | [a2/a2-chuyen-di-hue.md](a2/a2-chuyen-di-hue.md) | `truyen-ngan-a2/a2-chuyen-di-hue/` |
+| ✅ | 🧹 Ngày dọn nhà (`a2-don-nha`, 9 trang) | [a2/a2-don-nha.md](a2/a2-don-nha.md) | `truyen-ngan-a2/a2-don-nha/` |
+| ✅ | 🍲 Lần đầu nấu phở (`a2-nau-pho`, 9 trang) | [a2/a2-nau-pho.md](a2/a2-nau-pho.md) | `truyen-ngan-a2/a2-nau-pho/` |
+| ✅ | 👛 Chiếc ví bị mất (`a2-chiec-vi`, 9 trang) | [a2/a2-chiec-vi.md](a2/a2-chiec-vi.md) | `truyen-ngan-a2/a2-chiec-vi/` |
+| ✅ | 🗺️ Lạc đường ở Hội An (`a2-lac-duong`, 9 trang) | [a2/a2-lac-duong.md](a2/a2-lac-duong.md) | `truyen-ngan-a2/a2-lac-duong/` |
+| ✅ | 🏸 Trận cầu lông (`a2-tran-cau-long`, 9 trang) | [a2/a2-tran-cau-long.md](a2/a2-tran-cau-long.md) | `truyen-ngan-a2/a2-tran-cau-long/` |
+| ✅ | 🤒 Ốm trước kỳ thi (`a2-om-truoc-thi`, 9 trang) | [a2/a2-om-truoc-thi.md](a2/a2-om-truoc-thi.md) | `truyen-ngan-a2/a2-om-truoc-thi/` |
+| ✅ | 👔 Buổi phỏng vấn (`a2-buoi-phong-van`, 9 trang) | [a2/a2-buoi-phong-van.md](a2/a2-buoi-phong-van.md) | `truyen-ngan-a2/a2-buoi-phong-van/` |
 
 ## B1 (8 truyện)
 
@@ -58,6 +58,19 @@ Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
 | ⬜ | 📱 Tin giả (`b1-tin-gia`, 9 trang) | [b1/b1-tin-gia.md](b1/b1-tin-gia.md) | `truyen-ngan-b1/b1-tin-gia/` |
 | ⬜ | 🚲 Tên trộm xe đạp (`b1-ten-trom`, 9 trang) | [b1/b1-ten-trom.md](b1/b1-ten-trom.md) | `truyen-ngan-b1/b1-ten-trom/` |
 | ⬜ | 🏃 Chạy marathon (`b1-marathon`, 9 trang) | [b1/b1-marathon.md](b1/b1-marathon.md) | `truyen-ngan-b1/b1-marathon/` |
+
+## B2 (8 truyện)
+
+| | Truyện | Đề bài | Lưu ảnh vào |
+|---|---|---|---|
+| ⬜ | 🤖 Buổi phỏng vấn với máy (`b2-phong-van-ai`, 10 trang) | [b2/b2-phong-van-ai.md](b2/b2-phong-van-ai.md) | `truyen-ngan-b2/b2-phong-van-ai/` |
+| ⬜ | 🌾 Khi nước mặn về (`b2-nuoc-man`, 10 trang) | [b2/b2-nuoc-man.md](b2/b2-nuoc-man.md) | `truyen-ngan-b2/b2-nuoc-man/` |
+| ⬜ | 🔋 Cục pin cạn (`b2-kiet-suc`, 10 trang) | [b2/b2-kiet-suc.md](b2/b2-kiet-suc.md) | `truyen-ngan-b2/b2-kiet-suc/` |
+| ⬜ | ⚖️ Cuộc gọi lừa đảo (`b2-lua-dao`, 10 trang) | [b2/b2-lua-dao.md](b2/b2-lua-dao.md) | `truyen-ngan-b2/b2-lua-dao/` |
+| ⬜ | ⭐ Những lời đánh giá giả (`b2-danh-gia-gia`, 10 trang) | [b2/b2-danh-gia-gia.md](b2/b2-danh-gia-gia.md) | `truyen-ngan-b2/b2-danh-gia-gia/` |
+| ⬜ | 🚶 Con phố đi bộ (`b2-pho-di-bo`, 10 trang) | [b2/b2-pho-di-bo.md](b2/b2-pho-di-bo.md) | `truyen-ngan-b2/b2-pho-di-bo/` |
+| ⬜ | 🩺 Bác sĩ vùng cao (`b2-bac-si-vung-cao`, 10 trang) | [b2/b2-bac-si-vung-cao.md](b2/b2-bac-si-vung-cao.md) | `truyen-ngan-b2/b2-bac-si-vung-cao/` |
+| ⬜ | 🎨 Sơn mài và mạng xã hội (`b2-son-mai`, 10 trang) | [b2/b2-son-mai.md](b2/b2-son-mai.md) | `truyen-ngan-b2/b2-son-mai/` |
 
 ## Starters (8 truyện)
 
@@ -97,3 +110,14 @@ Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
 | ⬜ | 🍯 Công thức của bà (`fl-banh-cua-ba`, 6 trang) | [fl/fl-banh-cua-ba.md](fl/fl-banh-cua-ba.md) | `truyen-ngan-fl/fl-banh-cua-ba/` |
 | ⬜ | 📧 Thư gửi bạn ở xa (`fl-email-ban`, 6 trang) | [fl/fl-email-ban.md](fl/fl-email-ban.md) | `truyen-ngan-fl/fl-email-ban/` |
 | ⬜ | ⛈️ Cơn bão đêm qua (`fl-con-bao`, 6 trang) | [fl/fl-con-bao.md](fl/fl-con-bao.md) | `truyen-ngan-fl/fl-con-bao/` |
+
+## TOEIC 600 (6 truyện)
+
+| | Truyện | Đề bài | Lưu ảnh vào |
+|---|---|---|---|
+| ⬜ | 🧑‍💼 Ngày đầu đi làm (`tc-ngay-dau-di-lam`, 9 trang) | [toeic/tc-ngay-dau-di-lam.md](toeic/tc-ngay-dau-di-lam.md) | `truyen-ngan-toeic/tc-ngay-dau-di-lam/` |
+| ⬜ | 📦 Đơn hàng lớn (`tc-don-hang-lon`, 9 trang) | [toeic/tc-don-hang-lon.md](toeic/tc-don-hang-lon.md) | `truyen-ngan-toeic/tc-don-hang-lon/` |
+| ⬜ | ✈️ Chuyến công tác Seoul (`tc-chuyen-cong-tac`, 9 trang) | [toeic/tc-chuyen-cong-tac.md](toeic/tc-chuyen-cong-tac.md) | `truyen-ngan-toeic/tc-chuyen-cong-tac/` |
+| ⬜ | 🏭 Nhà máy mới (`tc-nha-may-moi`, 9 trang) | [toeic/tc-nha-may-moi.md](toeic/tc-nha-may-moi.md) | `truyen-ngan-toeic/tc-nha-may-moi/` |
+| ⬜ | 🎪 Hội chợ thương mại (`tc-hoi-cho-thuong-mai`, 9 trang) | [toeic/tc-hoi-cho-thuong-mai.md](toeic/tc-hoi-cho-thuong-mai.md) | `truyen-ngan-toeic/tc-hoi-cho-thuong-mai/` |
+| ⬜ | 🏢 Chuyển văn phòng (`tc-van-phong-moi`, 9 trang) | [toeic/tc-van-phong-moi.md](toeic/tc-van-phong-moi.md) | `truyen-ngan-toeic/tc-van-phong-moi/` |

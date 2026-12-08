@@ -1,4 +1,4 @@
-/* Tiếng Anh A1–B1 – động lực học: linh vật Bé Mầm, âm thanh, pháo giấy, cấp độ, huy hiệu,
+/* Tiếng Anh A1–B2 – động lực học: linh vật Bé Mầm, âm thanh, pháo giấy, cấp độ, huy hiệu,
    nhiệm vụ hằng ngày, combo, màn chúc mừng, màn chào mừng người mới, màn Thành tích.
    Nạp sau core.js, trước các file views-*.js. */
 (function (A) {
@@ -157,12 +157,14 @@
     { id: 'wall', ic: '🏅', name: 'Trọn bộ A1', desc: 'Thuộc toàn bộ từ A1', ok: () => lvAll('a1') },
     { id: 'wall2', ic: '🎖️', name: 'Trọn bộ A2', desc: 'Thuộc toàn bộ từ A2', ok: () => A.BYLV.a2.length > 0 && lvAll('a2') },
     { id: 'wall3', ic: '💎', name: 'Trọn bộ B1', desc: 'Thuộc toàn bộ từ B1', ok: () => (A.BYLV.b1 || []).length > 0 && lvAll('b1') },
+    { id: 'wall4', ic: '👑', name: 'Trọn bộ B2', desc: 'Thuộc toàn bộ từ B2', ok: () => (A.BYLV.b2 || []).length > 0 && lvAll('b2') },
     { id: 'd1', ic: '👣', name: 'Bước đầu tiên', desc: 'Xong ngày 1 của lộ trình', ok: () => daysDone() >= 1 },
     { id: 'd11', ic: '🗺️', name: 'Qua chặng 1', desc: 'Xong 11 ngày đầu lộ trình', ok: () => daysDone() >= 11 },
     { id: 'dall', ic: '🏆', name: 'Về đích A1', desc: 'Xong cả lộ trình A1', ok: () => A.LV === 'a1' && !!A.PATH && daysDone() >= A.PATH.length },
     { id: 'dall2', ic: '🚀', name: 'Về đích A2', desc: 'Xong cả lộ trình A2', ok: () => A.LV === 'a2' && !!A.PATH && daysDone() >= A.PATH.length },
     { id: 'dall3', ic: '🌠', name: 'Về đích B1', desc: 'Xong cả lộ trình B1', ok: () => A.LV === 'b1' && !!A.PATH && daysDone() >= A.PATH.length },
-    ...[['st', '⭐', 'Starters'], ['mv', '🌟', 'Movers'], ['fl', '🦅', 'Flyers']].map(([k, ic, n]) => ({ id: 'dk' + k, ic, name: 'Về đích ' + n, desc: 'Xong cả lộ trình ' + n, ok: () => A.LV === k && !!A.PATH && daysDone() >= A.PATH.length })),
+    { id: 'dall4', ic: '🎆', name: 'Về đích B2', desc: 'Xong cả lộ trình B2', ok: () => A.LV === 'b2' && !!A.PATH && daysDone() >= A.PATH.length },
+    ...[['st', '⭐', 'Starters'], ['mv', '🌟', 'Movers'], ['fl', '🦅', 'Flyers'], ['toeic', '🎯', 'TOEIC 600']].map(([k, ic, n]) => ({ id: 'dk' + k, ic, name: 'Về đích ' + n, desc: 'Xong cả lộ trình ' + n, ok: () => A.LV === k && !!A.PATH && daysDone() >= A.PATH.length })),
     { id: 'g10', ic: '🎮', name: 'Game thủ', desc: 'Chơi 10 lượt trò chơi', ok: () => cnt('games') >= 10 },
     { id: 'perfect', ic: '💯', name: 'Tai thính', desc: 'Nghe hiểu đúng 10/10', ok: () => !!F().perfectQuiz },
     { id: 'dict100', ic: '✍️', name: 'Chính tả chuẩn', desc: 'Chép đúng 100% một câu', ok: () => !!F().dict100 },
@@ -287,10 +289,10 @@
     const finish = () => { F().onboarded = 1; origSave(); el.remove(); A.route(); };
     const render = () => {
       let body;
-      if (step === 0) body = `${A.mascot('hi', 120)}<h2>Chào bạn! Mình là Bé Mầm 🌱</h2><p>Mình sẽ cùng bạn học tiếng Anh mỗi ngày, từ con số 0 tới B1. Bạn muốn học bao nhiêu mỗi ngày?</p>
+      if (step === 0) body = `${A.mascot('hi', 120)}<h2>Chào bạn! Mình là Bé Mầm 🌱</h2><p>Mình sẽ cùng bạn học tiếng Anh mỗi ngày, từ con số 0 tới B2. Bạn muốn học bao nhiêu mỗi ngày?</p>
         <div class="goalpick">${[[30, '🐢', 'Thong thả', '5 phút mỗi ngày'], [50, '🐇', 'Vừa phải', '10 phút mỗi ngày'], [100, '🚀', 'Chăm chỉ', '20 phút mỗi ngày']]
           .map(([g, ic, n, d]) => `<button class="gp" data-goal="${g}"><span aria-hidden="true">${ic}</span><b>${n}</b><small>${d} · ${g} XP</small></button>`).join('')}</div>
-        ${A.LV === 'a1' && A.NEXT ? '<button class="btn ghost sm" data-x="onb-a2" style="margin-top:10px">Đã biết tiếng Anh? Chọn trình độ A2, B1 →</button>' : ''}`;
+        ${A.LV === 'a1' && A.NEXT ? '<button class="btn ghost sm" data-x="onb-a2" style="margin-top:10px">Đã biết tiếng Anh? Chọn trình độ A2, B1, B2 →</button>' : ''}`;
       else if (step === 1) { const w = words[wi];
         body = `<div class="eyebrow">Học thử · từ ${wi + 1}/${words.length}</div><div class="onb-pic">${A.pic(w, 'xl')}</div><div class="onb-word">${esc(w.en)}</div>
           <div class="row" style="justify-content:center">${A.playBtn(w.en)}<span class="ipa">${esc(w.ipa)}</span></div>

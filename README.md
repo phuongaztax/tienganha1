@@ -1,64 +1,71 @@
 # Tiếng Anh A1 Mỗi Ngày
 
-Ứng dụng học tiếng Anh A1 cho người Việt: 1.094 từ có hình, phiên âm, giọng đọc AI; lộ trình 41 ngày; trò chơi; nghe hiểu; chép chính tả; truyện ngắn; giao tiếp; phát âm; ôn tập; gia sư AI; bảng xếp hạng.
+Web học tiếng Anh miễn phí cho người Việt: người lớn A1 → B2, trẻ em Starters → Flyers, luyện thi TOEIC 600.
+Có từ vựng kèm hình, lộ trình theo ngày, trò chơi, nghe, chính tả, phát âm, truyện tranh, giao tiếp, ngữ pháp, thi thử, đổi quà và bảng xếp hạng.
 
-## Bản web độc lập (mới, không cần WordPress)
-
-Cần Node.js 22.13 trở lên.
+Chạy thật: https://tienganha1.soft-az.online
 
 ```bash
-npm start      # mở http://localhost:3000
-npm test       # kiểm thử API
+npm start       # mở http://localhost:3000 (cần Node.js 22.13+)
+npm test        # kiểm thử API
+npm run de-bai  # xuất đề bài vẽ tranh cho Codex
+npm run trang   # đưa tranh Codex vẽ lên web
 ```
 
-Người học đăng ký/đăng nhập bằng email + mật khẩu; tiến độ, điểm và bảng xếp hạng lưu trong SQLite (`server/data/app.db`).
-Mã nguồn: `server/` (máy chủ), `public/` (giao diện). Chi tiết cho lập trình viên xem `CLAUDE.md`.
+## Sửa gì, ở đâu
 
-Phần dưới đây mô tả **bản WordPress cũ** (giữ lại để tham khảo).
+Muốn sửa phần nào thì gọi đúng thư mục đó, vd "sửa từ vựng trong `data/movers`".
 
-## Cấu trúc thư mục (bản WordPress cũ)
+### Nội dung học: `public/assets/data/`
 
-```
-tieng-anh-a1-vscode/
-├─ index.html                ← trang chạy thử trên máy
-├─ README.md
-├─ .vscode/extensions.json   ← gợi ý cài Live Server
-└─ tieng-anh-a1/             ← chính là plugin WordPress
-   ├─ tieng-anh-a1.php       ← phần máy chủ: đăng nhập, lưu tiến độ, xếp hạng, gia sư AI
-   ├─ uninstall.php
-   ├─ readme.txt
-   └─ assets/
-      ├─ app.css             ← toàn bộ giao diện
-      ├─ data/
-      │  ├─ vocab-1.js, vocab-2.js, vocab-3.js  ← từ vựng (từ|phiên âm|nghĩa|câu ví dụ|dịch)
-      │  ├─ images.js        ← hình minh họa cho từng từ
-      │  └─ content.js       ← hội thoại, phát âm, truyện ngắn, mẹo học
-      └─ js/
-         ├─ core.js          ← dữ liệu, tiến độ, giọng đọc, khung giao diện
-         ├─ views-learn.js   ← Hôm nay, Lộ trình, Từ vựng, Ôn tập
-         ├─ views-play.js    ← Nghe hiểu, Trò chơi, Chính tả, Phát âm
-         └─ views-social.js  ← Truyện, Giao tiếp, Gia sư AI, Xếp hạng (file nạp cuối)
-```
+| Thư mục | Chứa gì |
+|---|---|
+| `a1/` | A1: từ vựng `vocab-1..3.js`, hội thoại + truyện + phát âm + mẹo `content.js` |
+| `a2/` · `b1/` · `b2/` | Như A1: `vocab-<trình độ>-1..2.js`, `content-<trình độ>.js` |
+| `starters/` · `movers/` · `flyers/` | Trẻ em: `vocab-*.js`, `content-*.js`, đề thi thử `exam-*.js` |
+| `toeic/` | TOEIC 600: `vocab-toeic-1..2.js`, `content-toeic.js`, đề thi thử `exam-toeic.js` |
+| `ngu-phap/` | Ngữ pháp: Unit 1–145 `grammar-units*.js`, bài nền tảng `grammar.js`, nhãn trình độ `grammar-levels.js` |
+| `chung/` | Dùng cho mọi trình độ: hình cho từ A1 `images.js`, tranh ghép truyện `story-pics.js`, nền tranh `scene-bg.js`, bảng hình 3D `emoji-img.js`, danh sách truyện có tranh vẽ `story-img.js` (công cụ tự tạo, đừng sửa tay) |
 
-## Chạy thử trên máy
+Mỗi dòng từ vựng: `từ|/phiên âm/|nghĩa|câu ví dụ|dịch câu|emoji`.
 
-1. Mở VS Code → File → Open Folder → chọn thư mục `tieng-anh-a1-vscode`.
-2. Cài tiện ích **Live Server** (VS Code sẽ tự gợi ý ở góc phải dưới).
-3. Bấm chuột phải vào `index.html` → **Open with Live Server**. Trình duyệt mở app, sửa file nào lưu lại là trang tự tải lại.
+### Giao diện: `public/assets/js/` (mỗi file là một nhóm màn hình)
 
-Không cài Live Server thì nhấp đúp `index.html` để mở bằng Chrome hoặc Edge cũng chạy được.
+| File | Màn hình |
+|---|---|
+| `core.js` | Khung chung: danh sách trình độ, menu, lưu tiến độ, giọng đọc |
+| `fun.js` | Linh vật, cấp độ, huy hiệu, nhiệm vụ, chào người mới, màn Thành tích |
+| `views-learn.js` | Hôm nay, Lộ trình (thứ tự ngày học), Từ vựng, Ôn tập |
+| `views-play.js` | Trò chơi, Nghe hiểu, Chính tả, Phát âm |
+| `views-grammar.js` | Ngữ pháp |
+| `views-exam.js` | Thi thử |
+| `views-shop.js` | Đổi quà |
+| `views-social.js` | Truyện ngắn, Giao tiếp, Xếp hạng |
 
-Khi chạy thử trên máy: tiến độ lưu trong trình duyệt; đăng nhập, bảng xếp hạng chung và gia sư AI chỉ hoạt động khi cài lên WordPress.
+Màu sắc, phông chữ, bố cục: `public/assets/app.css`. Trang gốc và thứ tự nạp file: `public/index.html`.
 
-## Sửa nội dung thường gặp
+### Hình ảnh: `public/assets/img/`
 
-- **Thêm hoặc sửa từ**: mở `assets/data/vocab-*.js`, mỗi dòng một từ theo dạng `từ|/phiên âm/|nghĩa|câu ví dụ|dịch câu`. Thêm từ mới thì thêm hình tương ứng trong `images.js` (dạng `từ=emoji;`).
-- **Thêm truyện, hội thoại**: mở `assets/data/content.js`.
-- **Đổi màu, phông chữ**: các biến màu ở đầu `assets/app.css` (`--accent`, `--hl`…).
+- `emoji/`: hình 3D Microsoft Fluent Emoji (.webp).
+- `stories/<id truyện>/`: tranh truyện đã vẽ (công cụ tự tạo).
 
-## Đưa lên WordPress
+### Tranh truyện (Codex vẽ)
 
-1. Nén **riêng thư mục** `tieng-anh-a1` (bên trong) thành `tieng-anh-a1.zip`.
-2. WordPress → Plugin → Cài mới → Tải plugin lên → chọn file zip → Kích hoạt (cập nhật thì chọn "Thay thế bản hiện tại").
-3. Tạo một trang, chèn mã `[tieng_anh_a1]`.
-4. Mỗi lần sửa CSS/JS, tăng số `TA1_VERSION` trong `tieng-anh-a1.php` để trình duyệt học viên tải bản mới.
+| Thư mục | Chứa gì |
+|---|---|
+| `de-bai-tranh/<trình độ>/` | Đề bài vẽ cho từng truyện, tạo bằng `npm run de-bai` |
+| `truyen-ngan-<trình độ>/<id>/` | Ảnh gốc Codex vẽ (không lên Git) |
+| `tranh-truyen/` | Ảnh truyện nhiều khung để cắt (`npm run tranh`) |
+| `tools/` | Công cụ: cắt tranh, chuyển tranh, xuất đề bài |
+
+### Máy chủ và khác
+
+| Thư mục | Chứa gì |
+|---|---|
+| `server/` | Máy chủ Node.js: tài khoản, tiến độ, xếp hạng (`app.js` là API) |
+| `tests/` | Kiểm thử API |
+| `deploy/` | Cài đặt, cập nhật trên VPS |
+| `docs/specs/` | Đặc tả tính năng |
+| `ban-cu-wordpress/` | Bản plugin WordPress cũ, chỉ để tham khảo |
+
+Chi tiết kỹ thuật cho lập trình viên: `CLAUDE.md`. Hướng dẫn vẽ tranh cho Codex: `AGENTS.md`.

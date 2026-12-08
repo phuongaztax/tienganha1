@@ -19,7 +19,7 @@ Giao diện gọn, dễ đọc nhưng giống một bảng công cụ hơn là m
 
 | # | Thay đổi | Mục đích |
 |---|---|---|
-| A1 | Gom 12 tab thành 4 nhóm: **Học** (Hôm nay, Lộ trình, Từ vựng, Ôn tập) · **Luyện** (Nghe, Chính tả, Phát âm, Truyện, Giao tiếp, Gia sư) · **Chơi** · **Xếp hạng**. Trên điện thoại: thanh tab cố định ở đáy màn hình. | Dễ định hướng, dùng một tay trên điện thoại |
+| A1 | Gom 12 tab thành 4 nhóm: **Học** (Hôm nay, Lộ trình, Từ vựng, Ôn tập) · **Luyện** (Nghe, Chính tả, Phát âm, Truyện, Giao tiếp, Thi thử) · **Chơi** · **Xếp hạng**. Trên điện thoại: thanh tab cố định ở đáy màn hình. | Dễ định hướng, dùng một tay trên điện thoại |
 | A2 | Mỗi chủ đề có màu riêng; emoji to trên nền màu; thẻ bo tròn, có bóng nhẹ, nảy khi bấm. | Tươi, phân biệt chủ đề nhanh |
 | A3 | Trang Hôm nay: khối chính to "Bài hôm nay" với một nút bấm lớn; vòng mục tiêu và ngọn lửa chuỗi ngày nổi bật; dải khách thu nhỏ; mẹo học còn 1 "Mẹo của ngày". | Vào là biết làm gì |
 | A4 | Lộ trình dạng **con đường uốn lượn**: mỗi ngày một nút tròn có emoji, ngày hiện tại nhấp nháy, ngày xong có sao vàng, cứ 10 ngày có một "trạm" ôn tập. | Cảm giác hành trình, muốn đi tiếp |

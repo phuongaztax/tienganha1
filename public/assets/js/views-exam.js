@@ -1,17 +1,20 @@
-/* Màn hình: Thi thử (Luyện → Thi thử). Đề mô phỏng 3 kỹ năng Nghe · Đọc & Viết · Nói cho trình độ trẻ em.
-   Dữ liệu: window.<MÃ>_EXAMS (vd data/exam-st.js, định dạng ghi ở đầu file đó).
+/* Màn hình: Thi thử (Luyện → Thi thử). Đề mô phỏng 3 kỹ năng Nghe · Đọc & Viết · Nói cho trình độ trẻ em, và đề TOEIC (Nghe phần 1–4, Đọc phần 5–7).
+   Dữ liệu: window.<MÃ>_EXAMS (vd data/starters/exam-st.js, định dạng ghi ở đầu file đó).
    Làm từng phần, bấm "Kiểm tra" để xem đúng/sai, hết đề thì chấm điểm theo kỹ năng (1–5 sao) và lưu điểm cao nhất vào A.S.exams. */
 (function (A) {
   'use strict';
   const { esc, shuffle } = A;
-  const SK = { L: ['🎧', 'Nghe'], R: ['📖', 'Đọc & Viết'], S: ['🗣️', 'Nói'] };
+  const SK = { L: ['🎧', 'Nghe'], R: ['📖', A.TOEIC ? 'Đọc' : 'Đọc & Viết'], S: ['🗣️', 'Nói'] };
   const EX = { cur: null, pi: 0, ans: {}, checked: {}, tiles: {}, rec: null };
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const emo = (t) => (A.emo ? A.emo(t) : esc(t));
   // Đề viết đáp án đúng ở đầu cho dễ soạn: xoay thứ tự lựa chọn read-pick theo vị trí câu (cố định, không ngẫu nhiên)
-  A.EXAMS.forEach((e) => e.parts.forEach((p, pi) => { if (p.kind !== 'read-pick' || p._rot) return; p._rot = 1;
-    p.items.forEach((it, ii) => { const n = it[1].length, r = (pi + ii * 2) % n; if (!r) return;
-      const o = it[1].map((_, k) => it[1][(k + r) % n]); it[2] = (it[2] - r + n) % n; it[1] = o; }); }));
+  // (read-pick và các dạng TOEIC photo, listen-resp, passage: lựa chọn ở it[1], đáp án it[2]; listen-q: lựa chọn it[2], đáp án it[3])
+  const ROT = { 'read-pick': 1, photo: 1, 'listen-resp': 1, passage: 1, 'listen-q': 2 };
+  A.EXAMS.forEach((e) => e.parts.forEach((p, pi) => { const oi = ROT[p.kind]; if (!oi || p._rot) return; p._rot = 1;
+    p.items.forEach((it, ii) => { const n = it[oi].length, r = (pi + ii * 2) % n; if (!r) return;
+      const o = it[oi].map((_, k) => it[oi][(k + r) % n]); it[oi + 1] = (it[oi + 1] - r + n) % n; it[oi] = o; }); }));
+  const ABC = 'ABCD';
   // so khớp câu trả lời viết/nói: bỏ dấu câu, chữ thường; "*" = câu nào cũng được
   const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const alts = (a) => String(a).split('|').map(norm);
@@ -24,7 +27,8 @@
   };
   const isRight = (part, it, v) => {
     switch (part.kind) {
-      case 'listen-pick': case 'read-pick': return v === it[2];
+      case 'listen-pick': case 'read-pick': case 'photo': case 'listen-resp': case 'passage': return v === it[2];
+      case 'listen-q': return v === it[3];
       case 'look-tick': return v === it[2];
       case 'yes-no': return v === it[1];
       case 'spell': return v === it[1];
@@ -35,8 +39,8 @@
     return false;
   };
   const scored = (ex) => {
-    const r = { L: [0, 0], R: [0, 0], S: [0, 0] };
-    ex.parts.forEach((p, pi) => p.items.forEach((it, ii) => { r[p.sk][1]++; if (isRight(p, it, (EX.ans[pi] || {})[ii])) r[p.sk][0]++; }));
+    const r = {};
+    ex.parts.forEach((p, pi) => p.items.forEach((it, ii) => { const x = (r[p.sk] = r[p.sk] || [0, 0]); x[1]++; if (isRight(p, it, (EX.ans[pi] || {})[ii])) x[0]++; }));
     return r;
   };
   const stars = (c, t) => t ? Math.max(1, Math.round(c / t * 5)) : 0;
@@ -94,6 +98,27 @@
           <div class="xspeak"><div class="row"><button class="btn sm" data-say="${esc(it[1])}">${A.IC_PLAY} Nghe câu hỏi</button>${chk ? '' : `<span class="muted">${esc(it[1])}</span>`}</div>
           <div class="row">${SR && !chk ? `<button class="btn sm primary" data-mic="${ii}">${EX.rec === ii ? '⏺️ Đang nghe…' : '🎤 Nói'}</button>` : ''}<input class="xin" data-i="${ii}" value="${esc(ans[ii] || '')}" placeholder="${SR ? 'hoặc gõ câu trả lời' : 'Gõ câu trả lời'}" autocomplete="off" ${chk ? 'disabled' : ''}></div>
           ${chk ? `<div class="xfix">Câu mẫu: <b>${esc(it[3])}</b> ${A.playBtn(it[3])}</div>` : ''}</div></div>`).join('');
+        break;
+      // TOEIC phần 1 (photo: nhìn tranh, nghe 4 câu A–D) và phần 2 (listen-resp: nghe câu hỏi và 3 câu đáp). Chữ chỉ hiện sau khi kiểm tra.
+      case 'photo': case 'listen-resp':
+        body = part.items.map((it, ii) => { const ph = part.kind === 'photo';
+          const say = (ph ? '' : it[0] + ' ... ') + it[1].map((o, k) => ABC[k] + '. ' + o).join(' ... ');
+          return `<div class="xq${mark(ii)}"><span class="xn">${ii + 1}</span>${ph ? `<div class="xscene sm">${A.sceneRaw ? A.sceneRaw(it[0]) : ''}</div>` : ''}
+          <button class="big-play sm" data-say="${esc(say)}" aria-label="Nghe câu ${ii + 1}">${A.IC_PLAY}</button>
+          <div class="xopts">${it[1].map((o, k) => `<button class="xopt${sel(ii, k)}${chk && k === it[2] ? ' right' : ''}" data-i="${ii}" data-v="${k}" ${chk ? 'disabled' : ''}>${ABC[k]}</button>`).join('')}</div>
+          ${chk ? `<div class="xtrans">${ph ? '' : `<div><b>${esc(it[0])}</b></div>`}${it[1].map((o, k) => `<div class="${k === it[2] ? 'good' : 'muted'}">${ABC[k]}. ${esc(o)}</div>`).join('')}</div>` : ''}</div>`; }).join('');
+        break;
+      // TOEIC phần 3–4: nghe hội thoại/bài nói, đọc câu hỏi và chọn đáp án
+      case 'listen-q':
+        body = part.items.map((it, ii) => `<div class="xq${mark(ii)}"><span class="xn">${ii + 1}</span>
+          <button class="big-play sm" data-say="${esc(it[0])}" aria-label="Nghe đoạn ${ii + 1}">${A.IC_PLAY}</button><span class="xsent"><b>${esc(it[1])}</b></span>
+          <div class="xchoices">${it[2].map((o, k) => `<button class="xopt${sel(ii, k)}${chk && k === it[3] ? ' right' : ''}" data-i="${ii}" data-v="${k}" ${chk ? 'disabled' : ''}>${ABC[k]}. ${esc(o)}</button>`).join('')}</div>
+          ${chk ? `<div class="xtrans muted">${esc(it[0])}</div>` : ''}</div>`).join('');
+        break;
+      // TOEIC phần 6–7: đọc đoạn văn (part.text) rồi trả lời
+      case 'passage':
+        body = `<div class="xpassage">${esc(part.text).replace(/\n/g, '<br>')}</div>` + part.items.map((it, ii) => `<div class="xq${mark(ii)}"><span class="xn">${ii + 1}</span><span class="xsent"><b>${esc(it[0])}</b></span>
+          <div class="xchoices">${it[1].map((o, k) => `<button class="xopt${sel(ii, k)}${chk && k === it[2] ? ' right' : ''}" data-i="${ii}" data-v="${k}" ${chk ? 'disabled' : ''}>${ABC[k]}. ${esc(o)}</button>`).join('')}</div></div>`).join('');
         break;
     }
     const [ic, skn] = SK[part.sk];
@@ -154,13 +179,13 @@
     const st = store();
     main.innerHTML = `<div class="view">
       <div class="sec-h"><div><div class="eyebrow">Thi thử ${esc(A.LVN)}</div><h2>Làm bài thi như thật</h2></div></div>
-      <p class="muted">Mỗi đề có 3 kỹ năng: 🎧 Nghe, 📖 Đọc & Viết, 🗣️ Nói. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án. Hết đề, mỗi kỹ năng được chấm từ 1 đến 5 sao. Làm xong đề lần đầu được <b>+40 XP</b>.</p>
+      <p class="muted">${A.TOEIC ? 'Mỗi đề mô phỏng đủ 7 phần của bài thi TOEIC: 🎧 Nghe (phần 1–4) và 📖 Đọc (phần 5–7), ít câu hơn đề thật. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án và lời thoại. Hết đề có <b>điểm ước tính</b> theo thang 990.' : 'Mỗi đề có 3 kỹ năng: 🎧 Nghe, 📖 Đọc & Viết, 🗣️ Nói. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án. Hết đề, mỗi kỹ năng được chấm từ 1 đến 5 sao.'} Làm xong đề lần đầu được <b>+40 XP</b>.</p>
       <div class="xlist">${A.EXAMS.map((e) => { const b = st[e.id];
         return `<button class="card xcard" data-ex="${e.id}"><span class="xcic" aria-hidden="true">📝</span><span class="xct"><b>${esc(e.title)}</b>
           <span class="muted">${e.parts.length} phần · ${e.parts.reduce((s, p) => s + p.items.length, 0)} câu</span>
           ${b ? `<span class="xbest">${Object.keys(SK).map((k) => b[k] ? `<span>${SK[k][0]} ${starHtml(stars(b[k][0], b[k][1]))}</span>` : '').join('')}</span>` : '<span class="note">Chưa làm</span>'}</span>
           <span class="btn sm primary">${b ? 'Làm lại' : 'Bắt đầu'}</span></button>`; }).join('')}</div>
-      <section class="card"><div class="eyebrow" style="margin-bottom:6px">Mẹo cho phụ huynh</div><p class="muted" style="margin:0">Ngồi cạnh con khi làm bài Nghe và Nói. Phần Nói dùng micro của máy (Chrome, Edge trên máy tính hoặc Android); nếu máy không hỗ trợ, con có thể gõ câu trả lời.</p></section></div>`;
+      ${A.TOEIC ? '<section class="card"><div class="eyebrow" style="margin-bottom:6px">Mẹo làm bài</div><p class="muted" style="margin:0">Phần 1–2 trong đề thật chỉ được nghe một lần: hãy cố không bấm nghe lại. Phần 3–4 đọc câu hỏi trước khi bấm nghe. Phần 5–7 đừng dừng quá lâu ở một câu: bài thật có 100 câu đọc trong 75 phút.</p></section>' : '<section class="card"><div class="eyebrow" style="margin-bottom:6px">Mẹo cho phụ huynh</div><p class="muted" style="margin:0">Ngồi cạnh con khi làm bài Nghe và Nói. Phần Nói dùng micro của máy (Chrome, Edge trên máy tính hoặc Android); nếu máy không hỗ trợ, con có thể gõ câu trả lời.</p></section>'}</div>`;
     main.querySelectorAll('[data-ex]').forEach((b) => (b.onclick = () => { EX.cur = b.dataset.ex; EX.pi = 0; EX.ans = {}; EX.checked = {}; EX.tiles = {}; rr(); window.scrollTo(0, 0); }));
   }
 
@@ -168,18 +193,21 @@
     const r = scored(ex), st = store(), old = st[ex.id];
     if (!EX.saved) {
       EX.saved = true;
-      const best = {}; Object.keys(SK).forEach((k) => { best[k] = !old || !old[k] || r[k][0] / r[k][1] > old[k][0] / old[k][1] ? r[k] : old[k]; });
+      const best = {}; Object.keys(r).forEach((k) => { best[k] = !old || !old[k] || r[k][0] / r[k][1] > old[k][0] / old[k][1] ? r[k] : old[k]; });
       st[ex.id] = Object.assign(best, { at: A.dkey() });
       if (A.finish('exam:' + ex.id)) { A.addXp(40, 'làm xong đề thi thử'); A.confetti && A.confetti(); }
       else if (A.onceToday('exam:' + ex.id)) A.addXp(10, 'thi thử'); else A.save();
       A.sfx && A.sfx('win');
     }
-    const total = Object.values(r).reduce((s, x) => s + stars(x[0], x[1]), 0);
+    const total = Object.values(r).reduce((s, x) => s + stars(x[0], x[1]), 0), maxS = Object.keys(r).length * 5, hi = total >= maxS * 0.8, mid = total >= maxS * 0.6;
+    // TOEIC: quy tỷ lệ đúng mỗi kỹ năng ra thang 5–495 (làm tròn 5 điểm), chỉ để tham khảo
+    const sc5 = (x) => Math.max(5, Math.round(x[0] / x[1] * 99) * 5), est = A.TOEIC ? Object.values(r).reduce((s, x) => s + sc5(x), 0) : 0;
     main.innerHTML = `<div class="view">
-      <div class="sec-h"><div><div class="eyebrow">${esc(ex.title)} · Kết quả</div><h2>${total >= 12 ? 'Xuất sắc! 🏆' : total >= 9 ? 'Giỏi lắm! 🎉' : 'Cố gắng thêm nhé! 💪'}</h2></div></div>
-      <section class="card xres">${Object.entries(SK).map(([k, [ic, n]]) => `<div class="xrow"><span class="xric" aria-hidden="true">${ic}</span><b>${n}</b>
-        <span class="muted">${r[k][0]}/${r[k][1]} câu đúng</span>${starHtml(stars(r[k][0], r[k][1]))}</div>`).join('')}
-        <p class="muted" style="margin:10px 0 0">Tổng ${total}/15 sao. ${total >= 12 ? 'Con đã sẵn sàng cho kỳ thi thật!' : 'Ôn lại từ vựng ở Lộ trình rồi làm lại đề để được nhiều sao hơn.'}</p></section>
+      <div class="sec-h"><div><div class="eyebrow">${esc(ex.title)} · Kết quả</div><h2>${hi ? 'Xuất sắc! 🏆' : mid ? 'Giỏi lắm! 🎉' : 'Cố gắng thêm nhé! 💪'}</h2></div></div>
+      <section class="card xres">${Object.entries(SK).filter(([k]) => r[k]).map(([k, [ic, n]]) => `<div class="xrow"><span class="xric" aria-hidden="true">${ic}</span><b>${A.TOEIC && k === 'R' ? 'Đọc' : n}</b>
+        <span class="muted">${r[k][0]}/${r[k][1]} câu đúng${A.TOEIC ? ' · khoảng ' + sc5(r[k]) + ' điểm' : ''}</span>${starHtml(stars(r[k][0], r[k][1]))}</div>`).join('')}
+        ${A.TOEIC ? `<div class="xtoeic"><span>Điểm ước tính</span><b>${est}</b><span>/ 990 · mục tiêu 600</span></div>` : ''}
+        <p class="muted" style="margin:10px 0 0">Tổng ${total}/${maxS} sao. ${A.TOEIC ? (est >= 600 ? 'Bạn đã chạm mức mục tiêu 600. ' : 'Ôn lại từ vựng ở Lộ trình, xem lại lời thoại những câu sai rồi làm lại đề. ') + 'Điểm chỉ để tham khảo vì đề ngắn hơn đề thật.' : hi ? (A.KID ? 'Con' : 'Bạn') + ' đã sẵn sàng cho kỳ thi thật!' : 'Ôn lại từ vựng ở Lộ trình rồi làm lại đề để được nhiều sao hơn.'}</p></section>
       <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn" data-x="list">Danh sách đề</button><button class="btn primary" data-x="again">Làm lại đề này</button></div></div>`;
     main.querySelector('[data-x="list"]').onclick = () => { EX.cur = null; EX.saved = false; rr(); };
     main.querySelector('[data-x="again"]').onclick = () => { EX.pi = 0; EX.ans = {}; EX.checked = {}; EX.tiles = {}; EX.saved = false; rr(); window.scrollTo(0, 0); };

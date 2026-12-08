@@ -1,7 +1,7 @@
 // Cắt một tấm truyện tranh nhiều khung (vẽ bằng ChatGPT/Gemini…) thành từng trang cho Sách tranh.
 // Cách dùng: npm run tranh            → xử lý mọi ảnh trong tranh-truyen/ (tên file = id truyện, vd mai-ke-toan.png)
 //            npm run tranh mai-ke-toan → chỉ xử lý một truyện
-// Kết quả: public/assets/img/stories/<id>/1.webp … n.webp và cập nhật public/assets/data/story-img.js.
+// Kết quả: public/assets/img/stories/<id>/1.webp … n.webp và cập nhật public/assets/data/chung/story-img.js.
 // Cần Google Chrome (hoặc Edge) trên máy; đổi đường dẫn bằng biến CHROME_PATH nếu cần.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INBOX = path.join(ROOT, 'tranh-truyen');
 const OUT = path.join(ROOT, 'public/assets/img/stories');
-const DATA = path.join(ROOT, 'public/assets/data/story-img.js');
+const DATA = path.join(ROOT, 'public/assets/data/chung/story-img.js');
 const CANDIDATES = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean);
 const CHROME = CANDIDATES.find((p) => fs.existsSync(p));
@@ -20,7 +20,7 @@ if (!CHROME) { console.error('Không tìm thấy Chrome/Edge. Đặt biến CHRO
 
 // Số câu của từng truyện, để kiểm tra số khung cắt được
 globalThis.window = {};
-new Function(fs.readFileSync(path.join(ROOT, 'public/assets/data/content.js'), 'utf8'))();
+new Function(fs.readFileSync(path.join(ROOT, 'public/assets/data/a1/content.js'), 'utf8'))();
 const STORIES = Object.fromEntries(window.A1_STORIES.map((s) => [s.id, s]));
 
 const only = process.argv[2];
@@ -79,6 +79,6 @@ try {
 if (ok) {
   const sorted = Object.fromEntries(Object.entries(registry).sort());
   fs.writeFileSync(DATA, `/* Truyện có tranh vẽ thật (tạo bởi tools/cat-tranh.mjs, đừng sửa tay).\n   id truyện → tỉ lệ rộng/cao của từng trang; ảnh ở img/stories/<id>/<trang>.webp */\nwindow.A1_STORY_IMG = ${JSON.stringify(sorted, null, 0)};\n`);
-  console.log('Đã cập nhật data/story-img.js. Tải lại trang web để xem.');
+  console.log('Đã cập nhật data/chung/story-img.js. Tải lại trang web để xem.');
 }
 process.exit(ok ? 0 : 1);

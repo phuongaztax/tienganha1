@@ -384,15 +384,6 @@
 .ta1 .sent:last-child{border-bottom:0}
 .ta1 .sent .t{flex:1;min-width:200px;font-weight:600}
 
-/* gia sư */
-.ta1 .chat{display:grid;gap:10px;max-height:520px;overflow:auto;padding:4px}
-.ta1 .msg{max-width:85%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
-.ta1 .msg.ai{background:var(--soft)}
-.ta1 .msg.me{background:var(--accent);color:var(--accent-ink);margin-left:auto}
-.ta1 .msg .fix{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
-.ta1 .composer{display:flex;gap:8px;margin-top:12px}
-.ta1 .composer textarea{resize:none;height:48px}
-
 /* ôn tập */
 .ta1 .boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .ta1 .box{border:2px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
@@ -700,6 +691,17 @@
 .ta1 .xopt{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 14px;font-weight:700;font-size:1rem;cursor:pointer;min-width:52px}
 .ta1 .xopt.pic{font-size:2.4rem;padding:8px 12px;line-height:1;font-family:var(--f-emoji)}
 .ta1 .xopt.yn{font-size:1.2rem;min-width:64px}
+/* TOEIC */
+.ta1 .xchoices{display:grid;gap:6px;width:100%}
+.ta1 .xchoices .xopt{text-align:left;font-weight:600}
+.ta1 .xtrans{width:100%;font-size:.92rem;display:grid;gap:2px;padding:6px 10px;border-left:3px solid var(--line)}
+.ta1 .xtrans .good{color:#16A36F;font-weight:700}
+.ta1 .xscene.sm{width:200px;max-width:100%}
+.ta1 .xscene.sm .scene .sbig span{font-size:58px}
+.ta1 .xscene.sm .scene .sp{font-size:28px}
+.ta1 .xpassage{background:var(--soft);border-radius:14px;padding:14px 16px;margin-bottom:10px;line-height:1.6}
+.ta1 .xtoeic{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--soft)}
+.ta1 .xtoeic b{font-family:var(--f-display);font-size:2rem;font-variant-numeric:tabular-nums}
 .ta1 .xopt:hover:not(:disabled){border-color:var(--accent)}
 .ta1 .xopt.sel{border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 3px rgba(61,90,254,.15)}
 .ta1 .xopt.right{border-color:var(--good);background:#E3F7EC}
@@ -776,4 +778,4 @@
 
 /* tên trình độ dài (Starters…): màn hình nhỏ chỉ hiện chữ viết tắt */
 .ta1 .lvl .lvs{display:none}
-@media (max-width:480px){.ta1 .lvl .lvf{display:none}.ta1 .lvl .lvs{display:inline}}
+@media (max-width:480px){.ta1 .lvl .lvf{display:none}.ta1 .lvl .lvs{display:inline}.ta1 button.lvl{padding:3px 6px;letter-spacing:0}.ta1 .lvl.long .lva{display:none}}

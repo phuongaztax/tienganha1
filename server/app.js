@@ -330,7 +330,7 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
     const html = await readFile(path.join(publicDir, 'index.html'), 'utf8');
     const u = currentUser(req);
     const cfg = {
-      rest: '/api/', title, tutor: false,
+      rest: '/api/', title,
       loggedIn: !!u, userId: u ? u.id : null, userName: u ? u.name : '', userEmail: u ? u.email : '',
     };
     const script = `<script>window.TA1 = ${JSON.stringify(cfg).replace(/</g, '\\u003c')};</script>`;
