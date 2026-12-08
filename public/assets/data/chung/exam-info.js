@@ -36,6 +36,8 @@ window.EXAM_INFO_DATE = '12/2026';
     ],
     links: [[name + ' (trang chính thức)', url], CAM_CENTRE]
   });
+  // C1 Advanced, C2 Proficiency không có bản for Schools
+  const noSchools = (e) => { e.rows[1][1] = 'Không giới hạn. Không có bản "for Schools": học sinh thi cùng đề với người lớn.'; return e; };
   const vstep = (lv, score) => ({
     name: 'VSTEP (Khung năng lực ngoại ngữ 6 bậc Việt Nam)', ic: '🏫',
     rows: [
@@ -98,6 +100,23 @@ window.EXAM_INFO_DATE = '12/2026';
         'Thang Cambridge English Scale: 160–179 đạt B2 (180–190 ghi nhận C1; 140–159 ghi nhận B1).',
         'Khoảng 1,8–2,6 triệu đồng'),
       vstep('Bậc 4 (tương đương B2). Thường là chuẩn đầu ra của học viên thạc sĩ và yêu cầu của một số vị trí tuyển dụng.', 'Thang 10 điểm: 6,0–8,0 đạt bậc 4 (B2); 8,5–10 đạt bậc 5 (C1); 4,0–5,5 chỉ đạt bậc 3 (B1).')
+    ] },
+    c1: { note: 'C1 tương đương IELTS khoảng 7,0–8,0. Nhiều trường đại học quốc tế và chương trình giảng dạy bằng tiếng Anh chấp nhận C1 Advanced thay cho IELTS.', exams: [
+      noSchools(camAdult('Cambridge C1 Advanced (CAE)', 'https://www.cambridgeenglish.org/vn/exams-and-tests/advanced/',
+        'Sinh viên, người đi làm cần tiếng Anh học thuật hoặc chuyên môn: du học, làm việc ở môi trường quốc tế, định cư.',
+        'C1: đọc hiểu văn bản dài, phức tạp; nhận ra hàm ý; viết bài luận, báo cáo, đề xuất có lập luận chặt; nói trôi chảy, linh hoạt.',
+        'Khoảng 3 giờ 55 phút: Đọc & Sử dụng ngôn ngữ 90 phút, Viết 90 phút, Nghe ~40 phút, Nói ~15 phút (thi theo cặp).',
+        'Thang Cambridge English Scale: 180–199 đạt C1 (200–210 ghi nhận C2; 160–179 ghi nhận B2).',
+        'Khoảng 4,5–5,5 triệu đồng')),
+      vstep('Bậc 5 (tương đương C1). Thường là yêu cầu với giảng viên tiếng Anh, giáo viên dạy tiếng Anh THPT và một số vị trí chuyên môn cao.', 'Thang 10 điểm: 8,5–10 đạt bậc 5 (C1); 6,0–8,0 chỉ đạt bậc 4 (B2).')
+    ] },
+    c2: { note: 'C2 là mức cao nhất của khung CEFR (bậc 6 khung năng lực ngoại ngữ Việt Nam), tương đương IELTS khoảng 8,5–9,0. Kỳ thi VSTEP phổ biến chỉ đo tới bậc 5, nên ở Việt Nam chứng chỉ C2 thường là C2 Proficiency của Cambridge.', exams: [
+      noSchools(camAdult('Cambridge C2 Proficiency (CPE)', 'https://www.cambridgeenglish.org/vn/exams-and-tests/proficiency/',
+        'Người cần chứng minh trình độ gần như người bản xứ: giảng dạy tiếng Anh, biên phiên dịch, nghiên cứu, học sau đại học ở nước ngoài.',
+        'C2: hiểu gần như mọi thứ đọc và nghe; tóm tắt, đánh giá nhiều nguồn; diễn đạt tự nhiên, chính xác cả sắc thái tinh tế.',
+        'Khoảng 4 giờ: Đọc & Sử dụng ngôn ngữ 90 phút, Viết 90 phút, Nghe ~40 phút, Nói ~16 phút (thi theo cặp).',
+        'Thang Cambridge English Scale: 200–230 đạt C2 (Grade A 220–230, Grade B 213–219, Grade C 200–212); 180–199 ghi nhận C1.',
+        'Khoảng 5–6 triệu đồng'))
     ] },
     toeic: { exams: [{
       name: 'TOEIC Listening & Reading', ic: '💼',

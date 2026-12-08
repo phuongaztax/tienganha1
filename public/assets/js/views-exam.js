@@ -247,10 +247,12 @@
     const total = Object.values(r).reduce((s, x) => s + stars(x[0], x[1]), 0), maxS = Object.keys(r).length * 5, hi = total >= maxS * 0.8, mid = total >= maxS * 0.6;
     // TOEIC: quy tỷ lệ đúng mỗi kỹ năng ra thang 5–495 (làm tròn 5 điểm), chỉ để tham khảo
     const sc5 = (x) => Math.max(5, Math.round(x[0] / x[1] * 99) * 5), est = A.TOEIC ? Object.values(r).reduce((s, x) => s + sc5(x), 0) : 0;
-    // Cambridge (ex.cam = key | pet | fce): quy tỷ lệ đúng ra thang Cambridge English Scale theo các mốc gần đúng, chỉ để tham khảo
+    // Cambridge (ex.cam = key | pet | fce | cae | cpe): quy tỷ lệ đúng ra thang Cambridge English Scale theo các mốc gần đúng, chỉ để tham khảo
     const CAM = { key: { pts: [[0, 82], [0.45, 100], [0.7, 120], [0.85, 140], [1, 150]], need: 120, lv: [[140, 'B1 (Grade A)'], [133, 'A2 (Grade B)'], [120, 'A2 (Grade C)'], [100, 'A1'], [0, 'dưới A1']] },
       pet: { pts: [[0, 102], [0.45, 120], [0.7, 140], [0.85, 160], [1, 170]], need: 140, lv: [[160, 'B2 (Grade A)'], [153, 'B1 (Grade B)'], [140, 'B1 (Grade C)'], [120, 'A2'], [0, 'dưới A2']] },
-      fce: { pts: [[0, 122], [0.45, 140], [0.6, 160], [0.8, 180], [1, 190]], need: 160, lv: [[180, 'C1 (Grade A)'], [173, 'B2 (Grade B)'], [160, 'B2 (Grade C)'], [140, 'B1'], [0, 'dưới B1']] } }[ex.cam];
+      fce: { pts: [[0, 122], [0.45, 140], [0.6, 160], [0.8, 180], [1, 190]], need: 160, lv: [[180, 'C1 (Grade A)'], [173, 'B2 (Grade B)'], [160, 'B2 (Grade C)'], [140, 'B1'], [0, 'dưới B1']] },
+      cae: { pts: [[0, 142], [0.45, 160], [0.6, 180], [0.8, 200], [1, 210]], need: 180, lv: [[200, 'C2 (Grade A)'], [193, 'C1 (Grade B)'], [180, 'C1 (Grade C)'], [160, 'B2'], [0, 'dưới B2']] },
+      cpe: { pts: [[0, 162], [0.45, 180], [0.6, 200], [0.8, 220], [1, 230]], need: 200, lv: [[220, 'C2 (Grade A)'], [213, 'C2 (Grade B)'], [200, 'C2 (Grade C)'], [180, 'C1'], [0, 'dưới C1']] } }[ex.cam];
     const camSc = (x) => { const p = x[0] / x[1], P = CAM.pts; for (let i = 1; i < P.length; i++) if (p <= P[i][0]) return Math.round(P[i - 1][1] + (p - P[i - 1][0]) / (P[i][0] - P[i - 1][0]) * (P[i][1] - P[i - 1][1])); return P[P.length - 1][1]; };
     const camAll = CAM ? Math.round(Object.values(r).reduce((s, x) => s + camSc(x), 0) / Object.keys(r).length) : 0;
     const camLv = CAM ? CAM.lv.find(([m]) => camAll >= m)[1] : '';

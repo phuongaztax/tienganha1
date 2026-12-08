@@ -45,7 +45,17 @@
     'tc-dam-phan', 'tc-tiep-thi-2', 'tc-khach-hang-2', 'tc-hoi-nghi', 'tc-bao-cao', '#6',
     'tc-dau-tu', 'tc-tai-chinh-2', 'tc-kinh-te', 'tc-chuoi-cung-ung', 'tc-chat-luong', '#7',
     'tc-phap-ly', 'tc-so-hoa', 'tc-bat-dong-san', 'tc-ben-vung', 'tc-tu-noi', '#8'];
-  const ORDERS = { a1: ORDER_A1, a2: ORDER_A2, b1: ORDER_B1, b2: ORDER_B2, st: ORDER_ST, mv: ORDER_MV, fl: ORDER_FL, toeic: ORDER_TOEIC };
+  // C1: tư duy học thuật trước; rồi con người – xã hội; chính sách – kinh tế – pháp luật; cuối cùng khoa học, nghệ thuật, cụm từ
+  const ORDER_C1 = ['c1-phan-bien', 'c1-hoc-thuat', 'c1-tranh-luan', 'c1-tu-noi', 'c1-thanh-ngu', '#1',
+    'c1-sac-thai-cam-xuc', 'c1-tam-ly', 'c1-xa-hoi', 'c1-van-hoa', 'c1-su-nghiep', '#2',
+    'c1-chinh-sach', 'c1-kinh-te-hoc', 'c1-phap-luat', 'c1-bao-chi', 'c1-cong-nghe', '#3',
+    'c1-y-te', 'c1-moi-truong', 'c1-khoa-hoc', 'c1-nghe-thuat', 'c1-cum-dong-tu', '#4'];
+  // C2: tư tưởng – ngôn ngữ trước; rồi con người; quyền lực – kinh tế – luật; cuối cùng khoa học, lịch sử, văn hóa sâu
+  const ORDER_C2 = ['c2-triet-hoc', 'c2-ngon-ngu', 'c2-loi-noi', 'c2-han-lam', 'c2-tu-noi', '#1',
+    'c2-tinh-cach', 'c2-cam-xuc', 'c2-nhan-thuc', 'c2-dong-tu', 'c2-thanh-ngu', '#2',
+    'c2-ngoai-giao', 'c2-kinh-te-vi-mo', 'c2-luat', 'c2-lich-su', 'c2-tuc-ngu', '#3',
+    'c2-y-sinh', 'c2-vu-tru', 'c2-sinh-thai', 'c2-van-chuong', 'c2-phe-binh', '#4'];
+  const ORDERS = { a1: ORDER_A1, a2: ORDER_A2, b1: ORDER_B1, b2: ORDER_B2, c1: ORDER_C1, c2: ORDER_C2, st: ORDER_ST, mv: ORDER_MV, fl: ORDER_FL, toeic: ORDER_TOEIC };
   const ORDER = (ORDERS[A.LV] || A.TOPICS.map((t) => t.id).concat('#4')).slice();
   A.TOPICS.forEach((t) => { if (!ORDER.includes(t.id)) ORDER.splice(ORDER.length - 1, 0, t.id); });
   const usedStories = new Set();
@@ -124,13 +134,15 @@
     const c = main.querySelector('.node.cur'); if (c) setTimeout(() => { const r = c.getBoundingClientRect(); if (r.top > innerHeight - 80) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 50);
   };
   // Chia lộ trình thành các chặng, mỗi chặng kết thúc bằng một ngày ôn tập
-  const PATH_TITLE = { a1: 'Hành trình từ con số 0 đến A1', a2: 'Từ A1 vững vàng lên A2', b1: 'Từ A2 tiến lên B1', b2: 'Từ B1 vươn tới B2', st: 'Bé vui học tiếng Anh: Starters',
+  const PATH_TITLE = { a1: 'Hành trình từ con số 0 đến A1', a2: 'Từ A1 vững vàng lên A2', b1: 'Từ A2 tiến lên B1', b2: 'Từ B1 vươn tới B2', c1: 'Từ B2 chinh phục C1', c2: 'Từ C1 chạm đỉnh C2', st: 'Bé vui học tiếng Anh: Starters',
     mv: 'Bé tự tin cùng Movers', fl: 'Bay cao cùng Flyers', toeic: 'Chinh phục TOEIC 990' };
   const SCOL = [['#FF7A1A', '#FFF0E3'], ['#16A36F', '#E1F6EC'], ['#4D6BFE', '#EAEEFF'], ['#9156E8', '#F2EAFE']];
   const SNAMES = { a1: ['Làm quen', 'Cuộc sống hằng ngày', 'Thế giới quanh ta', 'Tự tin giao tiếp'],
     a2: ['Kể về bản thân', 'Đi đây đi đó', 'Sống khỏe, sống vui', 'Công việc & thế giới số'],
     b1: ['Con người & cảm xúc', 'Học tập & sự nghiệp', 'Xã hội & thế giới', 'Sống trọn vẹn'],
     b2: ['Tư duy & lập luận', 'Công việc & kinh tế', 'Xã hội toàn cầu', 'Khoa học & đời sống'],
+    c1: ['Tư duy học thuật', 'Con người & xã hội', 'Chính sách & pháp luật', 'Khoa học & nghệ thuật'],
+    c2: ['Tư tưởng & ngôn từ', 'Nội tâm & tính cách', 'Quyền lực & lịch sử', 'Tri thức tinh hoa'],
     st: ['Bé làm quen', 'Thế giới quanh bé', 'Ở nhà và ở trường', 'Đi chơi thôi!'],
     mv: ['Bé và mọi người', 'Một ngày của bé', 'Khám phá thành phố', 'Ra ngoài trời'],
     fl: ['Ước mơ của em', 'Đồ dùng quanh em', 'Kết nối thế giới', 'Phiêu lưu khám phá'],
