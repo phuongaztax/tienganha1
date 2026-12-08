@@ -162,6 +162,7 @@
     { id: 'dall', ic: '🏆', name: 'Về đích A1', desc: 'Xong cả lộ trình A1', ok: () => A.LV === 'a1' && !!A.PATH && daysDone() >= A.PATH.length },
     { id: 'dall2', ic: '🚀', name: 'Về đích A2', desc: 'Xong cả lộ trình A2', ok: () => A.LV === 'a2' && !!A.PATH && daysDone() >= A.PATH.length },
     { id: 'dall3', ic: '🌠', name: 'Về đích B1', desc: 'Xong cả lộ trình B1', ok: () => A.LV === 'b1' && !!A.PATH && daysDone() >= A.PATH.length },
+    ...[['st', '⭐', 'Starters'], ['mv', '🌟', 'Movers'], ['fl', '🦅', 'Flyers']].map(([k, ic, n]) => ({ id: 'dk' + k, ic, name: 'Về đích ' + n, desc: 'Xong cả lộ trình ' + n, ok: () => A.LV === k && !!A.PATH && daysDone() >= A.PATH.length })),
     { id: 'g10', ic: '🎮', name: 'Game thủ', desc: 'Chơi 10 lượt trò chơi', ok: () => cnt('games') >= 10 },
     { id: 'perfect', ic: '💯', name: 'Tai thính', desc: 'Nghe hiểu đúng 10/10', ok: () => !!F().perfectQuiz },
     { id: 'dict100', ic: '✍️', name: 'Chính tả chuẩn', desc: 'Chép đúng 100% một câu', ok: () => !!F().dict100 },

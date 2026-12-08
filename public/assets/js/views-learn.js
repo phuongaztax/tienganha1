@@ -23,7 +23,15 @@
     'b1-giao-duc', 'b1-nghe-nghiep', 'b1-noi-lam-viec', 'b1-kinh-doanh', 'b1-cong-nghe', 'b1-khoa-hoc', '#2',
     'b1-moi-truong', 'b1-thien-tai', 'b1-nha-cua', 'b1-du-lich', 'b1-van-hoa', 'b1-tin-tuc', 'b1-phap-luat', '#3',
     'b1-suc-khoe', 'b1-am-thuc', 'b1-nghe-thuat', 'b1-the-thao', 'b1-cum-dong-tu', 'b1-tu-noi', '#4'];
-  const ORDERS = { a1: ORDER_A1, a2: ORDER_A2, b1: ORDER_B1 };
+  // Trẻ em Starters: 16 chủ đề, 4 chặng
+  const ORDER_ST = ['st-mau-sac', 'st-so-dem', 'st-gia-dinh', 'st-co-the', '#1', 'st-dong-vat', 'st-quan-ao', 'st-do-an', 'st-tinh-tu', '#2',
+    'st-nha-cua', 'st-truong-hoc', 'st-vi-tri', 'st-do-choi', '#3', 'st-hanh-dong', 'st-the-thao', 'st-thien-nhien', 'st-phuong-tien', '#4'];
+  // Movers: 16 chủ đề, 4 chặng · Flyers: 14 chủ đề, 4 chặng
+  const ORDER_MV = ['mv-gia-dinh', 'mv-suc-khoe', 'mv-tinh-tu', 'mv-do-an', '#1', 'mv-nha-cua', 'mv-quan-ao', 'mv-dong-tu', 'mv-thoi-gian', '#2',
+    'mv-noi-chon', 'mv-duong-di', 'mv-nghe-nghiep', 'mv-so-dem', '#3', 'mv-thoi-tiet', 'mv-thien-nhien', 'mv-dong-vat', 'mv-the-thao', '#4'];
+  const ORDER_FL = ['fl-nghe-nghiep', 'fl-thang-mua', 'fl-tinh-tu', '#1', 'fl-do-an', 'fl-quan-ao', 'fl-do-vat', 'fl-dong-tu', '#2',
+    'fl-noi-chon', 'fl-lien-lac', 'fl-thoi-gian', '#3', 'fl-dong-vat', 'fl-thien-nhien', 'fl-vu-tru', 'fl-the-thao', '#4'];
+  const ORDERS = { a1: ORDER_A1, a2: ORDER_A2, b1: ORDER_B1, st: ORDER_ST, mv: ORDER_MV, fl: ORDER_FL };
   const ORDER = (ORDERS[A.LV] || A.TOPICS.map((t) => t.id).concat('#4')).slice();
   A.TOPICS.forEach((t) => { if (!ORDER.includes(t.id)) ORDER.splice(ORDER.length - 1, 0, t.id); });
   const usedStories = new Set();
@@ -101,11 +109,15 @@
     const c = main.querySelector('.node.cur'); if (c) setTimeout(() => { const r = c.getBoundingClientRect(); if (r.top > innerHeight - 80) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 50);
   };
   // Chia lộ trình thành các chặng, mỗi chặng kết thúc bằng một ngày ôn tập
-  const PATH_TITLE = { a1: 'Hành trình từ con số 0 đến A1', a2: 'Từ A1 vững vàng lên A2', b1: 'Từ A2 tiến lên B1' };
+  const PATH_TITLE = { a1: 'Hành trình từ con số 0 đến A1', a2: 'Từ A1 vững vàng lên A2', b1: 'Từ A2 tiến lên B1', st: 'Bé vui học tiếng Anh: Starters',
+    mv: 'Bé tự tin cùng Movers', fl: 'Bay cao cùng Flyers' };
   const SCOL = [['#FF7A1A', '#FFF0E3'], ['#16A36F', '#E1F6EC'], ['#4D6BFE', '#EAEEFF'], ['#9156E8', '#F2EAFE']];
   const SNAMES = { a1: ['Làm quen', 'Cuộc sống hằng ngày', 'Thế giới quanh ta', 'Tự tin giao tiếp'],
     a2: ['Kể về bản thân', 'Đi đây đi đó', 'Sống khỏe, sống vui', 'Công việc & thế giới số'],
-    b1: ['Con người & cảm xúc', 'Học tập & sự nghiệp', 'Xã hội & thế giới', 'Sống trọn vẹn'] };
+    b1: ['Con người & cảm xúc', 'Học tập & sự nghiệp', 'Xã hội & thế giới', 'Sống trọn vẹn'],
+    st: ['Bé làm quen', 'Thế giới quanh bé', 'Ở nhà và ở trường', 'Đi chơi thôi!'],
+    mv: ['Bé và mọi người', 'Một ngày của bé', 'Khám phá thành phố', 'Ra ngoài trời'],
+    fl: ['Ước mơ của em', 'Đồ dùng quanh em', 'Kết nối thế giới', 'Phiêu lưu khám phá'] };
   const STAGES = (SNAMES[A.LV] || ['Chặng 1', 'Chặng 2', 'Chặng 3', 'Chặng 4']).map((n, i) => [n, ...SCOL[i % SCOL.length]]);
   function stages() {
     const out = []; let cur = [];

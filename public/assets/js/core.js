@@ -10,8 +10,13 @@
   Object.entries(window.A1_IMG || {}).forEach(([t, s]) => s.split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) IMG[t + '/' + p.slice(0, i)] = p.slice(i + 1); }));
   // Trình độ đang học (lưu riêng trên máy; đổi trình độ thì tải lại trang). Thêm trình độ mới: thêm vào LEVELS và
   // nạp dữ liệu window.<MÃ>_RAW, <MÃ>_DIALOGUES, <MÃ>_STORIES, <MÃ>_PRON, <MÃ>_TIPS (vd B1_RAW).
-  const LEVELS = { a1: 'A1', a2: 'A2', b1: 'B1' };
-  const LVDESC = { a1: 'Mới bắt đầu', a2: 'Sơ cấp: quá khứ, so sánh, kể chuyện', b1: 'Trung cấp: công việc, xã hội, nêu ý kiến' };
+  // Hai nhánh: người lớn (A1 → A2 → B1) và trẻ em (Starters → Movers → Flyers). Phát âm, mẹo, trình độ kế tiếp tính trong cùng nhánh.
+  const LEVELS = { a1: 'A1', a2: 'A2', b1: 'B1', st: 'Starters', mv: 'Movers', fl: 'Flyers' };
+  const LVDESC = { a1: 'Mới bắt đầu', a2: 'Sơ cấp: quá khứ, so sánh, kể chuyện', b1: 'Trung cấp: công việc, xã hội, nêu ý kiến',
+    st: 'Trẻ em 6–8 tuổi: từ có hình, truyện, thi thử',
+    mv: 'Trẻ em 8–10 tuổi: quá khứ, so sánh, hỏi đường', fl: 'Trẻ em 10–12 tuổi: hiện tại hoàn thành, tương lai, kể chuyện' };
+  const KIDS = ['st', 'mv', 'fl'];
+  const famOf = (k) => KIDS.includes(k) ? 'kid' : 'adult';
   let LV = 'a1'; try { const v = localStorage.getItem('ta1-level'); if (LEVELS[v]) LV = v; } catch (e) {}
   const mkTopics = (raw, lv) => (raw || []).map(([id, name, icon, txt]) => ({
     id, name, icon, lv,
@@ -37,10 +42,13 @@
     ['#0096B7', '#DFF5FA'], ['#E0499A', '#FDE9F3'], ['#5E8A0E', '#EEF6DC'], ['#C9642A', '#FBEDE2'], ['#3550D6', '#E6EBFC'], ['#0E9E92', '#DFF4F2']];
   Object.values(BYLV).forEach((ts) => ts.forEach((t, i) => { t.c = PAL[i % PAL.length]; }));
   A.tstyle = (tid) => { const t = TMAP[tid]; return t ? `--tc:${t.c[0]};--tcs:${t.c[1]}` : ''; };
-  const W = window, U = LV.toUpperCase(), upTo = LVKEYS.slice(0, LVKEYS.indexOf(LV) + 1).map((k) => k.toUpperCase());
+  const W = window, U = LV.toUpperCase(), FAM = LVKEYS.filter((k) => famOf(k) === famOf(LV)),
+    upTo = FAM.slice(0, FAM.indexOf(LV) + 1).map((k) => k.toUpperCase());
   // Trình độ kế tiếp (có dữ liệu) để mời học tiếp khi xong lộ trình
-  const NEXT = LVKEYS.slice(LVKEYS.indexOf(LV) + 1).find((k) => BYLV[k].length) || null;
-  Object.assign(A, { LV, LVN: LEVELS[LV], LEVELS, LVDESC, BYLV, NEXT, ALL_TOPICS, TOPICS, ALLW, WMAP, BY_EN, TMAP,
+  const NEXT = FAM.slice(FAM.indexOf(LV) + 1).find((k) => BYLV[k].length) || null;
+  Object.assign(A, { LV, LVN: LEVELS[LV], LEVELS, LVDESC, BYLV, NEXT, KID: famOf(LV) === 'kid',
+    // đề thi thử (chỉ trình độ trẻ em có): data/exam-<mã>.js
+    EXAMS: W[U + '_EXAMS'] || [], ALL_TOPICS, TOPICS, ALLW, WMAP, BY_EN, TMAP,
     DIALOGUES: W[U + '_DIALOGUES'] || [],
     // phát âm: bài của trình độ hiện tại trước, rồi bài các trình độ dưới
     PRON: upTo.slice().reverse().flatMap((u) => W[u + '_PRON'] || []),
@@ -186,7 +194,7 @@
   /* ---------- khung giao diện ---------- */
   const VIEWS = [
     ['hom-nay', 'Hôm nay'], ['lo-trinh', 'Lộ trình'], ['tu-vung', 'Từ vựng'], ['ngu-phap', 'Ngữ pháp'], ['tro-choi', 'Trò chơi'],
-    ['nghe', 'Nghe hiểu'], ['chinh-ta', 'Chính tả'], ['truyen', 'Truyện ngắn'], ['giao-tiep', 'Giao tiếp'],
+    ['nghe', 'Nghe hiểu'], ['chinh-ta', 'Chính tả'], ['truyen', 'Truyện ngắn'], ['giao-tiep', 'Giao tiếp'], ['thi-thu', 'Thi thử'], ['doi-qua', 'Đổi quà'],
     ['phat-am', 'Phát âm'], ['gia-su', 'Gia sư AI'], ['on-tap', 'Ôn tập'], ['xep-hang', 'Xếp hạng'], ['thanh-tich', 'Thành tích']
   ];
   A.VIEWS = VIEWS;
@@ -194,18 +202,20 @@
   // Menu chính 4 nhóm; mỗi nhóm có các mục con
   const GROUPS = [
     { id: 'hoc', name: 'Học', ic: '📘', views: ['hom-nay', 'lo-trinh', 'tu-vung', 'ngu-phap', 'on-tap'] },
-    { id: 'luyen', name: 'Luyện', ic: '🎧', views: ['nghe', 'chinh-ta', 'phat-am', 'truyen', 'giao-tiep', 'gia-su'] },
-    { id: 'choi', name: 'Chơi', ic: '🎮', views: ['tro-choi'] },
+    { id: 'luyen', name: 'Luyện', ic: '🎧', views: ['nghe', 'chinh-ta', 'phat-am', 'truyen', 'giao-tiep', 'thi-thu', 'gia-su'] },
+    { id: 'choi', name: 'Chơi', ic: '🎮', views: ['tro-choi', 'doi-qua'] },
     { id: 'vang', name: 'Bảng vàng', ic: '🏆', views: ['xep-hang', 'thanh-tich'] }
   ];
   A.GROUPS = GROUPS;
+  const shown = (id) => id !== 'thi-thu' || A.EXAMS.length > 0;
+  GROUPS.forEach((g) => (g.views = g.views.filter(shown)));
   const lastIn = {};
   let root, main;
   A.$ = (s) => root.querySelector(s);
   A.$$ = (s) => root.querySelectorAll(s);
   let toastT;
   A.toast = (m) => { const t = A.$('.toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); };
-  A.currentView = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) ? h : 'hom-nay'; };
+  A.currentView = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) && shown(h) ? h : 'hom-nay'; };
   A.go = (v) => { if (location.hash === '#' + v) A.route(); else location.hash = v; };
   A.renderTabs = (cur) => {
     const due = A.dueWords().length;
@@ -299,11 +309,11 @@
       <div class="top"><div class="inner">
         <div class="bar">
           <button class="brand" data-go="hom-nay" aria-label="Về trang Hôm nay">${A.mascot ? A.mascot('hi', 38) : ''}<span class="bt">${esc(CFG.title || 'Tiếng Anh mỗi ngày')}</span></button>
-          <button class="lvl" data-x="open-level" title="Đổi trình độ" aria-label="Trình độ ${A.LVN}, bấm để đổi">${A.LVN}<span aria-hidden="true"> ▾</span></button>
+          <button class="lvl" data-x="open-level" title="Đổi trình độ" aria-label="Trình độ ${A.LVN}, bấm để đổi">${A.LVN.length > 3 ? `<span class="lvf">${A.LVN}</span><span class="lvs" aria-hidden="true">${A.LVN.slice(0, 2).toUpperCase()}</span>` : A.LVN}<span aria-hidden="true"> ▾</span></button>
           <nav class="gnav" aria-label="Mục chính"></nav>
           <div class="pills">
             <span class="pill fire" data-x="streak-pill" title="Chuỗi ngày học liên tiếp"><span aria-hidden="true">🔥</span><span data-x="streak">0</span></span>
-            <button class="pill lvp" data-go="thanh-tich" title="Cấp độ và thành tích"><span data-x="lv-ic" aria-hidden="true">🌱</span>Cấp <span data-x="lv">1</span><span class="lvmini"><i data-x="lv-bar"></i></span></button>
+            <button class="pill lvp" data-go="thanh-tich" title="Cấp độ và thành tích"><span data-x="lv-ic" aria-hidden="true">🌱</span><span class="hide-s">Cấp </span><span data-x="lv">1</span><span class="lvmini"><i data-x="lv-bar"></i></span></button>
             <span class="pill xp hide-s" title="Tổng điểm kinh nghiệm"><span aria-hidden="true">⚡</span><span data-x="xp">0</span></span>
             ${userBox()}
             <button class="icon-btn" data-x="open-settings" aria-label="Cài đặt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button>
@@ -338,8 +348,8 @@
       <dialog data-x="level">
         <h2 style="font-size:1.2rem;margin-bottom:6px">Chọn trình độ</h2>
         <p class="muted" style="margin-bottom:12px">Mỗi trình độ có lộ trình, từ vựng, truyện và hội thoại riêng. Điểm XP, chuỗi ngày và những từ đã thuộc vẫn giữ nguyên khi đổi.</p>
-        <div class="lvpick">${Object.entries(LEVELS).filter(([k]) => BYLV[k].length).map(([k, n]) => { const ts = BYLV[k], nw = ts.reduce((s, t) => s + t.words.length, 0);
-          return `<button class="lvopt${k === LV ? ' on' : ''}" data-lv="${k}"><b>${n}</b><span>${LVDESC[k]}</span><small>${ts.length} chủ đề · ${nw} từ</small>${k === LV ? '<i>Đang học</i>' : ''}</button>`; }).join('')}</div>
+        ${['adult', 'kid'].map((fam) => [fam, Object.entries(LEVELS).filter(([k]) => BYLV[k].length && famOf(k) === fam)]).filter(([, ls]) => ls.length).map(([fam, ls]) => `<div class="lvfam">${fam === 'kid' ? '🧒 Trẻ em' : '🧑 Người lớn'}</div><div class="lvpick">${ls.map(([k, n]) => { const ts = BYLV[k], nw = ts.reduce((s, t) => s + t.words.length, 0);
+          return `<button class="lvopt${k === LV ? ' on' : ''}" data-lv="${k}"><b>${n}</b><span>${LVDESC[k]}</span><small>${ts.length} chủ đề · ${nw} từ</small>${k === LV ? '<i>Đang học</i>' : ''}</button>`; }).join('')}</div>`).join('')}
         <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-x="close-level">Đóng</button></div>
       </dialog>
       <dialog data-x="auth">

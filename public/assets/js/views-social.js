@@ -55,6 +55,9 @@
     const q = quoteOf(s.s[i][0]);
     return `<div class="scene sc-${bg}${back ? ' svg' : ''}" aria-hidden="true">${back}<div class="sbig">${bigs.map((e, k) => `<span style="animation-delay:${k * 140}ms">${emo(e)}</span>`).join('')}</div>${sms.map((e, k) => `<span class="sp p${k}" style="animation-delay:${350 + k * 160}ms">${emo(e)}</span>`).join('')}${q ? `<div class="bubble">${esc(q)}</div>` : ''}</div>`;
   }
+  // Dùng chung cho màn khác (đề thi thử, đổi quà): emoji → hình 3D; tranh ghép từ chuỗi "nền|hình chính|hình phụ"
+  A.emo = emo;
+  A.sceneRaw = (raw) => { const id = '__raw'; PICS[id] = [raw]; const h = scene({ id, s: [['']] }, 0); delete PICS[id]; return h; };
   // Bản in / PDF: dựng trang in ngoài app rồi gọi hộp thoại in của trình duyệt ("Lưu thành PDF")
   A.buildPrint = (list) => {
     document.getElementById('ta1-print')?.remove();
