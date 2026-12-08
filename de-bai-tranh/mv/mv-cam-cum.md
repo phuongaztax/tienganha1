@@ -1,0 +1,55 @@
+# 🤒 Bin bị cảm (Movers) — id: `mv-cam-cum`
+
+Bin làm gì khi bị ốm?
+
+Vẽ **6 trang**, mỗi trang là MỘT ảnh riêng, lưu vào thư mục `truyen-ngan-mv/mv-cam-cum/` với tên `01.png` … `06.png`.
+
+## Yêu cầu chung cho mọi trang
+
+- Ảnh dọc, tỉ lệ 9:16 (ví dụ 1024×1820 hoặc 941×1672).
+- Phong cách: bright, cheerful children's picture-book illustration with soft rounded shapes and friendly faces, for Vietnamese children aged 6–12 learning English. Bối cảnh Việt Nam trừ khi câu chuyện nói khác.
+- Nhân vật giữ **y hệt** nhau ở mọi trang (khuôn mặt, tóc, quần áo, màu sắc). Vẽ trang 1 trước rồi dùng nó làm mẫu cho các trang sau.
+- Góc trên bên trái: nhãn bo tròn ghi số trang `n/6`.
+- Dưới cùng: một khung chữ màu kem bo tròn chứa **đúng một câu tiếng Anh** của trang, chữ to, đậm, dễ đọc, đúng chính tả. Không có chữ nào khác trên tranh.
+- Không có logo, chữ ký, hình mờ.
+
+## Câu lệnh mẫu (tiếng Anh) cho mỗi trang
+
+```
+Portrait 9:16 illustration, bright, cheerful children's picture-book illustration with soft rounded shapes and friendly faces, for Vietnamese children aged 6–12 learning English. Page {n} of 6 of the story "Bin bị cảm".
+Top-left: a small rounded badge with the text "{n}/6". Bottom: a cream rounded caption box with exactly this English sentence, spelled exactly: "{câu}".
+No other text. Keep the characters identical to the previous pages.
+Scene: {mô tả cảnh theo câu}.
+```
+
+## Từng trang
+
+### Trang 1/6 → `truyen-ngan-mv/mv-cam-cum/01.png`
+- Chữ trên tranh (chép đúng từng ký tự): **Yesterday Bin felt ill.**
+- Nghĩa (để hiểu cảnh, KHÔNG viết lên tranh): Hôm qua Bin thấy mệt.
+- Bối cảnh gợi ý: at home
+
+### Trang 2/6 → `truyen-ngan-mv/mv-cam-cum/02.png`
+- Chữ trên tranh (chép đúng từng ký tự): **He had a cough and a temperature.**
+- Nghĩa (để hiểu cảnh, KHÔNG viết lên tranh): Cậu bé bị ho và bị sốt.
+- Bối cảnh gợi ý: at home
+
+### Trang 3/6 → `truyen-ngan-mv/mv-cam-cum/03.png`
+- Chữ trên tranh (chép đúng từng ký tự): **Mum took him to the doctor.**
+- Nghĩa (để hiểu cảnh, KHÔNG viết lên tranh): Mẹ đưa cậu đến bác sĩ.
+- Bối cảnh gợi ý: at a clinic or hospital
+
+### Trang 4/6 → `truyen-ngan-mv/mv-cam-cum/04.png`
+- Chữ trên tranh (chép đúng từng ký tự): **The doctor said, "You must stay in bed."**
+- Nghĩa (để hiểu cảnh, KHÔNG viết lên tranh): Bác sĩ nói: "Cháu phải nằm nghỉ."
+- Bối cảnh gợi ý: at a clinic or hospital
+
+### Trang 5/6 → `truyen-ngan-mv/mv-cam-cum/05.png`
+- Chữ trên tranh (chép đúng từng ký tự): **Grandma made some hot soup for him.**
+- Nghĩa (để hiểu cảnh, KHÔNG viết lên tranh): Bà nấu cho cậu một bát súp nóng.
+- Bối cảnh gợi ý: in a kitchen
+
+### Trang 6/6 → `truyen-ngan-mv/mv-cam-cum/06.png`
+- Chữ trên tranh (chép đúng từng ký tự): **Today Bin feels better. He can go to school!**
+- Nghĩa (để hiểu cảnh, KHÔNG viết lên tranh): Hôm nay Bin thấy khỏe hơn. Cậu được đi học rồi!
+- Bối cảnh gợi ý: at school

@@ -19,7 +19,9 @@ Người học đăng nhập bằng email + mật khẩu; tiến độ, điểm 
 npm start       # chạy máy chủ: http://localhost:3000
 npm run dev     # chạy và tự khởi động lại khi sửa code máy chủ
 npm test        # kiểm thử API (node:test)
-npm run tranh   # cắt ảnh truyện tranh trong tranh-truyen/ thành từng trang
+npm run tranh   # cắt ảnh truyện tranh nhiều khung trong tranh-truyen/ thành từng trang
+npm run trang   # chuyển ảnh đã vẽ từng trang trong truyen-ngan-*/<id>/ lên web
+npm run de-bai  # xuất đề bài vẽ tranh cho mọi truyện (de-bai-tranh/)
 ```
 
 Cấu hình qua biến môi trường hoặc file `.env` (mẫu: `.env.example`).
@@ -28,7 +30,7 @@ Cấu hình qua biến môi trường hoặc file `.env` (mẫu: `.env.example`)
 
 ```
 tieng-anh-a1-vscode/
-├─ CLAUDE.md · README.md · package.json · .env.example
+├─ CLAUDE.md · AGENTS.md (cho Codex) · README.md · package.json · .env.example
 ├─ docs/specs/               ← đặc tả
 ├─ server/
 │  ├─ server.js              ← khởi động, đọc biến môi trường
@@ -74,7 +76,7 @@ tieng-anh-a1-vscode/
 - `fun.js` bọc `A.save`, `A.addXp`, `A.learn` để tính nhiệm vụ, huy hiệu, lên cấp. Khi thêm hoạt động mới: gọi `A.answer(đúng/sai)` cho mỗi câu trả lời và `A.track(loại)` khi xong hoạt động.
 - Màu chủ đề: `A.tstyle(topicId)` trả về biến CSS `--tc`/`--tcs`; mục mới trong menu thêm vào `VIEWS` và `GROUPS` trong `core.js`.
 - Nút đăng nhập/đăng ký/đăng xuất: dùng thuộc tính `data-auth="login|register|logout"`, không viết link riêng.
-- Truyện ngắn (`A1_STORIES` trong `content.js`): `{id, ic, title, vi, topics, s:[[en, vi]…], q:[[hỏi, [đáp án…], vị trí đúng]…]}`. Truyện mới nên có `bonus:1` (đọc thêm): truyện không có `bonus` được gắn vào lộ trình theo chủ đề, thêm vào sẽ đổi nhiệm vụ của những ngày người học đã xong. Mỗi truyện cần tranh trong `data/story-pics.js`: mỗi câu một chuỗi `nền|nhân vật chính|đồ vật phụ` (nền vẽ bằng SVG trong `data/scene-bg.js`; emoji cách nhau bằng dấu cách). Emoji hiện bằng hình 3D nếu có trong `data/emoji-img.js`, không thì dùng emoji của máy; dùng emoji mới thì tải thêm hình Fluent tương ứng vào `img/emoji/`. Tranh vẽ thật (ChatGPT…): lưu ảnh nhiều khung vào `tranh-truyen/<id>.png` (câu lệnh mẫu: `tranh-truyen/CAU-LENH-VE.md`), chạy `npm run tranh` (`tools/cat-tranh.mjs`, cần Chrome) để cắt thành `img/stories/<id>/<trang>.webp` và cập nhật `data/story-img.js`; có ảnh thật thì web dùng ảnh thay tranh ghép. Ảnh đã cắt sẵn từng trang (vd `truyen-ngan-a1/Nam-bi-om/01-….png`): `node tools/trang-tranh.mjs <thư mục> <id truyện>` (xếp theo tên file, số trang nên bằng số câu). Nút "Tải PDF" dựng bản in (`A.buildPrint`) rồi gọi hộp thoại in của trình duyệt.
+- Truyện ngắn (`A1_STORIES` trong `content.js`): `{id, ic, title, vi, topics, s:[[en, vi]…], q:[[hỏi, [đáp án…], vị trí đúng]…]}`. Truyện mới nên có `bonus:1` (đọc thêm): truyện không có `bonus` được gắn vào lộ trình theo chủ đề, thêm vào sẽ đổi nhiệm vụ của những ngày người học đã xong. Mỗi truyện cần tranh trong `data/story-pics.js`: mỗi câu một chuỗi `nền|nhân vật chính|đồ vật phụ` (nền vẽ bằng SVG trong `data/scene-bg.js`; emoji cách nhau bằng dấu cách). Emoji hiện bằng hình 3D nếu có trong `data/emoji-img.js`, không thì dùng emoji của máy; dùng emoji mới thì tải thêm hình Fluent tương ứng vào `img/emoji/`. Tranh vẽ thật (ChatGPT…): lưu ảnh nhiều khung vào `tranh-truyen/<id>.png` (câu lệnh mẫu: `tranh-truyen/CAU-LENH-VE.md`), chạy `npm run tranh` (`tools/cat-tranh.mjs`, cần Chrome) để cắt thành `img/stories/<id>/<trang>.webp` và cập nhật `data/story-img.js`; có ảnh thật thì web dùng ảnh thay tranh ghép. Ảnh vẽ từng trang (Codex vẽ theo `AGENTS.md`): đề bài mỗi truyện trong `de-bai-tranh/<trình độ>/<id>.md` + `DANH-SACH.md` (tạo bằng `npm run de-bai`, đừng sửa tay); ảnh lưu `truyen-ngan-<trình độ>/<id>/01.png…` (gốc, không lên Git), `npm run trang` (`tools/trang-tranh.mjs`) tự quét và chuyển thư mục mới/đổi đủ số trang; một thư mục tên khác: `node tools/trang-tranh.mjs <thư mục> <id>`. Nút "Tải PDF" dựng bản in (`A.buildPrint`) rồi gọi hộp thoại in của trình duyệt.
 - Dữ liệu từ vựng: mỗi dòng `từ|/phiên âm/|nghĩa|câu ví dụ|dịch câu|hình`; trường hình (emoji) không bắt buộc, A1 lấy hình từ `images.js` (`từ=emoji;`).
 - Mọi câu SQL dùng tham số `?`, không ghép chuỗi từ dữ liệu người dùng.
 - Khóa API, mật khẩu, file `.env`, file CSDL không đưa vào mã nguồn hay Git.
