@@ -1,7 +1,7 @@
 # Danh sách truyện cần vẽ tranh
 
 Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
-Đã có tranh: **72/78** truyện.
+Đã có tranh: **78/78** truyện.
 
 
 ## A1 (24 truyện)
@@ -104,12 +104,12 @@ Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
 |---|---|---|---|
 | ✅ | 🚀 Phi hành gia nhí (`fl-phi-hanh-gia`, 6 trang) | [fl/fl-phi-hanh-gia.md](fl/fl-phi-hanh-gia.md) | `truyen-ngan-fl/fl-phi-hanh-gia/` |
 | ✅ | 🔦 Khám phá hang động (`fl-hang-dong`, 6 trang) | [fl/fl-hang-dong.md](fl/fl-hang-dong.md) | `truyen-ngan-fl/fl-hang-dong/` |
-| ⬜ | 🎨 Cuộc thi vẽ (`fl-cuoc-thi-ve`, 6 trang) | [fl/fl-cuoc-thi-ve.md](fl/fl-cuoc-thi-ve.md) | `truyen-ngan-fl/fl-cuoc-thi-ve/` |
-| ⬜ | 🏰 Hoàng tử và chiếc chìa khóa (`fl-lau-dai`, 6 trang) | [fl/fl-lau-dai.md](fl/fl-lau-dai.md) | `truyen-ngan-fl/fl-lau-dai/` |
-| ⬜ | 🐧 Chú chim cánh cụt lạc đường (`fl-chim-canh-cut`, 6 trang) | [fl/fl-chim-canh-cut.md](fl/fl-chim-canh-cut.md) | `truyen-ngan-fl/fl-chim-canh-cut/` |
-| ⬜ | 🍯 Công thức của bà (`fl-banh-cua-ba`, 6 trang) | [fl/fl-banh-cua-ba.md](fl/fl-banh-cua-ba.md) | `truyen-ngan-fl/fl-banh-cua-ba/` |
-| ⬜ | 📧 Thư gửi bạn ở xa (`fl-email-ban`, 6 trang) | [fl/fl-email-ban.md](fl/fl-email-ban.md) | `truyen-ngan-fl/fl-email-ban/` |
-| ⬜ | ⛈️ Cơn bão đêm qua (`fl-con-bao`, 6 trang) | [fl/fl-con-bao.md](fl/fl-con-bao.md) | `truyen-ngan-fl/fl-con-bao/` |
+| ✅ | 🎨 Cuộc thi vẽ (`fl-cuoc-thi-ve`, 6 trang) | [fl/fl-cuoc-thi-ve.md](fl/fl-cuoc-thi-ve.md) | `truyen-ngan-fl/fl-cuoc-thi-ve/` |
+| ✅ | 🏰 Hoàng tử và chiếc chìa khóa (`fl-lau-dai`, 6 trang) | [fl/fl-lau-dai.md](fl/fl-lau-dai.md) | `truyen-ngan-fl/fl-lau-dai/` |
+| ✅ | 🐧 Chú chim cánh cụt lạc đường (`fl-chim-canh-cut`, 6 trang) | [fl/fl-chim-canh-cut.md](fl/fl-chim-canh-cut.md) | `truyen-ngan-fl/fl-chim-canh-cut/` |
+| ✅ | 🍯 Công thức của bà (`fl-banh-cua-ba`, 6 trang) | [fl/fl-banh-cua-ba.md](fl/fl-banh-cua-ba.md) | `truyen-ngan-fl/fl-banh-cua-ba/` |
+| ✅ | 📧 Thư gửi bạn ở xa (`fl-email-ban`, 6 trang) | [fl/fl-email-ban.md](fl/fl-email-ban.md) | `truyen-ngan-fl/fl-email-ban/` |
+| ✅ | ⛈️ Cơn bão đêm qua (`fl-con-bao`, 6 trang) | [fl/fl-con-bao.md](fl/fl-con-bao.md) | `truyen-ngan-fl/fl-con-bao/` |
 
 ## TOEIC 600 (6 truyện)
 
