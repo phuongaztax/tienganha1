@@ -234,7 +234,7 @@
   // Nút có data-auth="login" | "register" | "logout" được xử lý chung trong mount().
   function userBox() {
     if (!REMOTE) return '';
-    if (CFG.loggedIn) return `<span class="pill hide-m" title="Tài khoản"><span data-x="uname"></span></span>`;
+    if (CFG.loggedIn) return `<button class="pill uname hide-m" data-x="open-settings" title="Tài khoản"><span aria-hidden="true">👤</span><span data-x="uname"></span></button>`;
     return `<button class="btn sm" data-auth="login">Đăng nhập</button><button class="btn sm primary hide-m" data-auth="register">Đăng ký</button>`;
   }
   A.guestBanner = () => (REMOTE && !CFG.loggedIn)
@@ -355,7 +355,7 @@
       </dialog>
       <div class="toast" role="status" aria-live="polite"></div>`;
     main = A.$('.main');
-    const un = A.$('[data-x="uname"]'); if (un) un.textContent = CFG.userName || 'Bạn';
+    const un = A.$('[data-x="uname"]'); if (un) { un.textContent = CFG.userName || 'Bạn'; un.parentElement.title = 'Tài khoản: ' + un.textContent; }
 
     root.addEventListener('click', (e) => {
       const au = e.target.closest('[data-auth]');
@@ -377,9 +377,10 @@
       A.$$('[data-x="goal"] button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.g === A.S.goal)));
       A.$$('[data-x="sfx"] button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.s === '1') === (A.S.sfx !== false)))); };
     A.$$('[data-x="sfx"] button').forEach((b) => (b.onclick = () => { A.S.sfx = b.dataset.s === '1'; syncSeg(); saveLocal(); if (A.S.sfx && A.sfx) A.sfx('ok'); }));
-    A.$('[data-x="open-settings"]').onclick = () => { fillVoices(); syncSeg(); A.$('[data-x="reset-confirm"]').hidden = true;
+    const openSettings = () => { fillVoices(); syncSeg(); A.$('[data-x="reset-confirm"]').hidden = true;
       if (CFG.loggedIn) { A.$('#ta1-acc-name').value = CFG.userName || ''; A.$('[data-x="acc-msg"]').textContent = ''; }
       dlg.showModal(); };
+    document.querySelectorAll('[data-x="open-settings"]').forEach((b) => (b.onclick = openSettings));
     bindAuth();
     const ldlg = A.$('[data-x="level"]');
     A.openLevel = () => ldlg.showModal();

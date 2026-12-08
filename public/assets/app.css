@@ -45,7 +45,7 @@
 .ta1 .gtab:hover{background:var(--paper);color:var(--ink)}
 .ta1 .gtab:hover .gi{transform:scale(1.15)}
 .ta1 .gtab[aria-current="page"]{background:var(--soft);color:var(--accent)}
-.ta1 .gtab .badge{position:absolute;top:2px;right:2px}
+.ta1 .gtab .badge{position:absolute;top:-5px;right:-4px;margin:0}
 .ta1 .pills{display:flex;gap:6px;align-items:center;flex:none;margin-left:auto}
 .ta1 .pill{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--line);border-radius:999px;padding:3px 11px;font-weight:700;font-size:.86rem;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--surface);font-family:var(--f-display)}
 .ta1 .pill > span[aria-hidden]{font-family:var(--f-emoji)}
@@ -54,6 +54,8 @@
 .ta1 .pill.lvp{color:#6D3FD1;border-color:#E3D6FB;background:#F7F2FF;cursor:pointer}
 .ta1 .lvmini{display:inline-block;width:34px;height:6px;border-radius:6px;background:#E3D6FB;overflow:hidden;margin-left:2px}
 .ta1 .lvmini i{display:block;height:100%;background:var(--violet);border-radius:6px;transition:width .4s}
+.ta1 .pill.uname{max-width:170px;cursor:pointer;color:var(--ink)}
+.ta1 .pill.uname span[data-x="uname"]{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ta1 .pill.xp{color:#B07A00;border-color:#FBE7A6;background:#FFFAE6}
 .ta1 .icon-btn{border:2px solid var(--line);background:var(--surface);border-radius:12px;width:38px;height:38px;display:grid;place-items:center;flex:none}
 .ta1 .icon-btn:hover{border-color:var(--line-d)}
@@ -64,18 +66,20 @@
 .ta1 .tab[aria-current="page"]{background:var(--ink);color:#fff}
 .ta1 .badge{display:inline-block;min-width:19px;margin-left:5px;padding:0 5px;border-radius:10px;background:var(--bad);color:#fff;font-size:.7rem;line-height:19px;text-align:center;font-weight:700;font-family:var(--f-body)}
 
-@media (max-width:1240px){
-  .ta1 .brand .bt{display:none}
-  .ta1 .gtab{padding:8px 11px}
-  .ta1 .hide-s,.ta1 .lvmini,.ta1 .pills .hide-m{display:none!important}
+/* khung web rộng tối đa 1100px nên thanh trên luôn gọn: chỉ linh vật, không thanh cấp nhỏ */
+@media (min-width:821px){.ta1 .brand .bt,.ta1 .lvmini{display:none}.ta1 .gtab{padding:8px 11px}}
+@media (max-width:1100px){
+  .ta1 .hide-s,.ta1 .lvmini,.ta1 .pills .hide-m:not(.uname){display:none!important}
 }
 @media (max-width:960px){
   .ta1 .gtab .gn{font-size:.88rem}
   .ta1 .gtab{padding:8px 7px;gap:5px}
   .ta1 .bar{gap:8px}
   .ta1 .brand .lvl{display:none}
-  .ta1 .lvmini,.ta1 .pills .hide-m{display:none!important}
+  .ta1 .lvmini,.ta1 .pills .hide-m:not(.uname){display:none!important}
+  .ta1 .pill.uname{max-width:120px}
 }
+@media (min-width:821px) and (max-width:880px){.ta1 .pill.uname span[data-x="uname"]{display:none}}
 /* Điện thoại, máy tính bảng dọc: menu chính thành thanh tab cố định ở đáy */
 @media (max-width:820px){
   .ta1 .bar{gap:8px}
