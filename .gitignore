@@ -13,3 +13,6 @@ tranh-truyen/*.webp
 
 # Ảnh gốc truyện đã cắt sẵn từng trang (chuyển bằng tools/trang-tranh.mjs)
 truyen-ngan-*/
+
+# Ảnh gốc hình nền Codex vẽ (chuyển bằng tools/hinh-nen.mjs)
+hinh-nen/

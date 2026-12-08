@@ -37,10 +37,29 @@ Việc đưa lên web do Claude làm: Claude theo dõi các thư mục `truyen-n
 - Không xóa ảnh gốc trong `truyen-ngan-*/` (không đưa lên Git, nhưng là bản gốc của người dùng).
 - Không sửa thư mục `de-bai-tranh/` bằng tay; nội dung truyện đổi thì chạy `npm run de-bai`.
 
+## Việc thứ hai: vẽ hình nền học từ vựng
+
+Người học tải hình nền điện thoại/máy tính có ghép từ vựng (Đổi quà → Hình nền). Codex vẽ **ảnh nền không có chữ**, web tự ghép từ, phiên âm, nghĩa.
+
+- `de-bai-hinh-nen/DANH-SACH.md`: danh sách hình nền; ⬜ = chưa có ảnh, ½ = mới có 1 ảnh, ✅ = đủ 2 ảnh.
+- `de-bai-hinh-nen/<id>.md`: đề bài một hình nền: phong cách, cảnh, các đồ vật phải thấy rõ, câu lệnh mẫu và đường dẫn lưu của **2 ảnh**.
+
+### Khi người dùng nói "vẽ hình nền <id>", "vẽ hình nền tiếp theo" hoặc "vẽ tất cả hình nền"
+
+1. "Tiếp theo" = hình nền ⬜ (hoặc ½) đầu tiên trong `de-bai-hinh-nen/DANH-SACH.md`. "Vẽ tất cả" thì làm lần lượt, không dừng hỏi (như phần vẽ truyện ở trên).
+2. Vẽ 2 ảnh theo đề: `hinh-nen/<id>/phone.png` (dọc 1080×1920) và `hinh-nen/<id>/desktop.png` (ngang 1920×1080). Thư mục **phải mang đúng id**.
+3. Kiểm tra: **không có chữ, số, logo** trong ảnh; đủ các đồ vật ghi trong đề; vùng yên tĩnh để đặt thẻ từ vựng đúng chỗ. Sai thì vẽ lại.
+4. Chạy `npm run hinh-nen` (cần Chrome) rồi `npm run de-bai-nen` để đánh dấu ✅. Không chạy được thì bỏ qua, Claude sẽ chạy.
+5. Báo lại hình nền nào đã xong. **Không commit, không đẩy lên máy chủ.**
+
+Không được: viết chữ hay vẽ thẻ từ vựng lên ảnh; chép ảnh có sẵn trên mạng hoặc bắt chước nhân vật, hãng phim, họa sĩ cụ thể (chỉ lấy phong cách chung); sửa tay `public/assets/data/chung/wallpapers.js`, `wallpaper-img.js`, thư mục `de-bai-hinh-nen/`; xóa ảnh gốc trong `hinh-nen/`.
+
 ## Lệnh
 
 ```bash
 npm run de-bai   # xuất lại đề bài vẽ tranh cho mọi truyện + danh sách đã/chưa có tranh
 npm run trang    # chuyển ảnh trong truyen-ngan-*/<id>/ sang WebP cho web (chỉ thư mục mới/đổi, đủ số trang)
+npm run de-bai-nen # xuất lại đề bài hình nền + danh sách đã/chưa có ảnh
+npm run hinh-nen # chuyển ảnh trong hinh-nen/<id>/ sang WebP cho web
 npm start        # chạy web: http://localhost:3000 (xem truyện ở Luyện → Truyện ngắn)
 ```

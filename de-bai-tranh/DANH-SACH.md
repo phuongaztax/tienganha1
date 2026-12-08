@@ -1,7 +1,7 @@
 # Danh sách truyện cần vẽ tranh
 
 Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
-Đã có tranh: **49/78** truyện.
+Đã có tranh: **72/78** truyện.
 
 
 ## A1 (24 truyện)
@@ -76,34 +76,34 @@ Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
 
 | | Truyện | Đề bài | Lưu ảnh vào |
 |---|---|---|---|
-| ⬜ | 🐈 Con mèo Kiki (`st-meo-kiki`, 6 trang) | [st/st-meo-kiki.md](st/st-meo-kiki.md) | `truyen-ngan-st/st-meo-kiki/` |
-| ⬜ | 🎂 Sinh nhật của Lan (`st-sinh-nhat-lan`, 6 trang) | [st/st-sinh-nhat-lan.md](st/st-sinh-nhat-lan.md) | `truyen-ngan-st/st-sinh-nhat-lan/` |
-| ⬜ | 🏡 Gia đình của Minh (`st-gia-dinh-minh`, 6 trang) | [st/st-gia-dinh-minh.md](st/st-gia-dinh-minh.md) | `truyen-ngan-st/st-gia-dinh-minh/` |
-| ⬜ | 🧥 Mặc đồ đi chơi (`st-mac-do`, 6 trang) | [st/st-mac-do.md](st/st-mac-do.md) | `truyen-ngan-st/st-mac-do/` |
-| ⬜ | 🦒 Đi sở thú (`st-so-thu`, 6 trang) | [st/st-so-thu.md](st/st-so-thu.md) | `truyen-ngan-st/st-so-thu/` |
-| ⬜ | 🏫 Ở trường (`st-o-truong`, 6 trang) | [st/st-o-truong.md](st/st-o-truong.md) | `truyen-ngan-st/st-o-truong/` |
-| ⬜ | 🧸 Gấu bông ở đâu? (`st-gau-bong`, 6 trang) | [st/st-gau-bong.md](st/st-gau-bong.md) | `truyen-ngan-st/st-gau-bong/` |
-| ⬜ | 🏖️ Một ngày ở biển (`st-bai-bien`, 6 trang) | [st/st-bai-bien.md](st/st-bai-bien.md) | `truyen-ngan-st/st-bai-bien/` |
+| ✅ | 🐈 Con mèo Kiki (`st-meo-kiki`, 6 trang) | [st/st-meo-kiki.md](st/st-meo-kiki.md) | `truyen-ngan-st/st-meo-kiki/` |
+| ✅ | 🎂 Sinh nhật của Lan (`st-sinh-nhat-lan`, 6 trang) | [st/st-sinh-nhat-lan.md](st/st-sinh-nhat-lan.md) | `truyen-ngan-st/st-sinh-nhat-lan/` |
+| ✅ | 🏡 Gia đình của Minh (`st-gia-dinh-minh`, 6 trang) | [st/st-gia-dinh-minh.md](st/st-gia-dinh-minh.md) | `truyen-ngan-st/st-gia-dinh-minh/` |
+| ✅ | 🧥 Mặc đồ đi chơi (`st-mac-do`, 6 trang) | [st/st-mac-do.md](st/st-mac-do.md) | `truyen-ngan-st/st-mac-do/` |
+| ✅ | 🦒 Đi sở thú (`st-so-thu`, 6 trang) | [st/st-so-thu.md](st/st-so-thu.md) | `truyen-ngan-st/st-so-thu/` |
+| ✅ | 🏫 Ở trường (`st-o-truong`, 6 trang) | [st/st-o-truong.md](st/st-o-truong.md) | `truyen-ngan-st/st-o-truong/` |
+| ✅ | 🧸 Gấu bông ở đâu? (`st-gau-bong`, 6 trang) | [st/st-gau-bong.md](st/st-gau-bong.md) | `truyen-ngan-st/st-gau-bong/` |
+| ✅ | 🏖️ Một ngày ở biển (`st-bai-bien`, 6 trang) | [st/st-bai-bien.md](st/st-bai-bien.md) | `truyen-ngan-st/st-bai-bien/` |
 
 ## Movers (8 truyện)
 
 | | Truyện | Đề bài | Lưu ảnh vào |
 |---|---|---|---|
-| ⬜ | 🤒 Bin bị cảm (`mv-cam-cum`, 6 trang) | [mv/mv-cam-cum.md](mv/mv-cam-cum.md) | `truyen-ngan-mv/mv-cam-cum/` |
-| ⬜ | 🌾 Về quê (`mv-ve-que`, 6 trang) | [mv/mv-ve-que.md](mv/mv-ve-que.md) | `truyen-ngan-mv/mv-ve-que/` |
-| ⬜ | 🗺️ Lạc đường (`mv-lac-duong`, 6 trang) | [mv/mv-lac-duong.md](mv/mv-lac-duong.md) | `truyen-ngan-mv/mv-lac-duong/` |
-| ⬜ | 🏃 Cuộc chạy đua (`mv-cuoc-dua`, 6 trang) | [mv/mv-cuoc-dua.md](mv/mv-cuoc-dua.md) | `truyen-ngan-mv/mv-cuoc-dua/` |
-| ⬜ | 🌧️ Ngày mưa bão (`mv-mua-bao`, 6 trang) | [mv/mv-mua-bao.md](mv/mv-mua-bao.md) | `truyen-ngan-mv/mv-mua-bao/` |
-| ⬜ | 👨‍🍳 Ước mơ của An (`mv-nghe-cua-bo`, 6 trang) | [mv/mv-nghe-cua-bo.md](mv/mv-nghe-cua-bo.md) | `truyen-ngan-mv/mv-nghe-cua-bo/` |
-| ⬜ | 🏴‍☠️ Bữa tiệc cướp biển (`mv-cuop-bien`, 6 trang) | [mv/mv-cuop-bien.md](mv/mv-cuop-bien.md) | `truyen-ngan-mv/mv-cuop-bien/` |
-| ⬜ | 🐕 Chú chó đi lạc (`mv-cho-lac`, 6 trang) | [mv/mv-cho-lac.md](mv/mv-cho-lac.md) | `truyen-ngan-mv/mv-cho-lac/` |
+| ✅ | 🤒 Bin bị cảm (`mv-cam-cum`, 6 trang) | [mv/mv-cam-cum.md](mv/mv-cam-cum.md) | `truyen-ngan-mv/mv-cam-cum/` |
+| ✅ | 🌾 Về quê (`mv-ve-que`, 6 trang) | [mv/mv-ve-que.md](mv/mv-ve-que.md) | `truyen-ngan-mv/mv-ve-que/` |
+| ✅ | 🗺️ Lạc đường (`mv-lac-duong`, 6 trang) | [mv/mv-lac-duong.md](mv/mv-lac-duong.md) | `truyen-ngan-mv/mv-lac-duong/` |
+| ✅ | 🏃 Cuộc chạy đua (`mv-cuoc-dua`, 6 trang) | [mv/mv-cuoc-dua.md](mv/mv-cuoc-dua.md) | `truyen-ngan-mv/mv-cuoc-dua/` |
+| ✅ | 🌧️ Ngày mưa bão (`mv-mua-bao`, 6 trang) | [mv/mv-mua-bao.md](mv/mv-mua-bao.md) | `truyen-ngan-mv/mv-mua-bao/` |
+| ✅ | 👨‍🍳 Ước mơ của An (`mv-nghe-cua-bo`, 6 trang) | [mv/mv-nghe-cua-bo.md](mv/mv-nghe-cua-bo.md) | `truyen-ngan-mv/mv-nghe-cua-bo/` |
+| ✅ | 🏴‍☠️ Bữa tiệc cướp biển (`mv-cuop-bien`, 6 trang) | [mv/mv-cuop-bien.md](mv/mv-cuop-bien.md) | `truyen-ngan-mv/mv-cuop-bien/` |
+| ✅ | 🐕 Chú chó đi lạc (`mv-cho-lac`, 6 trang) | [mv/mv-cho-lac.md](mv/mv-cho-lac.md) | `truyen-ngan-mv/mv-cho-lac/` |
 
 ## Flyers (8 truyện)
 
 | | Truyện | Đề bài | Lưu ảnh vào |
 |---|---|---|---|
-| ⬜ | 🚀 Phi hành gia nhí (`fl-phi-hanh-gia`, 6 trang) | [fl/fl-phi-hanh-gia.md](fl/fl-phi-hanh-gia.md) | `truyen-ngan-fl/fl-phi-hanh-gia/` |
-| ⬜ | 🔦 Khám phá hang động (`fl-hang-dong`, 6 trang) | [fl/fl-hang-dong.md](fl/fl-hang-dong.md) | `truyen-ngan-fl/fl-hang-dong/` |
+| ✅ | 🚀 Phi hành gia nhí (`fl-phi-hanh-gia`, 6 trang) | [fl/fl-phi-hanh-gia.md](fl/fl-phi-hanh-gia.md) | `truyen-ngan-fl/fl-phi-hanh-gia/` |
+| ✅ | 🔦 Khám phá hang động (`fl-hang-dong`, 6 trang) | [fl/fl-hang-dong.md](fl/fl-hang-dong.md) | `truyen-ngan-fl/fl-hang-dong/` |
 | ⬜ | 🎨 Cuộc thi vẽ (`fl-cuoc-thi-ve`, 6 trang) | [fl/fl-cuoc-thi-ve.md](fl/fl-cuoc-thi-ve.md) | `truyen-ngan-fl/fl-cuoc-thi-ve/` |
 | ⬜ | 🏰 Hoàng tử và chiếc chìa khóa (`fl-lau-dai`, 6 trang) | [fl/fl-lau-dai.md](fl/fl-lau-dai.md) | `truyen-ngan-fl/fl-lau-dai/` |
 | ⬜ | 🐧 Chú chim cánh cụt lạc đường (`fl-chim-canh-cut`, 6 trang) | [fl/fl-chim-canh-cut.md](fl/fl-chim-canh-cut.md) | `truyen-ngan-fl/fl-chim-canh-cut/` |
@@ -116,8 +116,8 @@ Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
 | | Truyện | Đề bài | Lưu ảnh vào |
 |---|---|---|---|
 | ✅ | 🧑‍💼 Ngày đầu đi làm (`tc-ngay-dau-di-lam`, 9 trang) | [toeic/tc-ngay-dau-di-lam.md](toeic/tc-ngay-dau-di-lam.md) | `truyen-ngan-toeic/tc-ngay-dau-di-lam/` |
-| ⬜ | 📦 Đơn hàng lớn (`tc-don-hang-lon`, 9 trang) | [toeic/tc-don-hang-lon.md](toeic/tc-don-hang-lon.md) | `truyen-ngan-toeic/tc-don-hang-lon/` |
-| ⬜ | ✈️ Chuyến công tác Seoul (`tc-chuyen-cong-tac`, 9 trang) | [toeic/tc-chuyen-cong-tac.md](toeic/tc-chuyen-cong-tac.md) | `truyen-ngan-toeic/tc-chuyen-cong-tac/` |
-| ⬜ | 🏭 Nhà máy mới (`tc-nha-may-moi`, 9 trang) | [toeic/tc-nha-may-moi.md](toeic/tc-nha-may-moi.md) | `truyen-ngan-toeic/tc-nha-may-moi/` |
-| ⬜ | 🎪 Hội chợ thương mại (`tc-hoi-cho-thuong-mai`, 9 trang) | [toeic/tc-hoi-cho-thuong-mai.md](toeic/tc-hoi-cho-thuong-mai.md) | `truyen-ngan-toeic/tc-hoi-cho-thuong-mai/` |
-| ⬜ | 🏢 Chuyển văn phòng (`tc-van-phong-moi`, 9 trang) | [toeic/tc-van-phong-moi.md](toeic/tc-van-phong-moi.md) | `truyen-ngan-toeic/tc-van-phong-moi/` |
+| ✅ | 📦 Đơn hàng lớn (`tc-don-hang-lon`, 9 trang) | [toeic/tc-don-hang-lon.md](toeic/tc-don-hang-lon.md) | `truyen-ngan-toeic/tc-don-hang-lon/` |
+| ✅ | ✈️ Chuyến công tác Seoul (`tc-chuyen-cong-tac`, 9 trang) | [toeic/tc-chuyen-cong-tac.md](toeic/tc-chuyen-cong-tac.md) | `truyen-ngan-toeic/tc-chuyen-cong-tac/` |
+| ✅ | 🏭 Nhà máy mới (`tc-nha-may-moi`, 9 trang) | [toeic/tc-nha-may-moi.md](toeic/tc-nha-may-moi.md) | `truyen-ngan-toeic/tc-nha-may-moi/` |
+| ✅ | 🎪 Hội chợ thương mại (`tc-hoi-cho-thuong-mai`, 9 trang) | [toeic/tc-hoi-cho-thuong-mai.md](toeic/tc-hoi-cho-thuong-mai.md) | `truyen-ngan-toeic/tc-hoi-cho-thuong-mai/` |
+| ✅ | 🏢 Chuyển văn phòng (`tc-van-phong-moi`, 9 trang) | [toeic/tc-van-phong-moi.md](toeic/tc-van-phong-moi.md) | `truyen-ngan-toeic/tc-van-phong-moi/` |

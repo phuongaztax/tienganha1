@@ -9,9 +9,11 @@ import { createApp, vnWeekId } from '../server/app.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let server, base;
+const mails = []; // thư "gửi" trong lúc kiểm thử
 
 before(async () => {
-  const app = createApp({ db: openDb(':memory:'), publicDir: path.join(root, 'public'), registerPerHour: 1000 });
+  const app = createApp({ db: openDb(':memory:'), publicDir: path.join(root, 'public'), registerPerHour: 1000,
+    mailer: async (m) => { mails.push(m); }, appUrl: 'https://vd.example/', adminEmails: ['QuanTri@Example.com'] });
   server = createServer(app);
   await new Promise((r) => server.listen(0, r));
   base = `http://localhost:${server.address().port}`;
@@ -42,12 +44,12 @@ test('đăng ký, đăng nhập, đăng xuất', async () => {
   const c = client();
   assert.equal((await c('GET', '/api/auth/me')).json.user, null);
 
-  let r = await c('POST', '/api/auth/register', { name: 'Lan', email: 'Lan@Example.com', password: 'matkhau123' });
+  let r = await c('POST', '/api/auth/register', { name: 'Lan', email: 'Lan@Example.com', password: 'matkhau123', agree: true });
   assert.equal(r.status, 201);
   assert.equal(r.json.user.email, 'lan@example.com');
   assert.equal((await c('GET', '/api/auth/me')).json.user.name, 'Lan');
 
-  r = await client()('POST', '/api/auth/register', { name: 'X', email: 'lan@example.com', password: 'matkhau123' });
+  r = await client()('POST', '/api/auth/register', { name: 'X', email: 'lan@example.com', password: 'matkhau123', agree: true });
   assert.equal(r.status, 409, 'email trùng');
 
   await c('POST', '/api/auth/logout');
@@ -62,15 +64,30 @@ test('đăng ký, đăng nhập, đăng xuất', async () => {
 
 test('kiểm tra dữ liệu đăng ký', async () => {
   const c = client();
-  assert.equal((await c('POST', '/api/auth/register', { name: 'A', email: 'khong-hop-le', password: 'matkhau123' })).status, 400);
-  assert.equal((await c('POST', '/api/auth/register', { name: 'A', email: 'a@b.vn', password: 'ngan' })).status, 400);
-  assert.equal((await c('POST', '/api/auth/register', { name: '   ', email: 'a@b.vn', password: 'matkhau123' })).status, 400);
+  assert.equal((await c('POST', '/api/auth/register', { name: 'A', email: 'khong-hop-le', password: 'matkhau123', agree: true })).status, 400);
+  assert.equal((await c('POST', '/api/auth/register', { name: 'A', email: 'a@b.vn', password: 'ngan', agree: true })).status, 400);
+  assert.equal((await c('POST', '/api/auth/register', { name: '   ', email: 'a@b.vn', password: 'matkhau123', agree: true })).status, 400);
+  const r = await c('POST', '/api/auth/register', { name: 'A', email: 'a@b.vn', password: 'matkhau123' });
+  assert.equal(r.status, 400, 'phải đồng ý điều khoản');
+  assert.equal(r.json.code, 'need_terms');
+});
+
+test('xóa tài khoản: cần đúng mật khẩu, xóa hết dữ liệu', async () => {
+  const c = client();
+  await c('POST', '/api/auth/register', { name: 'Xoá', email: 'xoa@example.com', password: 'matkhau123', agree: true });
+  await save(c, 50, 50);
+  assert.equal((await c('POST', '/api/account/delete', { password: 'sai-mat-khau' })).status, 400);
+  assert.equal((await c('POST', '/api/account/delete', { password: 'matkhau123' })).status, 200);
+  assert.equal((await c('GET', '/api/auth/me')).json.user, null, 'đã đăng xuất');
+  assert.equal((await c('POST', '/api/auth/login', { email: 'xoa@example.com', password: 'matkhau123' })).status, 401, 'tài khoản không còn');
+  assert.equal((await c('POST', '/api/auth/register', { name: 'Xoá', email: 'xoa@example.com', password: 'matkhau123', agree: true })).status, 201, 'đăng ký lại được');
+  assert.equal((await c('GET', '/api/progress')).json.state, null, 'tiến độ cũ đã xóa');
 });
 
 test('lưu và tải tiến độ, chặn điểm tăng bất thường', async () => {
   const c = client();
   assert.equal((await c('GET', '/api/progress')).status, 401, 'chưa đăng nhập');
-  await c('POST', '/api/auth/register', { name: 'Minh', email: 'minh@example.com', password: 'matkhau123' });
+  await c('POST', '/api/auth/register', { name: 'Minh', email: 'minh@example.com', password: 'matkhau123', agree: true });
   assert.equal((await c('GET', '/api/progress')).json.state, null);
 
   assert.equal((await save(c, 120, 40)).json.xp, 120);
@@ -83,9 +100,9 @@ test('lưu và tải tiến độ, chặn điểm tăng bất thường', async 
 
 test('bảng xếp hạng tuần và tổng, hạng của tôi', async () => {
   const a = client(), b = client(), d = client();
-  await a('POST', '/api/auth/register', { name: 'An', email: 'an@example.com', password: 'matkhau123' });
-  await b('POST', '/api/auth/register', { name: 'Bình', email: 'binh@example.com', password: 'matkhau123' });
-  await d('POST', '/api/auth/register', { name: 'Dũng', email: 'dung@example.com', password: 'matkhau123' });
+  await a('POST', '/api/auth/register', { name: 'An', email: 'an@example.com', password: 'matkhau123', agree: true });
+  await b('POST', '/api/auth/register', { name: 'Bình', email: 'binh@example.com', password: 'matkhau123', agree: true });
+  await d('POST', '/api/auth/register', { name: 'Dũng', email: 'dung@example.com', password: 'matkhau123', agree: true });
   await save(a, 3000, 300);
   await save(b, 4000, 100);
   await save(d, 3000, 300); // bằng điểm An nhưng đạt sau → xếp dưới
@@ -113,7 +130,7 @@ test('giải đấu tuần: lên giải, xuống giải, bảng theo giải', as
   const users = [];
   for (let i = 0; i < 6; i++) {
     const c = client();
-    await c('POST', '/api/auth/register', { name: 'Giải ' + i, email: `giai${i}@example.com`, password: 'matkhau123' });
+    await c('POST', '/api/auth/register', { name: 'Giải ' + i, email: `giai${i}@example.com`, password: 'matkhau123', agree: true });
     users.push(c);
   }
   // Tuần 1: tất cả ở giải Đồng (0); người 0 nhiều điểm nhất, người 5 không học
@@ -146,7 +163,7 @@ test('giải đấu tuần: lên giải, xuống giải, bảng theo giải', as
 
 test('đổi tên hiển thị và mật khẩu', async () => {
   const c = client();
-  await c('POST', '/api/auth/register', { name: 'Hoa', email: 'hoa@example.com', password: 'matkhau123' });
+  await c('POST', '/api/auth/register', { name: 'Hoa', email: 'hoa@example.com', password: 'matkhau123', agree: true });
   assert.equal((await c('POST', '/api/account/profile', { name: '  Hoa   Nguyễn ' })).json.user.name, 'Hoa Nguyễn');
   assert.equal((await c('POST', '/api/account/password', { current: 'sai', next: 'matkhaumoi1' })).status, 400);
   assert.equal((await c('POST', '/api/account/password', { current: 'matkhau123', next: 'matkhaumoi1' })).status, 200);
@@ -167,13 +184,89 @@ test('trang chủ chèn cấu hình, file tĩnh, chặn đọc ngoài public', a
   assert.match(r.text, /window\.TA1 = \{"rest":"\/api\/"/);
   assert.match(r.text, /"loggedIn":false/);
 
-  await c('POST', '/api/auth/register', { name: '</script><b>', email: 'xss@example.com', password: 'matkhau123' });
+  await c('POST', '/api/auth/register', { name: '</script><b>', email: 'xss@example.com', password: 'matkhau123', agree: true });
   r = await c('GET', '/');
   assert.match(r.text, /"loggedIn":true/);
+  assert.match(r.text, /"termsOk":true/, 'đăng ký mới đã đồng ý điều khoản');
+  assert.equal((await c('POST', '/api/account/terms', { agree: true })).status, 200);
   assert.ok(!r.text.includes('</script><b>'), 'tên người dùng được thoát ký tự');
 
   assert.equal((await fetch(base + '/assets/js/core.js')).status, 200);
   assert.equal((await fetch(base + '/../server/app.js')).status, 404);
   assert.equal((await fetch(base + '/%2e%2e/server/app.js')).status, 404);
   assert.equal((await fetch(base + '/khong-co.js')).status, 404);
+});
+
+test('quên mật khẩu: gửi link qua email, đặt mật khẩu mới', async () => {
+  const c = client(), other = client();
+  await c('POST', '/api/auth/register', { name: 'Quên', email: 'quen@example.com', password: 'matkhau123', agree: true });
+  await other('POST', '/api/auth/login', { email: 'quen@example.com', password: 'matkhau123' });
+  const g = client();
+  mails.length = 0;
+  // email chưa đăng ký: trả lời giống hệt, không gửi thư
+  let r = await g('POST', '/api/auth/forgot', { email: 'khong-co@example.com' });
+  assert.equal(r.status, 200);
+  r = await g('POST', '/api/auth/forgot', { email: 'Quen@Example.com' });
+  assert.equal(r.status, 200);
+  await new Promise((ok) => setTimeout(ok, 20));
+  assert.equal(mails.length, 1, 'chỉ gửi cho email đã đăng ký');
+  assert.equal(mails[0].to, 'quen@example.com');
+  const m = mails[0].text.match(/https:\/\/vd\.example\/#dat-lai-mat-khau=([\w-]+)/);
+  assert.ok(m, 'thư có link dùng APP_URL');
+  assert.equal((await g('POST', '/api/auth/reset', { token: m[1], password: 'ngan' })).status, 400, 'mật khẩu quá ngắn');
+  assert.equal((await g('POST', '/api/auth/reset', { token: 'sai', password: 'matkhaumoi1' })).status, 400, 'mã sai');
+  r = await g('POST', '/api/auth/reset', { token: m[1], password: 'matkhaumoi1' });
+  assert.equal(r.status, 200);
+  assert.equal((await g('GET', '/api/auth/me')).json.user.email, 'quen@example.com', 'đăng nhập luôn');
+  assert.equal((await other('GET', '/api/auth/me')).json.user, null, 'thiết bị khác bị đăng xuất');
+  assert.equal((await g('POST', '/api/auth/reset', { token: m[1], password: 'matkhaumoi2' })).status, 400, 'link chỉ dùng một lần');
+  assert.equal((await client()('POST', '/api/auth/login', { email: 'quen@example.com', password: 'matkhau123' })).status, 401);
+  assert.equal((await client()('POST', '/api/auth/login', { email: 'quen@example.com', password: 'matkhaumoi1' })).status, 200);
+});
+
+test('quên mật khẩu khi chưa cấu hình gửi mail', async () => {
+  const app = createApp({ db: openDb(':memory:'), publicDir: path.join(root, 'public') });
+  const srv = createServer(app); await new Promise((r) => srv.listen(0, r));
+  const r = await fetch(`http://localhost:${srv.address().port}/api/auth/forgot`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"email":"a@b.vn"}' });
+  assert.equal(r.status, 503);
+  srv.close();
+});
+
+test('trang quản trị: chỉ tài khoản quản trị, thống kê, khóa/xóa tài khoản, đếm truy cập', async () => {
+  const ad = client(), u = client(), g = client();
+  await ad('POST', '/api/auth/register', { name: 'Quản trị', email: 'quantri@example.com', password: 'matkhau123', agree: true });
+  const reg = await u('POST', '/api/auth/register', { name: 'Học viên', email: 'hocvien@example.com', password: 'matkhau123', agree: true });
+  await save(u, 40, 40);
+  assert.equal((await g('GET', '/api/admin/stats')).status, 401, 'khách');
+  assert.equal((await u('GET', '/api/admin/stats')).status, 403, 'người thường');
+  assert.match((await ad('GET', '/')).text, /"isAdmin":true/);
+  assert.match((await u('GET', '/')).text, /"isAdmin":false/);
+  // lượt truy cập ẩn danh
+  await g('POST', '/api/visit', { first: true, fresh: true });
+  await g('POST', '/api/visit', {});
+  let r = await ad('GET', '/api/admin/stats');
+  assert.equal(r.status, 200);
+  const st = r.json, today = st.days[st.days.length - 1];
+  assert.equal(st.days.length, 30);
+  assert.ok(st.users.total >= 2 && st.users.d1 >= 2, 'đếm người đăng ký hôm nay');
+  assert.ok(st.active.d1 >= 1, 'người học trong 24 giờ');
+  assert.ok(today.signups >= 2);
+  assert.ok(today.views >= 2 && today.devices >= 1 && today.fresh >= 1);
+  // danh sách, tìm kiếm
+  r = await ad('GET', '/api/admin/users?q=hocvien');
+  assert.equal(r.json.total, 1);
+  assert.equal(r.json.users[0].xp, 40);
+  assert.equal((await ad('GET', '/api/admin/users?q=%25')).json.total, 0, 'ký tự % được coi là chữ thường');
+  const id = reg.json.user.id;
+  // khóa: đăng xuất ngay, không đăng nhập được
+  assert.equal((await ad('POST', '/api/admin/user', { id, action: 'lock' })).status, 200);
+  assert.equal((await u('GET', '/api/auth/me')).json.user, null);
+  assert.equal((await client()('POST', '/api/auth/login', { email: 'hocvien@example.com', password: 'matkhau123' })).status, 403);
+  await ad('POST', '/api/admin/user', { id, action: 'unlock' });
+  assert.equal((await client()('POST', '/api/auth/login', { email: 'hocvien@example.com', password: 'matkhau123' })).status, 200);
+  // không thao tác trên tài khoản quản trị; người thường không gọi được
+  assert.equal((await ad('POST', '/api/admin/user', { id: (await ad('GET', '/api/auth/me')).json.user.id, action: 'delete' })).status, 400);
+  assert.equal((await u('POST', '/api/admin/user', { id, action: 'delete' })).status, 401, 'đã bị đăng xuất khi khóa');
+  assert.equal((await ad('POST', '/api/admin/user', { id, action: 'delete' })).status, 200);
+  assert.equal((await ad('GET', '/api/admin/users?q=hocvien')).json.total, 0);
 });

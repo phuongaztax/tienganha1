@@ -200,8 +200,12 @@
   const VIEWS = [
     ['hom-nay', 'Hôm nay'], ['lo-trinh', 'Lộ trình'], ['tu-vung', 'Từ vựng'], ['ngu-phap', 'Ngữ pháp'], ['tro-choi', 'Trò chơi'],
     ['nghe', 'Nghe hiểu'], ['chinh-ta', 'Chính tả'], ['truyen', 'Truyện ngắn'], ['giao-tiep', 'Giao tiếp'], ['thi-thu', 'Thi thử'], ['doi-qua', 'Đổi quà'],
-    ['phat-am', 'Phát âm'], ['on-tap', 'Ôn tập'], ['xep-hang', 'Xếp hạng'], ['thanh-tich', 'Thành tích']
+    ['phat-am', 'Phát âm'], ['on-tap', 'Ôn tập'], ['xep-hang', 'Xếp hạng'], ['thanh-tich', 'Thành tích'],
+    // không thuộc nhóm menu nào: mở từ chân trang, Cài đặt, hộp đăng ký (views-help.js)
+    ['quan-tri', 'Quản trị'], // chỉ hiện với tài khoản quản trị (views-admin.js)
+    ['huong-dan', 'Hướng dẫn'], ['dieu-khoan', 'Điều khoản sử dụng'], ['bao-mat', 'Bảo vệ dữ liệu cá nhân']
   ];
+  A.CONTACT_MAIL = 'hisunday2026@gmail.com'; // email báo lỗi, liên hệ Ban quản trị
   A.VIEWS = VIEWS;
   const VNAME = Object.fromEntries(VIEWS);
   // Menu chính 4 nhóm; mỗi nhóm có các mục con
@@ -209,10 +213,10 @@
     { id: 'hoc', name: 'Học', ic: '📘', views: ['hom-nay', 'lo-trinh', 'tu-vung', 'ngu-phap', 'on-tap'] },
     { id: 'luyen', name: 'Luyện', ic: '🎧', views: ['nghe', 'chinh-ta', 'phat-am', 'truyen', 'giao-tiep', 'thi-thu'] },
     { id: 'choi', name: 'Chơi', ic: '🎮', views: ['tro-choi', 'doi-qua'] },
-    { id: 'vang', name: 'Bảng vàng', ic: '🏆', views: ['xep-hang', 'thanh-tich'] }
+    { id: 'vang', name: 'Bảng vàng', ic: '🏆', views: ['xep-hang', 'thanh-tich', 'quan-tri'] }
   ];
   A.GROUPS = GROUPS;
-  const shown = (id) => id !== 'thi-thu' || A.EXAMS.length > 0 || !!(window.EXAM_INFO && window.EXAM_INFO[A.LV]);
+  const shown = (id) => id === 'quan-tri' ? !!CFG.isAdmin : id !== 'thi-thu' || A.EXAMS.length > 0 || !!(window.EXAM_INFO && window.EXAM_INFO[A.LV]);
   GROUPS.forEach((g) => (g.views = g.views.filter(shown)));
   const lastIn = {};
   let root, main;
@@ -224,12 +228,12 @@
   A.go = (v) => { if (location.hash === '#' + v) A.route(); else location.hash = v; };
   A.renderTabs = (cur) => {
     const due = A.dueWords().length;
-    const g = GROUPS.find((x) => x.views.includes(cur)) || GROUPS[0];
-    lastIn[g.id] = cur;
+    const g = GROUPS.find((x) => x.views.includes(cur)) || null; // trang thông tin: không nhóm nào sáng
+    if (g) lastIn[g.id] = cur;
     A.$('.gnav').innerHTML = GROUPS.map((x) => `<button class="gtab" data-go="${lastIn[x.id] || x.views[0]}" ${x === g ? 'aria-current="page"' : ''}><span class="gi" aria-hidden="true">${x.ic}</span><span class="gn">${x.name}</span>${x.id === 'hoc' && due ? `<span class="badge">${due}</span>` : ''}</button>`).join('');
     const sub = A.$('.tabrow');
-    sub.innerHTML = g.views.length > 1 ? g.views.map((id) => `<button class="tab" data-go="${id}" ${id === cur ? 'aria-current="page"' : ''}>${VNAME[id]}${id === 'on-tap' && due ? `<span class="badge">${due}</span>` : ''}</button>`).join('') : '';
-    sub.hidden = g.views.length <= 1;
+    sub.innerHTML = g && g.views.length > 1 ? g.views.map((id) => `<button class="tab" data-go="${id}" ${id === cur ? 'aria-current="page"' : ''}>${VNAME[id]}${id === 'on-tap' && due ? `<span class="badge">${due}</span>` : ''}</button>`).join('') : '';
+    sub.hidden = !g || g.views.length <= 1;
   };
   A.renderHeader = () => {
     A.$('[data-x="xp"]').textContent = A.S.xp.toLocaleString('vi-VN');
@@ -256,21 +260,26 @@
     ? `<div class="banner"><span aria-hidden="true">💾</span><span>Bạn đang học thử: tiến độ chỉ lưu trên máy này. Tạo tài khoản để lưu lại và lên bảng xếp hạng.</span><button class="btn sm" data-auth="register">Tạo tài khoản</button></div>` : '';
 
   /* ---------- tài khoản ---------- */
-  let authMode = 'login';
+  // Chế độ hộp tài khoản: login | register | forgot (gửi link qua email) | reset (đặt mật khẩu mới từ link #dat-lai-mat-khau=<mã>)
+  let authMode = 'login', resetToken = '';
   function setAuthMode(m) {
-    authMode = m; const reg = m === 'register';
-    A.$('[data-x="auth-title"]').textContent = reg ? 'Tạo tài khoản' : 'Đăng nhập';
-    A.$('[data-x="auth-submit"]').textContent = reg ? 'Đăng ký' : 'Đăng nhập';
-    A.$('[data-x="auth-switch"]').textContent = reg ? 'Đã có tài khoản? Đăng nhập' : 'Chưa có tài khoản? Đăng ký';
-    A.$('[data-x="auth-name-f"]').style.display = reg ? '' : 'none';
-    A.$('[data-x="auth-pw-note"]').style.display = reg ? '' : 'none';
-    A.$('#ta1-a-pw').autocomplete = reg ? 'new-password' : 'current-password';
-    A.$('[data-x="auth-err"]').hidden = true;
+    authMode = m; const reg = m === 'register', fg = m === 'forgot', rs = m === 'reset';
+    const show = (x, on) => { A.$(`[data-x="${x}"]`).style.display = on ? '' : 'none'; };
+    A.$('[data-x="auth-title"]').textContent = reg ? 'Tạo tài khoản' : fg ? 'Lấy lại mật khẩu' : rs ? 'Đặt mật khẩu mới' : 'Đăng nhập';
+    A.$('[data-x="auth-submit"]').textContent = reg ? 'Đăng ký' : fg ? 'Gửi link' : rs ? 'Lưu mật khẩu' : 'Đăng nhập';
+    A.$('[data-x="auth-switch"]').textContent = reg || fg ? 'Đã có tài khoản? Đăng nhập' : rs ? '' : 'Chưa có tài khoản? Đăng ký';
+    show('auth-switch', !rs);
+    show('auth-name-f', reg); show('auth-agree-f', reg); show('auth-email-f', !rs); show('auth-pw-f', !fg); show('auth-pw2-f', rs);
+    show('auth-pw-note', reg || rs); show('auth-forgot', m === 'login'); show('auth-fg-note', fg);
+    A.$('[data-x="auth-pw-label"]').textContent = rs ? 'Mật khẩu mới' : 'Mật khẩu';
+    A.$('#ta1-a-pw').autocomplete = reg || rs ? 'new-password' : 'current-password';
+    A.$('[data-x="auth-err"]').hidden = true; A.$('[data-x="auth-ok"]').hidden = true;
+    A.$('[data-x="auth-submit"]').disabled = false;
   }
   A.openAuth = (mode) => {
-    setAuthMode(mode === 'register' ? 'register' : 'login');
+    setAuthMode(['register', 'forgot', 'reset'].includes(mode) ? mode : 'login');
     A.$('[data-x="auth"]').showModal();
-    (authMode === 'register' ? A.$('#ta1-a-name') : A.$('#ta1-a-email')).focus();
+    (authMode === 'register' ? A.$('#ta1-a-name') : authMode === 'reset' ? A.$('#ta1-a-pw') : A.$('#ta1-a-email')).focus();
   };
   A.logout = async () => {
     try {
@@ -282,13 +291,31 @@
   function bindAuth() {
     const form = A.$('[data-x="auth-form"]'), err = A.$('[data-x="auth-err"]'), btn = A.$('[data-x="auth-submit"]');
     A.$('[data-x="auth-switch"]').onclick = () => setAuthMode(authMode === 'login' ? 'register' : 'login');
+    A.$('[data-x="auth-forgot"]').onclick = () => { setAuthMode('forgot'); A.$('#ta1-a-email').focus(); };
     A.$('[data-x="auth-cancel"]').onclick = () => A.$('[data-x="auth"]').close();
+    A.$$('[data-x="auth-doc"]').forEach((a) => (a.onclick = () => A.$('[data-x="auth"]').close())); // đóng hộp để đọc điều khoản
+    const tok = A.$('[data-x="terms-ok"]');
+    if (tok) tok.onclick = async () => { try { await A.api('account/terms', { method: 'POST', body: { agree: true } }); CFG.termsOk = true; A.$('[data-x="termsbar"]').parentElement.remove(); A.toast('Cảm ơn bạn đã xác nhận!'); } catch (x) { A.toast(x.message); } };
     form.onsubmit = async (e) => {
-      e.preventDefault(); btn.disabled = true; err.hidden = true;
+      e.preventDefault(); err.hidden = true;
       const body = { email: A.$('#ta1-a-email').value, password: A.$('#ta1-a-pw').value };
-      if (authMode === 'register') body.name = A.$('#ta1-a-name').value;
-      try { await A.api('auth/' + authMode, { method: 'POST', body }); location.reload(); } // tải lại để nạp tiến độ của tài khoản
-      catch (x) { err.textContent = x.message; err.hidden = false; btn.disabled = false; }
+      if (authMode === 'register') {
+        body.name = A.$('#ta1-a-name').value; body.agree = A.$('#ta1-a-agree').checked;
+        if (!body.agree) { err.textContent = 'Bạn cần đọc và đánh dấu đồng ý Điều khoản sử dụng và Chính sách bảo vệ dữ liệu cá nhân.'; err.hidden = false; return; }
+      }
+      if (authMode === 'reset' && body.password !== A.$('#ta1-a-pw2').value) { err.textContent = 'Hai lần nhập mật khẩu chưa giống nhau.'; err.hidden = false; return; }
+      btn.disabled = true;
+      try {
+        if (authMode === 'forgot') {
+          await A.api('auth/forgot', { method: 'POST', body: { email: body.email } });
+          const ok = A.$('[data-x="auth-ok"]'); ok.hidden = false;
+          ok.textContent = 'Nếu email này đã đăng ký, chúng tôi vừa gửi link đặt mật khẩu mới (dùng được trong 30 phút). Hãy kiểm tra hộp thư, cả mục Thư rác/Quảng cáo.';
+          btn.disabled = false; return;
+        }
+        if (authMode === 'reset') { await A.api('auth/reset', { method: 'POST', body: { token: resetToken, password: body.password } }); resetToken = ''; }
+        else await A.api('auth/' + authMode, { method: 'POST', body });
+        location.reload(); // tải lại để nạp tiến độ của tài khoản
+      } catch (x) { err.textContent = x.message; err.hidden = false; btn.disabled = false; }
     };
     if (!CFG.loggedIn) return;
     const msg = (t, bad) => { const m = A.$('[data-x="acc-msg"]'); m.textContent = t; m.style.color = bad ? 'var(--bad)' : ''; };
@@ -303,6 +330,14 @@
       const cur = A.$('#ta1-acc-cur'), nw = A.$('#ta1-acc-new');
       try { await A.api('account/password', { method: 'POST', body: { current: cur.value, next: nw.value } }); cur.value = nw.value = ''; msg('Đã đổi mật khẩu. Các thiết bị khác đã được đăng xuất.'); }
       catch (x) { msg(x.message, true); }
+    };
+    A.$('[data-x="acc-del"]').onclick = () => { const f = A.$('[data-x="acc-del-f"]'); f.hidden = !f.hidden; if (!f.hidden) A.$('#ta1-acc-del').focus(); };
+    A.$('[data-x="acc-del-yes"]').onclick = async () => {
+      try {
+        if (rTimer) { clearTimeout(rTimer); rTimer = null; } // không gửi tiến độ lên tài khoản sắp xóa
+        await A.api('account/delete', { method: 'POST', body: { password: A.$('#ta1-acc-del').value } });
+        location.reload();
+      } catch (x) { msg(x.message, true); }
     };
   }
 
@@ -326,7 +361,12 @@
         </div>
         <nav aria-label="Mục con"><div class="tabrow"></div></nav>
       </div></div>
+      ${REMOTE && CFG.loggedIn && CFG.termsOk === false ? `<div class="inner"><div class="banner termsbar" data-x="termsbar"><span aria-hidden="true">📜</span><span>Chúng tôi đã cập nhật <a href="#dieu-khoan">Điều khoản sử dụng</a> và <a href="#bao-mat">Chính sách bảo vệ dữ liệu cá nhân</a>. Vui lòng đọc và xác nhận đồng ý để tiếp tục dùng tài khoản (nếu không đồng ý, bạn có thể xóa tài khoản trong Cài đặt).</span><button class="btn sm primary" data-x="terms-ok">Tôi đồng ý</button></div></div>` : ''}
       <div class="main inner"></div>
+      <footer class="foot inner">
+        <p><b>Chương trình học tiếng Anh miễn phí.</b> Nội dung được tạo với sự hỗ trợ của AI nên có thể có sai sót: báo lỗi qua <a href="mailto:${A.CONTACT_MAIL}?subject=${encodeURIComponent('Báo lỗi nội dung - Tiếng Anh Mỗi Ngày')}">${A.CONTACT_MAIL}</a> để Ban quản trị chỉnh sửa.</p>
+        <nav aria-label="Thông tin"><a href="#huong-dan">Hướng dẫn</a><a href="#dieu-khoan">Điều khoản sử dụng</a><a href="#bao-mat">Bảo vệ dữ liệu cá nhân</a></nav>
+      </footer>
       <dialog data-x="settings">
         <h2 style="font-size:1.2rem;margin-bottom:14px">Cài đặt</h2>
         <div class="field"><label for="ta1-voice">Giọng đọc AI</label><select id="ta1-voice"></select><span class="note" data-x="voice-note"></span></div>
@@ -334,6 +374,7 @@
         <div class="field"><label>Mục tiêu mỗi ngày</label><div class="seg" data-x="goal"><button data-g="30">30 XP</button><button data-g="50">50 XP</button><button data-g="100">100 XP</button></div></div>
         <div class="field"><label>Âm thanh hiệu ứng (đúng, sai, chúc mừng)</label><div class="seg" data-x="sfx"><button data-s="1">Bật</button><button data-s="0">Tắt</button></div></div>
         <div class="row" style="justify-content:space-between"><button class="btn ghost" data-x="test-voice">Nghe thử</button><button class="btn primary" data-x="close-settings">Xong</button></div>
+        <p class="note setlinks"><a href="#huong-dan" data-x="set-doc">📖 Hướng dẫn</a> · <a href="#dieu-khoan" data-x="set-doc">Điều khoản sử dụng</a> · <a href="#bao-mat" data-x="set-doc">Bảo vệ dữ liệu cá nhân</a> · Báo lỗi: <a href="mailto:${A.CONTACT_MAIL}">${A.CONTACT_MAIL}</a></p>
         ${CFG.loggedIn ? `<div style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px">
           <h3 style="font-size:1rem;margin-bottom:6px">Tài khoản</h3>
           <p class="note" data-x="acc-email" style="margin-bottom:10px"></p>
@@ -343,7 +384,9 @@
             <input id="ta1-acc-new" type="password" placeholder="Mật khẩu mới, tối thiểu 8 ký tự" autocomplete="new-password">
             <div><button class="btn" data-x="acc-pw-save">Đổi mật khẩu</button></div></div>
           <span class="note" data-x="acc-msg" role="status"></span>
-          <div style="margin-top:10px"><button class="btn" data-auth="logout">Đăng xuất</button></div>
+          <div class="row" style="margin-top:10px"><button class="btn" data-auth="logout">Đăng xuất</button><button class="btn ghost" data-x="acc-del" style="color:var(--bad)">Xóa tài khoản</button></div>
+          <div data-x="acc-del-f" hidden class="field" style="margin-top:8px"><label for="ta1-acc-del">Xóa vĩnh viễn tài khoản, tiến độ, điểm và thứ hạng trên máy chủ (không khôi phục được). Nhập mật khẩu để xác nhận:</label>
+            <div class="row" style="flex-wrap:nowrap"><input id="ta1-acc-del" type="password" autocomplete="current-password" placeholder="Mật khẩu"><button class="btn" data-x="acc-del-yes" style="color:var(--bad)">Xóa</button></div></div>
         </div>` : ''}
         <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px">
           <button class="btn ghost" data-x="reset" style="color:var(--bad)">Xóa toàn bộ tiến độ</button>
@@ -361,8 +404,13 @@
         <form data-x="auth-form" novalidate>
           <h2 style="font-size:1.2rem;margin-bottom:14px" data-x="auth-title">Đăng nhập</h2>
           <div class="field" data-x="auth-name-f"><label for="ta1-a-name">Tên hiển thị</label><input id="ta1-a-name" maxlength="40" autocomplete="nickname"><span class="note">Tên này hiện trên bảng xếp hạng.</span></div>
-          <div class="field"><label for="ta1-a-email">Email</label><input id="ta1-a-email" type="email" maxlength="254" autocomplete="email"></div>
-          <div class="field"><label for="ta1-a-pw">Mật khẩu</label><input id="ta1-a-pw" type="password" maxlength="200"><span class="note" data-x="auth-pw-note">Tối thiểu 8 ký tự.</span></div>
+          <p class="note" data-x="auth-fg-note" style="margin-bottom:12px">Nhập email bạn đã dùng để đăng ký. Chúng tôi sẽ gửi link để đặt mật khẩu mới.</p>
+          <div class="field" data-x="auth-email-f"><label for="ta1-a-email">Email</label><input id="ta1-a-email" type="email" maxlength="254" autocomplete="email"></div>
+          <div class="field" data-x="auth-pw-f"><label for="ta1-a-pw" data-x="auth-pw-label">Mật khẩu</label><input id="ta1-a-pw" type="password" maxlength="200"><span class="note" data-x="auth-pw-note">Tối thiểu 8 ký tự.</span>
+            <button type="button" class="linkbtn" data-x="auth-forgot">Quên mật khẩu?</button></div>
+          <div class="field" data-x="auth-pw2-f"><label for="ta1-a-pw2">Nhập lại mật khẩu mới</label><input id="ta1-a-pw2" type="password" maxlength="200" autocomplete="new-password"></div>
+          <div class="banner good" data-x="auth-ok" role="status" hidden style="margin-bottom:12px"></div>
+          <div class="field agree" data-x="auth-agree-f"><label><input type="checkbox" id="ta1-a-agree"> <span>Tôi đã đọc và đồng ý <a href="#dieu-khoan" data-x="auth-doc">Điều khoản sử dụng</a> và <a href="#bao-mat" data-x="auth-doc">Chính sách bảo vệ dữ liệu cá nhân</a>. Nếu dưới 16 tuổi, tôi đã được cha mẹ hoặc người giám hộ đồng ý.</span></label></div>
           <div class="warn" data-x="auth-err" role="alert" hidden style="margin-bottom:12px"></div>
           <div class="row" style="justify-content:space-between"><button type="button" class="btn ghost" data-x="auth-switch"></button>
             <div class="row"><button type="button" class="btn" data-x="auth-cancel">Thôi</button><button type="submit" class="btn primary" data-x="auth-submit">Đăng nhập</button></div></div>
@@ -396,6 +444,7 @@
       if (CFG.loggedIn) { A.$('#ta1-acc-name').value = CFG.userName || ''; A.$('[data-x="acc-msg"]').textContent = ''; }
       dlg.showModal(); };
     document.querySelectorAll('[data-x="open-settings"]').forEach((b) => (b.onclick = openSettings));
+    A.$$('[data-x="set-doc"]').forEach((a) => (a.onclick = () => dlg.close()));
     bindAuth();
     const ldlg = A.$('[data-x="level"]');
     A.openLevel = () => ldlg.showModal();
@@ -412,8 +461,21 @@
     A.$('[data-x="reset-yes"]').onclick = () => { const keep = { rate: A.S.rate, voice: A.S.voice, goal: A.S.goal }; A.setS(Object.assign(DEF(), keep)); A.save(); dlg.close(); A.route(); A.toast('Đã xóa tiến độ'); };
 
     if (synth) { try { loadVoices(); } catch (e) {} synth.onvoiceschanged = loadVoices; }
+    // Link trong email: #dat-lai-mat-khau=<mã>. Xóa mã khỏi thanh địa chỉ ngay (không lưu vào lịch sử), mở hộp đặt mật khẩu mới.
+    const rm = location.hash.match(/^#dat-lai-mat-khau=([\w-]{20,100})$/);
+    if (rm) { resetToken = rm[1]; history.replaceState(null, '', location.pathname + location.search + '#hom-nay'); }
     A.route();
+    if (rm && REMOTE) A.openAuth('reset');
     loadRemote();
+    countVisit();
+  }
+  // Đếm lượt truy cập ẩn danh (không cookie, không lưu IP): chỉ báo "lần đầu trong ngày" và "máy mới" (xem Chính sách bảo vệ dữ liệu)
+  function countVisit() {
+    if (!REMOTE) return;
+    let last = null; try { last = localStorage.getItem('ta1-visit'); } catch (e) {}
+    const today = new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10);
+    try { localStorage.setItem('ta1-visit', today); } catch (e) {}
+    A.api('visit', { method: 'POST', body: { first: last !== today, fresh: !last } }).catch(() => {});
   }
   A.mount = mount; // gọi ở cuối file views-social.js, sau khi mọi màn hình đã đăng ký
 })();

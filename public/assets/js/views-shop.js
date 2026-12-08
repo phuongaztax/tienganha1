@@ -1,4 +1,4 @@
-/* Màn hình: Đổi quà (Chơi → Đổi quà), dùng chung cho mọi trình độ. Dùng XP để: lật thẻ xếp hình, trồng cây, phối đồ cho linh vật (views-dress.js).
+/* Màn hình: Đổi quà (Chơi → Đổi quà), dùng chung cho mọi trình độ. Dùng XP để: lật thẻ xếp hình, trồng cây, phối đồ cho linh vật (views-dress.js), hình nền học từ vựng (views-wall.js).
    Điểm đổi quà = tổng XP đã kiếm + thưởng (thu hoạch, xong tranh) − đã tiêu. Không trừ vào XP nên bảng xếp hạng, cấp độ không đổi.
    Trạng thái lưu trong A.S.shop = {spent, bonus, pz:{done:[], got:[]}, gd:{plots:[], can, inv:{}, basket:{}}, od:{own:[], wear:{}}} */
 (function (A) {
@@ -119,7 +119,9 @@
     const rr = () => { const y = window.scrollY; A.R['doi-qua'](main); window.scrollTo(0, y); };
     const s = SH();
     const TABS = [['pz', '🧩', 'Lật thẻ xếp hình'], ['gd', '🌱', 'Vườn cây'], ['od', '👒', 'Thời trang Bé Mầm']];
-    let body = T.tab === 'gd' ? gardenHtml() : T.tab === 'od' && A.dress ? A.dress.html() : puzzleHtml();
+    const WALL = A.wall && A.wall.has(); // tab Hình nền chỉ hiện khi đã có ảnh (views-wall.js)
+    if (WALL) TABS.push(['wp', '🖼️', 'Hình nền']); else if (T.tab === 'wp') T.tab = 'pz';
+    let body = T.tab === 'gd' ? gardenHtml() : T.tab === 'od' && A.dress ? A.dress.html() : T.tab === 'wp' ? A.wall.html() : puzzleHtml();
     if (T.view && T.view.plant != null) {
       const gd = s.gd;
       body = `<section class="card"><h3>Chọn hạt để gieo</h3><div class="shop-grid">${SEEDS.filter((x) => gd.inv[x.k] > 0).map((x) => `<button class="sitem" data-seed="${x.k}"><span class="sic">${emo(x.e)}</span><b>${esc(x.n)}</b><span class="note">còn ${gd.inv[x.k]}</span></button>`).join('')}</div>
@@ -153,5 +155,6 @@
       A.toast(`Thu hoạch ${sd.n}! +${sd.rw} điểm`); rr(); });
     // thời trang
     if (T.tab === 'od' && A.dress) A.dress.bind(main, rr, spend);
+    if (T.tab === 'wp') A.wall.bind(main, rr, spend);
   };
 })(window.TA1APP);

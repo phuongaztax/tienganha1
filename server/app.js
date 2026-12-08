@@ -6,6 +6,9 @@ import { hashPassword, verifyPassword, DUMMY_HASH, newToken, hashToken, createLi
 
 const SID = 'ta1_sid';
 const SESSION_MS = 30 * 24 * 3600 * 1000;
+// Phiên bản Điều khoản sử dụng + Chính sách bảo vệ dữ liệu cá nhân hiện hành (trùng TERMS_VER trong public/assets/js/views-help.js).
+export const TERMS_VER = '2026-12-09';
+const RESET_MS = 30 * 60 * 1000; // link lấy lại mật khẩu dùng được 30 phút
 const MAX_BODY = 400_000;
 const MAX_STATE = 300_000;
 const MAX_XP_JUMP = 5000; // chống gian lận đơn giản: mỗi lần lưu, XP tăng tối đa chừng này
@@ -33,6 +36,8 @@ export function vnWeekId(now = Date.now()) {
   return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - dow)).toISOString().slice(0, 10);
 }
 
+// Ngày theo giờ Việt Nam (YYYY-MM-DD)
+export const vnDay = (now = Date.now()) => new Date(now + 7 * 3600 * 1000).toISOString().slice(0, 10);
 const isDate = (v) => typeof v === 'string' && DATE_RE.test(v);
 const toInt = (v) => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n > 0 ? Math.min(n, 1e9) : 0; };
 
@@ -82,18 +87,67 @@ async function readJson(req) {
   return body;
 }
 
-export function createApp({ db, publicDir, cookieSecure = false, trustProxy = false, title = 'Tiếng Anh mỗi ngày', registerPerHour = 10 }) {
+// Nội dung thư lấy lại mật khẩu
+function resetMail(site, name, link) {
+  const e = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  return {
+    subject: `Đặt lại mật khẩu - ${site}`,
+    text: `Chào ${name},\n\nBạn (hoặc ai đó) vừa yêu cầu đặt lại mật khẩu cho tài khoản ${site}.\nMở link sau để đặt mật khẩu mới (dùng được một lần, trong 30 phút):\n\n${link}\n\nNếu bạn không yêu cầu, hãy bỏ qua thư này; mật khẩu của bạn không thay đổi.\n\n${site} - chương trình học tiếng Anh miễn phí`,
+    html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#18223D;max-width:520px">
+<p>Chào <b>${e(name)}</b>,</p><p>Bạn (hoặc ai đó) vừa yêu cầu đặt lại mật khẩu cho tài khoản <b>${e(site)}</b>.</p>
+<p><a href="${e(link)}" style="display:inline-block;background:#3D5AFE;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:bold">Đặt mật khẩu mới</a></p>
+<p style="font-size:13px;color:#5D6A86">Link dùng được một lần, trong 30 phút. Nếu nút không bấm được, chép link này vào trình duyệt:<br>${e(link)}</p>
+<p style="font-size:13px;color:#5D6A86">Nếu bạn không yêu cầu, hãy bỏ qua thư này; mật khẩu của bạn không thay đổi.</p>
+<p style="font-size:13px;color:#5D6A86">${e(site)} - chương trình học tiếng Anh miễn phí</p></div>`,
+  };
+}
+
+export function createApp({ db, publicDir, cookieSecure = false, trustProxy = false, title = 'Tiếng Anh mỗi ngày', registerPerHour = 10,
+  mailer = null, appUrl = 'http://localhost:3000', adminEmails = [] }) {
+  // adminEmails: email các tài khoản quản trị (ADMIN_EMAILS trong .env), mở được trang Quản trị và /api/admin/*
+  const ADMINS = new Set(adminEmails.map((e) => String(e).trim().toLowerCase()).filter(Boolean));
+  // mailer: hàm gửi mail ({to, subject, text, html}) → Promise (server/mail.js); null = chưa cấu hình, tắt chức năng quên mật khẩu.
+  // appUrl: địa chỉ web dùng trong link gửi qua email (không lấy từ header Host để tránh bị giả mạo link).
+  appUrl = String(appUrl).replace(/\/+$/, '');
   publicDir = path.resolve(publicDir);
   const q = {
     userByEmail: db.prepare('SELECT id, email, password_hash, display_name, status FROM users WHERE email = ?'),
     userById: db.prepare('SELECT id, password_hash FROM users WHERE id = ?'),
-    insertUser: db.prepare('INSERT INTO users (email, password_hash, display_name, created_at) VALUES (?, ?, ?, ?)'),
+    insertUser: db.prepare('INSERT INTO users (email, password_hash, display_name, created_at, terms_ver, terms_at) VALUES (?, ?, ?, ?, ?, ?)'),
+    deleteUser: db.prepare('DELETE FROM users WHERE id = ?'),
+    visitAdd: db.prepare(`INSERT INTO visits (day, views, devices, new_devices) VALUES (?, 1, ?, ?)
+      ON CONFLICT(day) DO UPDATE SET views = views + 1, devices = devices + excluded.devices, new_devices = new_devices + excluded.new_devices`),
+    // thống kê cho trang Quản trị
+    stUsers: db.prepare(`SELECT COUNT(*) AS total, SUM(status <> 'active') AS locked,
+      SUM(created_at >= ?) AS d1, SUM(created_at >= ?) AS d7, SUM(created_at >= ?) AS d30 FROM users`),
+    stActive: db.prepare(`SELECT SUM(updated_at >= ?) AS d1, SUM(updated_at >= ?) AS d7, SUM(updated_at >= ?) AS d30,
+      SUM(xp > 0) AS learned FROM progress`),
+    stSignups: db.prepare(`SELECT date(created_at / 1000 + 7 * 3600, 'unixepoch') AS day, COUNT(*) AS n FROM users
+      WHERE created_at >= ? GROUP BY day ORDER BY day`),
+    stVisits: db.prepare('SELECT day, views, devices, new_devices FROM visits WHERE day >= ? ORDER BY day'),
+    stVisitSum: db.prepare('SELECT COALESCE(SUM(views), 0) AS views, COALESCE(SUM(new_devices), 0) AS devices FROM visits'),
+    stLeagues: db.prepare('SELECT league, COUNT(*) AS n FROM weekly WHERE week_id = ? AND xp > 0 GROUP BY league'),
+    adminUsers: db.prepare(`SELECT u.id, u.email, u.display_name AS name, u.status, u.created_at, p.updated_at AS active_at,
+      COALESCE(p.xp, 0) AS xp, COALESCE(p.streak, 0) AS streak FROM users u LEFT JOIN progress p ON p.user_id = u.id
+      WHERE (? = '' OR u.email LIKE ? ESCAPE '\\' OR u.display_name LIKE ? ESCAPE '\\')
+      ORDER BY u.created_at DESC LIMIT ? OFFSET ?`),
+    adminUserCount: db.prepare(`SELECT COUNT(*) AS n FROM users u
+      WHERE (? = '' OR u.email LIKE ? ESCAPE '\\' OR u.display_name LIKE ? ESCAPE '\\')`),
+    userEmailById: db.prepare('SELECT id, email FROM users WHERE id = ?'),
+    setStatus: db.prepare('UPDATE users SET status = ? WHERE id = ?'),
+    setTerms: db.prepare('UPDATE users SET terms_ver = ?, terms_at = ? WHERE id = ?'),
     setName: db.prepare('UPDATE users SET display_name = ? WHERE id = ?'),
     setPassword: db.prepare('UPDATE users SET password_hash = ? WHERE id = ?'),
     insertSession: db.prepare('INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)'),
-    sessionUser: db.prepare(`SELECT u.id, u.email, u.display_name AS name FROM sessions s JOIN users u ON u.id = s.user_id
+    sessionUser: db.prepare(`SELECT u.id, u.email, u.display_name AS name, u.terms_ver FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = ? AND s.expires_at > ? AND u.status = 'active'`),
     deleteSession: db.prepare('DELETE FROM sessions WHERE token_hash = ?'),
+    deleteUserSessions: db.prepare('DELETE FROM sessions WHERE user_id = ?'),
+    insertReset: db.prepare('INSERT INTO password_resets (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)'),
+    deleteResets: db.prepare('DELETE FROM password_resets WHERE user_id = ?'),
+    deleteOldResets: db.prepare('DELETE FROM password_resets WHERE expires_at <= ?'),
+    resetUser: db.prepare(`SELECT u.id, u.email, u.display_name AS name FROM password_resets r JOIN users u ON u.id = r.user_id
+      WHERE r.token_hash = ? AND r.expires_at > ? AND u.status = 'active'`),
     deleteOtherSessions: db.prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?'),
     deleteExpired: db.prepare('DELETE FROM sessions WHERE expires_at <= ?'),
     getProgress: db.prepare('SELECT * FROM progress WHERE user_id = ?'),
@@ -149,6 +203,10 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
   const loginLimit = createLimiter({ max: 10, windowMs: 15 * 60 * 1000 });
   const registerLimit = createLimiter({ max: registerPerHour, windowMs: 60 * 60 * 1000 });
   const passwordLimit = createLimiter({ max: 10, windowMs: 15 * 60 * 1000 });
+  const forgotIpLimit = createLimiter({ max: 10, windowMs: 60 * 60 * 1000 });
+  const forgotMailLimit = createLimiter({ max: 3, windowMs: 60 * 60 * 1000 });
+  const visitLimit = createLimiter({ max: 60, windowMs: 60 * 60 * 1000 });
+  const resetLimit = createLimiter({ max: 20, windowMs: 15 * 60 * 1000 });
 
   const clientIp = (req) => (trustProxy && req.headers['x-forwarded-for'])
     ? String(req.headers['x-forwarded-for']).split(',')[0].trim() : req.socket.remoteAddress || '';
@@ -163,6 +221,11 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
   function requireUser(req) {
     const u = currentUser(req);
     if (!u) throw new HttpError(401, 'not_logged_in', 'Bạn cần đăng nhập.');
+    return u;
+  }
+  function requireAdmin(req) {
+    const u = requireUser(req);
+    if (!ADMINS.has(u.email)) throw new HttpError(403, 'not_admin', 'Chỉ tài khoản quản trị mới xem được.');
     return u;
   }
   function startSession(userId) {
@@ -181,6 +244,7 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
     'POST /api/auth/register': async (req, res) => {
       const b = await readJson(req);
       const name = cleanName(b.name), email = cleanEmail(b.email), password = checkPassword(b.password);
+      if (b.agree !== true) throw new HttpError(400, 'need_terms', 'Bạn cần đọc và đồng ý Điều khoản sử dụng và Chính sách bảo vệ dữ liệu cá nhân.');
       const ip = clientIp(req);
       if (registerLimit.blocked(ip)) throw new HttpError(429, 'too_many', 'Bạn đã tạo quá nhiều tài khoản. Thử lại sau.');
       registerLimit.hit(ip);
@@ -188,7 +252,8 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
       const hash = await hashPassword(password);
       let id;
       try {
-        id = Number(q.insertUser.run(email, hash, name, Date.now()).lastInsertRowid);
+        const now = Date.now();
+        id = Number(q.insertUser.run(email, hash, name, now, TERMS_VER, now).lastInsertRowid);
       } catch (e) {
         if (/UNIQUE/i.test(e.message)) throw new HttpError(409, 'email_taken', 'Email này đã được đăng ký.');
         throw e;
@@ -209,6 +274,42 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
       loginLimit.clear(key);
       q.deleteExpired.run(Date.now());
       sendJson(res, 200, { user: { id: u.id, name: u.display_name, email: u.email } }, { 'Set-Cookie': startSession(u.id) });
+    },
+
+    // Quên mật khẩu: luôn trả cùng một câu (không cho biết email có đăng ký hay không), gửi mail ngầm.
+    'POST /api/auth/forgot': async (req, res) => {
+      if (!mailer) throw new HttpError(503, 'mail_off', 'Chức năng gửi email lấy lại mật khẩu chưa được bật. Vui lòng gửi email cho Ban quản trị để được hỗ trợ.');
+      const b = await readJson(req);
+      const email = cleanEmail(b.email);
+      const ip = clientIp(req);
+      if (forgotIpLimit.blocked(ip)) throw new HttpError(429, 'too_many', 'Bạn đã yêu cầu quá nhiều lần. Thử lại sau 1 giờ.');
+      forgotIpLimit.hit(ip);
+      const u = q.userByEmail.get(email);
+      if (u && u.status === 'active' && !forgotMailLimit.blocked(email)) {
+        forgotMailLimit.hit(email);
+        const token = newToken(), now = Date.now();
+        q.deleteOldResets.run(now); q.deleteResets.run(u.id); // chỉ link mới nhất còn dùng được
+        q.insertReset.run(hashToken(token), u.id, now, now + RESET_MS);
+        const link = `${appUrl}/#dat-lai-mat-khau=${token}`;
+        Promise.resolve().then(() => mailer({ to: u.email, ...resetMail(title, u.display_name, link) }))
+          .catch((e) => console.error('Gửi mail lấy lại mật khẩu lỗi:', e.message));
+      }
+      sendJson(res, 200, { ok: true });
+    },
+
+    // Đặt mật khẩu mới bằng mã trong email: đăng xuất mọi thiết bị, đăng nhập luôn trên máy này.
+    'POST /api/auth/reset': async (req, res) => {
+      const b = await readJson(req);
+      const ip = clientIp(req);
+      if (resetLimit.blocked(ip)) throw new HttpError(429, 'too_many', 'Bạn thử quá nhiều lần. Thử lại sau 15 phút.');
+      const password = checkPassword(b.password);
+      const token = typeof b.token === 'string' && b.token.length <= 100 ? b.token : '';
+      const u = token ? q.resetUser.get(hashToken(token), Date.now()) : null;
+      if (!u) { resetLimit.hit(ip); throw new HttpError(400, 'bad_token', 'Link đặt lại mật khẩu không đúng, đã dùng hoặc đã hết hạn. Vui lòng yêu cầu link mới.'); }
+      q.setPassword.run(await hashPassword(password), u.id);
+      q.deleteResets.run(u.id);
+      q.deleteUserSessions.run(u.id);
+      sendJson(res, 200, { user: { id: u.id, name: u.name, email: u.email } }, { 'Set-Cookie': startSession(u.id) });
     },
 
     'POST /api/auth/logout': (req, res) => {
@@ -236,6 +337,81 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
       }
       q.setPassword.run(await hashPassword(next), u.id);
       q.deleteOtherSessions.run(u.id, hashToken(sessionToken(req))); // đăng xuất các thiết bị khác
+      sendJson(res, 200, { ok: true });
+    },
+
+    // Tài khoản tạo trước khi có điều khoản (hoặc điều khoản đổi phiên bản) xác nhận đồng ý bản mới
+    'POST /api/account/terms': async (req, res) => {
+      const u = requireUser(req);
+      const b = await readJson(req);
+      if (b.agree !== true) throw new HttpError(400, 'need_terms', 'Bạn cần đồng ý điều khoản để tiếp tục dùng tài khoản.');
+      q.setTerms.run(TERMS_VER, Date.now(), u.id);
+      sendJson(res, 200, { ok: true });
+    },
+
+    // Xóa tài khoản (quyền xóa dữ liệu của người dùng): xóa người dùng, phiên, tiến độ, điểm tuần (ON DELETE CASCADE)
+    'POST /api/account/delete': async (req, res) => {
+      const u = requireUser(req);
+      const b = await readJson(req);
+      const key = 'pw|' + u.id;
+      if (passwordLimit.blocked(key)) throw new HttpError(429, 'too_many', 'Bạn nhập sai quá nhiều lần. Thử lại sau 15 phút.');
+      if (!(await verifyPassword(String(b.password ?? ''), q.userById.get(u.id).password_hash))) {
+        passwordLimit.hit(key);
+        throw new HttpError(400, 'bad_current', 'Mật khẩu không đúng.');
+      }
+      q.deleteUser.run(u.id);
+      sendJson(res, 200, { ok: true }, { 'Set-Cookie': cookie('', 0) });
+    },
+
+    // Đếm lượt truy cập ẩn danh: mỗi lần mở trang một lượt; first = lần đầu trong ngày của máy này, fresh = máy chưa từng vào
+    'POST /api/visit': async (req, res) => {
+      const b = await readJson(req);
+      const ip = clientIp(req);
+      if (!visitLimit.blocked(ip)) { visitLimit.hit(ip); q.visitAdd.run(vnDay(), b.first === true ? 1 : 0, b.fresh === true ? 1 : 0); }
+      sendJson(res, 200, { ok: true });
+    },
+
+    /* ---------- Quản trị ---------- */
+    'GET /api/admin/stats': (req, res) => {
+      requireAdmin(req);
+      const now = Date.now(), D = 86400000, today0 = Date.parse(vnDay(now) + 'T00:00:00+07:00');
+      const since = (n) => today0 - (n - 1) * D; // đầu ngày, tính cả hôm nay
+      const u = q.stUsers.get(since(1), since(7), since(30));
+      const a = q.stActive.get(now - D, now - 7 * D, now - 30 * D);
+      const days = [...Array(30)].map((_, i) => vnDay(since(30) + i * D + 3600000));
+      const su = Object.fromEntries(q.stSignups.all(since(30)).map((r) => [r.day, r.n]));
+      const vi = Object.fromEntries(q.stVisits.all(days[0]).map((r) => [r.day, r]));
+      const vs = q.stVisitSum.get();
+      const lg = [0, 0, 0, 0]; q.stLeagues.all(vnWeekId(now)).forEach((r) => { if (r.league >= 0 && r.league < 4) lg[r.league] = r.n; });
+      sendJson(res, 200, {
+        users: { total: u.total, locked: u.locked || 0, d1: u.d1 || 0, d7: u.d7 || 0, d30: u.d30 || 0, learned: a.learned || 0 },
+        active: { d1: a.d1 || 0, d7: a.d7 || 0, d30: a.d30 || 0 },
+        visits: { views: vs.views, devices: vs.devices },
+        days: days.map((d) => ({ day: d, signups: su[d] || 0, views: vi[d] ? vi[d].views : 0, devices: vi[d] ? vi[d].devices : 0, fresh: vi[d] ? vi[d].new_devices : 0 })),
+        leagues: lg,
+      });
+    },
+
+    'GET /api/admin/users': (req, res, url) => {
+      requireAdmin(req);
+      const term = String(url.searchParams.get('q') || '').trim().slice(0, 100);
+      const like = '%' + term.replace(/[\\%_]/g, (c) => '\\' + c) + '%';
+      const offset = Math.min(1e6, toInt(url.searchParams.get('offset')));
+      const rows = q.adminUsers.all(term, like, like, 50, offset);
+      sendJson(res, 200, { total: q.adminUserCount.get(term, like, like).n, users: rows.map((r) => ({ ...r, admin: ADMINS.has(r.email) })) });
+    },
+
+    // Khóa / mở khóa / xóa tài khoản vi phạm (không áp dụng cho tài khoản quản trị)
+    'POST /api/admin/user': async (req, res) => {
+      requireAdmin(req);
+      const b = await readJson(req);
+      const t = q.userEmailById.get(toInt(b.id));
+      if (!t) throw new HttpError(404, 'no_user', 'Không tìm thấy tài khoản.');
+      if (ADMINS.has(t.email)) throw new HttpError(400, 'is_admin', 'Không thao tác trên tài khoản quản trị.');
+      if (b.action === 'lock') { q.setStatus.run('locked', t.id); q.deleteUserSessions.run(t.id); }
+      else if (b.action === 'unlock') q.setStatus.run('active', t.id);
+      else if (b.action === 'delete') q.deleteUser.run(t.id);
+      else throw new HttpError(400, 'bad_action', 'Thao tác không hợp lệ.');
       sendJson(res, 200, { ok: true });
     },
 
@@ -331,7 +507,7 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
     const u = currentUser(req);
     const cfg = {
       rest: '/api/', title,
-      loggedIn: !!u, userId: u ? u.id : null, userName: u ? u.name : '', userEmail: u ? u.email : '',
+      loggedIn: !!u, userId: u ? u.id : null, userName: u ? u.name : '', userEmail: u ? u.email : '', isAdmin: !!u && ADMINS.has(u.email), termsOk: !u || u.terms_ver === TERMS_VER,
     };
     const script = `<script>window.TA1 = ${JSON.stringify(cfg).replace(/</g, '\\u003c')};</script>`;
     res.writeHead(200, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-store' });
