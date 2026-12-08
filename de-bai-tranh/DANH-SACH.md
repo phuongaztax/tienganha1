@@ -1,7 +1,7 @@
 # Danh sách truyện cần vẽ tranh
 
 Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
-Đã có tranh: **7/64** truyện.
+Đã có tranh: **8/64** truyện.
 
 
 ## A1 (24 truyện)
@@ -17,7 +17,7 @@ Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
 | ✅ | 🤒 Nam bị ốm (`bi-om`, 8 trang) | [a1/bi-om.md](a1/bi-om.md) | `truyen-ngan-a1/bi-om/` |
 | ✅ | 🏸 Câu lạc bộ cuối tuần (`so-thich`, 8 trang) | [a1/so-thich.md](a1/so-thich.md) | `truyen-ngan-a1/so-thich/` |
 | ✅ | 👋 Người bạn mới (`ban-moi`, 8 trang) | [a1/ban-moi.md](a1/ban-moi.md) | `truyen-ngan-a1/ban-moi/` |
-| ⬜ | 🎂 Sinh nhật bé Na (`sinh-nhat`, 8 trang) | [a1/sinh-nhat.md](a1/sinh-nhat.md) | `truyen-ngan-a1/sinh-nhat/` |
+| ✅ | 🎂 Sinh nhật bé Na (`sinh-nhat`, 8 trang) | [a1/sinh-nhat.md](a1/sinh-nhat.md) | `truyen-ngan-a1/sinh-nhat/` |
 | ⬜ | 👕 Chiếc áo màu xanh (`chiec-ao`, 8 trang) | [a1/chiec-ao.md](a1/chiec-ao.md) | `truyen-ngan-a1/chiec-ao/` |
 | ⬜ | ☕ Ở quán cà phê (`quan-ca-phe`, 8 trang) | [a1/quan-ca-phe.md](a1/quan-ca-phe.md) | `truyen-ngan-a1/quan-ca-phe/` |
 | ⬜ | 🏠 Căn nhà mới (`nha-moi`, 8 trang) | [a1/nha-moi.md](a1/nha-moi.md) | `truyen-ngan-a1/nha-moi/` |
