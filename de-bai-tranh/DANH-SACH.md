@@ -1,7 +1,7 @@
 # Danh sách truyện cần vẽ tranh
 
 Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
-Đã có tranh: **47/78** truyện.
+Đã có tranh: **49/78** truyện.
 
 
 ## A1 (24 truyện)
@@ -70,7 +70,7 @@ Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
 | ✅ | ⭐ Những lời đánh giá giả (`b2-danh-gia-gia`, 10 trang) | [b2/b2-danh-gia-gia.md](b2/b2-danh-gia-gia.md) | `truyen-ngan-b2/b2-danh-gia-gia/` |
 | ✅ | 🚶 Con phố đi bộ (`b2-pho-di-bo`, 10 trang) | [b2/b2-pho-di-bo.md](b2/b2-pho-di-bo.md) | `truyen-ngan-b2/b2-pho-di-bo/` |
 | ✅ | 🩺 Bác sĩ vùng cao (`b2-bac-si-vung-cao`, 10 trang) | [b2/b2-bac-si-vung-cao.md](b2/b2-bac-si-vung-cao.md) | `truyen-ngan-b2/b2-bac-si-vung-cao/` |
-| ⬜ | 🎨 Sơn mài và mạng xã hội (`b2-son-mai`, 10 trang) | [b2/b2-son-mai.md](b2/b2-son-mai.md) | `truyen-ngan-b2/b2-son-mai/` |
+| ✅ | 🎨 Sơn mài và mạng xã hội (`b2-son-mai`, 10 trang) | [b2/b2-son-mai.md](b2/b2-son-mai.md) | `truyen-ngan-b2/b2-son-mai/` |
 
 ## Starters (8 truyện)
 
@@ -115,7 +115,7 @@ Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
 
 | | Truyện | Đề bài | Lưu ảnh vào |
 |---|---|---|---|
-| ⬜ | 🧑‍💼 Ngày đầu đi làm (`tc-ngay-dau-di-lam`, 9 trang) | [toeic/tc-ngay-dau-di-lam.md](toeic/tc-ngay-dau-di-lam.md) | `truyen-ngan-toeic/tc-ngay-dau-di-lam/` |
+| ✅ | 🧑‍💼 Ngày đầu đi làm (`tc-ngay-dau-di-lam`, 9 trang) | [toeic/tc-ngay-dau-di-lam.md](toeic/tc-ngay-dau-di-lam.md) | `truyen-ngan-toeic/tc-ngay-dau-di-lam/` |
 | ⬜ | 📦 Đơn hàng lớn (`tc-don-hang-lon`, 9 trang) | [toeic/tc-don-hang-lon.md](toeic/tc-don-hang-lon.md) | `truyen-ngan-toeic/tc-don-hang-lon/` |
 | ⬜ | ✈️ Chuyến công tác Seoul (`tc-chuyen-cong-tac`, 9 trang) | [toeic/tc-chuyen-cong-tac.md](toeic/tc-chuyen-cong-tac.md) | `truyen-ngan-toeic/tc-chuyen-cong-tac/` |
 | ⬜ | 🏭 Nhà máy mới (`tc-nha-may-moi`, 9 trang) | [toeic/tc-nha-may-moi.md](toeic/tc-nha-may-moi.md) | `truyen-ngan-toeic/tc-nha-may-moi/` |

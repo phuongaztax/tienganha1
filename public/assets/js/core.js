@@ -210,7 +210,7 @@
     { id: 'vang', name: 'Bảng vàng', ic: '🏆', views: ['xep-hang', 'thanh-tich'] }
   ];
   A.GROUPS = GROUPS;
-  const shown = (id) => id !== 'thi-thu' || A.EXAMS.length > 0;
+  const shown = (id) => id !== 'thi-thu' || A.EXAMS.length > 0 || !!(window.EXAM_INFO && window.EXAM_INFO[A.LV]);
   GROUPS.forEach((g) => (g.views = g.views.filter(shown)));
   const lastIn = {};
   let root, main;

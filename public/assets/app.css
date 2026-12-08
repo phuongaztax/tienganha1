@@ -702,6 +702,29 @@
 .ta1 .xpassage{background:var(--soft);border-radius:14px;padding:14px 16px;margin-bottom:10px;line-height:1.6}
 .ta1 .xtoeic{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--soft)}
 .ta1 .xtoeic b{font-family:var(--f-display);font-size:2rem;font-variant-numeric:tabular-nums}
+/* bài thi Cambridge: thông báo ngắn, bài viết */
+.ta1 .xnotice{background:var(--soft);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;line-height:1.55;width:100%}
+.ta1 .xwrite{flex:1;display:grid;gap:8px;min-width:0}
+.ta1 .xwrite .muted{margin:0}
+.ta1 .xta{width:100%;box-sizing:border-box;min-height:150px;resize:vertical;line-height:1.55;font-size:1rem}
+.ta1 .xwc{font-size:.85rem;color:var(--muted);text-align:right}
+.ta1 .xcheck{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ta1 .xcheck .good{color:var(--good-d)}.ta1 .xcheck .bad{color:var(--bad-d)}
+.ta1 .xsbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.ta1 .xsample{margin-top:6px;line-height:1.6}
+.ta1 .xq.xw{align-items:flex-start}
+/* thông tin kỳ thi thật */
+.ta1 .xinfo{margin-top:14px}
+.ta1 .xinote{margin:6px 0 10px;padding:10px 14px;border-radius:12px;background:var(--soft);line-height:1.55}
+.ta1 .xinfo-ex{border-top:1px dashed var(--line);padding:4px 0}
+.ta1 .xinfo-ex:first-of-type{border-top:0}
+.ta1 .xinfo-ex summary{cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:1.05rem;padding:10px 0;list-style-position:outside}
+.ta1 .xinfo-dl{display:grid;grid-template-columns:140px 1fr;gap:8px 16px;margin:4px 0 10px}
+.ta1 .xinfo-dl dt{font-weight:700;color:var(--muted)}
+.ta1 .xinfo-dl dd{margin:0;line-height:1.55}
+.ta1 .xinfo-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 8px}
+.ta1 .xinfo-links a{font-weight:700}
+@media (max-width:600px){.ta1 .xinfo-dl{grid-template-columns:1fr;gap:2px}.ta1 .xinfo-dl dd{margin-bottom:8px}}
 .ta1 .xopt:hover:not(:disabled){border-color:var(--accent)}
 .ta1 .xopt.sel{border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 3px rgba(61,90,254,.15)}
 .ta1 .xopt.right{border-color:var(--good);background:#E3F7EC}

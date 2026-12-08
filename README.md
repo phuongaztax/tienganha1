@@ -20,12 +20,12 @@ Muốn sửa phần nào thì gọi đúng thư mục đó, vd "sửa từ vựn
 
 | Thư mục | Chứa gì |
 |---|---|
-| `a1/` | A1: từ vựng `vocab-1..3.js`, hội thoại + truyện + phát âm + mẹo `content.js` |
-| `a2/` · `b1/` · `b2/` | Như A1: `vocab-<trình độ>-1..2.js`, `content-<trình độ>.js` |
+| `a1/` | A1: từ vựng `vocab-1..3.js`, hội thoại + truyện + phát âm + mẹo `content.js`, đề thi thử `exam-a1.js` |
+| `a2/` · `b1/` · `b2/` | Như A1: `vocab-<trình độ>-1..2.js`, `content-<trình độ>.js`, đề thi thử `exam-<trình độ>.js` (A2 Key, B1 Preliminary, B2 First) |
 | `starters/` · `movers/` · `flyers/` | Trẻ em: `vocab-*.js`, `content-*.js`, đề thi thử `exam-*.js` |
 | `toeic/` | TOEIC 600: `vocab-toeic-1..2.js`, `content-toeic.js`, đề thi thử `exam-toeic.js` |
 | `ngu-phap/` | Ngữ pháp: Unit 1–145 `grammar-units*.js`, bài nền tảng `grammar.js`, nhãn trình độ `grammar-levels.js` |
-| `chung/` | Dùng cho mọi trình độ: hình cho từ A1 `images.js`, tranh ghép truyện `story-pics.js`, nền tranh `scene-bg.js`, bảng hình 3D `emoji-img.js`, danh sách truyện có tranh vẽ `story-img.js` (công cụ tự tạo, đừng sửa tay) |
+| `chung/` | Dùng cho mọi trình độ: hình cho từ A1 `images.js`, tranh ghép truyện `story-pics.js`, nền tranh `scene-bg.js`, bảng hình 3D `emoji-img.js`, danh sách truyện có tranh vẽ `story-img.js` (công cụ tự tạo, đừng sửa tay), **thông tin kỳ thi thật** (đối tượng, lệ phí, đăng ký…) `exam-info.js` |
 
 Mỗi dòng từ vựng: `từ|/phiên âm/|nghĩa|câu ví dụ|dịch câu|emoji`.
 

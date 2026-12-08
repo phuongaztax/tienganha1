@@ -1,0 +1,113 @@
+/* Đề thi thử B1: mô phỏng Cambridge B1 Preliminary (PET), rút gọn. cam:'pet' → điểm ước tính thang Cambridge English Scale (đạt từ 140).
+   Định dạng: xem data/a1/exam-a1.js. Đáp án đúng viết ở vị trí 0. */
+window.B1_EXAMS = [
+{id:"b1-de-1",title:"Đề thi thử B1 Preliminary số 1",cam:"pet",parts:[
+{sk:"R",kind:"read-q",title:"Reading Part 1",vi:"Đọc văn bản ngắn và chọn câu đúng nghĩa nhất.",items:[
+["To all staff:\nThe lift will be out of service on Monday morning for its annual check. Please use the stairs, or the lift in Building B if you have heavy items to move.","What does the notice tell staff?",["They can use another lift for heavy things.","The lift in Building B is closed on Monday.","They must not move heavy items on Monday."],0],
+["Hi Duc,\nThe tickets for Saturday's concert have sold out online, but the box office is keeping a few for sale on the night. Shall we get there an hour early?\nMinh","What is Minh suggesting?",["Arriving early to try to buy tickets.","Buying tickets online straight away.","Going to a different concert."],0],
+["Cycling club: this Sunday's ride is suitable for all levels. Those wanting a harder ride can join the advanced group, which leaves 30 minutes earlier.","What do we learn about Sunday's ride?",["Experienced riders can start earlier on a longer route.","Only advanced riders should come.","The ride has been cancelled."],0],
+["Customers are reminded that items bought in the sale can be exchanged but not refunded. Please keep your receipt.","What does the shop say about sale items?",["You can swap them for something else.","You can get your money back.","You don't need a receipt."],0],
+["Sam – I've taken your laptop charger by mistake! I'll drop it at your office on my way to the gym at lunchtime. Sorry! – Ava","Why did Ava write the message?",["To explain how she will return something.","To ask Sam to bring her charger.","To invite Sam to the gym."],0]]},
+{sk:"R",kind:"passage",title:"Reading Part 3",vi:"Đọc bài viết dài và chọn đáp án đúng.",text:"Learning to love the mountains\nWhen my friends suggested a week of hiking in Sa Pa, I almost said no. I'm a city person – I love cafés, shopping and good Wi-Fi. But they promised me stunning views, so I agreed to go.\nThe first day was hard. We walked for six hours, mostly uphill, and by the evening my legs were aching. Our guide, Mai, who had grown up in a nearby village, laughed and told me it would get easier. I didn't believe her.\nHowever, she was right. By the third day, I had got used to the walking and I began to notice things around me: the rice terraces shining in the sun, children playing in the streams, the silence. Without my phone, which had no signal most of the time, I actually talked to people instead of checking messages.\nWe stayed with local families, who cooked us simple but delicious meals. One evening, Mai's grandmother showed us how to make traditional cloth. It took her hours to make a piece the size of my hand.\nI came home tired but relaxed. I still love the city, but now I try to go hiking at least twice a year.",items:[
+["Why did the writer agree to go on the trip?",["The friends said the scenery would be amazing.","The writer loves hiking.","The trip was cheap.","The writer wanted a rest from work."],0],
+["How did the writer feel at the end of the first day?",["Physically exhausted.","Excited about the next day.","Bored by the walking.","Disappointed with the views."],0],
+["What does the writer say about not having a phone signal?",["It led to more conversations with people.","It made the writer anxious.","It caused problems with the guide.","It meant they got lost."],0],
+["What did the writer learn about making traditional cloth?",["It is very slow work.","It is easy to learn.","Only young people do it.","It is made with machines."],0],
+["How has the trip changed the writer?",["The writer now goes hiking regularly.","The writer has moved to the countryside.","The writer no longer likes cities.","The writer has become a tour guide."],0]]},
+{sk:"R",kind:"read-pick",title:"Reading Part 5",vi:"Chọn từ đúng điền vào chỗ trống.",items:[
+["I'm not used to ___ up so early.",["getting","get","got","have got"],0],
+["If I ___ more time, I would learn another language.",["had","have","would have","will have"],0],
+["The museum, ___ was built in 1920, is now a hotel.",["which","who","where","what"],0],
+["She ___ the piano since she was six.",["has played","plays","is playing","played"],0],
+["Could you ___ an eye on my bag while I buy a coffee?",["keep","take","hold","put"],0],
+["The meeting has been ___ until next week because the manager is ill.",["put off","put on","put up","put out"],0]]},
+{sk:"W",kind:"write",title:"Writing Part 1 & 2",vi:"Viết email (trả lời đủ 4 ý) và một bài báo ngắn.",items:[
+["Read this email from your English friend, Jo, and the notes you have made.\n\"Hi! I'm coming to Viet Nam for two weeks in August (Great!). I'd love to visit your city (Suggest places). What's the weather like then? (Tell Jo) Could we meet up? (Yes – say when)\"\nWrite your email to Jo using all the notes.","Viết email trả lời Jo, dùng đủ 4 ghi chú: phản hồi vui vẻ, gợi ý nơi đi, kể thời tiết, hẹn ngày gặp.",80,[
+["Phản hồi vui vẻ về chuyến đi","great|wonderful|happy|excited|glad|amazing|fantastic"],
+["Gợi ý địa điểm","visit|go to|should see|museum|market|beach|lake|temple|old quarter|street|park|restaurant"],
+["Thời tiết tháng 8","weather|hot|rain|rainy|sunny|warm|humid|wet"],
+["Hẹn gặp, nói thời gian","meet|see you|free|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday|#"]],
+"Hi Jo,\nThat's great news! I can't wait to see you.\nYou should definitely visit the Old Quarter and try the street food there. The Temple of Literature is also beautiful, and you'll love West Lake in the evening.\nIn August it's very hot and humid, and it often rains in the afternoon, so bring light clothes and an umbrella.\nOf course we can meet! I'm free at the weekends, so how about the first Saturday you're here? I'll show you my favourite café.\nSee you soon,\nLan"],
+["You see this notice in an English-language magazine.\n\"Articles wanted! A day I will never forget. Tell us about the day. What happened? Why was it special?\"\nWrite your article.","Viết bài báo kể về một ngày đáng nhớ: chuyện gì đã xảy ra và vì sao đặc biệt.",80,[
+["Kể chuyện gì đã xảy ra (thì quá khứ)","was|were|went|had|saw|got|took|happened|did"],
+["Giải thích vì sao đặc biệt","because|special|never forget|so|that's why|the reason"],
+["Bày tỏ cảm xúc","happy|proud|excited|nervous|surprised|felt|amazing|wonderful|scared"]],
+"The day I will never forget was my university graduation. My whole family travelled from the countryside to Ho Chi Minh City to see me. I was nervous when I walked onto the stage, but when I heard my parents cheering, I felt incredibly proud. It was special because I was the first person in my family to go to university. After the ceremony, we had a big dinner together and my grandfather made a speech that made everyone cry. I will remember that day for the rest of my life."]]},
+{sk:"L",kind:"listen-q",title:"Listening Part 1",vi:"Nghe đoạn ngắn và chọn đáp án đúng.",items:[
+["Have you decided what to do for your mum's birthday? ... I was thinking of booking a restaurant, but she's always saying she wants to try something new, so I've bought tickets for a cooking class. ... Oh, she'll love that.","What will the man give his mother?",["A cooking class.","A meal at a restaurant.","A new recipe book."],0],
+["Did you get to the airport on time? ... Only just! The taxi didn't arrive, so I had to take the train, and then I ran all the way to the gate.","How did the woman get to the airport?",["By train.","By taxi.","By bus."],0],
+["The new library opens on Monday. ... Is it in the same building? ... No, they've moved it next to the sports centre, opposite the park.","Where is the new library?",["Next to the sports centre.","In the same building as before.","Inside the park."],0],
+["How's your new job going? ... The work is interesting and I get on well with my colleagues. The only thing is the journey – it takes nearly an hour each way.","What is the problem with the woman's new job?",["The journey to work.","Her colleagues.","The work itself."],0],
+["I'd like to return this jacket. ... Is there something wrong with it? ... No, it's fine, but my wife bought me the same one, so I've got two now.","Why is the man returning the jacket?",["He already has the same one.","It's the wrong size.","It's damaged."],0]]},
+{sk:"L",kind:"listen-write",title:"Listening Part 3",vi:"Nghe bài nói và điền một hoặc hai từ / một số vào chỗ trống.",items:[
+["Hello, I'm Paul and I'm going to tell you about the volunteer programme at the City Animal Centre. Volunteers need to be at least sixteen years old.","16|sixteen","Minimum age of volunteers:"],
+["Most volunteers help on Saturdays, when we have the most visitors.","saturday|saturdays","Busiest day:"],
+["Your main job will be walking the dogs, but you'll also help clean the cages.","dogs|the dogs|dog","Main job: walking the …"],
+["Before you start, you must attend a training session, which lasts three hours.","3|three|three hours|3 hours","Length of training (hours):"],
+["To apply, please fill in the form on our website and send it with a photo.","photo|a photo|photograph","Send the form with a …"]]},
+{sk:"L",kind:"listen-q",title:"Listening Part 4",vi:"Nghe bài phỏng vấn và chọn đáp án đúng.",items:[
+["Today I'm talking to Linh, who started her own bakery at twenty-two. Linh, why did you decide to open a bakery? ... Well, I'd always loved baking with my grandmother, and when I finished university I couldn't find a job I enjoyed, so I thought: why not try?","Why did Linh open a bakery?",["She enjoyed baking and wanted a job she liked.","Her grandmother gave her a shop.","She studied baking at university."],0],
+["What was the hardest part at the beginning? ... Definitely the hours. I had to get up at three every morning. Finding customers was actually easier than I expected, because people in the street were very supportive.","What was most difficult for Linh at first?",["Getting up very early.","Finding customers.","Getting money from the bank."],0],
+["Do you have any advice for young people who want to start a business? ... Don't wait until everything is perfect. Start small, listen to your customers, and be ready to change your plans.","What advice does Linh give?",["Begin with something small.","Wait until you have enough experience.","Ignore what customers say."],0],
+["What are your plans for the future? ... I'd like to open a second shop, but first I want to train my staff so the quality stays the same.","What does Linh want to do before opening another shop?",["Train her employees.","Move to a bigger city.","Change her recipes."],0]]},
+{sk:"S",kind:"speak",title:"Speaking",vi:"Trả lời câu hỏi bằng 2–4 câu, có lý do hoặc ví dụ (nói vào micro hoặc gõ).",items:[
+["🧑‍💼","What do you enjoy most about your work or studies? Why?","*","I enjoy working with people, because I learn something new from my colleagues every day."],
+["🌏","Would you prefer to live in another country for a year? Why or why not?","*","Yes, I would. Living abroad would help me improve my English and understand a different culture."],
+["📱","Do you think people spend too much time on their phones? Why?","*","I think so. Many people check their phones even when they are with friends, so they don't really talk to each other."],
+["🏞️","Describe a place you like to go to relax.","*","I like going to a small lake near my house. It's quiet and green, and I often sit there and read."]]}]},
+
+{id:"b1-de-2",title:"Đề thi thử B1 Preliminary số 2",cam:"pet",parts:[
+{sk:"R",kind:"read-q",title:"Reading Part 1",vi:"Đọc văn bản ngắn và chọn câu đúng nghĩa nhất.",items:[
+["Students who wish to change their course must speak to their tutor before the end of the second week of term. Changes after this date will not be accepted.","What does the notice say?",["There is a deadline for changing courses.","Students cannot change their course.","Tutors will change courses for students."],0],
+["Hi Mum, the train's been delayed by an hour, so don't bother meeting me at the station – I'll get a taxi home. See you around 9. Nam","What does Nam want his mother to do?",["Not come to the station.","Meet him an hour later.","Book a taxi for him."],0],
+["GYM MEMBERS: The swimming pool will close at 6 pm on Friday for a private event. The gym will stay open as usual.","On Friday evening, members",["can use the gym but not the pool.","cannot use the gym.","can go to a private event."],0],
+["Lost: black umbrella with a wooden handle, left in Room 12 after Tuesday's lecture. If found, please leave it at reception.","What should someone who finds the umbrella do?",["Take it to the reception desk.","Leave it in Room 12.","Bring it to Tuesday's lecture."],0],
+["Tom, the printer is out of ink again. I've ordered some, but it won't arrive till Thursday. Can you print the report at home? Thanks, Kim","Why has Kim written to Tom?",["To ask him to print something somewhere else.","To ask him to order some ink.","To say the report is finished."],0]]},
+{sk:"R",kind:"passage",title:"Reading Part 3",vi:"Đọc bài viết dài và chọn đáp án đúng.",text:"Why I swapped my car for a bike\nTwo years ago, I was driving forty minutes to work every day. I spent most of that time stuck in traffic, feeling stressed. Then one morning my car broke down, and while it was being repaired, a colleague lent me her bike.\nI expected to hate it. In fact, the ride took only twenty-five minutes because I could avoid the traffic jams. I arrived at work feeling awake and in a good mood – something that hadn't happened for years.\nWhen my car was ready, I decided to sell it. My family thought I was crazy. \"What will you do when it rains?\" my brother asked. The truth is, I get wet a few times a year, but I keep spare clothes at the office.\nThe biggest change has been to my health. I've lost five kilos without going on a diet, and I sleep much better. I've also saved a lot of money on petrol and parking.\nI'm not saying everyone should get rid of their car. For people who live far from work or have small children, it might be impossible. But if your journey is short, I'd recommend trying it for just one week.",items:[
+["Why did the writer first try cycling to work?",["The car needed repairing.","A colleague suggested it.","The writer wanted to get fit.","Parking had become too expensive."],0],
+["What surprised the writer about cycling?",["It was quicker than driving.","It was more dangerous than driving.","It was very tiring.","It was boring."],0],
+["How does the writer deal with rainy days?",["By changing clothes at work.","By taking the bus.","By working from home.","By borrowing a car."],0],
+["What has been the main benefit for the writer?",["Better health.","Making new friends.","A higher salary.","More free time."],0],
+["What is the writer's opinion?",["Cycling suits people with short journeys.","Everyone should sell their car.","Families with children should cycle more.","Cars will soon disappear."],0]]},
+{sk:"R",kind:"read-pick",title:"Reading Part 5",vi:"Chọn từ đúng điền vào chỗ trống.",items:[
+["I wish I ___ how to fix this computer.",["knew","know","would know","have known"],0],
+["By the time we arrived, the film ___.",["had already started","already started","has already started","was already starting"],0],
+["He suggested ___ a taxi because it was late.",["taking","to take","take","took"],0],
+["Despite ___ tired, she finished the race.",["being","she was","to be","was"],0],
+["You'd better ___ an umbrella – it looks like rain.",["take","to take","taking","took"],0],
+["The hotel was ___ comfortable that we stayed an extra night.",["so","such","too","very"],0]]},
+{sk:"W",kind:"write",title:"Writing Part 1 & 2",vi:"Viết email (trả lời đủ 4 ý) và một câu chuyện ngắn.",items:[
+["Read this email from your English teacher, Mr Davies, and the notes you have made.\n\"Our class is planning an end-of-year party (Good idea!). Where do you think we should have it? (Suggest a place) What kind of food should we have? (Tell him) Could you help with anything? (Yes – explain how)\"\nWrite your email to Mr Davies using all the notes.","Viết email trả lời thầy Davies, dùng đủ 4 ghi chú.",80,[
+["Khen ý tưởng","good idea|great idea|great|love|wonderful|excellent|fantastic"],
+["Gợi ý địa điểm","restaurant|cafe|park|classroom|hall|garden|beach|we could have it|at the|in the"],
+["Món ăn","food|pizza|cake|noodles|spring rolls|fruit|snacks|barbecue|bbq|sandwiches|dishes"],
+["Nhận giúp việc gì","help|can bring|could bring|i can|i could|music|decorate|organise|organize|photos"]],
+"Dear Mr Davies,\nI think a class party is a really good idea!\nWe could have it in the park near our school. There is plenty of space and it's free.\nFor food, I suggest a picnic with sandwiches, spring rolls and fresh fruit, because everyone can bring something from home and it won't cost too much.\nI'd be happy to help. I can make a playlist and bring my speaker, and I could also take photos during the party and share them with the class afterwards.\nBest wishes,\nThao"],
+["Your English teacher has asked you to write a story. Your story must begin with this sentence:\n\"When I opened the door, I couldn't believe my eyes.\"\nWrite your story.","Viết câu chuyện bắt đầu bằng câu cho sẵn.",80,[
+["Bắt đầu bằng câu cho sẵn","when i opened the door"],
+["Kể sự việc ở thì quá khứ","was|were|saw|found|had|went|said|looked|started|realised|realized"],
+["Có kết thúc câu chuyện","finally|in the end|at last|later|after that|then"]],
+"When I opened the door, I couldn't believe my eyes. My small flat was full of balloons, and all my friends were standing in the living room. \"Surprise!\" they shouted. I had completely forgotten that it was my birthday because I had been so busy with exams. My best friend had organised everything with my landlady's help. We ate cake, played silly games, looked at old photos and laughed until midnight. In the end, it was the best birthday I have ever had."]]},
+{sk:"L",kind:"listen-q",title:"Listening Part 1",vi:"Nghe đoạn ngắn và chọn đáp án đúng.",items:[
+["Are you coming to the gym tonight? ... I'd like to, but I've got to finish an essay. How about tomorrow morning before class? ... OK, seven o'clock then.","When will they go to the gym?",["Tomorrow morning.","Tonight.","After class tomorrow."],0],
+["What did you think of the new Italian restaurant? ... The pasta was delicious, but we waited forty minutes for our food. I don't think I'll go back.","Why won't the woman go back to the restaurant?",["The service was too slow.","The food wasn't good.","It was too expensive."],0],
+["Which T-shirt are you going to buy? ... The striped one's nice, but I think the plain blue one will go with more of my clothes. ... Good idea.","Which T-shirt will the man buy?",["The plain blue one.","The striped one.","Neither of them."],0],
+["How are you getting to the wedding? ... We were going to drive, but it's a long way, so we've booked seats on the overnight bus.","How will they travel to the wedding?",["By bus.","By car.","By plane."],0],
+["Is your sister still working at the hospital? ... No, she left last year. She's training to be a teacher now. She loves working with children.","What is the man's sister doing now?",["Training to become a teacher.","Working at a hospital.","Looking after children at home."],0]]},
+{sk:"L",kind:"listen-write",title:"Listening Part 3",vi:"Nghe bài nói và điền một hoặc hai từ / một số vào chỗ trống.",items:[
+["Welcome to the summer photography course. The course runs for six weeks.","6|six|six weeks|6 weeks","Length of course (weeks):"],
+["Classes are held on Wednesday evenings in the art building.","wednesday|wednesdays","Day of classes:"],
+["You don't need an expensive camera – a phone camera is fine for the first few weeks.","phone|a phone|phone camera","You can use a … camera"],
+["In week four, we'll go on a trip to the old harbour to take photos of boats.","harbour|harbor|the harbour|the old harbour","Week 4 trip: the old …"],
+["At the end of the course, your best photos will be shown in an exhibition at the city library.","library|the library|city library","Exhibition place: the city …"]]},
+{sk:"L",kind:"listen-q",title:"Listening Part 4",vi:"Nghe bài phỏng vấn và chọn đáp án đúng.",items:[
+["My guest today is Quan, who has just returned from cycling across South-East Asia. Quan, what made you decide to do this trip? ... I'd been working in an office for five years and I felt I needed a challenge. I'd also read a book by a woman who cycled around the world, and it really inspired me.","Why did Quan go on the trip?",["He wanted a challenge after years of office work.","His company sent him.","He wanted to write a book."],0],
+["What was the most difficult moment? ... In Laos my bike broke on a mountain road, far from any town. Luckily a farmer stopped and gave me a lift to the next village on his truck.","What happened in Laos?",["A farmer helped him when his bike broke.","He got lost in the mountains.","He had an accident on his bike."],0],
+["What did you learn from the experience? ... That people are much kinder than we think. Almost every day, strangers offered me food or a place to stay.","What does Quan say he learned?",["Strangers are often very generous.","Cycling is easier than he thought.","Travelling alone is dangerous."],0],
+["Would you do it again? ... Definitely, but next time I'd go more slowly. I was always rushing to the next place, so I missed a lot.","What would Quan change next time?",["He would travel more slowly.","He would take a friend.","He would choose a different region."],0]]},
+{sk:"S",kind:"speak",title:"Speaking",vi:"Trả lời câu hỏi bằng 2–4 câu, có lý do hoặc ví dụ (nói vào micro hoặc gõ).",items:[
+["🎓","Why are you learning English? How will it help you?","*","I'm learning English because I want to work for an international company. It will help me communicate with clients."],
+["🏡","Would you rather live in the city or the countryside? Why?","*","I'd rather live in the city, because there are more jobs and things to do, although the countryside is more peaceful."],
+["🥗","What do you do to stay healthy?","*","I try to eat a lot of vegetables and I go jogging three times a week."],
+["🎁","Tell me about a present you gave someone recently.","*","I gave my mother a scarf for her birthday. She was very happy because it was her favourite colour."]]}]}
+];

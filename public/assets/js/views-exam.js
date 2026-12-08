@@ -4,13 +4,13 @@
 (function (A) {
   'use strict';
   const { esc, shuffle } = A;
-  const SK = { L: ['🎧', 'Nghe'], R: ['📖', A.TOEIC ? 'Đọc' : 'Đọc & Viết'], S: ['🗣️', 'Nói'] };
+  const SK = { L: ['🎧', 'Nghe'], R: ['📖', A.KID ? 'Đọc & Viết' : 'Đọc'], W: ['✍️', 'Viết'], S: ['🗣️', 'Nói'] };
   const EX = { cur: null, pi: 0, ans: {}, checked: {}, tiles: {}, rec: null };
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const emo = (t) => (A.emo ? A.emo(t) : esc(t));
   // Đề viết đáp án đúng ở đầu cho dễ soạn: xoay thứ tự lựa chọn read-pick theo vị trí câu (cố định, không ngẫu nhiên)
   // (read-pick và các dạng TOEIC photo, listen-resp, passage: lựa chọn ở it[1], đáp án it[2]; listen-q: lựa chọn it[2], đáp án it[3])
-  const ROT = { 'read-pick': 1, photo: 1, 'listen-resp': 1, passage: 1, 'listen-q': 2 };
+  const ROT = { 'read-pick': 1, photo: 1, 'listen-resp': 1, passage: 1, 'listen-q': 2, 'read-q': 2 };
   A.EXAMS.forEach((e) => e.parts.forEach((p, pi) => { const oi = ROT[p.kind]; if (!oi || p._rot) return; p._rot = 1;
     p.items.forEach((it, ii) => { const n = it[oi].length, r = (pi + ii * 2) % n; if (!r) return;
       const o = it[oi].map((_, k) => it[oi][(k + r) % n]); it[oi + 1] = (it[oi + 1] - r + n) % n; it[oi] = o; }); }));
@@ -25,10 +25,15 @@
     const vs = [v, ...v.split(' ').map((w) => (/^\d+$/.test(w) && NUMW[+w]) || w)];
     return alts(ans).some((a) => vs.includes(a) || (loose && (' ' + v + ' ').includes(' ' + a + ' ')) || (/^\d+$/.test(a) && v === NUMW[+a]));
   };
+  const words = (t) => (String(t || '').match(/[A-Za-z0-9'’-]+/g) || []).length;
+  const hasKey = (t, keys) => { const v = ' ' + norm(t) + ' '; return String(keys).split('|').some((k) => k === '#' ? /\d/.test(v) : v.includes(' ' + norm(k) + ' ')); };
+  // bài viết [đề, gợi ý, số từ tối thiểu, [[ý cần có, từ khóa|…]…], bài mẫu, tranh?] → [số tiêu chí đạt, tổng]
+  const wScore = (it, v) => { const ok = it[3].filter(([, k]) => hasKey(v, k)).length + (words(v) >= it[2] ? 1 : 0); return [ok, it[3].length + 1]; };
   const isRight = (part, it, v) => {
     switch (part.kind) {
       case 'listen-pick': case 'read-pick': case 'photo': case 'listen-resp': case 'passage': return v === it[2];
-      case 'listen-q': return v === it[3];
+      case 'listen-q': case 'read-q': return v === it[3];
+      case 'write': { const [a, b] = wScore(it, v); return a === b; }
       case 'look-tick': return v === it[2];
       case 'yes-no': return v === it[1];
       case 'spell': return v === it[1];
@@ -40,7 +45,8 @@
   };
   const scored = (ex) => {
     const r = {};
-    ex.parts.forEach((p, pi) => p.items.forEach((it, ii) => { const x = (r[p.sk] = r[p.sk] || [0, 0]); x[1]++; if (isRight(p, it, (EX.ans[pi] || {})[ii])) x[0]++; }));
+    ex.parts.forEach((p, pi) => p.items.forEach((it, ii) => { const x = (r[p.sk] = r[p.sk] || [0, 0]), v = (EX.ans[pi] || {})[ii];
+      if (p.kind === 'write') { const [a, b] = wScore(it, v); x[0] += a; x[1] += b; } else { x[1]++; if (isRight(p, it, v)) x[0]++; } }));
     return r;
   };
   const stars = (c, t) => t ? Math.max(1, Math.round(c / t * 5)) : 0;
@@ -115,6 +121,25 @@
           <div class="xchoices">${it[2].map((o, k) => `<button class="xopt${sel(ii, k)}${chk && k === it[3] ? ' right' : ''}" data-i="${ii}" data-v="${k}" ${chk ? 'disabled' : ''}>${ABC[k]}. ${esc(o)}</button>`).join('')}</div>
           ${chk ? `<div class="xtrans muted">${esc(it[0])}</div>` : ''}</div>`).join('');
         break;
+      // Cambridge: đọc thông báo, tin nhắn ngắn rồi chọn đáp án
+      case 'read-q':
+        body = part.items.map((it, ii) => `<div class="xq${mark(ii)}"><span class="xn">${ii + 1}</span>
+          <div class="xnotice">${esc(it[0]).replace(/\n/g, '<br>')}</div><span class="xsent"><b>${esc(it[1])}</b></span>
+          <div class="xchoices">${it[2].map((o, k) => `<button class="xopt${sel(ii, k)}${chk && k === it[3] ? ' right' : ''}" data-i="${ii}" data-v="${k}" ${chk ? 'disabled' : ''}>${ABC[k]}. ${esc(o)}</button>`).join('')}</div></div>`).join('');
+        break;
+      // Viết: tự chấm theo số từ và các ý cần có, xem bài mẫu sau khi kiểm tra
+      case 'write':
+        body = part.items.map((it, ii) => { const v = ans[ii] || '', wc = words(v);
+          return `<div class="xq xw${chk ? (isRight(part, it, v) ? ' ok' : ' no') : ''}"><span class="xn">${ii + 1}</span>
+          <div class="xwrite">${it[5] && A.sceneRaw ? `<div class="xscene sm">${A.sceneRaw(it[5])}</div>` : ''}<div class="xnotice">${esc(it[0]).replace(/\n/g, '<br>')}</div>
+          <p class="muted">${esc(it[1])} Viết ít nhất <b>${it[2]} từ</b>.</p>
+          <textarea class="xin xta" data-i="${ii}" rows="7" spellcheck="true" ${chk ? 'disabled' : ''} placeholder="Viết bài bằng tiếng Anh ở đây…">${esc(v)}</textarea>
+          <div class="xwc" data-wc="${ii}">${wc} từ</div>
+          ${chk ? `<ul class="xcheck">${it[3].map(([l, k]) => `<li class="${hasKey(v, k) ? 'good' : 'bad'}">${hasKey(v, k) ? '✓' : '✗'} ${esc(l)}</li>`).join('')}
+            <li class="${wc >= it[2] ? 'good' : 'bad'}">${wc >= it[2] ? '✓' : '✗'} Đủ ${it[2]} từ (bạn viết ${wc} từ)</li></ul>
+            <div class="xsbox"><b>Bài mẫu</b> ${A.playBtn(it[4])}<div class="xsample">${esc(it[4]).replace(/\n/g, '<br>')}</div></div>
+            <p class="note">Máy chỉ kiểm tra số từ và các ý chính (theo từ khóa). Giám khảo thật còn chấm ngữ pháp, từ vựng, cách sắp xếp ý.</p>` : ''}</div></div>`; }).join('');
+        break;
       // TOEIC phần 6–7: đọc đoạn văn (part.text) rồi trả lời
       case 'passage':
         body = `<div class="xpassage">${esc(part.text).replace(/\n/g, '<br>')}</div>` + part.items.map((it, ii) => `<div class="xq${mark(ii)}"><span class="xn">${ii + 1}</span><span class="xsent"><b>${esc(it[0])}</b></span>
@@ -138,6 +163,7 @@
     $$('[data-b]').forEach((b) => (b.onclick = () => { ans[+b.dataset.i] = b.dataset.b === 'true'; rr(); }));
     $$('.xin').forEach((inp) => (inp.oninput = () => {
       ans[+inp.dataset.i] = inp.value;
+      const wcEl = main.querySelector(`[data-wc="${inp.dataset.i}"]`); if (wcEl) wcEl.textContent = words(inp.value) + ' từ';
       const n = part.items.filter((_, i) => ans[i] != null && ans[i] !== '').length; const c = $('[data-x="check"]'); if (c) c.disabled = n < part.items.length;
       const pill = main.querySelector('.sec-h .pill'); if (pill && !chk) pill.textContent = n + '/' + part.items.length;
     }));
@@ -175,17 +201,36 @@
     } catch (e) { EX.rec = null; A.toast('Không mở được micro, hãy gõ câu trả lời'); rr(); }
   }
 
+  // Thông tin kỳ thi thật (data/chung/exam-info.js), mỗi kỳ thi một khối gập/mở
+  function infoHtml(open) {
+    const inf = window.EXAM_INFO && window.EXAM_INFO[A.LV]; if (!inf) return '';
+    return `<section class="card xinfo"><div class="eyebrow">Về kỳ thi thật</div>
+      ${inf.note ? `<p class="xinote">${esc(inf.note)}</p>` : ''}
+      ${inf.exams.map((e, i) => `<details class="xinfo-ex"${open && i === 0 ? ' open' : ''}><summary><span aria-hidden="true">${e.ic}</span> ${esc(e.name)}</summary>
+        <dl class="xinfo-dl">${e.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+        ${e.links && e.links.length ? `<p class="xinfo-links">${e.links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</p>` : ''}</details>`).join('')}
+      <p class="note">Thông tin tham khảo, cập nhật ${esc(window.EXAM_INFO_DATE || '')}. Lệ phí và lịch thi thay đổi theo từng trung tâm: hãy kiểm tra lại với nơi tổ chức trước khi đăng ký.</p></section>`;
+  }
+
   function list(main, rr) {
+    if (!A.EXAMS.length) {
+      main.innerHTML = `<div class="view">
+        <div class="sec-h"><div><div class="eyebrow">Thi thử ${esc(A.LVN)}</div><h2>Kỳ thi cho trình độ ${esc(A.LVN)}</h2></div></div>
+        <p class="muted">Đề thi thử cho trình độ này đang được soạn. Trong lúc chờ, hãy tìm hiểu kỳ thi thật bên dưới và luyện đều Ôn tập, Nghe hiểu, Ngữ pháp.</p>
+        ${infoHtml(true)}</div>`;
+      return;
+    }
     const st = store();
     main.innerHTML = `<div class="view">
       <div class="sec-h"><div><div class="eyebrow">Thi thử ${esc(A.LVN)}</div><h2>Làm bài thi như thật</h2></div></div>
-      <p class="muted">${A.TOEIC ? 'Mỗi đề mô phỏng đủ 7 phần của bài thi TOEIC: 🎧 Nghe (phần 1–4) và 📖 Đọc (phần 5–7), ít câu hơn đề thật. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án và lời thoại. Hết đề có <b>điểm ước tính</b> theo thang 990.' : 'Mỗi đề có 3 kỹ năng: 🎧 Nghe, 📖 Đọc & Viết, 🗣️ Nói. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án. Hết đề, mỗi kỹ năng được chấm từ 1 đến 5 sao.'} Làm xong đề lần đầu được <b>+40 XP</b>.</p>
+      <p class="muted">${A.TOEIC ? 'Mỗi đề mô phỏng đủ 7 phần của bài thi TOEIC: 🎧 Nghe (phần 1–4) và 📖 Đọc (phần 5–7), ít câu hơn đề thật. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án và lời thoại. Hết đề có <b>điểm ước tính</b> theo thang 990.' : A.KID ? 'Mỗi đề có 3 kỹ năng: 🎧 Nghe, 📖 Đọc & Viết, 🗣️ Nói. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án. Hết đề, mỗi kỹ năng được chấm từ 1 đến 5 sao.' : 'Mỗi đề mô phỏng bài thi Cambridge ' + (A.EXAMS[0] && A.EXAMS[0].cam ? '' : '(mức dễ hơn, để làm quen) ') + 'với 4 kỹ năng: 🎧 Nghe, 📖 Đọc, ✍️ Viết, 🗣️ Nói, ít câu hơn đề thật. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án, lời thoại và bài mẫu.' + (A.EXAMS[0] && A.EXAMS[0].cam ? ' Hết đề có <b>điểm ước tính</b> theo thang Cambridge English Scale.' : '')} Làm xong đề lần đầu được <b>+40 XP</b>.</p>
       <div class="xlist">${A.EXAMS.map((e) => { const b = st[e.id];
         return `<button class="card xcard" data-ex="${e.id}"><span class="xcic" aria-hidden="true">📝</span><span class="xct"><b>${esc(e.title)}</b>
           <span class="muted">${e.parts.length} phần · ${e.parts.reduce((s, p) => s + p.items.length, 0)} câu</span>
           ${b ? `<span class="xbest">${Object.keys(SK).map((k) => b[k] ? `<span>${SK[k][0]} ${starHtml(stars(b[k][0], b[k][1]))}</span>` : '').join('')}</span>` : '<span class="note">Chưa làm</span>'}</span>
           <span class="btn sm primary">${b ? 'Làm lại' : 'Bắt đầu'}</span></button>`; }).join('')}</div>
-      ${A.TOEIC ? '<section class="card"><div class="eyebrow" style="margin-bottom:6px">Mẹo làm bài</div><p class="muted" style="margin:0">Phần 1–2 trong đề thật chỉ được nghe một lần: hãy cố không bấm nghe lại. Phần 3–4 đọc câu hỏi trước khi bấm nghe. Phần 5–7 đừng dừng quá lâu ở một câu: bài thật có 100 câu đọc trong 75 phút.</p></section>' : '<section class="card"><div class="eyebrow" style="margin-bottom:6px">Mẹo cho phụ huynh</div><p class="muted" style="margin:0">Ngồi cạnh con khi làm bài Nghe và Nói. Phần Nói dùng micro của máy (Chrome, Edge trên máy tính hoặc Android); nếu máy không hỗ trợ, con có thể gõ câu trả lời.</p></section>'}</div>`;
+      ${infoHtml(false)}
+      ${A.TOEIC ? '<section class="card"><div class="eyebrow" style="margin-bottom:6px">Mẹo làm bài</div><p class="muted" style="margin:0">Phần 1–2 trong đề thật chỉ được nghe một lần: hãy cố không bấm nghe lại. Phần 3–4 đọc câu hỏi trước khi bấm nghe. Phần 5–7 đừng dừng quá lâu ở một câu: bài thật có 100 câu đọc trong 75 phút.</p></section>' : !A.KID ? '<section class="card"><div class="eyebrow" style="margin-bottom:6px">Mẹo làm bài</div><p class="muted" style="margin:0">Phần Nghe trong đề thật được nghe 2 lần: lần đầu nắm ý, lần hai kiểm tra đáp án. Phần Viết: đọc kỹ đề, trả lời <b>đủ mọi ý</b> được hỏi và viết đủ số từ, vì thiếu ý là mất điểm nhiều nhất. Phần Nói: trả lời thành câu đầy đủ, thêm lý do hoặc ví dụ thay vì chỉ nói Yes/No.</p></section>' : '<section class="card"><div class="eyebrow" style="margin-bottom:6px">Mẹo cho phụ huynh</div><p class="muted" style="margin:0">Ngồi cạnh con khi làm bài Nghe và Nói. Phần Nói dùng micro của máy (Chrome, Edge trên máy tính hoặc Android); nếu máy không hỗ trợ, con có thể gõ câu trả lời.</p></section>'}</div>`;
     main.querySelectorAll('[data-ex]').forEach((b) => (b.onclick = () => { EX.cur = b.dataset.ex; EX.pi = 0; EX.ans = {}; EX.checked = {}; EX.tiles = {}; rr(); window.scrollTo(0, 0); }));
   }
 
@@ -202,12 +247,20 @@
     const total = Object.values(r).reduce((s, x) => s + stars(x[0], x[1]), 0), maxS = Object.keys(r).length * 5, hi = total >= maxS * 0.8, mid = total >= maxS * 0.6;
     // TOEIC: quy tỷ lệ đúng mỗi kỹ năng ra thang 5–495 (làm tròn 5 điểm), chỉ để tham khảo
     const sc5 = (x) => Math.max(5, Math.round(x[0] / x[1] * 99) * 5), est = A.TOEIC ? Object.values(r).reduce((s, x) => s + sc5(x), 0) : 0;
+    // Cambridge (ex.cam = key | pet | fce): quy tỷ lệ đúng ra thang Cambridge English Scale theo các mốc gần đúng, chỉ để tham khảo
+    const CAM = { key: { pts: [[0, 82], [0.45, 100], [0.7, 120], [0.85, 140], [1, 150]], need: 120, lv: [[140, 'B1 (Grade A)'], [133, 'A2 (Grade B)'], [120, 'A2 (Grade C)'], [100, 'A1'], [0, 'dưới A1']] },
+      pet: { pts: [[0, 102], [0.45, 120], [0.7, 140], [0.85, 160], [1, 170]], need: 140, lv: [[160, 'B2 (Grade A)'], [153, 'B1 (Grade B)'], [140, 'B1 (Grade C)'], [120, 'A2'], [0, 'dưới A2']] },
+      fce: { pts: [[0, 122], [0.45, 140], [0.6, 160], [0.8, 180], [1, 190]], need: 160, lv: [[180, 'C1 (Grade A)'], [173, 'B2 (Grade B)'], [160, 'B2 (Grade C)'], [140, 'B1'], [0, 'dưới B1']] } }[ex.cam];
+    const camSc = (x) => { const p = x[0] / x[1], P = CAM.pts; for (let i = 1; i < P.length; i++) if (p <= P[i][0]) return Math.round(P[i - 1][1] + (p - P[i - 1][0]) / (P[i][0] - P[i - 1][0]) * (P[i][1] - P[i - 1][1])); return P[P.length - 1][1]; };
+    const camAll = CAM ? Math.round(Object.values(r).reduce((s, x) => s + camSc(x), 0) / Object.keys(r).length) : 0;
+    const camLv = CAM ? CAM.lv.find(([m]) => camAll >= m)[1] : '';
     main.innerHTML = `<div class="view">
       <div class="sec-h"><div><div class="eyebrow">${esc(ex.title)} · Kết quả</div><h2>${hi ? 'Xuất sắc! 🏆' : mid ? 'Giỏi lắm! 🎉' : 'Cố gắng thêm nhé! 💪'}</h2></div></div>
       <section class="card xres">${Object.entries(SK).filter(([k]) => r[k]).map(([k, [ic, n]]) => `<div class="xrow"><span class="xric" aria-hidden="true">${ic}</span><b>${A.TOEIC && k === 'R' ? 'Đọc' : n}</b>
-        <span class="muted">${r[k][0]}/${r[k][1]} câu đúng${A.TOEIC ? ' · khoảng ' + sc5(r[k]) + ' điểm' : ''}</span>${starHtml(stars(r[k][0], r[k][1]))}</div>`).join('')}
+        <span class="muted">${r[k][0]}/${r[k][1]} ${k === 'W' ? 'tiêu chí đạt' : 'câu đúng'}${A.TOEIC ? ' · khoảng ' + sc5(r[k]) + ' điểm' : CAM ? ' · khoảng ' + camSc(r[k]) + ' điểm' : ''}</span>${starHtml(stars(r[k][0], r[k][1]))}</div>`).join('')}
+        ${CAM ? `<div class="xtoeic"><span>Điểm ước tính thang Cambridge</span><b>${camAll}</b><span>→ ${camLv} · cần ${CAM.need} để đạt</span></div>` : ''}
         ${A.TOEIC ? `<div class="xtoeic"><span>Điểm ước tính</span><b>${est}</b><span>/ 990 · mục tiêu 600</span></div>` : ''}
-        <p class="muted" style="margin:10px 0 0">Tổng ${total}/${maxS} sao. ${A.TOEIC ? (est >= 600 ? 'Bạn đã chạm mức mục tiêu 600. ' : 'Ôn lại từ vựng ở Lộ trình, xem lại lời thoại những câu sai rồi làm lại đề. ') + 'Điểm chỉ để tham khảo vì đề ngắn hơn đề thật.' : hi ? (A.KID ? 'Con' : 'Bạn') + ' đã sẵn sàng cho kỳ thi thật!' : 'Ôn lại từ vựng ở Lộ trình rồi làm lại đề để được nhiều sao hơn.'}</p></section>
+        <p class="muted" style="margin:10px 0 0">Tổng ${total}/${maxS} sao. ${A.TOEIC ? (est >= 600 ? 'Bạn đã chạm mức mục tiêu 600. ' : 'Ôn lại từ vựng ở Lộ trình, xem lại lời thoại những câu sai rồi làm lại đề. ') + 'Điểm chỉ để tham khảo vì đề ngắn hơn đề thật.' : CAM ? (camAll >= CAM.need ? 'Bạn đã đạt mức qua của kỳ thi thật. ' : 'Xem lại câu sai và bài mẫu phần Viết rồi làm lại đề. ') + 'Điểm chỉ để tham khảo: đề ngắn hơn đề thật và phần Viết, Nói chỉ được máy chấm sơ bộ.' : hi ? (A.KID ? 'Con' : 'Bạn') + ' đã sẵn sàng cho kỳ thi thật!' : 'Ôn lại từ vựng ở Lộ trình rồi làm lại đề để được nhiều sao hơn.'}</p></section>
       <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn" data-x="list">Danh sách đề</button><button class="btn primary" data-x="again">Làm lại đề này</button></div></div>`;
     main.querySelector('[data-x="list"]').onclick = () => { EX.cur = null; EX.saved = false; rr(); };
     main.querySelector('[data-x="again"]').onclick = () => { EX.pi = 0; EX.ans = {}; EX.checked = {}; EX.tiles = {}; EX.saved = false; rr(); window.scrollTo(0, 0); };
