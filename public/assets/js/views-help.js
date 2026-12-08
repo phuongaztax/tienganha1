@@ -27,7 +27,7 @@
         'Đặt mục tiêu mỗi ngày (30, 50 hoặc 100 XP) trong <b>Cài đặt</b> (nút cuối cùng ở góc trên bên phải).'
       ]))}
       ${sec('2. Các mục trong menu', ul([
-        '<b>Học</b>: Hôm nay, Lộ trình, Từ vựng (theo chủ đề), Ngữ pháp (bài học + 6 câu luyện tập), Ôn tập.',
+        '<b>Học</b>: Hôm nay, Lộ trình, Từ vựng (theo chủ đề), Ngữ pháp (bài học + 6 câu luyện tập), Chữ cái & phiên âm (26 chữ cái, 44 âm IPA, quy tắc đọc đuôi -s/-ed, đánh vần tên/email), Ôn tập. <b>Mới bắt đầu học</b> thì nên xem mục Chữ cái & phiên âm trước để đọc được phiên âm của từ.',
         '<b>Luyện</b>: Nghe hiểu, Chính tả, Phát âm, Truyện ngắn (bấm vào từ để xem nghĩa, có thể tải PDF), Giao tiếp, Thi thử (đề làm quen và thông tin kỳ thi thật).',
         '<b>Chơi</b>: Trò chơi ôn từ; Đổi quà (lật thẻ xếp hình, vườn cây, thời trang Bé Mầm, hình nền học từ vựng).',
         '<b>Bảng vàng</b>: Xếp hạng (cần tài khoản) và Thành tích (cấp độ, huy hiệu).'
