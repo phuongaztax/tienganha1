@@ -1,7 +1,7 @@
 # Danh sách truyện cần vẽ tranh
 
 Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
-Đã có tranh: **8/64** truyện.
+Đã có tranh: **17/64** truyện.
 
 
 ## A1 (24 truyện)
@@ -12,19 +12,19 @@ Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
 | ✅ | 🐈‍⬛ Con mèo lười (`con-meo`, 8 trang) | [a1/con-meo.md](a1/con-meo.md) | `truyen-ngan-a1/con-meo/` |
 | ✅ | 🥭 Đi chợ cuối tuần (`di-cho`, 8 trang) | [a1/di-cho.md](a1/di-cho.md) | `truyen-ngan-a1/di-cho/` |
 | ✅ | ☔ Ngày mưa (`ngay-mua`, 8 trang) | [a1/ngay-mua.md](a1/ngay-mua.md) | `truyen-ngan-a1/ngay-mua/` |
-| ⬜ | 🏡 Gia đình của Hoa (`gia-dinh-toi`, 8 trang) | [a1/gia-dinh-toi.md](a1/gia-dinh-toi.md) | `truyen-ngan-a1/gia-dinh-toi/` |
-| ⬜ | 🌸 Chuyến đi Đà Lạt (`chuyen-di`, 8 trang) | [a1/chuyen-di.md](a1/chuyen-di.md) | `truyen-ngan-a1/chuyen-di/` |
+| ✅ | 🏡 Gia đình của Hoa (`gia-dinh-toi`, 8 trang) | [a1/gia-dinh-toi.md](a1/gia-dinh-toi.md) | `truyen-ngan-a1/gia-dinh-toi/` |
+| ✅ | 🌸 Chuyến đi Đà Lạt (`chuyen-di`, 8 trang) | [a1/chuyen-di.md](a1/chuyen-di.md) | `truyen-ngan-a1/chuyen-di/` |
 | ✅ | 🤒 Nam bị ốm (`bi-om`, 8 trang) | [a1/bi-om.md](a1/bi-om.md) | `truyen-ngan-a1/bi-om/` |
 | ✅ | 🏸 Câu lạc bộ cuối tuần (`so-thich`, 8 trang) | [a1/so-thich.md](a1/so-thich.md) | `truyen-ngan-a1/so-thich/` |
 | ✅ | 👋 Người bạn mới (`ban-moi`, 8 trang) | [a1/ban-moi.md](a1/ban-moi.md) | `truyen-ngan-a1/ban-moi/` |
 | ✅ | 🎂 Sinh nhật bé Na (`sinh-nhat`, 8 trang) | [a1/sinh-nhat.md](a1/sinh-nhat.md) | `truyen-ngan-a1/sinh-nhat/` |
-| ⬜ | 👕 Chiếc áo màu xanh (`chiec-ao`, 8 trang) | [a1/chiec-ao.md](a1/chiec-ao.md) | `truyen-ngan-a1/chiec-ao/` |
-| ⬜ | ☕ Ở quán cà phê (`quan-ca-phe`, 8 trang) | [a1/quan-ca-phe.md](a1/quan-ca-phe.md) | `truyen-ngan-a1/quan-ca-phe/` |
-| ⬜ | 🏠 Căn nhà mới (`nha-moi`, 8 trang) | [a1/nha-moi.md](a1/nha-moi.md) | `truyen-ngan-a1/nha-moi/` |
-| ⬜ | 🗺️ Hỏi đường (`hoi-duong`, 8 trang) | [a1/hoi-duong.md](a1/hoi-duong.md) | `truyen-ngan-a1/hoi-duong/` |
-| ⬜ | 🏫 Cô giáo mới (`co-giao`, 8 trang) | [a1/co-giao.md](a1/co-giao.md) | `truyen-ngan-a1/co-giao/` |
-| ⬜ | 🧧 Tết ở quê (`tet`, 8 trang) | [a1/tet.md](a1/tet.md) | `truyen-ngan-a1/tet/` |
-| ⬜ | 🏊 Học bơi (`hoc-boi`, 8 trang) | [a1/hoc-boi.md](a1/hoc-boi.md) | `truyen-ngan-a1/hoc-boi/` |
+| ✅ | 👕 Chiếc áo màu xanh (`chiec-ao`, 8 trang) | [a1/chiec-ao.md](a1/chiec-ao.md) | `truyen-ngan-a1/chiec-ao/` |
+| ✅ | ☕ Ở quán cà phê (`quan-ca-phe`, 8 trang) | [a1/quan-ca-phe.md](a1/quan-ca-phe.md) | `truyen-ngan-a1/quan-ca-phe/` |
+| ✅ | 🏠 Căn nhà mới (`nha-moi`, 8 trang) | [a1/nha-moi.md](a1/nha-moi.md) | `truyen-ngan-a1/nha-moi/` |
+| ✅ | 🗺️ Hỏi đường (`hoi-duong`, 8 trang) | [a1/hoi-duong.md](a1/hoi-duong.md) | `truyen-ngan-a1/hoi-duong/` |
+| ✅ | 🏫 Cô giáo mới (`co-giao`, 8 trang) | [a1/co-giao.md](a1/co-giao.md) | `truyen-ngan-a1/co-giao/` |
+| ✅ | 🧧 Tết ở quê (`tet`, 8 trang) | [a1/tet.md](a1/tet.md) | `truyen-ngan-a1/tet/` |
+| ✅ | 🏊 Học bơi (`hoc-boi`, 8 trang) | [a1/hoc-boi.md](a1/hoc-boi.md) | `truyen-ngan-a1/hoc-boi/` |
 | ⬜ | 👵 Bà hàng xóm (`hang-xom`, 8 trang) | [a1/hang-xom.md](a1/hang-xom.md) | `truyen-ngan-a1/hang-xom/` |
 | ⬜ | ⏰ Buổi sáng bận rộn (`buoi-sang-ban-ron`, 8 trang) | [a1/buoi-sang-ban-ron.md](a1/buoi-sang-ban-ron.md) | `truyen-ngan-a1/buoi-sang-ban-ron/` |
 | ⬜ | 🦁 Một ngày ở sở thú (`vuon-thu`, 8 trang) | [a1/vuon-thu.md](a1/vuon-thu.md) | `truyen-ngan-a1/vuon-thu/` |
