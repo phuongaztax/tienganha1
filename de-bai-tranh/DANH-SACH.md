@@ -1,7 +1,7 @@
 # Danh sách truyện cần vẽ tranh
 
 Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
-Đã có tranh: **32/78** truyện.
+Đã có tranh: **47/78** truyện.
 
 
 ## A1 (24 truyện)
@@ -50,26 +50,26 @@ Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
 
 | | Truyện | Đề bài | Lưu ảnh vào |
 |---|---|---|---|
-| ⬜ | 🎤 Bài thuyết trình đầu tiên (`b1-buoi-thuyet-trinh`, 9 trang) | [b1/b1-buoi-thuyet-trinh.md](b1/b1-buoi-thuyet-trinh.md) | `truyen-ngan-b1/b1-buoi-thuyet-trinh/` |
-| ⬜ | 🌀 Đêm bão về (`b1-dem-bao`, 9 trang) | [b1/b1-dem-bao.md](b1/b1-dem-bao.md) | `truyen-ngan-b1/b1-dem-bao/` |
-| ⬜ | ☕ Quán cà phê của Hà (`b1-quan-ca-phe`, 9 trang) | [b1/b1-quan-ca-phe.md](b1/b1-quan-ca-phe.md) | `truyen-ngan-b1/b1-quan-ca-phe/` |
-| ⬜ | 🎓 Một năm ở Úc (`b1-mot-nam-o-uc`, 9 trang) | [b1/b1-mot-nam-o-uc.md](b1/b1-mot-nam-o-uc.md) | `truyen-ngan-b1/b1-mot-nam-o-uc/` |
-| ⬜ | 🏍️ Đường lên Hà Giang (`b1-ha-giang`, 9 trang) | [b1/b1-ha-giang.md](b1/b1-ha-giang.md) | `truyen-ngan-b1/b1-ha-giang/` |
-| ⬜ | 📱 Tin giả (`b1-tin-gia`, 9 trang) | [b1/b1-tin-gia.md](b1/b1-tin-gia.md) | `truyen-ngan-b1/b1-tin-gia/` |
-| ⬜ | 🚲 Tên trộm xe đạp (`b1-ten-trom`, 9 trang) | [b1/b1-ten-trom.md](b1/b1-ten-trom.md) | `truyen-ngan-b1/b1-ten-trom/` |
-| ⬜ | 🏃 Chạy marathon (`b1-marathon`, 9 trang) | [b1/b1-marathon.md](b1/b1-marathon.md) | `truyen-ngan-b1/b1-marathon/` |
+| ✅ | 🎤 Bài thuyết trình đầu tiên (`b1-buoi-thuyet-trinh`, 9 trang) | [b1/b1-buoi-thuyet-trinh.md](b1/b1-buoi-thuyet-trinh.md) | `truyen-ngan-b1/b1-buoi-thuyet-trinh/` |
+| ✅ | 🌀 Đêm bão về (`b1-dem-bao`, 9 trang) | [b1/b1-dem-bao.md](b1/b1-dem-bao.md) | `truyen-ngan-b1/b1-dem-bao/` |
+| ✅ | ☕ Quán cà phê của Hà (`b1-quan-ca-phe`, 9 trang) | [b1/b1-quan-ca-phe.md](b1/b1-quan-ca-phe.md) | `truyen-ngan-b1/b1-quan-ca-phe/` |
+| ✅ | 🎓 Một năm ở Úc (`b1-mot-nam-o-uc`, 9 trang) | [b1/b1-mot-nam-o-uc.md](b1/b1-mot-nam-o-uc.md) | `truyen-ngan-b1/b1-mot-nam-o-uc/` |
+| ✅ | 🏍️ Đường lên Hà Giang (`b1-ha-giang`, 9 trang) | [b1/b1-ha-giang.md](b1/b1-ha-giang.md) | `truyen-ngan-b1/b1-ha-giang/` |
+| ✅ | 📱 Tin giả (`b1-tin-gia`, 9 trang) | [b1/b1-tin-gia.md](b1/b1-tin-gia.md) | `truyen-ngan-b1/b1-tin-gia/` |
+| ✅ | 🚲 Tên trộm xe đạp (`b1-ten-trom`, 9 trang) | [b1/b1-ten-trom.md](b1/b1-ten-trom.md) | `truyen-ngan-b1/b1-ten-trom/` |
+| ✅ | 🏃 Chạy marathon (`b1-marathon`, 9 trang) | [b1/b1-marathon.md](b1/b1-marathon.md) | `truyen-ngan-b1/b1-marathon/` |
 
 ## B2 (8 truyện)
 
 | | Truyện | Đề bài | Lưu ảnh vào |
 |---|---|---|---|
-| ⬜ | 🤖 Buổi phỏng vấn với máy (`b2-phong-van-ai`, 10 trang) | [b2/b2-phong-van-ai.md](b2/b2-phong-van-ai.md) | `truyen-ngan-b2/b2-phong-van-ai/` |
-| ⬜ | 🌾 Khi nước mặn về (`b2-nuoc-man`, 10 trang) | [b2/b2-nuoc-man.md](b2/b2-nuoc-man.md) | `truyen-ngan-b2/b2-nuoc-man/` |
-| ⬜ | 🔋 Cục pin cạn (`b2-kiet-suc`, 10 trang) | [b2/b2-kiet-suc.md](b2/b2-kiet-suc.md) | `truyen-ngan-b2/b2-kiet-suc/` |
-| ⬜ | ⚖️ Cuộc gọi lừa đảo (`b2-lua-dao`, 10 trang) | [b2/b2-lua-dao.md](b2/b2-lua-dao.md) | `truyen-ngan-b2/b2-lua-dao/` |
-| ⬜ | ⭐ Những lời đánh giá giả (`b2-danh-gia-gia`, 10 trang) | [b2/b2-danh-gia-gia.md](b2/b2-danh-gia-gia.md) | `truyen-ngan-b2/b2-danh-gia-gia/` |
-| ⬜ | 🚶 Con phố đi bộ (`b2-pho-di-bo`, 10 trang) | [b2/b2-pho-di-bo.md](b2/b2-pho-di-bo.md) | `truyen-ngan-b2/b2-pho-di-bo/` |
-| ⬜ | 🩺 Bác sĩ vùng cao (`b2-bac-si-vung-cao`, 10 trang) | [b2/b2-bac-si-vung-cao.md](b2/b2-bac-si-vung-cao.md) | `truyen-ngan-b2/b2-bac-si-vung-cao/` |
+| ✅ | 🤖 Buổi phỏng vấn với máy (`b2-phong-van-ai`, 10 trang) | [b2/b2-phong-van-ai.md](b2/b2-phong-van-ai.md) | `truyen-ngan-b2/b2-phong-van-ai/` |
+| ✅ | 🌾 Khi nước mặn về (`b2-nuoc-man`, 10 trang) | [b2/b2-nuoc-man.md](b2/b2-nuoc-man.md) | `truyen-ngan-b2/b2-nuoc-man/` |
+| ✅ | 🔋 Cục pin cạn (`b2-kiet-suc`, 10 trang) | [b2/b2-kiet-suc.md](b2/b2-kiet-suc.md) | `truyen-ngan-b2/b2-kiet-suc/` |
+| ✅ | ⚖️ Cuộc gọi lừa đảo (`b2-lua-dao`, 10 trang) | [b2/b2-lua-dao.md](b2/b2-lua-dao.md) | `truyen-ngan-b2/b2-lua-dao/` |
+| ✅ | ⭐ Những lời đánh giá giả (`b2-danh-gia-gia`, 10 trang) | [b2/b2-danh-gia-gia.md](b2/b2-danh-gia-gia.md) | `truyen-ngan-b2/b2-danh-gia-gia/` |
+| ✅ | 🚶 Con phố đi bộ (`b2-pho-di-bo`, 10 trang) | [b2/b2-pho-di-bo.md](b2/b2-pho-di-bo.md) | `truyen-ngan-b2/b2-pho-di-bo/` |
+| ✅ | 🩺 Bác sĩ vùng cao (`b2-bac-si-vung-cao`, 10 trang) | [b2/b2-bac-si-vung-cao.md](b2/b2-bac-si-vung-cao.md) | `truyen-ngan-b2/b2-bac-si-vung-cao/` |
 | ⬜ | 🎨 Sơn mài và mạng xã hội (`b2-son-mai`, 10 trang) | [b2/b2-son-mai.md](b2/b2-son-mai.md) | `truyen-ngan-b2/b2-son-mai/` |
 
 ## Starters (8 truyện)
