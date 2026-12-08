@@ -1,2 +1,2 @@
 /* Hình nền đã có ảnh (tạo bởi tools/hinh-nen.mjs, đừng sửa tay): id → loại ảnh có trong img/wallpapers/<id>/ */
-window.A1_WALLPAPER_IMG = {};
+window.A1_WALLPAPER_IMG = {"bai-bien-mien-trung":["phone","desktop"],"bua-sang":["phone","desktop"],"doi-hoa":["phone","desktop"],"mai-nha-chieu-he":["phone","desktop"],"mua-he-mat-lanh":["phone","desktop"],"pho-co-hoi-an":["phone","desktop"],"rung-thong-da-lat":["phone","desktop"],"ruong-bac-thang":["phone","desktop"],"san-ga-mua-he":["phone","desktop"],"thu-cung":["phone","desktop"],"vinh-ha-long":["phone","desktop"]};

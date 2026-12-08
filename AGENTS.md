@@ -54,6 +54,23 @@ Người học tải hình nền điện thoại/máy tính có ghép từ vựn
 
 Không được: viết chữ hay vẽ thẻ từ vựng lên ảnh; chép ảnh có sẵn trên mạng hoặc bắt chước nhân vật, hãng phim, họa sĩ cụ thể (chỉ lấy phong cách chung); sửa tay `public/assets/data/chung/wallpapers.js`, `wallpaper-img.js`, thư mục `de-bai-hinh-nen/`; xóa ảnh gốc trong `hinh-nen/`.
 
+## Việc thứ ba: vẽ tranh tô màu
+
+Người học tô màu trên web (Chơi → Tô màu): thùng sơn, bút sáp, bút lông, bút dạ, kim tuyến… Codex vẽ **tranh nét đen trắng**, web tự lo phần tô.
+
+- `de-bai-to-mau/DANH-SACH.md`: danh sách tranh; ⬜ = chưa có, ✅ = web đã có.
+- `de-bai-to-mau/<id>.md`: đề bài một tranh: mức (Dễ / Vừa / Chi tiết), cảnh, các đồ vật phải thấy rõ, câu lệnh mẫu và đường dẫn lưu.
+
+### Khi người dùng nói "vẽ tranh tô màu <id>", "vẽ tranh tô màu tiếp theo" hoặc "vẽ tất cả tranh tô màu"
+
+1. "Tiếp theo" = tranh ⬜ đầu tiên trong `de-bai-to-mau/DANH-SACH.md`. "Vẽ tất cả" thì làm lần lượt, không dừng hỏi (như phần vẽ truyện ở trên).
+2. Vẽ **1 ảnh dọc 3:4** (khuyên dùng 1536 × 2048) theo đề, lưu `to-mau/<id>.png`. Tên file **phải đúng id**.
+3. Kiểm tra: chỉ có **nét đen trên nền trắng**, không màu, không tô bóng, không mảng xám; **mọi hình khép kín** (nét không hở, vì web tô bằng thùng sơn); không chữ, số, logo, khung viền; đủ các đồ vật trong đề; độ dày nét đúng mức. Sai thì vẽ lại.
+4. Chạy `npm run to-mau` (cần Chrome; công cụ báo ⚠ nếu tranh có màu, nhiều mảng đen hoặc sai khung) rồi `npm run de-bai-to-mau` để đánh dấu ✅. Không chạy được thì bỏ qua, Claude sẽ chạy.
+5. Báo lại tranh nào đã xong. **Không commit, không đẩy lên máy chủ.**
+
+Không được: tô màu hay tô bóng tranh; viết chữ lên tranh; chép tranh có sẵn trên mạng hoặc bắt chước nhân vật, hãng phim, họa sĩ cụ thể; sửa tay `public/assets/data/chung/coloring.js`, `coloring-img.js`, thư mục `de-bai-to-mau/`; xóa ảnh gốc trong `to-mau/`.
+
 ## Lệnh
 
 ```bash
@@ -61,5 +78,7 @@ npm run de-bai   # xuất lại đề bài vẽ tranh cho mọi truyện + danh 
 npm run trang    # chuyển ảnh trong truyen-ngan-*/<id>/ sang WebP cho web (chỉ thư mục mới/đổi, đủ số trang)
 npm run de-bai-nen # xuất lại đề bài hình nền + danh sách đã/chưa có ảnh
 npm run hinh-nen # chuyển ảnh trong hinh-nen/<id>/ sang WebP cho web
+npm run de-bai-to-mau # xuất lại đề bài tranh tô màu + danh sách đã/chưa có tranh
+npm run to-mau   # chuyển tranh trong to-mau/<id>.png thành nét trong suốt cho web
 npm start        # chạy web: http://localhost:3000 (xem truyện ở Luyện → Truyện ngắn)
 ```

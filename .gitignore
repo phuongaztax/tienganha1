@@ -16,3 +16,6 @@ truyen-ngan-*/
 
 # Ảnh gốc hình nền Codex vẽ (chuyển bằng tools/hinh-nen.mjs)
 hinh-nen/
+
+# Ảnh gốc tranh tô màu Codex vẽ (chuyển bằng tools/to-mau.mjs)
+to-mau/

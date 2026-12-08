@@ -12,6 +12,8 @@ npm run de-bai  # xuất đề bài vẽ tranh cho Codex
 npm run trang   # đưa tranh Codex vẽ lên web
 npm run de-bai-nen # xuất đề bài vẽ hình nền học từ vựng cho Codex
 npm run hinh-nen   # đưa hình nền Codex vẽ lên web
+npm run de-bai-to-mau # xuất đề bài vẽ tranh tô màu cho Codex
+npm run to-mau     # đưa tranh tô màu Codex vẽ lên web
 ```
 
 ## Sửa gì, ở đâu
@@ -46,6 +48,7 @@ Mỗi dòng từ vựng: `từ|/phiên âm/|nghĩa|câu ví dụ|dịch câu|emo
 | `views-shop.js` | Đổi quà |
 | `views-wall.js` | Đổi quà → Hình nền (ghép từ vựng lên ảnh, tải PNG) |
 | `views-admin.js` | Quản trị: thống kê người dùng, lượt truy cập, khóa/xóa tài khoản (chỉ email trong `ADMIN_EMAILS`) |
+| `views-color.js` | Chơi → Tô màu (thùng sơn, đầu bút, bảng màu có tên tiếng Anh) |
 | `views-abc.js` | Học → Chữ cái & phiên âm (bảng chữ cái, 44 âm IPA, quy tắc cần nhớ, luyện tập) |
 | `views-help.js` | Hướng dẫn, Điều khoản sử dụng, Chính sách bảo vệ dữ liệu cá nhân (đổi nội dung đáng kể: tăng `TERMS_VER` ở đây và trong `server/app.js`) |
 | `views-social.js` | Truyện ngắn, Giao tiếp, Xếp hạng |
@@ -62,6 +65,7 @@ Màu sắc, phông chữ, bố cục: `public/assets/app.css`. Trang gốc và t
 | Thư mục | Chứa gì |
 |---|---|
 | `de-bai-tranh/<trình độ>/` | Đề bài vẽ cho từng truyện, tạo bằng `npm run de-bai` |
+| `data/chung/coloring.js` | Tranh tô màu (mức, cảnh, từ vựng) và 8 bảng màu; đề bài Codex ở `de-bai-to-mau/` (`npm run de-bai-to-mau`), ảnh gốc `to-mau/<id>.png`, chuyển bằng `npm run to-mau` |
 | `data/chung/alphabet.js` | Bảng chữ cái, 44 âm IPA, ký hiệu phiên âm, cách đọc đuôi -s/-ed |
 | `data/chung/wallpapers.js` | Danh sách hình nền (phong cách, cảnh, từ vựng); đề bài Codex ở `de-bai-hinh-nen/` (`npm run de-bai-nen`), ảnh gốc `hinh-nen/<id>/` |
 | `truyen-ngan-<trình độ>/<id>/` | Ảnh gốc Codex vẽ (không lên Git) |
