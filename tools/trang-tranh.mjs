@@ -1,7 +1,8 @@
 // Đưa truyện tranh đã CẮT SẴN từng trang (mỗi trang một ảnh) lên web.
+// Thêm --check: chỉ in số truyện đủ trang đang chờ chuyển (dùng cho bộ theo dõi tự đưa lên web).
 // Cách dùng: npm run trang        → tự quét truyen-ngan-*/<id>/, chỉ chuyển thư mục mới hoặc có ảnh vừa thay đổi
 //           node tools/trang-tranh.mjs <thư mục ảnh> <id truyện>   (một truyện, vd truyen-ngan-a1/Nam-bi-om bi-om)
-// Tên thư mục = id truyện (không phân biệt hoa thường; "Nam-bi-om" cũng nhận ra là "bi-om" vì kết thúc bằng id).
+// Tên thư mục = id truyện; cũng nhận tên truyện viết không dấu ("Sinh-nhat-be-Na" → sinh-nhat) hoặc tên kết thúc bằng id ("Nam-bi-om" → bi-om).
 // Ảnh xếp theo tên file (01, 02, …). Kết quả: public/assets/img/stories/<id>/1.webp … n.webp (rộng tối đa 960px)
 // và cập nhật public/assets/data/story-img.js. Cần Chrome (dùng canvas của Chrome để chuyển sang WebP).
 import { spawn } from 'node:child_process';
@@ -13,7 +14,8 @@ const DATA = path.join(ROOT, 'public/assets/data/story-img.js');
 const IMGS = (dir) => fs.readdirSync(dir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 
 // ---- danh sách việc cần làm ----
-const [ARG_SRC, ARG_ID] = process.argv.slice(2);
+const CHECK = process.argv.includes('--check'); // chỉ liệt kê truyện chờ chuyển, không chuyển
+const [ARG_SRC, ARG_ID] = process.argv.slice(2).filter((a) => a !== '--check');
 const JOBS = [];
 if (ARG_SRC) {
   if (!ARG_ID || !/^[a-z0-9-]+$/.test(ARG_ID)) { console.log('Cách dùng: node tools/trang-tranh.mjs <thư mục ảnh> <id truyện>'); process.exit(1); }
@@ -22,12 +24,14 @@ if (ARG_SRC) {
   const w = {}; w.window = w; vm.createContext(w); const D = path.join(ROOT, 'public/assets/data');
   for (const f of ['content.js', 'content-a2.js', 'content-b1.js', 'content-st.js', 'content-mv.js', 'content-fl.js'])
     if (fs.existsSync(path.join(D, f))) vm.runInContext(fs.readFileSync(path.join(D, f), 'utf8'), w);
-  const LEN = {}; for (const k of ['A1', 'A2', 'B1', 'ST', 'MV', 'FL']) for (const s of w[k + '_STORIES'] || []) LEN[s.id] = s.s.length;
+  const LEN = {}, BYTITLE = {}; const slug = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  for (const k of ['A1', 'A2', 'B1', 'ST', 'MV', 'FL']) for (const s of w[k + '_STORIES'] || []) { LEN[s.id] = s.s.length; BYTITLE[slug(s.title)] = s.id; }
+  const ALIAS = { 'linh-o-cong-vien': 'so-thich' }; // thư mục đặt tên tự do trước khi có AGENTS.md
   const ids = Object.keys(LEN).sort((a, b) => b.length - a.length);
   for (const top of fs.readdirSync(ROOT).filter((d) => /^truyen-ngan-/.test(d) && fs.statSync(path.join(ROOT, d)).isDirectory()))
     for (const sub of fs.readdirSync(path.join(ROOT, top))) {
       const src = path.join(ROOT, top, sub); if (!fs.statSync(src).isDirectory()) continue;
-      const k = sub.toLowerCase(), id = LEN[k] ? k : ids.find((x) => k.endsWith('-' + x));
+      const k = slug(sub), id = LEN[k] ? k : BYTITLE[k] || ALIAS[k] || ids.find((x) => k.endsWith('-' + x));
       if (!id) { console.log(`Bỏ qua ${top}/${sub}: không có truyện nào mang id này`); continue; }
       const imgs = IMGS(src); if (!imgs.length) continue;
       if (imgs.length < LEN[id]) { console.log(`Chưa đủ trang ${top}/${sub}: ${imgs.length}/${LEN[id]}, để sau`); continue; }
@@ -36,6 +40,7 @@ if (ARG_SRC) {
       if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= newest) continue; // đã chuyển rồi, ảnh không đổi
       JOBS.push([src, id]);
     }
+  if (CHECK) { console.log('CHO_CHUYEN ' + JOBS.length + (JOBS.length ? ': ' + JOBS.map((j) => j[1]).join(' ') : '')); process.exit(0); }
   if (!JOBS.length) { console.log('Không có truyện mới cần chuyển.'); process.exit(0); }
 }
 

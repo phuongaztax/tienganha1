@@ -18,6 +18,18 @@ Hướng dẫn cho Codex (và các trợ lý AI khác) khi làm việc trong d�
 5. Vẽ xong đủ trang thì chạy `npm run trang` (cần Chrome): tự chuyển ảnh sang WebP vào `public/assets/img/stories/<id>/` và cập nhật `public/assets/data/story-img.js`. Rồi chạy `npm run de-bai` để đánh dấu ✅ trong danh sách.
 6. Báo lại cho người dùng: truyện nào đã xong, bao nhiêu trang. **Không commit, không đẩy lên máy chủ** trừ khi người dùng yêu cầu.
 
+### Khi người dùng nói "vẽ tất cả", "vẽ liên tục" hoặc "vẽ tiếp" (KHÔNG dừng lại hỏi)
+
+Vẽ lần lượt mọi truyện ⬜ trong `de-bai-tranh/DANH-SACH.md`, hết truyện này **tự chuyển sang truyện kế tiếp**, không chờ người dùng nhắc, không hỏi xác nhận giữa chừng. Chỉ dừng khi: hết truyện ⬜, hết lượt/giới hạn tạo ảnh, hoặc người dùng bảo dừng.
+
+1. Trước khi bắt đầu một truyện, xem thư mục `truyen-ngan-<trình độ>/<id>/`: nếu đã có vài trang (lần trước bị dừng giữa chừng) thì **chỉ vẽ các trang còn thiếu**, dùng các trang đã có làm mẫu nhân vật.
+2. Lưu ngay từng trang vào đúng đường dẫn sau khi vẽ xong trang đó (để lỡ bị dừng thì không mất).
+3. Tên thư mục **bắt buộc là id truyện** ghi trong đề (vd `truyen-ngan-a1/sinh-nhat/`), không dùng tên tiếng Việt tự đặt.
+4. Xong mỗi truyện: nếu chạy được thì `npm run trang` rồi `npm run de-bai`; không chạy được (thiếu Chrome, bị chặn) thì bỏ qua, Claude sẽ chạy khi đưa lên web.
+5. Cuối cùng (hoặc khi buộc phải dừng) ghi tóm tắt: những truyện đã xong, truyện đang dở ở trang mấy.
+
+Việc đưa lên web do Claude làm: Claude theo dõi các thư mục `truyen-ngan-*/`, thấy truyện đủ trang và Codex ngừng ghi ảnh một lúc thì tự chuyển ảnh và cập nhật máy chủ. Codex không cần commit hay đẩy lên.
+
 ### Không được làm
 
 - Không sửa câu chữ trong truyện (`public/assets/data/content*.js`) để khớp với tranh; tranh phải theo truyện.
