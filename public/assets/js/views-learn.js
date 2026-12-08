@@ -36,19 +36,24 @@
     'mv-noi-chon', 'mv-duong-di', 'mv-nghe-nghiep', 'mv-so-dem', '#3', 'mv-thoi-tiet', 'mv-thien-nhien', 'mv-dong-vat', 'mv-the-thao', '#4'];
   const ORDER_FL = ['fl-nghe-nghiep', 'fl-thang-mua', 'fl-tinh-tu', '#1', 'fl-do-an', 'fl-quan-ao', 'fl-do-vat', 'fl-dong-tu', '#2',
     'fl-noi-chon', 'fl-lien-lac', 'fl-thoi-gian', '#3', 'fl-dong-vat', 'fl-thien-nhien', 'fl-vu-tru', 'fl-the-thao', '#4'];
-  // TOEIC 600: công sở trước, rồi tiền bạc – giao dịch, đi lại – dịch vụ, cuối cùng các chủ đề hay gặp trong đề
+  // TOEIC 990: 4 chặng nền tảng (mức 600: công sở, giao dịch, đi lại – dịch vụ, chủ đề hay gặp) rồi 4 chặng nâng cao (750–990)
   const ORDER_TOEIC = ['tc-van-phong', 'tc-tuyen-dung', 'tc-hop-hanh', 'tc-thu-tu', 'tc-cong-nghe', '#1',
     'tc-mua-hang', 'tc-tai-chinh', 'tc-tiep-thi', 'tc-hop-dong', 'tc-san-xuat', '#2',
     'tc-van-chuyen', 'tc-cong-tac', 'tc-khach-san', 'tc-nha-hang', 'tc-dich-vu', '#3',
-    'tc-suc-khoe', 'tc-nha-o', 'tc-su-kien', 'tc-bao-tri', 'tc-cum-tu', '#4'];
+    'tc-suc-khoe', 'tc-nha-o', 'tc-su-kien', 'tc-bao-tri', 'tc-cum-tu', '#4',
+    'tc-chien-luoc', 'tc-lanh-dao', 'tc-du-an', 'tc-nhan-su-2', 'tc-thu-tin', '#5',
+    'tc-dam-phan', 'tc-tiep-thi-2', 'tc-khach-hang-2', 'tc-hoi-nghi', 'tc-bao-cao', '#6',
+    'tc-dau-tu', 'tc-tai-chinh-2', 'tc-kinh-te', 'tc-chuoi-cung-ung', 'tc-chat-luong', '#7',
+    'tc-phap-ly', 'tc-so-hoa', 'tc-bat-dong-san', 'tc-ben-vung', 'tc-tu-noi', '#8'];
   const ORDERS = { a1: ORDER_A1, a2: ORDER_A2, b1: ORDER_B1, b2: ORDER_B2, st: ORDER_ST, mv: ORDER_MV, fl: ORDER_FL, toeic: ORDER_TOEIC };
   const ORDER = (ORDERS[A.LV] || A.TOPICS.map((t) => t.id).concat('#4')).slice();
   A.TOPICS.forEach((t) => { if (!ORDER.includes(t.id)) ORDER.splice(ORDER.length - 1, 0, t.id); });
   const usedStories = new Set();
   const PATH = [];
+  const LASTR = Math.max(...ORDER.filter((x) => x[0] === '#').map((x) => +x.slice(1))); // chặng cuối = ngày tổng kết
   let dlgI = 0;
   ORDER.forEach((id) => {
-    if (id[0] === '#') { const n = +id.slice(1); PATH.push({ day: PATH.length + 1, review: n, title: n === 4 ? 'Tổng kết ' + A.LVN : 'Ôn tập tổng hợp ' + n }); return; }
+    if (id[0] === '#') { const n = +id.slice(1); PATH.push({ day: PATH.length + 1, review: n, final: n === LASTR, title: n === LASTR ? 'Tổng kết ' + A.LVN : 'Ôn tập tổng hợp ' + n }); return; }
     const t = A.TMAP[id]; if (!t || t.lv !== A.LV) return;
     let extra;
     // Truyện "bonus" là truyện đọc thêm, không gắn vào lộ trình (để ngày đã xong của người học cũ không bị đổi nhiệm vụ)
@@ -120,7 +125,7 @@
   };
   // Chia lộ trình thành các chặng, mỗi chặng kết thúc bằng một ngày ôn tập
   const PATH_TITLE = { a1: 'Hành trình từ con số 0 đến A1', a2: 'Từ A1 vững vàng lên A2', b1: 'Từ A2 tiến lên B1', b2: 'Từ B1 vươn tới B2', st: 'Bé vui học tiếng Anh: Starters',
-    mv: 'Bé tự tin cùng Movers', fl: 'Bay cao cùng Flyers', toeic: 'Chinh phục TOEIC 600' };
+    mv: 'Bé tự tin cùng Movers', fl: 'Bay cao cùng Flyers', toeic: 'Chinh phục TOEIC 990' };
   const SCOL = [['#FF7A1A', '#FFF0E3'], ['#16A36F', '#E1F6EC'], ['#4D6BFE', '#EAEEFF'], ['#9156E8', '#F2EAFE']];
   const SNAMES = { a1: ['Làm quen', 'Cuộc sống hằng ngày', 'Thế giới quanh ta', 'Tự tin giao tiếp'],
     a2: ['Kể về bản thân', 'Đi đây đi đó', 'Sống khỏe, sống vui', 'Công việc & thế giới số'],
@@ -129,7 +134,7 @@
     st: ['Bé làm quen', 'Thế giới quanh bé', 'Ở nhà và ở trường', 'Đi chơi thôi!'],
     mv: ['Bé và mọi người', 'Một ngày của bé', 'Khám phá thành phố', 'Ra ngoài trời'],
     fl: ['Ước mơ của em', 'Đồ dùng quanh em', 'Kết nối thế giới', 'Phiêu lưu khám phá'],
-    toeic: ['Nơi công sở', 'Giao dịch & kinh doanh', 'Đi lại & dịch vụ', 'Nước rút 600'] };
+    toeic: ['Nơi công sở', 'Giao dịch & kinh doanh', 'Đi lại & dịch vụ', 'Nền tảng 600', 'Quản lý & điều hành', 'Đàm phán & thị trường', 'Tài chính & vận hành', 'Chạm mốc 990'] };
   const STAGES = (SNAMES[A.LV] || ['Chặng 1', 'Chặng 2', 'Chặng 3', 'Chặng 4']).map((n, i) => [n, ...SCOL[i % SCOL.length]]);
   function stages() {
     const out = []; let cur = [];
@@ -147,7 +152,7 @@
     const done = days.filter(dayDone).length;
     const nodes = days.map((p, i) => {
       const st = dayDone(p) ? 'done' : p.day === cur ? 'cur' : 'lock';
-      const ic = p.review ? (p.review === 4 ? '👑' : '🏆') : A.TMAP[p.topic].icon;
+      const ic = p.review ? (p.final ? '👑' : '🏆') : A.TMAP[p.topic].icon;
       return `<button class="node ${st}${p.review ? ' rv' : ''}" style="left:${xs[i]}%;top:${ys[i]}px;${p.topic ? A.tstyle(p.topic) : `--tc:${c1};--tcs:${c2}`}" data-day="${p.day}"
         aria-label="Ngày ${p.day}: ${esc(p.title)}${st === 'lock' ? ' (chưa mở)' : st === 'done' ? ' (đã xong)' : ''}">
         <span class="disc" aria-hidden="true">${ic}${st === 'done' ? '<i class="star">⭐</i>' : ''}${st === 'lock' ? '<i class="lk">🔒</i>' : ''}</span>

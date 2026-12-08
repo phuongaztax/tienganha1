@@ -1,6 +1,6 @@
 # Tiếng Anh A1 Mỗi Ngày
 
-Web học tiếng Anh miễn phí cho người Việt: người lớn A1 → B2, trẻ em Starters → Flyers, luyện thi TOEIC 600.
+Web học tiếng Anh miễn phí cho người Việt: người lớn A1 → B2, trẻ em Starters → Flyers, luyện thi TOEIC 990.
 Có từ vựng kèm hình, lộ trình theo ngày, trò chơi, nghe, chính tả, phát âm, truyện tranh, giao tiếp, ngữ pháp, thi thử, đổi quà và bảng xếp hạng.
 
 Chạy thật: https://tienganha1.soft-az.online
@@ -23,7 +23,7 @@ Muốn sửa phần nào thì gọi đúng thư mục đó, vd "sửa từ vựn
 | `a1/` | A1: từ vựng `vocab-1..3.js`, hội thoại + truyện + phát âm + mẹo `content.js`, đề thi thử `exam-a1.js` |
 | `a2/` · `b1/` · `b2/` | Như A1: `vocab-<trình độ>-1..2.js`, `content-<trình độ>.js`, đề thi thử `exam-<trình độ>.js` (A2 Key, B1 Preliminary, B2 First) |
 | `starters/` · `movers/` · `flyers/` | Trẻ em: `vocab-*.js`, `content-*.js`, đề thi thử `exam-*.js` |
-| `toeic/` | TOEIC 600: `vocab-toeic-1..2.js`, `content-toeic.js`, đề thi thử `exam-toeic.js` |
+| `toeic/` | TOEIC 990: `vocab-toeic-1..2.js` (nền tảng 600), `vocab-toeic-3..4.js` (nâng cao 750–990), `content-toeic.js`, đề thi thử `exam-toeic.js` |
 | `ngu-phap/` | Ngữ pháp: Unit 1–145 `grammar-units*.js`, bài nền tảng `grammar.js`, nhãn trình độ `grammar-levels.js` |
 | `chung/` | Dùng cho mọi trình độ: hình cho từ A1 `images.js`, tranh ghép truyện `story-pics.js`, nền tranh `scene-bg.js`, bảng hình 3D `emoji-img.js`, danh sách truyện có tranh vẽ `story-img.js` (công cụ tự tạo, đừng sửa tay), **thông tin kỳ thi thật** (đối tượng, lệ phí, đăng ký…) `exam-info.js` |
 

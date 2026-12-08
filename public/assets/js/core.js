@@ -10,13 +10,13 @@
   Object.entries(window.A1_IMG || {}).forEach(([t, s]) => s.split(';').forEach((p) => { const i = p.indexOf('='); if (i > 0) IMG[t + '/' + p.slice(0, i)] = p.slice(i + 1); }));
   // Trình độ đang học (lưu riêng trên máy; đổi trình độ thì tải lại trang). Thêm trình độ mới: thêm vào LEVELS và
   // nạp dữ liệu window.<MÃ>_RAW, <MÃ>_DIALOGUES, <MÃ>_STORIES, <MÃ>_PRON, <MÃ>_TIPS (vd B1_RAW).
-  // Ba nhánh: người lớn (A1 → A2 → B1 → B2), trẻ em (Starters → Movers → Flyers) và luyện thi (TOEIC 600). Phát âm, mẹo, trình độ kế tiếp tính trong cùng nhánh.
-  const LEVELS = { a1: 'A1', a2: 'A2', b1: 'B1', b2: 'B2', st: 'Starters', mv: 'Movers', fl: 'Flyers', toeic: 'TOEIC 600' };
+  // Ba nhánh: người lớn (A1 → A2 → B1 → B2), trẻ em (Starters → Movers → Flyers) và luyện thi (TOEIC 990). Phát âm, mẹo, trình độ kế tiếp tính trong cùng nhánh.
+  const LEVELS = { a1: 'A1', a2: 'A2', b1: 'B1', b2: 'B2', st: 'Starters', mv: 'Movers', fl: 'Flyers', toeic: 'TOEIC 990' };
   const LVDESC = { a1: 'Mới bắt đầu', a2: 'Sơ cấp: quá khứ, so sánh, kể chuyện', b1: 'Trung cấp: công việc, xã hội, nêu ý kiến',
     b2: 'Trung cao cấp: lập luận, kinh tế, khoa học, thành ngữ',
     st: 'Trẻ em 6–8 tuổi: từ có hình, truyện, thi thử',
     mv: 'Trẻ em 8–10 tuổi: quá khứ, so sánh, hỏi đường', fl: 'Trẻ em 10–12 tuổi: hiện tại hoàn thành, tương lai, kể chuyện',
-    toeic: 'Tiếng Anh công sở, đề thi thử Nghe – Đọc, mục tiêu 600 điểm' };
+    toeic: 'Tiếng Anh công sở từ cơ bản đến nâng cao, đề thi thử Nghe – Đọc, mục tiêu 990 điểm' };
   const KIDS = ['st', 'mv', 'fl'];
   const EXAMF = ['toeic'];
   const famOf = (k) => KIDS.includes(k) ? 'kid' : EXAMF.includes(k) ? 'exam' : 'adult';

@@ -1,4 +1,4 @@
-/* Từ vựng TOEIC 600 – phần 1 (nhánh Luyện thi, được trùng từ với các trình độ khác).
+/* Từ vựng TOEIC 990 – phần 1 (nền tảng, mức 600) (nhánh Luyện thi, được trùng từ với các trình độ khác).
    Định dạng: từ|phiên âm|nghĩa|câu ví dụ|dịch câu|hình (emoji, không bắt buộc) */
 window.TOEIC_RAW = window.TOEIC_RAW || [];
 window.TOEIC_RAW.push(

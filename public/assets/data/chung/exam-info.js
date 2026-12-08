@@ -104,7 +104,7 @@ window.EXAM_INFO_DATE = '12/2026';
       rows: [
         ['Dành cho', 'Sinh viên cần chuẩn đầu ra (nhiều trường yêu cầu 450–600), người đi làm, ứng viên xin việc ở doanh nghiệp nước ngoài, ngân hàng, hàng không, khách sạn.'],
         ['Độ tuổi', 'Không giới hạn.'],
-        ['Trình độ', 'Đo từ sơ cấp đến cao cấp, nội dung là tiếng Anh nơi công sở và đời sống hằng ngày. 600 điểm tương đương khoảng B1.'],
+        ['Trình độ', 'Đo từ sơ cấp đến cao cấp, nội dung là tiếng Anh nơi công sở và đời sống hằng ngày. Mốc tham khảo (ETS): khoảng 550 ≈ B1, 785 ≈ B2, 945 ≈ C1; 990 là điểm tối đa.'],
         ['Cấu trúc', '200 câu trắc nghiệm, 120 phút. Nghe 100 câu (45 phút, Part 1–4): tả tranh, hỏi–đáp, hội thoại, bài nói. Đọc 100 câu (75 phút, Part 5–7): điền câu, điền đoạn văn, đọc hiểu.'],
         ['Điểm', 'Thang 10–990 (Nghe 5–495, Đọc 5–495). Không có đỗ/trượt: nơi tiếp nhận tự đặt mức điểm yêu cầu (thường 450, 500, 600 hoặc 650+).'],
         ['Đơn vị tổ chức', 'Bài thi của ETS (Mỹ). Tại Việt Nam do IIG Việt Nam (đại diện ETS) tổ chức tại Hà Nội, TP.HCM, Đà Nẵng và nhiều tỉnh, thành.'],

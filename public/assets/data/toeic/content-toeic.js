@@ -1,4 +1,4 @@
-/* Nội dung TOEIC 600: hội thoại công sở, phát âm (bẫy nghe TOEIC), mẹo làm bài, bài đọc dạng truyện + tranh.
+/* Nội dung TOEIC 990: hội thoại công sở, phát âm (bẫy nghe TOEIC), mẹo làm bài, bài đọc dạng truyện + tranh.
    Nạp sau story-pics.js (tranh truyện được thêm vào A1_STORY_PICS). */
 window.TOEIC_DIALOGUES = [
 {id:"tc-doi-lich-hop",title:"Đổi lịch họp",en:"Rescheduling a meeting",a:"Trợ lý",b:"Quản lý",lines:[

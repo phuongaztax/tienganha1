@@ -1,4 +1,4 @@
-/* Từ vựng TOEIC 600 – phần 2. Định dạng: từ|phiên âm|nghĩa|câu ví dụ|dịch câu|hình (emoji, không bắt buộc) */
+/* Từ vựng TOEIC 990 – phần 2 (nền tảng, mức 600). Định dạng: từ|phiên âm|nghĩa|câu ví dụ|dịch câu|hình (emoji, không bắt buộc) */
 window.TOEIC_RAW = window.TOEIC_RAW || [];
 window.TOEIC_RAW.push(
 ["tc-van-chuyen","Giao hàng & kho vận","🚚",`deliver|/dɪˈlɪvər/|giao hàng|We deliver within three working days.|Chúng tôi giao hàng trong ba ngày làm việc.|🚚
@@ -76,12 +76,12 @@ server|/ˈsɜːrvər/|người phục vụ|The server is pouring water into a gl
 chef|/ʃef/|đầu bếp|The chef prepared a special menu.|Đầu bếp đã chuẩn bị thực đơn đặc biệt.|👨‍🍳
 bill|/bɪl/|hóa đơn (nhà hàng)|Could we have the bill, please?|Cho chúng tôi xin hóa đơn nhé?|🧾
 tip|/tɪp/|tiền boa|A ten percent tip is usual.|Thường boa mười phần trăm.|🪙
-vegetarian|/ˌvedʒəˈteriən/|người ăn chay; món chay|Do you have any vegetarian dishes?|Nhà hàng có món chay không?|🥗
+vegetarian|/ˌvedʒəˈteriən/|người ăn chay; món chay|Please let the caterer know if any guests require vegetarian meals.|Vui lòng báo bên cung cấp tiệc nếu có khách cần suất ăn chay.|🥗
 banquet|/ˈbæŋkwɪt/|tiệc lớn, yến tiệc|The awards banquet starts at 7 p.m.|Tiệc trao giải bắt đầu lúc 7 giờ tối.|🎊
 buffet|/bəˈfeɪ/|tiệc tự chọn|Lunch is a buffet in the main hall.|Bữa trưa là tiệc tự chọn ở sảnh chính.|🍲
 cuisine|/kwɪˈziːn/|ẩm thực|The restaurant serves Italian cuisine.|Nhà hàng phục vụ món Ý.|🍝
-order|/ˈɔːrdər/|gọi món|Are you ready to order?|Quý khách gọi món chưa ạ?|📝
-recommend|/ˌrekəˈmend/|giới thiệu, gợi ý|What do you recommend?|Anh gợi ý món gì?|👍
+order|/ˈɔːrdər/|gọi món|The client would like to order before the presentation begins.|Khách hàng muốn gọi món trước khi buổi thuyết trình bắt đầu.|📝
+recommend|/ˌrekəˈmend/|đề xuất, gợi ý|The consultant recommended postponing the launch until spring.|Chuyên gia tư vấn đề nghị hoãn ra mắt đến mùa xuân.|👍
 dine|/daɪn/|dùng bữa|We dined with our clients last night.|Tối qua chúng tôi dùng bữa với khách hàng.|🍷
 take-out|/ˈteɪk aʊt/|đồ mang đi|Let's get take-out for lunch.|Trưa nay mua đồ mang về ăn đi.|🥡`],
 
@@ -135,7 +135,7 @@ tenant|/ˈtenənt/|người thuê|The tenants complained about the heating.|Ngư
 landlord|/ˈlændlɔːrd/|chủ nhà|Call the landlord if anything breaks.|Gọi chủ nhà nếu có gì hỏng.|👨‍💼
 utilities|/juːˈtɪlətiz/|điện nước, tiện ích|Utilities are not included in the rent.|Tiền thuê chưa gồm điện nước.|💡
 furnished|/ˈfɜːrnɪʃt/|có sẵn nội thất|The apartment is fully furnished.|Căn hộ có đầy đủ nội thất.|🛋️
-spacious|/ˈspeɪʃəs/|rộng rãi|The living room is bright and spacious.|Phòng khách sáng và rộng rãi.|🏠
+spacious|/ˈspeɪʃəs/|rộng rãi|The new headquarters offers a spacious lobby and ample parking.|Trụ sở mới có sảnh rộng rãi và chỗ đỗ xe thoải mái.|🏠
 residential|/ˌrezɪˈdenʃl/|thuộc khu dân cư|It is located in a quiet residential area.|Nó nằm trong khu dân cư yên tĩnh.|🏡
 commercial building|/kəˌmɜːrʃl ˈbɪldɪŋ/|tòa nhà thương mại|They bought a commercial building downtown.|Họ mua một tòa nhà thương mại ở trung tâm.|🏢
 neighborhood|/ˈneɪbərhʊd/|khu phố|It's a safe neighborhood with good schools.|Đây là khu phố an toàn có trường tốt.|🏘️
