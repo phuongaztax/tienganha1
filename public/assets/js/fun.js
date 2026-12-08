@@ -7,27 +7,36 @@
   const F = () => A.S.flags;
   const root = () => document.getElementById('ta1-app');
 
-  /* ---------- Linh vật "Bé Mầm" (tự vẽ) ---------- */
+  /* ---------- Linh vật "Bé Mầm" (tự vẽ, bản 2: mắt long lanh, lá đung đưa, có tay chân) ---------- */
+  let mUid = 0; // id gradient riêng cho từng hình (gradient trong SVG bị ẩn sẽ không dùng được)
   A.mascot = (mood = 'hi', size = 96) => {
-    const ink = '#1E3A2B';
+    const ink = '#2A2233', u = 'bm' + (++mUid);
+    const eye = (x) => `<g class="m-eye"><ellipse cx="${x}" cy="62" rx="6.5" ry="7.7" fill="${ink}"/><circle cx="${x + 2.3}" cy="59" r="2.7" fill="#fff"/><circle cx="${x - 2.6}" cy="65" r="1.2" fill="#fff"/></g>`;
     const eyes = mood === 'yay'
-      ? `<path d="M32 50 Q38 43 44 50 M56 50 Q62 43 68 50" fill="none" stroke="${ink}" stroke-width="3.6" stroke-linecap="round"/>`
-      : `<circle cx="38" cy="50" r="5.2" fill="${ink}"/><circle cx="62" cy="50" r="5.2" fill="${ink}"/><circle cx="39.8" cy="48" r="1.8" fill="#fff"/><circle cx="63.8" cy="48" r="1.8" fill="#fff"/>`;
+      ? `<path d="M40.5 63 Q47 54.5 53.5 63 M66.5 63 Q73 54.5 79.5 63" fill="none" stroke="${ink}" stroke-width="3.6" stroke-linecap="round"/>`
+      : eye(47) + eye(73) + (mood === 'sad' ? `<path d="M40 53 L50 49 M80 53 L70 49" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`
+        : mood === 'think' ? `<path d="M66 50 Q73 46 80 50" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>` : '');
     const mouth = {
-      hi: `<path d="M41 62 Q50 71 59 62" fill="none" stroke="${ink}" stroke-width="3.4" stroke-linecap="round"/>`,
-      yay: `<path d="M38 59 Q50 79 62 59 Z" fill="${ink}"/><path d="M44 67 Q50 74 56 67 Z" fill="#FF8A8A"/>`,
-      think: `<path d="M43 66 Q50 63 57 65" fill="none" stroke="${ink}" stroke-width="3.4" stroke-linecap="round"/>`,
-      sad: `<path d="M41 68 Q50 61 59 68" fill="none" stroke="${ink}" stroke-width="3.4" stroke-linecap="round"/>`
+      hi: `<path d="M54 76 Q57 80 60 76 Q63 80 66 76" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`,
+      yay: `<path d="M52 75 Q60 89 68 75 Z" fill="#7A2E3B"/><path d="M55.5 81 Q60 85.5 64.5 81" fill="#FF7A8C"/>`,
+      think: `<path d="M55 79 Q60 76.5 65 78.5" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`,
+      sad: `<path d="M55 81 Q60 75 65 81" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/><path d="M39 68 q-3 6 0 8 q3 -2 0 -8z" fill="#7CC7FF"/>`
     }[mood] || '';
     const extra = mood === 'yay'
-      ? '<path d="M10 24l3 6 6 3-6 3-3 6-3-6-6-3 6-3z M88 30l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#FFC93C"/>'
-      : mood === 'think' ? '<circle cx="84" cy="24" r="4" fill="#C9D3E3"/><circle cx="91" cy="14" r="2.6" fill="#C9D3E3"/>' : '';
-    return `<svg class="mascot m-${mood}" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">${extra}
-      <path d="M50 26 L50 32" stroke="#2FA36B" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M50 26 C50 15 57 8 68 8 C68 19 61 25 50 26Z" fill="#4CC38A"/><path d="M50 26 C48 17 42 12 33 13 C34 22 41 26 50 26Z" fill="#2FA36B"/>
-      <ellipse cx="36" cy="91" rx="8" ry="4" fill="#5DBB3F"/><ellipse cx="64" cy="91" rx="8" ry="4" fill="#5DBB3F"/>
-      <ellipse cx="50" cy="60" rx="34" ry="31" fill="#7ED957"/><ellipse cx="50" cy="68" rx="23" ry="18" fill="#A8EB86"/>
-      <ellipse cx="28" cy="60" rx="5.5" ry="3.5" fill="#FF9EA8" opacity=".75"/><ellipse cx="72" cy="60" rx="5.5" ry="3.5" fill="#FF9EA8" opacity=".75"/>
+      ? '<path d="M12 30l3 6 6 3-6 3-3 6-3-6-6-3 6-3z M104 36l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#FFC93C"/>'
+      : mood === 'think' ? '<circle cx="100" cy="30" r="4.5" fill="#C9D3E3"/><circle cx="108" cy="19" r="3" fill="#C9D3E3"/>' : '';
+    return `<svg class="mascot m-${mood}" width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6EE7C"/><stop offset="1" stop-color="#47B547"/></linearGradient>
+      <linearGradient id="${u}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8BE36A"/><stop offset="1" stop-color="#2FA34A"/></linearGradient></defs>${extra}
+      <g class="m-leaf"><path d="M60 31 C60 24 60 20 60 16" stroke="#3E9B3A" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M60 20 C48 8 34 12 36 22 C46 26 55 24 60 20Z" fill="url(#${u}l)"/><path d="M60 18 C72 4 88 10 85 21 C74 26 65 23 60 18Z" fill="url(#${u}l)"/>
+        <path d="M60 20 C52 16 45 17 40 20 M60 18 C68 13 76 13 81 17" stroke="#2F8A35" stroke-width="1.4" fill="none" opacity=".6"/></g>
+      <ellipse cx="47" cy="110" rx="9" ry="5" fill="#3E9B3A"/><ellipse cx="73" cy="110" rx="9" ry="5" fill="#3E9B3A"/>
+      <path d="M60 31 C88 31 100 55 98 77 C96 99 80 109 60 109 C40 109 24 99 22 77 C20 55 32 31 60 31Z" fill="url(#${u}b)"/>
+      <ellipse cx="60" cy="88" rx="22" ry="15" fill="#E9FFD9" opacity=".75"/>
+      <ellipse cx="44" cy="45" rx="9" ry="5" fill="#fff" opacity=".45" transform="rotate(-30 44 45)"/>
+      <ellipse cx="22" cy="81" rx="6" ry="9" fill="#5DC24F" transform="rotate(25 22 81)"/><g class="${mood === 'yay' ? 'm-wave' : ''}"><ellipse cx="98" cy="81" rx="6" ry="9" fill="#5DC24F" transform="rotate(-25 98 81)"/></g>
+      <ellipse cx="36" cy="74" rx="7" ry="4.2" fill="#FF8FA8" opacity=".7"/><ellipse cx="84" cy="74" rx="7" ry="4.2" fill="#FF8FA8" opacity=".7"/>
       ${eyes}${mouth}</svg>`;
   };
 

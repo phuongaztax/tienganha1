@@ -57,6 +57,19 @@
     'c2-y-sinh', 'c2-vu-tru', 'c2-sinh-thai', 'c2-van-chuong', 'c2-phe-binh', '#4'];
   const ORDERS = { a1: ORDER_A1, a2: ORDER_A2, b1: ORDER_B1, b2: ORDER_B2, c1: ORDER_C1, c2: ORDER_C2, st: ORDER_ST, mv: ORDER_MV, fl: ORDER_FL, toeic: ORDER_TOEIC };
   const ORDER = (ORDERS[A.LV] || A.TOPICS.map((t) => t.id).concat('#4')).slice();
+  // Gói bổ sung Oxford 3000/5000 (vocab-<lv>-ox.js, id "<lv>-ox-NN"): nối thành các chặng mới SAU chặng cũ
+  // (ngày đã xong không đổi), mỗi chặng 5 gói, xen kẽ động từ / danh từ / tính từ… cho đa dạng.
+  const OX_STAGE0 = Math.max(0, ...ORDER.filter((x) => x[0] === '#').map((x) => +x.slice(1)));
+  (() => {
+    const ox = A.TOPICS.filter((t) => t.id.startsWith(A.LV + '-ox-')).sort((a, b) => (a.id < b.id ? -1 : 1));
+    if (!ox.length) return;
+    const groups = []; const gi = {};
+    ox.forEach((t) => { const k = t.name.replace(/\s\d+$/, ''); if (!(k in gi)) { gi[k] = groups.length; groups.push([]); } groups[gi[k]].push(t.id); });
+    const mixed = []; for (let i = 0; mixed.length < ox.length; i++) groups.forEach((g) => { if (g[i]) mixed.push(g[i]); });
+    const chunks = []; for (let i = 0; i < mixed.length; i += 5) chunks.push(mixed.slice(i, i + 5));
+    if (chunks.length > 1 && chunks[chunks.length - 1].length < 3) chunks[chunks.length - 2].push(...chunks.pop());
+    chunks.forEach((c, i) => ORDER.push(...c, '#' + (OX_STAGE0 + i + 1)));
+  })();
   A.TOPICS.forEach((t) => { if (!ORDER.includes(t.id)) ORDER.splice(ORDER.length - 1, 0, t.id); });
   const usedStories = new Set();
   const PATH = [];
@@ -147,7 +160,9 @@
     mv: ['Bé và mọi người', 'Một ngày của bé', 'Khám phá thành phố', 'Ra ngoài trời'],
     fl: ['Ước mơ của em', 'Đồ dùng quanh em', 'Kết nối thế giới', 'Phiêu lưu khám phá'],
     toeic: ['Nơi công sở', 'Giao dịch & kinh doanh', 'Đi lại & dịch vụ', 'Nền tảng 600', 'Quản lý & điều hành', 'Đàm phán & thị trường', 'Tài chính & vận hành', 'Chạm mốc 990'] };
-  const STAGES = (SNAMES[A.LV] || ['Chặng 1', 'Chặng 2', 'Chặng 3', 'Chặng 4']).map((n, i) => [n, ...SCOL[i % SCOL.length]]);
+  const SN = (SNAMES[A.LV] || ['Chặng 1', 'Chặng 2', 'Chặng 3', 'Chặng 4']).slice();
+  while (SN.length < LASTR) SN.push('Từ cốt lõi Oxford ' + (SN.length - OX_STAGE0 + 1)); // chặng Oxford bổ sung
+  const STAGES = SN.map((n, i) => [n, ...SCOL[i % SCOL.length]]);
   function stages() {
     const out = []; let cur = [];
     PATH.forEach((p) => { cur.push(p); if (p.review) { out.push(cur); cur = []; } });

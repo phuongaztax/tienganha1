@@ -29,6 +29,8 @@ Muốn sửa phần nào thì gọi đúng thư mục đó, vd "sửa từ vựn
 
 Mỗi dòng từ vựng: `từ|/phiên âm/|nghĩa|câu ví dụ|dịch câu|emoji`.
 
+`vocab-<trình độ>-ox.js` (A1–C1): từ Oxford 3000/5000 còn thiếu, chia gói 20 từ theo loại từ; lộ trình tự thêm thành các chặng "Từ cốt lõi Oxford" ở cuối. Hiện web phủ 4954/4956 từ Oxford 3000/5000.
+
 ### Giao diện: `public/assets/js/` (mỗi file là một nhóm màn hình)
 
 | File | Màn hình |

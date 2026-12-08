@@ -86,7 +86,7 @@
     if (!G.game) {
       main.innerHTML = `<div class="view"><div class="sec-h"><div><div class="eyebrow">Trò chơi từ vựng</div><h2>Vừa chơi vừa nhớ từ 🎮</h2></div>${topicSel(G.topic)}</div>
       <div class="games">${GAMES.map((g) => { const best = A.S.flags['best:' + g.id + ':' + G.topic];
-        return `<button class="game" data-g="${g.id}" style="--tc:${g.c[0]};--tcs:${g.c[1]}"><span class="gico" aria-hidden="true">${g.ico}</span><b>${g.name}</b><span class="gdesc">${g.desc}</span>
+        return `<button class="game" data-g="${g.id}" style="--tc:${g.c[0]};--tcs:${g.c[1]}"><span class="gico" aria-hidden="true">${A.emo ? A.emo(g.ico) : g.ico}</span><b>${g.name}</b><span class="gdesc">${g.desc}</span>
           <span class="gfoot">${best != null ? `<span class="grec">🏅 Kỷ lục: ${best}${g.unit}</span>` : '<span class="grec">Chưa có kỷ lục</span>'}<span class="gplay">Chơi ▶</span></span></button>`; }).join('')}</div></div>`;
       onTopic(main, (v) => { G.topic = v; A.R['tro-choi'](main); });
       main.querySelectorAll('[data-g]').forEach((b) => (b.onclick = () => { G.game = b.dataset.g; G.st = null; A.R['tro-choi'](main); }));
@@ -95,17 +95,23 @@
     ({ match: gMatch, scramble: gScramble, blank: gBlank, pic: gPic })[G.game](main);
   };
   const gHead = (title, extra = '') => `<div class="sec-h"><div><button class="back" data-x="gback">← Chọn trò khác</button><h2>${title}</h2><span class="muted">${G.topic === 'all' ? 'Tất cả chủ đề' : esc(A.TMAP[G.topic].name)}</span></div>${extra}</div>`;
+  // Sân chơi: nền màu theo trò, thanh tiến độ, huy hiệu điểm
+  const gc = () => (GAMES.find((g) => g.id === G.game) || GAMES[0]).c;
+  const arena = (inner, done, total, extra = '') => `<section class="card arena a-${G.game}" style="--tc:${gc()[0]};--tcs:${gc()[1]}">
+      ${total ? `<div class="aprog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${Math.round(done / total * 100)}%"></i></div>` : ''}${extra}${inner}</section>`;
+  const pill = (ic, html, cls = '') => `<span class="hpill ${cls}"><span aria-hidden="true">${ic}</span>${html}</span>`;
+  const KEYS = 'ABCD';
   const bindBack = (main) => { main.querySelector('[data-x="gback"]').onclick = () => { clearInterval(tick); G.game = null; A.R['tro-choi'](main); }; };
   const endCard = (main, title, line, xp, best) => {
     clearInterval(tick); gameDone(G.topic); A.bump('games'); A.track('game'); if (xp) A.addXp(xp, 'trò chơi');
     A.sfx('win'); if (best && best.includes('Kỷ lục')) A.confetti();
-    main.innerHTML = `<div class="view">${gHead(title)}<section class="card result">${A.mascot('yay', 110)}<div class="score-big">${line}</div>
+    main.innerHTML = `<div class="view">${gHead(title)}<section class="card result arena a-${G.game}" style="--tc:${gc()[0]};--tcs:${gc()[1]}"><div class="atrophy" aria-hidden="true">${A.emo ? A.emo('🏆') : '🏆'}</div>${A.mascot('yay', 96)}<div class="score-big">${line}</div>
       ${best ? `<p class="muted">${best}</p>` : ''}<p class="muted">+${xp} XP</p>
       <div class="row" style="justify-content:center;margin-top:10px"><button class="btn primary" data-x="again">Chơi lại</button><button class="btn" data-go="lo-trinh">Về lộ trình</button></div></section></div>`;
     bindBack(main); main.querySelector('[data-x="again"]').onclick = () => { G.st = null; A.R['tro-choi'](main); };
   };
   const setBest = (key, val, lowerBetter) => { const k = 'best:' + key + ':' + G.topic, old = A.S.flags[k];
-    if (old == null || (lowerBetter ? val < old : val > old)) { A.S.flags[k] = val; A.save(); return true; } return false; };
+    if (old == null || (lowerBetter ? val < old : val > old)) { A.S.flags[k] = val; A.save(); return lowerBetter || val > 0; } return false; };
 
   function gMatch(main) {
     if (!G.st) {
@@ -113,10 +119,10 @@
       G.st = { ws, left: shuffle(ws), right: shuffle(ws), sel: null, gone: new Set(), miss: 0, t0: Date.now() };
     }
     const st = G.st, secs = () => Math.floor((Date.now() - st.t0) / 1000);
-    main.innerHTML = `<div class="view">${gHead('Ghép cặp tính giờ', `<div class="row"><span class="timer" data-x="t">0s</span><span class="muted">Sai: <b data-x="m">${st.miss}</b></span></div>`)}
-      <section class="card"><p class="note" style="margin-bottom:12px">Bấm một từ tiếng Anh (nghe phát âm), rồi bấm nghĩa của nó.</p>
+    main.innerHTML = `<div class="view">${gHead('Ghép cặp tính giờ', `<div class="hud">${pill('⏱️', '<b class="timer" data-x="t">0s</b>')}${pill('❌', 'Sai <b data-x="m">' + st.miss + '</b>', 'bad')}${pill('✅', '<b data-x="g">' + st.gone.size + '/' + st.ws.length + '</b>', 'ok')}</div>`)}
+      ${arena(`<p class="ahint">Bấm một từ tiếng Anh (nghe phát âm), rồi bấm nghĩa của nó.</p>
       <div class="match"><div class="col">${st.left.map((w) => `<button class="tile${st.gone.has(w.key) ? ' gone' : ''}" data-l="${esc(w.key)}">${esc(w.en)}</button>`).join('')}</div>
-      <div class="col">${st.right.map((w) => `<button class="tile${st.gone.has(w.key) ? ' gone' : ''}" data-r="${esc(w.key)}">${esc(w.vi)}</button>`).join('')}</div></div></section></div>`;
+      <div class="col">${st.right.map((w) => `<button class="tile vi${st.gone.has(w.key) ? ' gone' : ''}" data-r="${esc(w.key)}">${esc(w.vi)}</button>`).join('')}</div></div>`, st.gone.size, st.ws.length)}</div>`;
     bindBack(main);
     const tEl = main.querySelector('[data-x="t"]'); tick = setInterval(() => { tEl.textContent = secs() + 's'; }, 500);
     main.querySelectorAll('[data-l]').forEach((b) => (b.onclick = () => {
@@ -126,6 +132,8 @@
       if (!st.sel) { A.toast('Chọn từ tiếng Anh trước'); return; }
       if (b.dataset.r === st.sel) {
         A.answer(true); st.gone.add(st.sel); main.querySelector(`[data-l="${CSS.escape(st.sel)}"]`).classList.add('gone'); b.classList.add('gone'); st.sel = null;
+        const pr = main.querySelector('.aprog i'); if (pr) pr.style.width = Math.round(st.gone.size / st.ws.length * 100) + '%';
+        const gEl = main.querySelector('[data-x="g"]'); if (gEl) gEl.textContent = st.gone.size + '/' + st.ws.length;
         if (st.gone.size === st.ws.length) {
           const s = secs(), xp = 12 + (s < 30 ? 10 : s < 60 ? 5 : 0) - Math.min(6, st.miss);
           const rec = setBest('match', s, true);
@@ -146,15 +154,15 @@
     const st = G.st;
     if (st.i >= st.ws.length) { const rec = setBest('scramble', st.right, false); return endCard(main, 'Xếp chữ', st.right + '/' + st.ws.length, st.right * 5, rec ? 'Kỷ lục mới!' : ''); }
     const w = st.ws[st.i], target = w.en.toLowerCase();
-    main.innerHTML = `<div class="view">${gHead('Xếp chữ', `<span class="muted">Từ ${st.i + 1}/${st.ws.length} · Đúng ${st.right}</span>`)}
-      <section class="card" style="display:grid;gap:16px;justify-items:center;text-align:center">
-        ${A.pic(w, 'lg')}
+    main.innerHTML = `<div class="view">${gHead('Xếp chữ', `<div class="hud">${pill('📝', 'Từ ' + (st.i + 1) + '/' + st.ws.length)}${pill('⭐', 'Đúng ' + st.right, 'ok')}</div>`)}
+      ${arena(`<div class="acol">
+        <div class="ahalo">${A.pic(w, 'xl')}</div>
         <div class="row">${playBtn(w.en)}<span style="font-size:1.2rem;font-weight:600"><span class="mark">${esc(w.vi)}</span></span></div>
         <div class="slots">${target.split('').map((_, i) => { const p = st.picked[i]; return `<button class="slot${p != null ? ' f' : ''}" data-s="${i}">${p != null ? st.letters[p].c : ''}</button>`; }).join('')}</div>
         <div class="slots">${st.letters.map((l, i) => `<button class="letter${l.used ? ' used' : ''}" data-c="${i}">${l.c}</button>`).join('')}</div>
         <div class="fb"></div>
-        <div class="row"><button class="btn ghost" data-x="hint">Gợi ý</button><button class="btn ghost" data-x="skip">Bỏ qua</button></div>
-      </section></div>`;
+        <div class="row"><button class="btn" data-x="hint">💡 Gợi ý</button><button class="btn ghost" data-x="skip">Bỏ qua ⏭</button></div>
+      </div>`, st.i, st.ws.length)}</div>`;
     bindBack(main);
     const rr = () => gScramble(main);
     const check = () => {
@@ -193,14 +201,14 @@
     if (st.i >= st.qs.length) { const rec = setBest('blank', st.right, false); return endCard(main, 'Điền từ còn thiếu', st.right + '/' + st.qs.length, st.right * 5, rec ? 'Kỷ lục mới!' : ''); }
     const q = st.qs[st.i], re = new RegExp('\\b' + q.w.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
     const parts = q.w.ex.split(re);
-    main.innerHTML = `<div class="view">${gHead('Điền từ còn thiếu', `<span class="muted">Câu ${st.i + 1}/${st.qs.length} · Đúng ${st.right}</span>`)}
-      <section class="card" style="display:grid;gap:16px">
-        <p style="font-size:1.3rem;font-weight:500">${esc(parts[0])}<span class="blank" data-x="blank">&nbsp;</span>${esc(parts.slice(1).join(q.w.en))}</p>
-        <p class="muted">${esc(q.w.exvi)}</p>
-        <div class="opts">${q.opts.map((o, i) => `<button class="opt" data-o="${i}">${esc(o)}</button>`).join('')}</div>
+    main.innerHTML = `<div class="view">${gHead('Điền từ còn thiếu', `<div class="hud">${pill('📝', 'Câu ' + (st.i + 1) + '/' + st.qs.length)}${pill('⭐', 'Đúng ' + st.right, 'ok')}</div>`)}
+      ${arena(`<div class="acol">
+        <div class="aboard"><p class="asent">${esc(parts[0])}<span class="blank" data-x="blank">&nbsp;</span>${esc(parts.slice(1).join(q.w.en))}</p>
+        <p class="avi">${esc(q.w.exvi)}</p></div>
+        <div class="opts">${q.opts.map((o, i) => `<button class="opt aopt" data-o="${i}"><span class="ak" aria-hidden="true">${KEYS[i]}</span>${esc(o)}</button>`).join('')}</div>
         <div class="fb"></div>
         <div class="row" style="justify-content:flex-end"><button class="btn primary" data-x="next" hidden>Câu tiếp</button></div>
-      </section></div>`;
+      </div>`, st.i, st.qs.length)}</div>`;
     bindBack(main);
     main.querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => {
       if (st.answered) return; st.answered = true; const ok = q.opts[+b.dataset.o] === q.w.en;
@@ -225,13 +233,13 @@
     const st = G.st;
     if (st.i >= st.qs.length) { const rec = setBest('pic', st.right, false); return endCard(main, 'Nhìn hình đoán từ', st.right + '/' + st.qs.length, st.right * 5, rec ? 'Kỷ lục mới!' : ''); }
     const q = st.qs[st.i];
-    main.innerHTML = `<div class="view">${gHead('Nhìn hình đoán từ', `<span class="muted">Hình ${st.i + 1}/${st.qs.length} · Đúng ${st.right}</span>`)}
-      <section class="card" style="display:grid;gap:16px">
-        <div style="text-align:center">${A.pic(q.w, 'xl')}</div>
-        <div class="opts">${q.opts.map((o, i) => `<button class="opt" data-o="${i}" style="text-align:center;font-size:1.1rem">${esc(o)}</button>`).join('')}</div>
+    main.innerHTML = `<div class="view">${gHead('Nhìn hình đoán từ', `<div class="hud">${pill('🖼️', 'Hình ' + (st.i + 1) + '/' + st.qs.length)}${pill('⭐', 'Đúng ' + st.right, 'ok')}</div>`)}
+      ${arena(`<div class="acol">
+        <div class="ahalo big">${A.pic(q.w, 'xl')}</div>
+        <div class="opts">${q.opts.map((o, i) => `<button class="opt aopt" data-o="${i}"><span class="ak" aria-hidden="true">${KEYS[i]}</span>${esc(o)}</button>`).join('')}</div>
         <div class="fb"></div>
         <div class="row" style="justify-content:flex-end"><button class="btn primary" data-x="next" hidden>${st.i === st.qs.length - 1 ? 'Xem kết quả' : 'Hình tiếp'}</button></div>
-      </section></div>`;
+      </div>`, st.i, st.qs.length)}</div>`;
     bindBack(main);
     main.querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => {
       if (st.answered) return; st.answered = true; const ok = q.opts[+b.dataset.o] === q.w.en;
