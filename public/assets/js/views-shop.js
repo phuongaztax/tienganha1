@@ -13,6 +13,7 @@
   };
   A.coins = () => { const s = SH(); return Math.max(0, A.S.xp + s.bonus - s.spent); };
   const spend = (n) => { if (A.coins() < n) { A.toast(`Cần ${n} điểm, bạn còn ${A.coins()}. Học thêm để có XP nhé!`); A.sfx && A.sfx('no'); return false; } SH().spent += n; A.sfx && A.sfx('coin'); return true; };
+  A.spend = spend; // dùng chung cho Tô màu (views-color.js)
   const gain = (n) => { SH().bonus += n; };
   const T = { tab: 'pz', view: null, flip: -1 };
 

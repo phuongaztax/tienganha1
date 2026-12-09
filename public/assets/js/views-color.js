@@ -2,13 +2,19 @@
    Dữ liệu: data/chung/coloring.js (A1_COLOR_PAGES, A1_COLOR_LEVELS, A1_COLOR_PALETTES), ảnh đã có ở coloring-img.js (npm run to-mau).
    Lớp vẽ: canvas màu (nền trắng) ở dưới, lớp nét tạm của nét bút đang vẽ ở giữa, ảnh nét đen (PNG trong suốt) ở trên cùng.
    Thùng sơn và "tô gọn trong nét" tìm vùng kín theo nét đen (độ đậm ≥ WALL). Bài đang tô lưu trong IndexedDB của trình duyệt (không lên máy chủ).
-   Xong tranh lần đầu: +XP, A.finish('color:'+id), A.track('color'). */
+   Xong tranh lần đầu: +XP, A.finish('color:'+id), A.track('color').
+   Mở khóa tranh bằng điểm đổi quà (A.spend, không trừ XP): giá theo mức COST; FREE tranh dễ đầu tiên miễn phí;
+   tranh đã tô xong hoặc đang tô dở coi như đã mở. Trạng thái: A.S.shop.cl = {own:[id]}. */
 (function (A) {
   'use strict';
   const { esc } = A;
   const LVS = window.A1_COLOR_LEVELS || {}, IMGS = window.A1_COLOR_IMG || {}, PALS = window.A1_COLOR_PALETTES || [];
   const LIST = (window.A1_COLOR_PAGES || []).filter((p) => IMGS[p.id] && LVS[p.lv]);
   const XP = 10, WALL = 110, UNDO_MAX = 30;
+  const COST = { de: 20, vua: 30, kho: 40 }, FREE = LIST.filter((p) => p.lv === 'de').slice(0, 2).map((p) => p.id);
+  const CL = () => { const s = A.S.shop = A.S.shop || {}; s.cl = s.cl || { own: [] }; return s.cl; };
+  const owned = (id) => !A.spend || FREE.includes(id) || !!A.S.fin['color:' + id] || CL().own.includes(id);
+  const costOf = (p) => COST[p.lv] || 30;
   // đầu bút: [id, biểu tượng, tên, mô tả]
   const TOOLS = [
     ['fill', '🪣', 'Đổ màu', 'Bấm vào một vùng để tô kín vùng đó'],
@@ -265,17 +271,27 @@
   function gallery(main) {
     const items = LIST.filter((p) => C.lv === 'all' || p.lv === C.lv);
     main.innerHTML = `<div class="view"><div class="sec-h"><div><div class="eyebrow">Chơi</div><h2>Tô màu 🎨</h2>
-      <p class="muted">Chọn tranh, tô bằng thùng sơn hoặc bút. Mỗi màu đều có tên tiếng Anh, bấm chọn là nghe đọc. Tô xong một tranh lần đầu được +${XP} XP.</p></div></div>
+      <p class="muted">Chọn tranh, tô bằng thùng sơn hoặc bút. Mỗi màu đều có tên tiếng Anh, bấm chọn là nghe đọc. ${A.spend ? `Mở khóa tranh bằng điểm đổi quà (${Object.keys(COST).filter((k) => LVS[k]).map((k) => LVS[k][0].toLowerCase() + ' ' + COST[k]).join(', ')} điểm; ${FREE.length} tranh đầu miễn phí). ` : ''}Tô xong một tranh lần đầu được +${XP} XP.</p></div>${A.coins ? `<span class="pill coins" title="Điểm đổi quà">💰 ${A.coins().toLocaleString('vi-VN')} điểm</span>` : ''}</div>
       <div class="chips" role="group" aria-label="Lọc theo mức">${[['all', 'Tất cả']].concat(Object.entries(LVS).map(([k, v]) => [k, v[1] + ' ' + v[0]])).map(([k, n]) =>
         `<button class="chip${C.lv === k ? ' on' : ''}" data-tlv="${k}" aria-pressed="${C.lv === k}">${esc(n)}</button>`).join('')}</div>
       <div class="tm-grid">${items.map((p) => `<button class="tm-card" data-tp="${p.id}"><img src="/assets/img/coloring/${p.id}/thumb.webp" alt="" loading="lazy" data-tt="${p.id}">
         <b>${esc(p.title)}</b><span class="note">${lvName(p.lv)} · ${esc(p.words.join(', '))}</span>
-        <span class="tm-st">${A.S.fin['color:' + p.id] ? '✅ Đã tô xong' : ''}</span></button>`).join('') || '<p class="muted">Chưa có tranh ở mức này.</p>'}</div></div>`;
+        <span class="tm-st">${A.S.fin['color:' + p.id] ? '✅ Đã tô xong' : owned(p.id) ? (FREE.includes(p.id) && !CL().own.includes(p.id) ? '🎁 Miễn phí' : '') : `🔒 ${costOf(p)} điểm`}</span></button>`).join('') || '<p class="muted">Chưa có tranh ở mức này.</p>'}</div></div>`;
     main.querySelectorAll('[data-tlv]').forEach((b) => (b.onclick = () => { C.lv = b.dataset.tlv; savePref(); gallery(main); }));
-    main.querySelectorAll('[data-tp]').forEach((b) => (b.onclick = () => openPage(main, b.dataset.tp)));
+    main.querySelectorAll('[data-tp]').forEach((b) => (b.onclick = () => {
+      const id = b.dataset.tp, p = LIST.find((x) => x.id === id);
+      if (!owned(id)) {
+        if (!confirm(`Mở khóa tranh "${p.title}" với ${costOf(p)} điểm đổi quà? (Bạn đang có ${A.coins()} điểm, XP không bị trừ.)`)) return;
+        if (!A.spend(costOf(p))) return;
+        CL().own.push(id); A.save(); A.toast('Đã mở khóa tranh 🔓');
+      }
+      openPage(main, id);
+    }));
     // ảnh nhỏ của tranh đang tô dở
     items.forEach(async (p) => { const s = await getSaved(p.id); if (!s || !s.thumb) return; const im = main.querySelector(`[data-tt="${p.id}"]`); if (!im) return;
-      im.src = URL.createObjectURL(s.thumb); const st = im.parentNode.querySelector('.tm-st'); if (st && !st.textContent) st.textContent = '🖌️ Đang tô dở'; });
+      im.src = URL.createObjectURL(s.thumb);
+      if (!owned(p.id)) { CL().own.push(p.id); A.save(); } // đang tô dở từ trước khi có giá: giữ quyền tô
+      const st = im.parentNode.querySelector('.tm-st'); if (st && (!st.textContent || st.textContent.startsWith('🔒') || st.textContent.startsWith('🎁'))) st.textContent = '🖌️ Đang tô dở'; });
   }
 
   function panelHtml() {
