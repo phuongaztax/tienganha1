@@ -1305,3 +1305,6 @@ html.kid-on,html.kid-on body{overflow:hidden}
 .ta1 .kh-w img{width:40px;height:40px}
 .ta1 .kh-w small{font-size:.72rem;color:var(--muted);text-align:center;line-height:1.2}
 .ta1 .kh-chant{font-style:italic;line-height:1.6;margin:4px 0}
+/* mã báo lỗi (nhánh Chuyên ngành) */
+.ta1 .ref{display:inline-flex;align-items:center;vertical-align:middle;margin:0 4px;padding:1px 7px;border:1px dashed var(--line,#c9cfe0);border-radius:999px;background:transparent;color:var(--muted,#6b7280);font-family:inherit;font-weight:600;font-size:.72rem;line-height:1.5;letter-spacing:.02em;cursor:copy;white-space:nowrap}
+.ta1 .ref:hover{border-style:solid;color:var(--ink,#1f2937)}

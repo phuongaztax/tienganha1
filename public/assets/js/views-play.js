@@ -333,7 +333,7 @@
     main.innerHTML = `<div class="view">
     <div class="sec-h"><div><div class="eyebrow">Luyện phát âm</div><h2>Âm khó với người Việt</h2></div></div>
     <div class="chips">${A.PRON.map((p) => `<button class="chip" data-pr="${p.id}" aria-pressed="${p.id === l.id}">${esc(p.title)}</button>`).join('')}</div>
-    <section class="card"><h3 style="font-size:1.15rem;margin-bottom:6px">${esc(l.title)}</h3><p>${esc(l.tip)}</p></section>
+    <section class="card"><h3 style="font-size:1.15rem;margin-bottom:6px">${esc(l.title)} ${A.ref('P' + (A.PRON.indexOf(l) + 1), l.title)}</h3><p>${esc(l.tip)}</p></section>
     <section class="card"><div class="eyebrow" style="margin-bottom:10px">Cặp từ dễ nhầm · nghe và nhắc lại</div>
       <div class="pairs">${l.pairs.map(([a, b]) => `<div class="pair"><span class="w">${playBtn(a)}<b>${esc(a)}</b></span><span class="vs">hay</span><span class="w"><b>${esc(b)}</b>${playBtn(b)}</span></div>`).join('')}</div></section>
     <section class="card"><div class="eyebrow" style="margin-bottom:10px">Kiểm tra tai</div>${earHtml}</section>

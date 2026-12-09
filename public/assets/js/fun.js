@@ -180,7 +180,7 @@
     { id: 'dall4', ic: '🎆', name: 'Về đích B2', desc: 'Xong cả lộ trình B2', ok: () => A.LV === 'b2' && !!A.PATH && daysDone() >= A.PATH.length },
     { id: 'dall5', ic: '🎓', name: 'Về đích C1', desc: 'Xong cả lộ trình C1', ok: () => A.LV === 'c1' && !!A.PATH && daysDone() >= A.PATH.length },
     { id: 'dall6', ic: '🌌', name: 'Về đích C2', desc: 'Xong cả lộ trình C2', ok: () => A.LV === 'c2' && !!A.PATH && daysDone() >= A.PATH.length },
-    ...[['st', '⭐', 'Starters'], ['mv', '🌟', 'Movers'], ['fl', '🦅', 'Flyers'], ['toeic', '🎯', 'TOEIC 990'], ['kt1', '🧾', 'Kế toán Cơ bản']].map(([k, ic, n]) => ({ id: 'dk' + k, ic, name: 'Về đích ' + n, desc: 'Xong cả lộ trình ' + n, ok: () => A.LV === k && !!A.PATH && daysDone() >= A.PATH.length })),
+    ...[['st', '⭐', 'Starters'], ['mv', '🌟', 'Movers'], ['fl', '🦅', 'Flyers'], ['toeic', '🎯', 'TOEIC 990'], ['kt', '🧾', 'Kế toán']].map(([k, ic, n]) => ({ id: 'dk' + k, ic, name: 'Về đích ' + n, desc: 'Xong cả lộ trình ' + n, ok: () => A.LV === k && !!A.PATH && daysDone() >= A.PATH.length })),
     { id: 'g10', ic: '🎮', name: 'Game thủ', desc: 'Chơi 10 lượt trò chơi', ok: () => cnt('games') >= 10 },
     { id: 'perfect', ic: '💯', name: 'Tai thính', desc: 'Nghe hiểu đúng 10/10', ok: () => !!F().perfectQuiz },
     { id: 'dict100', ic: '✍️', name: 'Chính tả chuẩn', desc: 'Chép đúng 100% một câu', ok: () => !!F().dict100 },

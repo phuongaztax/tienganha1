@@ -55,13 +55,26 @@
     'c2-tinh-cach', 'c2-cam-xuc', 'c2-nhan-thuc', 'c2-dong-tu', 'c2-thanh-ngu', '#2',
     'c2-ngoai-giao', 'c2-kinh-te-vi-mo', 'c2-luat', 'c2-lich-su', 'c2-tuc-ngu', '#3',
     'c2-y-sinh', 'c2-vu-tru', 'c2-sinh-thai', 'c2-van-chuong', 'c2-phe-binh', '#4'];
-  // Kế toán Cơ bản: nghề và con số → sổ sách, chứng từ → mua bán, tiền → công việc hằng ngày
-  const ORDER_KT1 = ['kt1-nghe-ke-toan', 'kt1-con-so', 'kt1-tai-san', 'kt1-no-von', '#1',
-    'kt1-doanh-thu', 'kt1-chi-phi', 'kt1-chung-tu', 'kt1-no-co', '#2',
-    'kt1-mua-hang', 'kt1-ban-hang', 'kt1-ngan-hang', 'kt1-ton-kho', '#3',
-    'kt1-tien-luong', 'kt1-phan-mem', 'kt1-email', '#4'];
-  const ORDERS = { a1: ORDER_A1, a2: ORDER_A2, b1: ORDER_B1, b2: ORDER_B2, c1: ORDER_C1, c2: ORDER_C2, st: ORDER_ST, mv: ORDER_MV, fl: ORDER_FL, toeic: ORDER_TOEIC, kt1: ORDER_KT1 };
-  const ORDER = (ORDERS[A.LV] || A.TOPICS.map((t) => t.id).concat('#4')).slice();
+  // Kế toán: một trình độ, đi từ cơ bản (chặng 1–4, đầu vào A2) → tiêu chuẩn (5–8, B1) → nâng cao (9–11, B2).
+  // Chủ đề chưa có dữ liệu tự bỏ qua; chặng chưa có chủ đề nào thì không hiện ngày ôn (xem dưới).
+  const ORDER_KT = ['kt-nghe-ke-toan', 'kt-con-so', 'kt-tai-san', 'kt-no-von', '#1',
+    'kt-doanh-thu', 'kt-chi-phi', 'kt-chung-tu', 'kt-no-co', '#2',
+    'kt-mua-hang', 'kt-ban-hang', 'kt-ngan-hang', 'kt-ton-kho', '#3',
+    'kt-tien-luong', 'kt-phan-mem', 'kt-email', '#4',
+    'kt-bang-can-doi', 'kt-ket-qua-kinh-doanh', 'kt-luu-chuyen-tien', 'kt-thuyet-minh', '#5',
+    'kt-khau-hao', 'kt-du-phong', 'kt-khoa-so', 'kt-hoa-don-dien-tu', '#6',
+    'kt-thue-gtgt', 'kt-thue-tndn', 'kt-thue-tncn', 'kt-thue-nha-thau', '#7',
+    'kt-gia-thanh', 'kt-kiem-soat-noi-bo', 'kt-hop-bao-cao', '#8',
+    'kt-ifrs', 'kt-ghi-nhan-doanh-thu', 'kt-thue-tai-san', 'kt-hop-nhat', '#9',
+    'kt-kiem-toan', 'kt-thanh-tra-thue', 'kt-gia-chuyen-nhuong', 'kt-hop-dong', '#10',
+    'kt-phan-tich', 'kt-ke-hoach', 'kt-sap-nhap', 'kt-thuyet-trinh', '#11'];
+  const ORDERS = { a1: ORDER_A1, a2: ORDER_A2, b1: ORDER_B1, b2: ORDER_B2, c1: ORDER_C1, c2: ORDER_C2, st: ORDER_ST, mv: ORDER_MV, fl: ORDER_FL, toeic: ORDER_TOEIC, kt: ORDER_KT };
+  const ORDER = (ORDERS[A.LV] || A.TOPICS.map((t) => t.id).concat('#4')).filter((x, i, o) => {
+    // bỏ chủ đề chưa có dữ liệu, và ngày ôn của chặng không còn chủ đề nào (lộ trình viết sẵn cho các chặng sau)
+    if (x[0] !== '#') return !!A.TMAP[x];
+    for (let k = i - 1; k >= 0 && o[k][0] !== '#'; k--) if (A.TMAP[o[k]]) return true;
+    return false;
+  });
   // Gói bổ sung Oxford 3000/5000 (vocab-<lv>-ox.js, id "<lv>-ox-NN"): nối thành các chặng mới SAU chặng cũ
   // (ngày đã xong không đổi), mỗi chặng 5 gói, xen kẽ động từ / danh từ / tính từ… cho đa dạng.
   const OX_STAGE0 = Math.max(0, ...ORDER.filter((x) => x[0] === '#').map((x) => +x.slice(1)));
@@ -153,7 +166,7 @@
   };
   // Chia lộ trình thành các chặng, mỗi chặng kết thúc bằng một ngày ôn tập
   const PATH_TITLE = { a1: 'Hành trình từ con số 0 đến A1', a2: 'Từ A1 vững vàng lên A2', b1: 'Từ A2 tiến lên B1', b2: 'Từ B1 vươn tới B2', c1: 'Từ B2 chinh phục C1', c2: 'Từ C1 chạm đỉnh C2', st: 'Bé vui học tiếng Anh: Starters',
-    mv: 'Bé tự tin cùng Movers', fl: 'Bay cao cùng Flyers', toeic: 'Chinh phục TOEIC 990', kt1: 'Tiếng Anh Kế toán · Cơ bản' };
+    mv: 'Bé tự tin cùng Movers', fl: 'Bay cao cùng Flyers', toeic: 'Chinh phục TOEIC 990', kt: 'Tiếng Anh Kế toán: từ chứng từ đến báo cáo' };
   const SCOL = [['#FF7A1A', '#FFF0E3'], ['#16A36F', '#E1F6EC'], ['#4D6BFE', '#EAEEFF'], ['#9156E8', '#F2EAFE']];
   const SNAMES = { a1: ['Làm quen', 'Cuộc sống hằng ngày', 'Thế giới quanh ta', 'Tự tin giao tiếp'],
     a2: ['Kể về bản thân', 'Đi đây đi đó', 'Sống khỏe, sống vui', 'Công việc & thế giới số'],
@@ -164,7 +177,9 @@
     st: ['Bé làm quen', 'Thế giới quanh bé', 'Ở nhà và ở trường', 'Đi chơi thôi!'],
     mv: ['Bé và mọi người', 'Một ngày của bé', 'Khám phá thành phố', 'Ra ngoài trời'],
     fl: ['Ước mơ của em', 'Đồ dùng quanh em', 'Kết nối thế giới', 'Phiêu lưu khám phá'],
-    kt1: ['Nghề & con số', 'Sổ sách & chứng từ', 'Mua bán & tiền', 'Làm việc mỗi ngày'],
+    kt: ['Cơ bản · Nghề & con số', 'Cơ bản · Sổ sách & chứng từ', 'Cơ bản · Mua bán & tiền', 'Cơ bản · Làm việc mỗi ngày',
+      'Tiêu chuẩn · Báo cáo tài chính', 'Tiêu chuẩn · Khóa sổ cuối kỳ', 'Tiêu chuẩn · Thuế', 'Tiêu chuẩn · Quản trị & báo cáo',
+      'Nâng cao · Chuẩn mực quốc tế', 'Nâng cao · Kiểm toán & thanh tra', 'Nâng cao · Phân tích & chiến lược'],
     toeic: ['Nơi công sở', 'Giao dịch & kinh doanh', 'Đi lại & dịch vụ', 'Nền tảng 600', 'Quản lý & điều hành', 'Đàm phán & thị trường', 'Tài chính & vận hành', 'Chạm mốc 990'] };
   const SN = (SNAMES[A.LV] || ['Chặng 1', 'Chặng 2', 'Chặng 3', 'Chặng 4']).slice();
   while (SN.length < LASTR) SN.push('Từ cốt lõi Oxford ' + (SN.length - OX_STAGE0 + 1)); // chặng Oxford bổ sung
@@ -254,7 +269,7 @@
       ${due ? `<button class="action" data-go="on-tap" style="--tc:#D99A00;--tcs:#FFF6D9"><span class="ai" aria-hidden="true">🔁</span><b>Ôn ${due} từ</b><small>Đến hạn hôm nay</small></button>` : ''}
       ${ACTIONS.map(([go, ic, n, d, c1, c2]) => `<button class="action" data-go="${go}" style="--tc:${c1};--tcs:${c2}"><span class="ai" aria-hidden="true">${ic}</span><b>${n}</b><small>${d}</small></button>`).join('')}
     </div>
-    <section class="card tipday">${A.mascot('think', 64)}<div style="flex:1;min-width:200px"><div class="eyebrow">Mẹo của Bé Mầm</div><h3>${esc(tip[0])}</h3><p>${esc(tip[1])}</p></div><button class="btn sm ghost" data-x="tip">Mẹo khác</button></section>
+    <section class="card tipday">${A.mascot('think', 64)}<div style="flex:1;min-width:200px"><div class="eyebrow">Mẹo của Bé Mầm</div><h3>${esc(tip[0])} ${A.ref('M' + (tipI + 1), tip[0])}</h3><p>${esc(tip[1])}</p></div><button class="btn sm ghost" data-x="tip">Mẹo khác</button></section>
     ${A.synth ? '' : '<div class="warn">Trình duyệt này không hỗ trợ giọng đọc. Hãy dùng Chrome, Edge hoặc Safari bản mới.</div>'}
     </div>`;
     const b = main.querySelector('[data-x="today"]'); if (b) b.onclick = () => { openDay = cd; A.go('lo-trinh'); };
@@ -269,11 +284,11 @@
     if (!FC.topic) return topicGrid(main);
     const tp = A.TMAP[FC.topic], w = tp.words[FC.i] || tp.words[0], n = A.topicLearned(tp.id);
     main.innerHTML = `<div class="view">
-    <div class="sec-h"><div><button class="back" data-x="back">← Tất cả chủ đề</button><h2>${tp.icon} ${esc(tp.name)}</h2></div><span class="muted">${n}/${tp.words.length} từ đã thuộc</span></div>
+    <div class="sec-h"><div><button class="back" data-x="back">← Tất cả chủ đề</button><h2>${tp.icon} ${esc(tp.name)} ${A.ref(tp.no, tp.name)}</h2></div><span class="muted">${n}/${tp.words.length} từ đã thuộc</span></div>
     <div class="fc-wrap" style="${A.tstyle(tp.id)}">
       <section class="card flash">
         <div>
-          <div class="row" style="justify-content:space-between"><span class="muted" style="font-size:.85rem">Thẻ ${FC.i + 1} / ${tp.words.length}</span>${A.S.learned[w.key] ? '<span class="muted" style="font-size:.85rem">Đã thuộc</span>' : ''}</div>
+          <div class="row" style="justify-content:space-between"><span class="muted" style="font-size:.85rem">Thẻ ${FC.i + 1} / ${tp.words.length} ${A.ref(w.no, w.en)}</span>${A.S.learned[w.key] ? '<span class="muted" style="font-size:.85rem">Đã thuộc</span>' : ''}</div>
           <div style="margin-top:6px">${A.pic(w, 'xl')}</div>
           <div class="word" style="margin-top:6px">${esc(w.en)}</div>
           <div class="row" style="margin-top:4px"><span class="ipa">${esc(w.ipa)}</span>${playBtn(w.en)}${playBtn(w.en, { slow: 1 })}</div>
@@ -309,6 +324,7 @@
     const res = q ? A.ALLW.filter((w) => w.en.toLowerCase().includes(q) || w.vi.toLowerCase().includes(q)).slice(0, 30) : [];
     main.innerHTML = `<div class="view">
       <div class="sec-h"><div><div class="eyebrow">Từ vựng ${A.LVN}</div><h2>${A.TOPICS.length} chủ đề · ${A.ALLW.length} từ</h2></div><span class="muted">${Object.keys(A.S.learned).length} từ đã thuộc</span></div>
+      ${A.REFP ? `<p class="muted" style="margin:0 0 10px;font-size:.88rem">Thấy nội dung sai? Mỗi từ, câu truyện, câu hội thoại đều có mã như <span class="ref" style="cursor:default">${A.REFP} 7.3</span>: bấm vào mã để chép, rồi gửi kèm chỗ cần sửa qua <a href="mailto:${A.CONTACT_MAIL || ''}">${A.CONTACT_MAIL || 'email Ban quản trị'}</a>.</p>` : ''}
       <div class="card search"><label class="eyebrow" for="ta1-q">Tra từ nhanh</label><input id="ta1-q" type="text" placeholder="Gõ tiếng Anh hoặc tiếng Việt, ví dụ: coffee, bệnh viện" value="${esc(FC.q)}" style="margin-top:6px">
         ${q ? `<div class="results">${res.length ? res.map((w) => `<div class="row" style="flex-wrap:nowrap;gap:4px"><button class="wi" data-open="${esc(w.key)}"><span class="dot${A.S.learned[w.key] ? ' on' : ''}"></span>${A.pic(w, 'sm')}<span class="en">${esc(w.en)}</span><span class="ipa" style="font-size:.85rem">${esc(w.ipa)}</span><span class="vv">${esc(w.vi)} · ${esc(A.TMAP[w.topic].name)}</span></button>${playBtn(w.en)}</div>`).join('') : '<p class="muted">Không tìm thấy từ này trong bộ A1.</p>'}</div>` : ''}
       </div>

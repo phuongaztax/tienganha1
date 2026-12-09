@@ -103,6 +103,7 @@
       main.querySelectorAll('[data-st]').forEach((b) => (b.onclick = () => { open(b.dataset.st); rr(); scrollTo(0, 0); })); return;
     }
     const s = A.STORIES.find((x) => x.id === ST.cur);
+    const sno = A.STORIES.indexOf(s) + 1;
     if (!s) { ST.cur = null; rr(); return; }
     const right = s.q.filter((q, i) => ST.ans[i] === q[2]).length;
     const next = A.STORIES.find((x) => x.id !== s.id && !isRead(x));
@@ -111,9 +112,9 @@
         <div class="row"><div class="seg"><button data-m="book" aria-pressed="${ST.mode === 'book'}">🖼️ Sách tranh</button><button data-m="text" aria-pressed="${ST.mode === 'text'}">📄 Cả bài</button></div>
           <button class="chip" data-x="vi" aria-pressed="${ST.vi}">Hiện tiếng Việt</button><button class="btn" data-x="pdf">⬇️ Tải PDF</button><button class="btn primary" data-x="all">▶ Nghe cả truyện</button></div></div>
       ${ST.mode === 'book' ? '<section class="card book"></section>'
-        : `<section class="card story">${s.s.map(([en, vi], i) => `<div class="sline" data-line="${i}">${scene(s, i, true)}${playBtn(en)}<p><span>${wrapWords(en)}</span>${ST.vi ? `<br><span class="vi">${esc(vi)}</span>` : ''}</p></div>`).join('')}</section>`}
+        : `<section class="card story">${s.s.map(([en, vi], i) => `<div class="sline" data-line="${i}">${scene(s, i, true)}${playBtn(en)}<p>${A.ref('T' + sno + '.' + (i + 1), s.title)}<span>${wrapWords(en)}</span>${ST.vi ? `<br><span class="vi">${esc(vi)}</span>` : ''}</p></div>`).join('')}</section>`}
       <section class="card qcard" style="display:grid;gap:14px"><div class="eyebrow">Câu hỏi đọc hiểu</div>
-        ${s.q.map(([q, opts, a], i) => `<div><b>${i + 1}. ${esc(q)}</b> ${playBtn(q)}<div class="chips" style="margin-top:6px">${opts.map((o, j) => `<button class="chip" data-q="${i}" data-a="${j}" aria-pressed="${ST.ans[i] === j}" ${ST.checked ? 'disabled' : ''} style="${ST.checked && j === a ? 'border-color:var(--good);background:var(--good-soft);color:var(--good)' : ST.checked && ST.ans[i] === j ? 'border-color:var(--bad);background:var(--bad-soft);color:var(--bad)' : ''}">${esc(o)}</button>`).join('')}</div></div>`).join('')}
+        ${s.q.map(([q, opts, a], i) => `<div><b>${i + 1}. ${esc(q)}</b> ${playBtn(q)}${A.ref('T' + sno + '.Q' + (i + 1), s.title)}<div class="chips" style="margin-top:6px">${opts.map((o, j) => `<button class="chip" data-q="${i}" data-a="${j}" aria-pressed="${ST.ans[i] === j}" ${ST.checked ? 'disabled' : ''} style="${ST.checked && j === a ? 'border-color:var(--good);background:var(--good-soft);color:var(--good)' : ST.checked && ST.ans[i] === j ? 'border-color:var(--bad);background:var(--bad-soft);color:var(--bad)' : ''}">${esc(o)}</button>`).join('')}</div></div>`).join('')}
         <div class="row">${ST.checked ? `<b>${right}/${s.q.length} câu đúng.</b> ${right === s.q.length ? '' : '<button class="btn" data-x="retry">Làm lại</button>'}${next ? `<button class="btn primary" data-x="next">Truyện tiếp: ${next.ic || '📖'} ${esc(next.title)} →</button>` : ''}` : '<button class="btn primary" data-x="check">Nộp bài</button>'}</div>
       </section></div>`;
     main.querySelector('[data-x="back"]').onclick = () => { ST.cur = null; ST.tok++; A.stopSpeak(); rr(); };
@@ -128,7 +129,7 @@
       if (!book) return;
       const p = ST.page, [en, vi] = s.s[p], last = p === s.s.length - 1;
       book.innerHTML = `${scene(s, p)}
-        <div class="bk-text">${playBtn(en)}<div><p class="bk-en">${wrapWords(en)}</p>${ST.vi ? `<p class="vi">${esc(vi)}</p>` : ''}</div></div>
+        <div class="bk-text">${playBtn(en)}<div><p class="bk-en">${wrapWords(en)}${A.ref('T' + sno + '.' + (p + 1), s.title)}</p>${ST.vi ? `<p class="vi">${esc(vi)}</p>` : ''}</div></div>
         <div class="bk-nav"><button class="btn" data-x="prev" ${p ? '' : 'disabled'} aria-label="Trang trước">◀</button>
           <div class="dots">${s.s.map((x, i) => `<button data-pg="${i}" class="${i === p ? 'on' : i < p ? 'past' : ''}" aria-label="Trang ${i + 1}"></button>`).join('')}</div>
           ${last ? '<button class="btn primary" data-x="toq">Câu hỏi ↓</button>' : '<button class="btn primary" data-x="nextp" aria-label="Trang sau">▶</button>'}</div>`;
@@ -171,7 +172,7 @@
     }
     const d = A.DIALOGUES.find((x) => x.id === DL.cur);
     const lines = d.lines.map((l, i) => { const hide = DL.role && l[0] === 'B' && i > DL.step;
-      return `<div class="ln ${l[0]}${i === DL.step ? ' active' : ''}${hide ? ' hidden-text' : ''}" data-ln="${i}">${playBtn(l[1], { alt: l[0] === 'B' })}<div class="bub"><div class="who">${esc(l[0] === 'A' ? d.a : d.b)}${DL.role && l[0] === 'B' ? ' (bạn)' : ''}</div><div class="en">${esc(l[1])}</div>${DL.vi ? `<div class="vi">${esc(l[2])}</div>` : ''}</div></div>`; }).join('');
+      return `<div class="ln ${l[0]}${i === DL.step ? ' active' : ''}${hide ? ' hidden-text' : ''}" data-ln="${i}">${playBtn(l[1], { alt: l[0] === 'B' })}<div class="bub"><div class="who">${esc(l[0] === 'A' ? d.a : d.b)}${DL.role && l[0] === 'B' ? ' (bạn)' : ''} ${A.ref('H' + (A.DIALOGUES.indexOf(d) + 1) + '.' + (i + 1), d.title)}</div><div class="en">${esc(l[1])}</div>${DL.vi ? `<div class="vi">${esc(l[2])}</div>` : ''}</div></div>`; }).join('');
     const sl = d.lines[DL.step];
     main.innerHTML = `<div class="view">
     <div class="sec-h"><div><button class="back" data-x="back">← Tất cả tình huống</button><h2>${esc(d.title)}</h2><span class="muted">${esc(d.en)}</span></div>

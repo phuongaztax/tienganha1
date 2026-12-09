@@ -11,7 +11,7 @@
   // Trình độ đang học (lưu riêng trên máy; đổi trình độ thì tải lại trang). Thêm trình độ mới: thêm vào LEVELS và
   // nạp dữ liệu window.<MÃ>_RAW, <MÃ>_DIALOGUES, <MÃ>_STORIES, <MÃ>_PRON, <MÃ>_TIPS (vd B1_RAW).
   // Ba nhánh: người lớn (A1 → A2 → B1 → B2 → C1 → C2), trẻ em (Starters → Movers → Flyers) và luyện thi (TOEIC 990). Phát âm, mẹo, trình độ kế tiếp tính trong cùng nhánh.
-  const LEVELS = { a1: 'A1', a2: 'A2', b1: 'B1', b2: 'B2', c1: 'C1', c2: 'C2', pre: 'Bé Mầm Tí Hon', st: 'Starters', mv: 'Movers', fl: 'Flyers', toeic: 'TOEIC 990', kt1: 'Kế toán · Cơ bản' };
+  const LEVELS = { a1: 'A1', a2: 'A2', b1: 'B1', b2: 'B2', c1: 'C1', c2: 'C2', pre: 'Bé Mầm Tí Hon', st: 'Starters', mv: 'Movers', fl: 'Flyers', toeic: 'TOEIC 990', kt: 'Kế toán' };
   const LVDESC = { a1: 'Mới bắt đầu', a2: 'Sơ cấp: quá khứ, so sánh, kể chuyện', b1: 'Trung cấp: công việc, xã hội, nêu ý kiến',
     b2: 'Trung cao cấp: lập luận, kinh tế, khoa học, thành ngữ',
     c1: 'Cao cấp: học thuật, chính sách, sắc thái, thành ngữ',
@@ -20,13 +20,13 @@
     st: 'Trẻ em 6–8 tuổi: từ có hình, truyện, thi thử',
     mv: 'Trẻ em 8–10 tuổi: quá khứ, so sánh, hỏi đường', fl: 'Trẻ em 10–12 tuổi: hiện tại hoàn thành, tương lai, kể chuyện',
     toeic: 'Tiếng Anh công sở từ cơ bản đến nâng cao, đề thi thử Nghe – Đọc, mục tiêu 990 điểm',
-    kt1: 'Tiếng Anh cho kế toán: con số, chứng từ, Nợ – Có, ngân hàng, email công việc (đầu vào A2)' };
+    kt: 'Tiếng Anh chuyên ngành kế toán, thuế: từ chứng từ, sổ sách đến báo cáo, IFRS, kiểm toán (đầu vào A2)' };
   const KIDS = ['pre', 'st', 'mv', 'fl'];
   const EXAMF = ['toeic'];
-  // Chuyên ngành (đặc tả 05): kế toán Cơ bản → Tiêu chuẩn → Nâng cao; sau này thêm IT, thể thao vào đây
-  const PROF = ['kt1'];
+  // Chuyên ngành (đặc tả 05): mỗi ngành một trình độ, lộ trình đi từ cơ bản đến nâng cao qua các chặng; sau này thêm IT, thể thao vào đây
+  const PROF = ['kt'];
   const famOf = (k) => KIDS.includes(k) ? 'kid' : EXAMF.includes(k) ? 'exam' : PROF.includes(k) ? 'prof' : 'adult';
-  let LV = 'a1'; try { const v = localStorage.getItem('ta1-level'); if (LEVELS[v]) LV = v; } catch (e) {}
+  let LV = 'a1'; try { let v = localStorage.getItem('ta1-level'); if (v === 'kt1') v = 'kt'; /* tên cũ của Kế toán */ if (LEVELS[v]) LV = v; } catch (e) {}
   const mkTopics = (raw, lv) => (raw || []).map(([id, name, icon, txt]) => ({
     id, name, icon, lv,
     words: txt.trim().split('\n').map((l) => {
@@ -85,6 +85,21 @@
     return [...Array(7)].map((_, i) => dkey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow + i))); };
   const weekId = () => weekDays()[0];
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // Mã báo lỗi (nhánh Chuyên ngành): mỗi từ, câu truyện, câu hội thoại, phần đề, bài phát âm, mẹo có một mã ngắn hiện trên màn hình.
+  // Người học bấm mã để chép rồi nhắn yêu cầu sửa. Mã tính theo thứ tự trong file dữ liệu nên chỉ được THÊM VÀO CUỐI, không chèn giữa.
+  //   KT 7.3 = chủ đề thứ 7, từ thứ 3 · KT T2.5 = truyện 2, câu 5 (T2.Q1 = câu hỏi 1) · KT H3.4 = hội thoại 3, câu 4
+  //   KT K1.2 = bài kiểm tra 1, phần 2 · KT P1 = bài phát âm 1 · KT M2 = mẹo 2
+  const RP = { kt: 'KT' }[LV] || '';
+  A.REFP = RP;
+  if (RP) TOPICS.forEach((t, i) => { t.no = i + 1; t.words.forEach((w, j) => { w.no = (i + 1) + '.' + (j + 1); }); });
+  A.ref = (code, what) => RP ? `<button type="button" class="ref" data-ref="${esc(RP + ' ' + code)}" data-what="${esc(what || '')}" title="Mã để báo lỗi: bấm để chép">${esc(RP + ' ' + code)}</button>` : '';
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('.ref'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const txt = 'Mã ' + b.dataset.ref + (b.dataset.what ? ' (' + b.dataset.what + ')' : '') + ': ';
+    const ok = () => A.toast && A.toast('Đã chép "' + txt + '", dán vào tin nhắn báo lỗi rồi ghi chỗ cần sửa');
+    try { navigator.clipboard.writeText(txt).then(ok, ok); } catch (er) { ok(); }
+  }, true);
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const pick = (a, n) => shuffle(a).slice(0, n);
   Object.assign(A, { dkey, addDays, weekDays, weekId, esc, shuffle, pick });
@@ -356,7 +371,7 @@
       <div class="top"><div class="inner">
         <div class="bar">
           <button class="brand" data-go="hom-nay" aria-label="Về trang Hôm nay">${A.mascot ? A.mascot('hi', 38) : ''}<span class="bt">${esc(CFG.title || 'Tiếng Anh mỗi ngày')}</span></button>
-          <button class="lvl${A.TOEIC || A.PRE || A.PROF ? ' long' : ''}" data-x="open-level" title="Đổi trình độ" aria-label="Trình độ ${A.LVN}, bấm để đổi">${A.LVN.length > 3 ? `<span class="lvf">${A.LVN}</span><span class="lvs" aria-hidden="true">${A.TOEIC ? 'TOEIC' : A.PRE ? 'Tí Hon' : A.PROF ? A.LVN.split(' · ')[0] : A.LVN.slice(0, 2).toUpperCase()}</span>` : A.LVN}<span class="lva" aria-hidden="true"> ▾</span></button>
+          <button class="lvl${A.TOEIC || A.PRE || A.PROF ? ' long' : ''}" data-x="open-level" title="Đổi trình độ" aria-label="Trình độ ${A.LVN}, bấm để đổi">${A.LVN.length > 3 ? `<span class="lvf">${A.LVN}</span><span class="lvs" aria-hidden="true">${A.TOEIC ? 'TOEIC' : A.PRE ? 'Tí Hon' : A.PROF ? A.LVN : A.LVN.slice(0, 2).toUpperCase()}</span>` : A.LVN}<span class="lva" aria-hidden="true"> ▾</span></button>
           <nav class="gnav" aria-label="Mục chính"></nav>
           <div class="pills">
             <span class="pill fire" data-x="streak-pill" title="Chuỗi ngày học liên tiếp"><span aria-hidden="true">🔥</span><span data-x="streak">0</span></span>

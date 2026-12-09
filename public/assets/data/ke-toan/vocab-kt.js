@@ -1,8 +1,9 @@
-/* Tiếng Anh chuyên ngành Kế toán · Cơ bản (nhánh Chuyên ngành, đặc tả 05). 15 chủ đề × 20 từ.
+/* Tiếng Anh chuyên ngành Kế toán (nhánh Chuyên ngành, đặc tả 05). 15 chủ đề × 20 từ.
    Được trùng từ với các trình độ khác nhưng câu ví dụ phải khác; trong các cấp kế toán không trùng từ.
    Định dạng: từ|phiên âm|nghĩa|câu ví dụ|dịch câu|hình (emoji) */
-window.KT1_RAW = [
-["kt1-nghe-ke-toan","Nghề kế toán","🧑‍💼",`accountant|/əˈkaʊntənt/|kế toán viên|Our accountant checks every invoice before we pay it.|Kế toán của chúng tôi kiểm tra mọi hóa đơn trước khi thanh toán.|🧑‍💼
+window.KT_RAW = [
+// ===== KT 1 · Nghề kế toán (từ thứ k của chủ đề này = mã KT 1.k) =====
+["kt-nghe-ke-toan","Nghề kế toán","🧑‍💼",`accountant|/əˈkaʊntənt/|kế toán viên|Our accountant checks every invoice before we pay it.|Kế toán của chúng tôi kiểm tra mọi hóa đơn trước khi thanh toán.|🧑‍💼
 bookkeeper|/ˈbʊkkiːpə(r)/|người ghi sổ|The bookkeeper enters the daily sales into the system.|Người ghi sổ nhập doanh số hằng ngày vào hệ thống.|📒
 chief accountant|/ˌtʃiːf əˈkaʊntənt/|kế toán trưởng|The chief accountant signs the financial statements.|Kế toán trưởng ký báo cáo tài chính.|✍️
 chief financial officer|/ˌtʃiːf faɪˌnænʃl ˈɒfɪsə(r)/|giám đốc tài chính (CFO)|The chief financial officer wants the cash report every Monday.|Giám đốc tài chính muốn có báo cáo tiền mỗi thứ Hai.|👔
@@ -23,7 +24,8 @@ approve|/əˈpruːv/|phê duyệt|The director must approve payments over fifty 
 double-check|/ˌdʌbl ˈtʃek/|kiểm tra lại|Please double-check the bank account number before paying.|Vui lòng kiểm tra lại số tài khoản trước khi chuyển tiền.|🔁
 accounting firm|/əˈkaʊntɪŋ fɜːm/|công ty dịch vụ kế toán|He works for an accounting firm in District 1.|Anh ấy làm cho một công ty dịch vụ kế toán ở Quận 1.|🏛️`],
 
-["kt1-con-so","Con số & tiền tệ","🔢",`figure|/ˈfɪɡə(r)/|con số, số liệu|These figures don't match the bank statement.|Những con số này không khớp với sao kê ngân hàng.|🔢
+// ===== KT 2 · Con số & tiền tệ (từ thứ k của chủ đề này = mã KT 2.k) =====
+["kt-con-so","Con số & tiền tệ","🔢",`figure|/ˈfɪɡə(r)/|con số, số liệu|These figures don't match the bank statement.|Những con số này không khớp với sao kê ngân hàng.|🔢
 amount|/əˈmaʊnt/|số tiền|What is the total amount of this invoice?|Tổng số tiền của hóa đơn này là bao nhiêu?|💰
 total|/ˈtəʊtl/|tổng cộng|The total comes to twelve million dong.|Tổng cộng là mười hai triệu đồng.|➕
 subtotal|/ˈsʌbtəʊtl/|tổng phụ (trước thuế, phí)|The subtotal does not include the delivery fee.|Tổng phụ chưa gồm phí giao hàng.|🧮
@@ -44,7 +46,8 @@ approximately|/əˈprɒksɪmətli/|xấp xỉ, khoảng|The repair will cost app
 calculate|/ˈkælkjuleɪt/|tính toán|Can you calculate the interest for this month?|Bạn tính giúp tiền lãi tháng này được không?|🧮
 digit|/ˈdɪdʒɪt/|chữ số|The account number has twelve digits.|Số tài khoản có mười hai chữ số.|🔟`],
 
-["kt1-tai-san","Tài sản","🏢",`asset|/ˈæset/|tài sản|The company's main asset is its factory.|Tài sản chính của công ty là nhà máy.|🏢
+// ===== KT 3 · Tài sản (từ thứ k của chủ đề này = mã KT 3.k) =====
+["kt-tai-san","Tài sản","🏢",`asset|/ˈæset/|tài sản|The company's main asset is its factory.|Tài sản chính của công ty là nhà máy.|🏢
 current asset|/ˌkʌrənt ˈæset/|tài sản ngắn hạn|Cash and inventory are current assets.|Tiền và hàng tồn kho là tài sản ngắn hạn.|💧
 non-current asset|/ˌnɒn ˌkʌrənt ˈæset/|tài sản dài hạn|Buildings and machines are non-current assets.|Nhà xưởng và máy móc là tài sản dài hạn.|🏗️
 fixed asset|/ˌfɪkst ˈæset/|tài sản cố định|We bought a new delivery van as a fixed asset.|Chúng tôi mua một xe tải giao hàng làm tài sản cố định.|🚚
@@ -65,7 +68,8 @@ long-term|/ˌlɒŋ ˈtɜːm/|dài hạn|The bank gave us a long-term loan for th
 own|/əʊn/|sở hữu|The company owns the building it uses.|Công ty sở hữu tòa nhà mà nó đang dùng.|🔑
 value|/ˈvæljuː/|giá trị|What is the value of the old computers now?|Bây giờ số máy tính cũ trị giá bao nhiêu?|💎`],
 
-["kt1-no-von","Nợ phải trả & vốn","⚖️",`liability|/ˌlaɪəˈbɪləti/|nợ phải trả|A bank loan is a liability for the company.|Khoản vay ngân hàng là nợ phải trả của công ty.|⚖️
+// ===== KT 4 · Nợ phải trả & vốn (từ thứ k của chủ đề này = mã KT 4.k) =====
+["kt-no-von","Nợ phải trả & vốn","⚖️",`liability|/ˌlaɪəˈbɪləti/|nợ phải trả|A bank loan is a liability for the company.|Khoản vay ngân hàng là nợ phải trả của công ty.|⚖️
 current liability|/ˌkʌrənt laɪəˈbɪləti/|nợ ngắn hạn|Money we owe to suppliers is a current liability.|Tiền nợ nhà cung cấp là nợ ngắn hạn.|📄
 long-term liability|/ˌlɒŋ tɜːm laɪəˈbɪləti/|nợ dài hạn|A five-year bank loan is a long-term liability.|Khoản vay ngân hàng năm năm là nợ dài hạn.|🗓️
 debt|/det/|khoản nợ|The company paid off all its debts last year.|Công ty đã trả hết các khoản nợ năm ngoái.|⛓️
@@ -86,7 +90,8 @@ retained earnings|/rɪˌteɪnd ˈɜːnɪŋz/|lợi nhuận chưa phân phối|We
 dividend|/ˈdɪvɪdend/|cổ tức|The company paid a dividend of ten per cent.|Công ty đã trả cổ tức mười phần trăm.|🎁
 mortgage|/ˈmɔːɡɪdʒ/|khoản vay thế chấp|The building is under a mortgage with the bank.|Tòa nhà đang thế chấp cho ngân hàng.|🏠`],
 
-["kt1-doanh-thu","Doanh thu & lợi nhuận","📈",`revenue|/ˈrevənjuː/|doanh thu|Our revenue increased after we opened the new shop.|Doanh thu của chúng tôi tăng sau khi mở cửa hàng mới.|📈
+// ===== KT 5 · Doanh thu & lợi nhuận (từ thứ k của chủ đề này = mã KT 5.k) =====
+["kt-doanh-thu","Doanh thu & lợi nhuận","📈",`revenue|/ˈrevənjuː/|doanh thu|Our revenue increased after we opened the new shop.|Doanh thu của chúng tôi tăng sau khi mở cửa hàng mới.|📈
 sales|/seɪlz/|doanh số, doanh thu bán hàng|Sales were low in February because of the holiday.|Doanh số tháng Hai thấp vì kỳ nghỉ Tết.|🛍️
 turnover|/ˈtɜːnəʊvə(r)/|doanh thu (cách gọi kiểu Anh)|The company has a yearly turnover of five billion dong.|Công ty có doanh thu năm là năm tỷ đồng.|🔄
 income|/ˈɪnkʌm/|thu nhập|Rental income is shown separately in the report.|Thu nhập cho thuê được trình bày riêng trong báo cáo.|💵
@@ -107,7 +112,8 @@ annual|/ˈænjuəl/|hằng năm|The annual report is ready in March.|Báo cáo n
 year-end|/ˌjɪər ˈend/|cuối năm (tài chính)|We count all the stock at year-end.|Chúng tôi kiểm đếm toàn bộ hàng tồn kho vào cuối năm.|🎆
 break even|/ˌbreɪk ˈiːvn/|hòa vốn|The new branch will break even after two years.|Chi nhánh mới sẽ hòa vốn sau hai năm.|⚖️`],
 
-["kt1-chi-phi","Chi phí","💸",`expense|/ɪkˈspens/|khoản chi, chi phí|Every expense needs a valid document.|Mọi khoản chi đều cần chứng từ hợp lệ.|💸
+// ===== KT 6 · Chi phí (từ thứ k của chủ đề này = mã KT 6.k) =====
+["kt-chi-phi","Chi phí","💸",`expense|/ɪkˈspens/|khoản chi, chi phí|Every expense needs a valid document.|Mọi khoản chi đều cần chứng từ hợp lệ.|💸
 cost|/kɒst/|chi phí, giá phải trả|The cost of the new printer is six million dong.|Chi phí máy in mới là sáu triệu đồng.|💲
 spend|/spend/|tiêu, chi|We spent too much on marketing last month.|Tháng trước chúng ta chi quá nhiều cho tiếp thị.|🛒
 rent|/rent/|tiền thuê|The office rent is paid on the first day of each month.|Tiền thuê văn phòng được trả vào ngày đầu mỗi tháng.|🏠
@@ -128,7 +134,8 @@ cut costs|/ˌkʌt ˈkɒsts/|cắt giảm chi phí|We need to cut costs by ten pe
 unexpected|/ˌʌnɪkˈspektɪd/|bất ngờ, ngoài dự kiến|The flood caused some unexpected repair costs.|Trận lụt gây ra một số chi phí sửa chữa ngoài dự kiến.|😮
 cost-saving|/ˈkɒst seɪvɪŋ/|tiết kiệm chi phí|Printing on both sides is a simple cost-saving idea.|In hai mặt là cách tiết kiệm chi phí đơn giản.|🌿`],
 
-["kt1-chung-tu","Chứng từ","🧾",`invoice|/ˈɪnvɔɪs/|hóa đơn|The supplier sent the invoice with the goods.|Nhà cung cấp gửi hóa đơn kèm theo hàng.|🧾
+// ===== KT 7 · Chứng từ (từ thứ k của chủ đề này = mã KT 7.k) =====
+["kt-chung-tu","Chứng từ","🧾",`invoice|/ˈɪnvɔɪs/|hóa đơn|The supplier sent the invoice with the goods.|Nhà cung cấp gửi hóa đơn kèm theo hàng.|🧾
 receipt|/rɪˈsiːt/|biên lai, biên nhận|Please ask for a receipt when you pay in cash.|Khi trả tiền mặt, vui lòng xin biên nhận.|🧾
 payment voucher|/ˈpeɪmənt ˌvaʊtʃə(r)/|phiếu chi|The cashier cannot pay without a signed payment voucher.|Thủ quỹ không thể chi tiền nếu không có phiếu chi đã ký.|📤
 receipt voucher|/rɪˈsiːt ˌvaʊtʃə(r)/|phiếu thu|Write a receipt voucher when a customer pays in cash.|Lập phiếu thu khi khách hàng trả bằng tiền mặt.|📥
@@ -149,7 +156,8 @@ valid|/ˈvælɪd/|hợp lệ|A receipt without a date is not valid.|Biên lai kh
 missing|/ˈmɪsɪŋ/|bị thiếu, thất lạc|Two invoices from March are missing.|Hai hóa đơn tháng Ba bị thất lạc.|❓
 sign|/saɪn/|ký|Please sign here and write your full name.|Vui lòng ký ở đây và ghi rõ họ tên.|🖊️`],
 
-["kt1-no-co","Nợ, có & sổ sách","📒",`debit|/ˈdebɪt/|bên Nợ, ghi Nợ|Debit the cash account when money comes in.|Ghi Nợ tài khoản tiền khi tiền vào.|➕
+// ===== KT 8 · Nợ, có & sổ sách (từ thứ k của chủ đề này = mã KT 8.k) =====
+["kt-no-co","Nợ, có & sổ sách","📒",`debit|/ˈdebɪt/|bên Nợ, ghi Nợ|Debit the cash account when money comes in.|Ghi Nợ tài khoản tiền khi tiền vào.|➕
 credit|/ˈkredɪt/|bên Có, ghi Có|Credit the sales account for the same amount.|Ghi Có tài khoản doanh thu cùng số tiền.|➖
 transaction|/trænˈzækʃn/|nghiệp vụ, giao dịch|Every transaction must be recorded on the same day.|Mọi nghiệp vụ phải được ghi sổ ngay trong ngày.|🔄
 journal|/ˈdʒɜːnl/|sổ nhật ký|All transactions are first written in the journal.|Mọi nghiệp vụ trước tiên được ghi vào sổ nhật ký.|📓
@@ -170,7 +178,8 @@ error|/ˈerə(r)/|sai sót, lỗi|We found an error in last month's entries.|Ch�
 correct|/kəˈrekt/|sửa (lỗi)|Please correct the amount before you post it.|Vui lòng sửa số tiền trước khi chuyển sổ.|🩹
 books|/bʊks/|sổ sách kế toán|We close the books at the end of every month.|Chúng tôi khóa sổ vào cuối mỗi tháng.|📚`],
 
-["kt1-mua-hang","Mua hàng & nhà cung cấp","🛒",`supplier|/səˈplaɪə(r)/|nhà cung cấp|We have three main suppliers for paper.|Chúng tôi có ba nhà cung cấp giấy chính.|🏭
+// ===== KT 9 · Mua hàng & nhà cung cấp (từ thứ k của chủ đề này = mã KT 9.k) =====
+["kt-mua-hang","Mua hàng & nhà cung cấp","🛒",`supplier|/səˈplaɪə(r)/|nhà cung cấp|We have three main suppliers for paper.|Chúng tôi có ba nhà cung cấp giấy chính.|🏭
 vendor|/ˈvendə(r)/|bên bán, nhà cung cấp|Add the new vendor to the accounting system.|Thêm bên bán mới vào hệ thống kế toán.|🧑‍💼
 purchase|/ˈpɜːtʃəs/|mua, khoản mua|All purchases over ten million dong need approval.|Mọi khoản mua trên mười triệu đồng cần phê duyệt.|🛒
 purchase order|/ˈpɜːtʃəs ˌɔːdə(r)/|đơn đặt hàng (bên mua lập)|Each purchase order has its own number.|Mỗi đơn đặt hàng có số riêng.|📋
@@ -191,7 +200,8 @@ purchasing department|/ˈpɜːtʃəsɪŋ dɪˌpɑːtmənt/|phòng mua hàng|The 
 place an order|/ˌpleɪs ən ˈɔːdə(r)/|đặt hàng|I'd like to place an order for fifty cartons.|Tôi muốn đặt năm mươi thùng hàng.|☎️
 supplier invoice|/səˌplaɪər ˈɪnvɔɪs/|hóa đơn mua vào|Match each supplier invoice with a goods received note.|Đối chiếu mỗi hóa đơn mua vào với một phiếu nhập kho.|🧾`],
 
-["kt1-ban-hang","Bán hàng & khách hàng","🤝",`customer|/ˈkʌstəmə(r)/|khách hàng|This customer always pays on time.|Khách hàng này luôn trả tiền đúng hạn.|🧑
+// ===== KT 10 · Bán hàng & khách hàng (từ thứ k của chủ đề này = mã KT 10.k) =====
+["kt-ban-hang","Bán hàng & khách hàng","🤝",`customer|/ˈkʌstəmə(r)/|khách hàng|This customer always pays on time.|Khách hàng này luôn trả tiền đúng hạn.|🧑
 buyer|/ˈbaɪə(r)/|người mua|The buyer's tax code must be on the invoice.|Mã số thuế của người mua phải có trên hóa đơn.|🛍️
 sell|/sel/|bán|We sell our products to shops in three provinces.|Chúng tôi bán sản phẩm cho các cửa hàng ở ba tỉnh.|🏪
 sales order|/ˈseɪlz ˌɔːdə(r)/|đơn bán hàng|A sales order was created for the new customer.|Một đơn bán hàng đã được lập cho khách hàng mới.|📝
@@ -212,7 +222,8 @@ refund|/ˈriːfʌnd/|hoàn tiền|The customer asked for a refund for the broken
 cash sale|/ˌkæʃ ˈseɪl/|bán hàng thu tiền ngay|Most sales in our shop are cash sales.|Phần lớn doanh số ở cửa hàng là bán thu tiền ngay.|💵
 on credit|/ɒn ˈkredɪt/|bán chịu, mua chịu|We sell on credit only to regular customers.|Chúng tôi chỉ bán chịu cho khách quen.|🕒`],
 
-["kt1-ngan-hang","Tiền mặt & ngân hàng","🏦",`bank account|/ˈbæŋk əˌkaʊnt/|tài khoản ngân hàng|The company has two bank accounts in Viet Nam dong.|Công ty có hai tài khoản ngân hàng bằng đồng Việt Nam.|🏦
+// ===== KT 11 · Tiền mặt & ngân hàng (từ thứ k của chủ đề này = mã KT 11.k) =====
+["kt-ngan-hang","Tiền mặt & ngân hàng","🏦",`bank account|/ˈbæŋk əˌkaʊnt/|tài khoản ngân hàng|The company has two bank accounts in Viet Nam dong.|Công ty có hai tài khoản ngân hàng bằng đồng Việt Nam.|🏦
 account number|/əˈkaʊnt ˌnʌmbə(r)/|số tài khoản|Please send me your account number and bank name.|Vui lòng gửi tôi số tài khoản và tên ngân hàng.|🔢
 bank statement|/ˈbæŋk ˌsteɪtmənt/|sao kê ngân hàng|Download the bank statement for June, please.|Vui lòng tải sao kê ngân hàng tháng Sáu.|📄
 deposit|/dɪˈpɒzɪt/|nộp tiền vào, tiền gửi|The cashier deposits the cash at the bank every Friday.|Thủ quỹ nộp tiền mặt vào ngân hàng mỗi thứ Sáu.|📥
@@ -233,7 +244,8 @@ cash count|/ˈkæʃ kaʊnt/|kiểm quỹ|The chief accountant joins the cash cou
 safe|/seɪf/|két sắt|The cash is kept in a safe in the finance office.|Tiền mặt được cất trong két sắt ở phòng kế toán.|🔒
 branch|/brɑːntʃ/|chi nhánh|Our account is at the bank's Hai Ba Trung branch.|Tài khoản của chúng tôi mở ở chi nhánh Hai Bà Trưng của ngân hàng.|📍`],
 
-["kt1-tien-luong","Tiền lương","💰",`payroll|/ˈpeɪrəʊl/|bảng lương, việc trả lương|We run the payroll on the last working day of the month.|Chúng tôi tính lương vào ngày làm việc cuối cùng của tháng.|📋
+// ===== KT 12 · Tiền lương (từ thứ k của chủ đề này = mã KT 12.k) =====
+["kt-tien-luong","Tiền lương","💰",`payroll|/ˈpeɪrəʊl/|bảng lương, việc trả lương|We run the payroll on the last working day of the month.|Chúng tôi tính lương vào ngày làm việc cuối cùng của tháng.|📋
 salary|/ˈsæləri/|lương (theo tháng)|Her salary is paid into her bank account.|Lương của cô ấy được chuyển vào tài khoản ngân hàng.|💰
 wage|/weɪdʒ/|tiền công (theo giờ, ngày)|Factory workers receive a daily wage.|Công nhân nhà máy nhận tiền công theo ngày.|⏲️
 gross salary|/ˌɡrəʊs ˈsæləri/|lương gộp (trước khấu trừ)|His gross salary is twenty million dong a month.|Lương gộp của anh ấy là hai mươi triệu đồng một tháng.|🟰
@@ -254,7 +266,8 @@ sick leave|/ˈsɪk liːv/|nghỉ ốm|Sick leave needs a note from the doctor.|N
 payday|/ˈpeɪdeɪ/|ngày trả lương|Payday is the fifth of every month.|Ngày trả lương là mùng năm hằng tháng.|📅
 headcount|/ˈhedkaʊnt/|số lượng nhân viên|Our headcount grew from twenty to thirty people.|Số nhân viên của chúng tôi tăng từ hai mươi lên ba mươi người.|👥`],
 
-["kt1-ton-kho","Hàng tồn kho","📦",`inventory|/ˈɪnvəntri/|hàng tồn kho|Inventory is counted at the end of every quarter.|Hàng tồn kho được kiểm đếm vào cuối mỗi quý.|📦
+// ===== KT 13 · Hàng tồn kho (từ thứ k của chủ đề này = mã KT 13.k) =====
+["kt-ton-kho","Hàng tồn kho","📦",`inventory|/ˈɪnvəntri/|hàng tồn kho|Inventory is counted at the end of every quarter.|Hàng tồn kho được kiểm đếm vào cuối mỗi quý.|📦
 stock|/stɒk/|hàng trong kho|We have enough stock for two weeks.|Chúng tôi có đủ hàng trong kho cho hai tuần.|🗃️
 warehouse|/ˈweəhaʊs/|nhà kho|The warehouse is next to the factory.|Nhà kho ở cạnh nhà máy.|🏭
 storekeeper|/ˈstɔːkiːpə(r)/|thủ kho|The storekeeper checks every box that comes in.|Thủ kho kiểm tra mọi thùng hàng nhập vào.|🧑‍🏭
@@ -275,7 +288,8 @@ first in, first out|/ˌfɜːst ɪn ˌfɜːst ˈaʊt/|nhập trước, xuất tr�
 weighted average|/ˌweɪtɪd ˈævərɪdʒ/|bình quân gia quyền|The weighted average cost changes after every purchase.|Giá bình quân gia quyền thay đổi sau mỗi lần mua.|🏋️
 out of stock|/ˌaʊt əv ˈstɒk/|hết hàng|The blue cartons are out of stock until Friday.|Thùng màu xanh hết hàng đến thứ Sáu.|🚫`],
 
-["kt1-phan-mem","Phần mềm & bảng tính","💻",`accounting software|/əˈkaʊntɪŋ ˌsɒftweə(r)/|phần mềm kế toán|Our accounting software makes the reports automatically.|Phần mềm kế toán của chúng tôi tự lập báo cáo.|💻
+// ===== KT 14 · Phần mềm & bảng tính (từ thứ k của chủ đề này = mã KT 14.k) =====
+["kt-phan-mem","Phần mềm & bảng tính","💻",`accounting software|/əˈkaʊntɪŋ ˌsɒftweə(r)/|phần mềm kế toán|Our accounting software makes the reports automatically.|Phần mềm kế toán của chúng tôi tự lập báo cáo.|💻
 spreadsheet|/ˈspredʃiːt/|bảng tính|I keep the list of fixed assets in a spreadsheet.|Tôi lưu danh sách tài sản cố định trong một bảng tính.|📊
 worksheet|/ˈwɜːkʃiːt/|trang tính (sheet)|Each month has its own worksheet in this file.|Mỗi tháng có một trang tính riêng trong file này.|📄
 cell|/sel/|ô (bảng tính)|Type the opening balance in cell B2.|Gõ số dư đầu kỳ vào ô B2.|🟦
@@ -296,7 +310,8 @@ log in|/ˌlɒɡ ˈɪn/|đăng nhập|I can't log in to the e-invoice website.|T�
 password|/ˈpɑːswɜːd/|mật khẩu|Change your password every three months.|Đổi mật khẩu ba tháng một lần.|🔐
 shortcut|/ˈʃɔːtkʌt/|phím tắt|This shortcut copies the formula down the column.|Phím tắt này chép công thức xuống cả cột.|⚡`],
 
-["kt1-email","Email & điện thoại","📧",`attachment|/əˈtætʃmənt/|tệp đính kèm|The invoice is in the attachment.|Hóa đơn nằm trong tệp đính kèm.|📎
+// ===== KT 15 · Email & điện thoại (từ thứ k của chủ đề này = mã KT 15.k) =====
+["kt-email","Email & điện thoại","📧",`attachment|/əˈtætʃmənt/|tệp đính kèm|The invoice is in the attachment.|Hóa đơn nằm trong tệp đính kèm.|📎
 please find attached|/ˌpliːz faɪnd əˈtætʃt/|xin gửi kèm theo đây|Please find attached our statement of account for May.|Xin gửi kèm bảng kê công nợ tháng Năm của chúng tôi.|📨
 kindly|/ˈkaɪndli/|vui lòng (lịch sự)|Kindly send us the original invoice by post.|Vui lòng gửi bưu điện cho chúng tôi hóa đơn gốc.|🙏
 as requested|/æz rɪˈkwestɪd/|theo yêu cầu|As requested, I have sent the bank details again.|Theo yêu cầu, tôi đã gửi lại thông tin ngân hàng.|📬
