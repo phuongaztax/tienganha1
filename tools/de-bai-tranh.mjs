@@ -8,11 +8,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'public/assets/data');
 const OUT = path.join(ROOT, 'de-bai-tranh');
 const w = {}; w.window = w; vm.createContext(w);
-for (const f of ['a1/content.js', 'chung/story-pics.js', 'a2/content-a2.js', 'b1/content-b1.js', 'b2/content-b2.js', 'starters/content-st.js', 'movers/content-mv.js', 'flyers/content-fl.js', 'toeic/content-toeic.js', 'chung/story-img.js'])
+for (const f of ['a1/content.js', 'chung/story-pics.js', 'a2/content-a2.js', 'b1/content-b1.js', 'b2/content-b2.js', 'starters/content-st.js', 'movers/content-mv.js', 'flyers/content-fl.js', 'toeic/content-toeic.js', 'c1/content-c1.js', 'c2/content-c2.js', 'chung/story-img.js'])
   if (fs.existsSync(path.join(DATA, f))) vm.runInContext(fs.readFileSync(path.join(DATA, f), 'utf8'), w, { filename: f });
 
 const LV = [['a1', 'A1', 'A1_STORIES', 'adult'], ['a2', 'A2', 'A2_STORIES', 'adult'], ['b1', 'B1', 'B1_STORIES', 'adult'], ['b2', 'B2', 'B2_STORIES', 'adult'],
-  ['st', 'Starters', 'ST_STORIES', 'kid'], ['mv', 'Movers', 'MV_STORIES', 'kid'], ['fl', 'Flyers', 'FL_STORIES', 'kid'], ['toeic', 'TOEIC 600', 'TOEIC_STORIES', 'adult']];
+  ['st', 'Starters', 'ST_STORIES', 'kid'], ['mv', 'Movers', 'MV_STORIES', 'kid'], ['fl', 'Flyers', 'FL_STORIES', 'kid'], ['toeic', 'TOEIC 600', 'TOEIC_STORIES', 'adult'],
+  ['c1', 'C1', 'C1_STORIES', 'adult'], ['c2', 'C2', 'C2_STORIES', 'adult']];
 const PLACE = { sky: 'outdoors under the sky', night: 'at night', home: 'at home', kitchen: 'in a kitchen', office: 'in an office', city: 'in a city',
   street: 'on a street', school: 'at school', park: 'in a park', rain: 'in the rain', market: 'at a market', cafe: 'in a cafe', party: 'at a party',
   water: 'at the beach / by the water', hospital: 'at a clinic or hospital', travel: 'travelling', stage: 'on a stage', zoo: 'at a zoo', village: 'in a Vietnamese village' };

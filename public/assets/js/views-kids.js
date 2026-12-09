@@ -18,6 +18,9 @@
   const K = Object.assign({ min: 8, rate: 0.8, all: false }, (() => { try { return JSON.parse(localStorage.getItem(KP)) || {}; } catch (e) { return {}; } })());
   const saveK = () => { try { localStorage.setItem(KP, JSON.stringify(K)); } catch (e) {} };
   const emo = (e) => (A.emo ? A.emo(e) : esc(e));
+  const PIMG = window.PRE_IMG || {};
+  // Dùng tranh chân thật nếu đã có; từ còn thiếu vẫn dùng emoji như cũ.
+  const wpic = (w) => PIMG[w.en] ? `<img class="kreal" src="/assets/img/pre/${encodeURIComponent(w.en)}.webp" alt="" draggable="false">` : emo(w.img);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const pick1 = (a) => a[Math.floor(Math.random() * a.length)];
 
@@ -155,8 +158,8 @@
       const spots = sc ? ws.map((w) => [w, sc.spots[w.en]]).filter((x) => x[1]) : ws.map((w, i) => [w, pos[i]]);
       box.innerHTML = `${bubble(u, '')}<div class="kx${sc ? ' photo' : ''}" style="--tc:${u.c[0]};--tcs:${u.c[1]}${sc ? `;background-image:url(${sc.img})` : ''}">
         ${sc ? '' : '<span class="kx-deco" style="left:1%;top:44%">' + emo('☁️') + '</span><span class="kx-deco" style="left:87%;top:40%">' + emo('☁️') + '</span>'}
-        ${spots.map(([w, p], i) => `<button class="kx-it${sc ? ' hs' : ''}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%;${sc ? `width:${p[2] * 2}%;height:${p[2] * 2}%` : `--d:${(i % 4) * 0.4}s`}" aria-label="${esc(w.en)}">${sc ? '' : emo(w.img)}<span class="kx-lab">${esc(w.en)}</span></button>`).join('')}</div>
-        <div class="kid-stars">${targets.map((w) => `<span>${emo(w.img)}</span>`).join('')}</div>`;
+        ${spots.map(([w, p], i) => `<button class="kx-it${sc ? ' hs' : ''}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%;${sc ? `width:${p[2] * 2}%;height:${p[2] * 2}%` : `--d:${(i % 4) * 0.4}s`}" aria-label="${esc(w.en)}">${sc ? '' : wpic(w)}<span class="kx-lab">${esc(w.en)}</span></button>`).join('')}</div>
+        <div class="kid-stars">${targets.map((w) => `<span>${wpic(w)}</span>`).join('')}</div>`;
       const q = box.querySelector('.kid-q');
       const ask = () => { const t = phrase(u, targets[ti].en, 'find'); q.firstChild.textContent = t + ' '; say(t); };
       q.onclick = ask;
@@ -180,7 +183,7 @@
         let t; do { t = pick1(u.words); } while (t === last && u.words.length > 1); last = t;
         const opts = shuffle([t, ...shuffle(u.words.filter((w) => w !== t && w.img !== t.img)).slice(0, n - 1)]);
         const p = phrase(u, t.en, 'pick');
-        box.innerHTML = `${bubble(u, p)}<div class="kp kp${n}">${opts.map((w, i) => `<button class="kp-c" data-i="${i}" style="--tc:${u.c[0]};--tcs:${u.c[1]}" aria-label="${esc(w.en)}">${emo(w.img)}</button>`).join('')}</div>
+        box.innerHTML = `${bubble(u, p)}<div class="kp kp${n}">${opts.map((w, i) => `<button class="kp-c" data-i="${i}" style="--tc:${u.c[0]};--tcs:${u.c[1]}" aria-label="${esc(w.en)}">${wpic(w)}</button>`).join('')}</div>
           <div class="kid-prog">${Array.from({ length: rounds }, (_, j) => `<i class="${j < k ? 'on' : ''}"></i>`).join('')}</div>`;
         box.querySelector('.kid-q').onclick = () => say(p);
         let busy = false;
@@ -232,7 +235,7 @@
     memory: (box, u, li, r) => new Promise((done) => {
       const ws = shuffle(u.words.filter((w, i, a) => a.findIndex((x) => x.img === w.img) === i)).slice(0, 3);
       const cards = shuffle([...ws, ...ws]); let open = [], got = 0, lock = false;
-      box.innerHTML = `${bubble(u, 'Find the pairs!')}<div class="km">${cards.map((w, i) => `<button class="km-c" data-i="${i}" style="--tc:${u.c[0]};--tcs:${u.c[1]}" aria-label="Thẻ ${i + 1}"><span class="km-f">${emo(w.img)}</span><span class="km-b">${emo('❓')}</span></button>`).join('')}</div>`;
+      box.innerHTML = `${bubble(u, 'Find the pairs!')}<div class="km">${cards.map((w, i) => `<button class="km-c" data-i="${i}" style="--tc:${u.c[0]};--tcs:${u.c[1]}" aria-label="Thẻ ${i + 1}"><span class="km-f">${wpic(w)}</span><span class="km-b">${emo('❓')}</span></button>`).join('')}</div>`;
       box.querySelector('.kid-q').onclick = () => say('Find the pairs!');
       box.querySelectorAll('.km-c').forEach((b) => (b.onclick = async () => {
         if (lock || b.classList.contains('up') || !alive(r)) return;
@@ -287,7 +290,7 @@
       <div class="kh-units">${us.map((u, i) => { const x = UNITS[u.id], d = lessonsDone(u);
         return `<details class="card kh-u" style="--tc:${u.c[0]};--tcs:${u.c[1]}"><summary><span class="kh-ic">${emo(u.icon)}</span><span><b>${esc(u.name)}</b><small>${unlocked(i) ? `${d}/${PLAN.length} bài` : '🔒 Chưa mở'}</small></span>
           <span class="kh-dots">${PLAN.map((_, k) => `<i class="${A.S.fin[lkey(u, k)] ? 'on' : ''}"></i>`).join('')}</span></summary>
-          <div class="kh-body"><div class="kh-words">${u.words.map((w) => `<button class="kh-w" data-say="${esc(w.en)}">${emo(w.img)}<b>${esc(w.en)}</b><small>${esc(w.vi)}</small></button>`).join('')}</div>
+          <div class="kh-body"><div class="kh-words">${u.words.map((w) => `<button class="kh-w" data-say="${esc(w.en)}">${wpic(w)}<b>${esc(w.en)}</b><small>${esc(w.vi)}</small></button>`).join('')}</div>
           <h4>🎵 Vè <button class="play" data-chant="${u.id}" aria-label="Nghe vè">${A.IC_PLAY}</button></h4><p class="kh-chant">${x.chant.map((l) => esc(l[0])).join('<br>')}</p>
           <h4>🤸 Vận động</h4><ul class="kh-ul">${x.tpr.map((t) => `<li><b>${esc(t[0])}</b> ${esc(t[1])}</li>`).join('')}</ul>
           <h4>🏡 Chơi ngoài màn hình</h4><ul class="kh-ul">${x.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>

@@ -71,6 +71,12 @@ Người học tô màu trên web (Chơi → Tô màu): thùng sơn, bút sáp, 
 
 Không được: tô màu hay tô bóng tranh; viết chữ lên tranh; chép tranh có sẵn trên mạng hoặc bắt chước nhân vật, hãng phim, họa sĩ cụ thể; sửa tay `public/assets/data/chung/coloring.js`, `coloring-img.js`, thư mục `de-bai-to-mau/`; xóa ảnh gốc trong `to-mau/`.
 
+## Việc thứ tư: hình từ vựng Bé Mầm chân thật
+
+- Làm theo `LENH-BE-MAM.md` để tạo 61 hình vuông cho từ vựng Pre-Starters; lưu ảnh gốc tại `be-mam/<từ>.png`.
+- Chạy `npm run be-mam` để chuyển ảnh sang `public/assets/img/pre/` và cập nhật `public/assets/data/pre/pre-img.js`.
+- Ảnh gốc nằm trong `.gitignore`; không commit hay đẩy lên máy chủ.
+
 ## Lệnh
 
 ```bash

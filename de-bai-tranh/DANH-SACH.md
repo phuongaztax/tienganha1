@@ -1,7 +1,7 @@
 # Danh sách truyện cần vẽ tranh
 
 Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
-Đã có tranh: **78/78** truyện.
+Đã có tranh: **90/90** truyện.
 
 
 ## A1 (24 truyện)
@@ -121,3 +121,25 @@ Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
 | ✅ | 🏭 Nhà máy mới (`tc-nha-may-moi`, 9 trang) | [toeic/tc-nha-may-moi.md](toeic/tc-nha-may-moi.md) | `truyen-ngan-toeic/tc-nha-may-moi/` |
 | ✅ | 🎪 Hội chợ thương mại (`tc-hoi-cho-thuong-mai`, 9 trang) | [toeic/tc-hoi-cho-thuong-mai.md](toeic/tc-hoi-cho-thuong-mai.md) | `truyen-ngan-toeic/tc-hoi-cho-thuong-mai/` |
 | ✅ | 🏢 Chuyển văn phòng (`tc-van-phong-moi`, 9 trang) | [toeic/tc-van-phong-moi.md](toeic/tc-van-phong-moi.md) | `truyen-ngan-toeic/tc-van-phong-moi/` |
+
+## C1 (6 truyện)
+
+| | Truyện | Đề bài | Lưu ảnh vào |
+|---|---|---|---|
+| ✅ | 📣 Người tố giác (`c1-nguoi-to-giac`, 10 trang) | [c1/c1-nguoi-to-giac.md](c1/c1-nguoi-to-giac.md) | `truyen-ngan-c1/c1-nguoi-to-giac/` |
+| ✅ | 🌳 Trả lại rừng cho biển (`c1-rung-ngap-man`, 10 trang) | [c1/c1-rung-ngap-man.md](c1/c1-rung-ngap-man.md) | `truyen-ngan-c1/c1-rung-ngap-man/` |
+| ✅ | 📶 Lớp học trên đỉnh đồi (`c1-khoang-cach-so`, 10 trang) | [c1/c1-khoang-cach-so.md](c1/c1-khoang-cach-so.md) | `truyen-ngan-c1/c1-khoang-cach-so/` |
+| ✅ | 🔬 Kết quả không thể lặp lại (`c1-ket-qua-la`, 10 trang) | [c1/c1-ket-qua-la.md](c1/c1-ket-qua-la.md) | `truyen-ngan-c1/c1-ket-qua-la/` |
+| ✅ | 🖼️ Bức tranh trên gác xép (`c1-buc-tranh-gia`, 10 trang) | [c1/c1-buc-tranh-gia.md](c1/c1-buc-tranh-gia.md) | `truyen-ngan-c1/c1-buc-tranh-gia/` |
+| ✅ | 🏖️ Kỳ nghỉ dài hạn (`c1-nghi-dai-han`, 10 trang) | [c1/c1-nghi-dai-han.md](c1/c1-nghi-dai-han.md) | `truyen-ngan-c1/c1-nghi-dai-han/` |
+
+## C2 (6 truyện)
+
+| | Truyện | Đề bài | Lưu ảnh vào |
+|---|---|---|---|
+| ✅ | 📖 Người dịch thơ (`c2-nguoi-dich`, 10 trang) | [c2/c2-nguoi-dich.md](c2/c2-nguoi-dich.md) | `truyen-ngan-c2/c2-nguoi-dich/` |
+| ✅ | 🦌 Bóng hình sao la (`c2-sao-la`, 10 trang) | [c2/c2-sao-la.md](c2/c2-sao-la.md) | `truyen-ngan-c2/c2-sao-la/` |
+| ✅ | ⚖️ Hai mươi năm sau song sắt (`c2-ban-an-oan`, 10 trang) | [c2/c2-ban-an-oan.md](c2/c2-ban-an-oan.md) | `truyen-ngan-c2/c2-ban-an-oan/` |
+| ✅ | ☄️ Sao chổi trên mái nhà (`c2-sao-choi`, 10 trang) | [c2/c2-sao-choi.md](c2/c2-sao-choi.md) | `truyen-ngan-c2/c2-sao-choi/` |
+| ✅ | 🫧 Khi bong bóng vỡ (`c2-bong-bong`, 10 trang) | [c2/c2-bong-bong.md](c2/c2-bong-bong.md) | `truyen-ngan-c2/c2-bong-bong/` |
+| ✅ | 🥁 Nguồn gốc chiếc trống đồng (`c2-trong-dong`, 10 trang) | [c2/c2-trong-dong.md](c2/c2-trong-dong.md) | `truyen-ngan-c2/c2-trong-dong/` |
