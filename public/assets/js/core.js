@@ -11,17 +11,21 @@
   // Trình độ đang học (lưu riêng trên máy; đổi trình độ thì tải lại trang). Thêm trình độ mới: thêm vào LEVELS và
   // nạp dữ liệu window.<MÃ>_RAW, <MÃ>_DIALOGUES, <MÃ>_STORIES, <MÃ>_PRON, <MÃ>_TIPS (vd B1_RAW).
   // Ba nhánh: người lớn (A1 → A2 → B1 → B2 → C1 → C2), trẻ em (Starters → Movers → Flyers) và luyện thi (TOEIC 990). Phát âm, mẹo, trình độ kế tiếp tính trong cùng nhánh.
-  const LEVELS = { a1: 'A1', a2: 'A2', b1: 'B1', b2: 'B2', c1: 'C1', c2: 'C2', st: 'Starters', mv: 'Movers', fl: 'Flyers', toeic: 'TOEIC 990' };
+  const LEVELS = { a1: 'A1', a2: 'A2', b1: 'B1', b2: 'B2', c1: 'C1', c2: 'C2', pre: 'Bé Mầm Tí Hon', st: 'Starters', mv: 'Movers', fl: 'Flyers', toeic: 'TOEIC 990', kt1: 'Kế toán · Cơ bản' };
   const LVDESC = { a1: 'Mới bắt đầu', a2: 'Sơ cấp: quá khứ, so sánh, kể chuyện', b1: 'Trung cấp: công việc, xã hội, nêu ý kiến',
     b2: 'Trung cao cấp: lập luận, kinh tế, khoa học, thành ngữ',
     c1: 'Cao cấp: học thuật, chính sách, sắc thái, thành ngữ',
     c2: 'Thành thạo: triết học, văn chương, từ hàn lâm, tục ngữ',
+    pre: 'Pre-Starters, bé 3–5 tuổi: nghe, nhìn, vận động, học cùng bố mẹ',
     st: 'Trẻ em 6–8 tuổi: từ có hình, truyện, thi thử',
     mv: 'Trẻ em 8–10 tuổi: quá khứ, so sánh, hỏi đường', fl: 'Trẻ em 10–12 tuổi: hiện tại hoàn thành, tương lai, kể chuyện',
-    toeic: 'Tiếng Anh công sở từ cơ bản đến nâng cao, đề thi thử Nghe – Đọc, mục tiêu 990 điểm' };
-  const KIDS = ['st', 'mv', 'fl'];
+    toeic: 'Tiếng Anh công sở từ cơ bản đến nâng cao, đề thi thử Nghe – Đọc, mục tiêu 990 điểm',
+    kt1: 'Tiếng Anh cho kế toán: con số, chứng từ, Nợ – Có, ngân hàng, email công việc (đầu vào A2)' };
+  const KIDS = ['pre', 'st', 'mv', 'fl'];
   const EXAMF = ['toeic'];
-  const famOf = (k) => KIDS.includes(k) ? 'kid' : EXAMF.includes(k) ? 'exam' : 'adult';
+  // Chuyên ngành (đặc tả 05): kế toán Cơ bản → Tiêu chuẩn → Nâng cao; sau này thêm IT, thể thao vào đây
+  const PROF = ['kt1'];
+  const famOf = (k) => KIDS.includes(k) ? 'kid' : EXAMF.includes(k) ? 'exam' : PROF.includes(k) ? 'prof' : 'adult';
   let LV = 'a1'; try { const v = localStorage.getItem('ta1-level'); if (LEVELS[v]) LV = v; } catch (e) {}
   const mkTopics = (raw, lv) => (raw || []).map(([id, name, icon, txt]) => ({
     id, name, icon, lv,
@@ -51,7 +55,7 @@
     upTo = FAM.slice(0, FAM.indexOf(LV) + 1).map((k) => k.toUpperCase());
   // Trình độ kế tiếp (có dữ liệu) để mời học tiếp khi xong lộ trình
   const NEXT = FAM.slice(FAM.indexOf(LV) + 1).find((k) => BYLV[k].length) || null;
-  Object.assign(A, { LV, LVN: LEVELS[LV], LEVELS, LVDESC, BYLV, NEXT, KID: famOf(LV) === 'kid', TOEIC: LV === 'toeic',
+  Object.assign(A, { LV, LVN: LEVELS[LV], LEVELS, LVDESC, BYLV, NEXT, KID: famOf(LV) === 'kid', TOEIC: LV === 'toeic', PRE: LV === 'pre', PROF: famOf(LV) === 'prof',
     // đề thi thử (trẻ em và TOEIC): data/<trình độ>/exam-<mã>.js
     EXAMS: W[U + '_EXAMS'] || [], ALL_TOPICS, TOPICS, ALLW, WMAP, BY_EN, TMAP,
     DIALOGUES: W[U + '_DIALOGUES'] || [],
@@ -198,7 +202,7 @@
 
   /* ---------- khung giao diện ---------- */
   const VIEWS = [
-    ['hom-nay', 'Hôm nay'], ['lo-trinh', 'Lộ trình'], ['tu-vung', 'Từ vựng'], ['ngu-phap', 'Ngữ pháp'], ['bang-chu-cai', 'Chữ cái & phiên âm'], ['tro-choi', 'Trò chơi'], ['to-mau', 'Tô màu'],
+    ['hom-nay', 'Hôm nay'], ['be-mam', 'Bé Mầm Tí Hon'], ['lo-trinh', 'Lộ trình'], ['tu-vung', 'Từ vựng'], ['ngu-phap', 'Ngữ pháp'], ['bang-chu-cai', 'Chữ cái & phiên âm'], ['tro-choi', 'Trò chơi'], ['to-mau', 'Tô màu'],
     ['nghe', 'Nghe hiểu'], ['chinh-ta', 'Chính tả'], ['truyen', 'Truyện ngắn'], ['giao-tiep', 'Giao tiếp'], ['thi-thu', 'Thi thử'], ['doi-qua', 'Đổi quà'],
     ['phat-am', 'Phát âm'], ['on-tap', 'Ôn tập'], ['xep-hang', 'Xếp hạng'], ['thanh-tich', 'Thành tích'],
     // không thuộc nhóm menu nào: mở từ chân trang, Cài đặt, hộp đăng ký (views-help.js)
@@ -210,21 +214,24 @@
   const VNAME = Object.fromEntries(VIEWS);
   // Menu chính 4 nhóm; mỗi nhóm có các mục con
   const GROUPS = [
-    { id: 'hoc', name: 'Học', ic: '📘', views: ['hom-nay', 'lo-trinh', 'tu-vung', 'ngu-phap', 'bang-chu-cai', 'on-tap'] },
+    { id: 'hoc', name: 'Học', ic: '📘', views: ['be-mam', 'hom-nay', 'lo-trinh', 'tu-vung', 'ngu-phap', 'bang-chu-cai', 'on-tap'] },
     { id: 'luyen', name: 'Luyện', ic: '🎧', views: ['nghe', 'chinh-ta', 'phat-am', 'truyen', 'giao-tiep', 'thi-thu'] },
     { id: 'choi', name: 'Chơi', ic: '🎮', views: ['tro-choi', 'to-mau', 'doi-qua'] },
     { id: 'vang', name: 'Bảng vàng', ic: '🏆', views: ['xep-hang', 'thanh-tich', 'quan-tri'] }
   ];
   A.GROUPS = GROUPS;
-  const shown = (id) => id === 'quan-tri' ? !!CFG.isAdmin : id === 'to-mau' ? Object.keys(window.A1_COLOR_IMG || {}).length > 0 : id !== 'thi-thu' || A.EXAMS.length > 0 || !!(window.EXAM_INFO && window.EXAM_INFO[A.LV]);
+  // Bé Mầm Tí Hon (pre): chỉ Góc phụ huynh, Từ vựng, Chữ cái và nhóm Chơi, Bảng vàng (không lộ trình, không phần Luyện)
+  const PRE_V = ['be-mam', 'tu-vung', 'bang-chu-cai', 'tro-choi', 'to-mau', 'doi-qua', 'xep-hang', 'thanh-tich', 'quan-tri', 'huong-dan', 'dieu-khoan', 'bao-mat'];
+  const shown = (id) => id === 'be-mam' ? LV === 'pre' : LV === 'pre' && !PRE_V.includes(id) ? false : id === 'quan-tri' ? !!CFG.isAdmin : id === 'to-mau' ? Object.keys(window.A1_COLOR_IMG || {}).length > 0 : id !== 'thi-thu' || A.EXAMS.length > 0 || !!(window.EXAM_INFO && window.EXAM_INFO[A.LV]);
   GROUPS.forEach((g) => (g.views = g.views.filter(shown)));
+  for (let i = GROUPS.length - 1; i >= 0; i--) if (!GROUPS[i].views.length) GROUPS.splice(i, 1);
   const lastIn = {};
   let root, main;
   A.$ = (s) => root.querySelector(s);
   A.$$ = (s) => root.querySelectorAll(s);
   let toastT;
   A.toast = (m) => { const t = A.$('.toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); };
-  A.currentView = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) && shown(h) ? h : 'hom-nay'; };
+  A.currentView = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) && shown(h) ? h : LV === 'pre' ? 'be-mam' : 'hom-nay'; };
   A.go = (v) => { if (location.hash === '#' + v) A.route(); else location.hash = v; };
   A.renderTabs = (cur) => {
     const due = A.dueWords().length;
@@ -349,7 +356,7 @@
       <div class="top"><div class="inner">
         <div class="bar">
           <button class="brand" data-go="hom-nay" aria-label="Về trang Hôm nay">${A.mascot ? A.mascot('hi', 38) : ''}<span class="bt">${esc(CFG.title || 'Tiếng Anh mỗi ngày')}</span></button>
-          <button class="lvl${A.TOEIC ? ' long' : ''}" data-x="open-level" title="Đổi trình độ" aria-label="Trình độ ${A.LVN}, bấm để đổi">${A.LVN.length > 3 ? `<span class="lvf">${A.LVN}</span><span class="lvs" aria-hidden="true">${A.TOEIC ? 'TOEIC' : A.LVN.slice(0, 2).toUpperCase()}</span>` : A.LVN}<span class="lva" aria-hidden="true"> ▾</span></button>
+          <button class="lvl${A.TOEIC || A.PRE || A.PROF ? ' long' : ''}" data-x="open-level" title="Đổi trình độ" aria-label="Trình độ ${A.LVN}, bấm để đổi">${A.LVN.length > 3 ? `<span class="lvf">${A.LVN}</span><span class="lvs" aria-hidden="true">${A.TOEIC ? 'TOEIC' : A.PRE ? 'Tí Hon' : A.PROF ? A.LVN.split(' · ')[0] : A.LVN.slice(0, 2).toUpperCase()}</span>` : A.LVN}<span class="lva" aria-hidden="true"> ▾</span></button>
           <nav class="gnav" aria-label="Mục chính"></nav>
           <div class="pills">
             <span class="pill fire" data-x="streak-pill" title="Chuỗi ngày học liên tiếp"><span aria-hidden="true">🔥</span><span data-x="streak">0</span></span>
@@ -396,7 +403,7 @@
       <dialog data-x="level">
         <h2 style="font-size:1.2rem;margin-bottom:6px">Chọn trình độ</h2>
         <p class="muted" style="margin-bottom:12px">Mỗi trình độ có lộ trình, từ vựng, truyện và hội thoại riêng. Điểm XP, chuỗi ngày và những từ đã thuộc vẫn giữ nguyên khi đổi.</p>
-        ${['adult', 'kid', 'exam'].map((fam) => [fam, Object.entries(LEVELS).filter(([k]) => BYLV[k].length && famOf(k) === fam)]).filter(([, ls]) => ls.length).map(([fam, ls]) => `<div class="lvfam">${fam === 'kid' ? '🧒 Trẻ em' : fam === 'exam' ? '🎯 Luyện thi' : '🧑 Người lớn'}</div><div class="lvpick">${ls.map(([k, n]) => { const ts = BYLV[k], nw = ts.reduce((s, t) => s + t.words.length, 0);
+        ${['adult', 'kid', 'exam', 'prof'].map((fam) => [fam, Object.entries(LEVELS).filter(([k]) => BYLV[k].length && famOf(k) === fam)]).filter(([, ls]) => ls.length).map(([fam, ls]) => `<div class="lvfam">${fam === 'kid' ? '🧒 Trẻ em' : fam === 'exam' ? '🎯 Luyện thi' : fam === 'prof' ? '💼 Chuyên ngành' : '🧑 Người lớn'}</div><div class="lvpick">${ls.map(([k, n]) => { const ts = BYLV[k], nw = ts.reduce((s, t) => s + t.words.length, 0);
           return `<button class="lvopt${k === LV ? ' on' : ''}" data-lv="${k}"><b>${n}</b><span>${LVDESC[k]}</span><small>${ts.length} chủ đề · ${nw} từ</small>${k === LV ? '<i>Đang học</i>' : ''}</button>`; }).join('')}</div>`).join('')}
         <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-x="close-level">Đóng</button></div>
       </dialog>

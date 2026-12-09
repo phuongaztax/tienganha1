@@ -55,7 +55,12 @@
     'c2-tinh-cach', 'c2-cam-xuc', 'c2-nhan-thuc', 'c2-dong-tu', 'c2-thanh-ngu', '#2',
     'c2-ngoai-giao', 'c2-kinh-te-vi-mo', 'c2-luat', 'c2-lich-su', 'c2-tuc-ngu', '#3',
     'c2-y-sinh', 'c2-vu-tru', 'c2-sinh-thai', 'c2-van-chuong', 'c2-phe-binh', '#4'];
-  const ORDERS = { a1: ORDER_A1, a2: ORDER_A2, b1: ORDER_B1, b2: ORDER_B2, c1: ORDER_C1, c2: ORDER_C2, st: ORDER_ST, mv: ORDER_MV, fl: ORDER_FL, toeic: ORDER_TOEIC };
+  // Kế toán Cơ bản: nghề và con số → sổ sách, chứng từ → mua bán, tiền → công việc hằng ngày
+  const ORDER_KT1 = ['kt1-nghe-ke-toan', 'kt1-con-so', 'kt1-tai-san', 'kt1-no-von', '#1',
+    'kt1-doanh-thu', 'kt1-chi-phi', 'kt1-chung-tu', 'kt1-no-co', '#2',
+    'kt1-mua-hang', 'kt1-ban-hang', 'kt1-ngan-hang', 'kt1-ton-kho', '#3',
+    'kt1-tien-luong', 'kt1-phan-mem', 'kt1-email', '#4'];
+  const ORDERS = { a1: ORDER_A1, a2: ORDER_A2, b1: ORDER_B1, b2: ORDER_B2, c1: ORDER_C1, c2: ORDER_C2, st: ORDER_ST, mv: ORDER_MV, fl: ORDER_FL, toeic: ORDER_TOEIC, kt1: ORDER_KT1 };
   const ORDER = (ORDERS[A.LV] || A.TOPICS.map((t) => t.id).concat('#4')).slice();
   // Gói bổ sung Oxford 3000/5000 (vocab-<lv>-ox.js, id "<lv>-ox-NN"): nối thành các chặng mới SAU chặng cũ
   // (ngày đã xong không đổi), mỗi chặng 5 gói, xen kẽ động từ / danh từ / tính từ… cho đa dạng.
@@ -82,7 +87,7 @@
     // Truyện "bonus" là truyện đọc thêm, không gắn vào lộ trình (để ngày đã xong của người học cũ không bị đổi nhiệm vụ)
     const st = A.STORIES.find((s) => !s.bonus && s.topics.includes(t.id) && !usedStories.has(s.id));
     if (st) { usedStories.add(st.id); extra = { type: 'story', id: st.id, title: st.title }; }
-    else { const d = A.DIALOGUES[dlgI++ % A.DIALOGUES.length]; extra = { type: 'dlg', id: d.id, title: d.title }; }
+    else if (A.DIALOGUES.length) { const d = A.DIALOGUES[dlgI++ % A.DIALOGUES.length]; extra = { type: 'dlg', id: d.id, title: d.title }; }
     PATH.push({ day: PATH.length + 1, topic: t.id, title: t.name, extra });
   });
   A.PATH = PATH;
@@ -102,10 +107,10 @@
       { label: `Học thuộc ${t.words.length} từ "${t.name}"`, desc: `Đã thuộc ${n}/${t.words.length}`, ok: n === t.words.length, go: 'tu-vung', topic: p.topic },
       { label: 'Nghe hiểu chủ đề này', desc: 'Đúng từ 7/10 câu', ok: !!A.S.flags['quiz:' + p.topic], go: 'nghe', topic: p.topic },
       { label: 'Chơi một trò chơi từ vựng', desc: 'Ghép cặp, xếp chữ hoặc điền từ', ok: !!A.S.flags['game:' + p.topic], go: 'tro-choi', topic: p.topic },
-      p.extra.type === 'story'
+      !p.extra ? null : p.extra.type === 'story'
         ? { label: `Đọc truyện "${p.extra.title}"`, desc: 'Đọc và trả lời câu hỏi', ok: !!A.S.fin['story:' + p.extra.id], go: 'truyen', story: p.extra.id }
         : { label: `Luyện hội thoại "${p.extra.title}"`, desc: 'Nghe hoặc nhập vai rồi bấm "Tôi đã luyện xong"', ok: !!A.S.fin['dlg:' + p.extra.id], go: 'giao-tiep', dlg: p.extra.id }
-    ];
+    ].filter(Boolean);
   }
   const dayDone = (p) => tasksOf(p).every((t) => t.ok);
   A.currentDay = () => { const i = PATH.findIndex((p) => !dayDone(p)); return i === -1 ? PATH.length + 1 : i + 1; };
@@ -148,7 +153,7 @@
   };
   // Chia lộ trình thành các chặng, mỗi chặng kết thúc bằng một ngày ôn tập
   const PATH_TITLE = { a1: 'Hành trình từ con số 0 đến A1', a2: 'Từ A1 vững vàng lên A2', b1: 'Từ A2 tiến lên B1', b2: 'Từ B1 vươn tới B2', c1: 'Từ B2 chinh phục C1', c2: 'Từ C1 chạm đỉnh C2', st: 'Bé vui học tiếng Anh: Starters',
-    mv: 'Bé tự tin cùng Movers', fl: 'Bay cao cùng Flyers', toeic: 'Chinh phục TOEIC 990' };
+    mv: 'Bé tự tin cùng Movers', fl: 'Bay cao cùng Flyers', toeic: 'Chinh phục TOEIC 990', kt1: 'Tiếng Anh Kế toán · Cơ bản' };
   const SCOL = [['#FF7A1A', '#FFF0E3'], ['#16A36F', '#E1F6EC'], ['#4D6BFE', '#EAEEFF'], ['#9156E8', '#F2EAFE']];
   const SNAMES = { a1: ['Làm quen', 'Cuộc sống hằng ngày', 'Thế giới quanh ta', 'Tự tin giao tiếp'],
     a2: ['Kể về bản thân', 'Đi đây đi đó', 'Sống khỏe, sống vui', 'Công việc & thế giới số'],
@@ -159,6 +164,7 @@
     st: ['Bé làm quen', 'Thế giới quanh bé', 'Ở nhà và ở trường', 'Đi chơi thôi!'],
     mv: ['Bé và mọi người', 'Một ngày của bé', 'Khám phá thành phố', 'Ra ngoài trời'],
     fl: ['Ước mơ của em', 'Đồ dùng quanh em', 'Kết nối thế giới', 'Phiêu lưu khám phá'],
+    kt1: ['Nghề & con số', 'Sổ sách & chứng từ', 'Mua bán & tiền', 'Làm việc mỗi ngày'],
     toeic: ['Nơi công sở', 'Giao dịch & kinh doanh', 'Đi lại & dịch vụ', 'Nền tảng 600', 'Quản lý & điều hành', 'Đàm phán & thị trường', 'Tài chính & vận hành', 'Chạm mốc 990'] };
   const SN = (SNAMES[A.LV] || ['Chặng 1', 'Chặng 2', 'Chặng 3', 'Chặng 4']).slice();
   while (SN.length < LASTR) SN.push('Từ cốt lõi Oxford ' + (SN.length - OX_STAGE0 + 1)); // chặng Oxford bổ sung

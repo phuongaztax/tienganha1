@@ -1,6 +1,6 @@
 # Tiếng Anh A1 Mỗi Ngày
 
-Web học tiếng Anh miễn phí cho người Việt: người lớn A1 → C2, trẻ em Starters → Flyers, luyện thi TOEIC 990.
+Web học tiếng Anh miễn phí cho người Việt: người lớn A1 → C2, trẻ em Bé Mầm Tí Hon (3–5 tuổi) → Starters → Flyers, luyện thi TOEIC 990, tiếng Anh chuyên ngành Kế toán.
 Có từ vựng kèm hình, lộ trình theo ngày, trò chơi, nghe, chính tả, phát âm, truyện tranh, giao tiếp, ngữ pháp, thi thử, đổi quà và bảng xếp hạng.
 
 Chạy thật: https://tienganha1.soft-az.online
@@ -26,6 +26,8 @@ Muốn sửa phần nào thì gọi đúng thư mục đó, vd "sửa từ vựn
 |---|---|
 | `a1/` | A1: từ vựng `vocab-1..3.js`, hội thoại + truyện + phát âm + mẹo `content.js`, đề thi thử `exam-a1.js` |
 | `a2/` · `b1/` · `b2/` · `c1/` · `c2/` | Như A1: `vocab-<trình độ>-1..2.js`, `content-<trình độ>.js`, đề thi thử `exam-<trình độ>.js` (A2 Key, B1 Preliminary, B2 First, C1 Advanced, C2 Proficiency) |
+| `ke-toan/` | Chuyên ngành Kế toán: `vocab-kt1.js`, `content-kt1.js`, `exam-kt1.js` (cấp Cơ bản) |
+| `pre/` | Bé Mầm Tí Hon (Pre-Starters, 3–5 tuổi): `vocab-pre.js` (8 chủ đề, mỗi từ có emoji), `content-pre.js` (giai đoạn, vè, câu lệnh vận động, gợi ý cho bố mẹ) |
 | `starters/` · `movers/` · `flyers/` | Trẻ em: `vocab-*.js`, `content-*.js`, đề thi thử `exam-*.js` |
 | `toeic/` | TOEIC 990: `vocab-toeic-1..2.js` (nền tảng 600), `vocab-toeic-3..4.js` (nâng cao 750–990), `content-toeic.js`, đề thi thử `exam-toeic.js` |
 | `ngu-phap/` | Ngữ pháp: Unit 1–145 `grammar-units*.js`, bài nền tảng `grammar.js`, nhãn trình độ `grammar-levels.js` |
@@ -49,6 +51,7 @@ Mỗi dòng từ vựng: `từ|/phiên âm/|nghĩa|câu ví dụ|dịch câu|emo
 | `views-wall.js` | Đổi quà → Hình nền (ghép từ vựng lên ảnh, tải PNG) |
 | `views-admin.js` | Quản trị: thống kê người dùng, lượt truy cập, khóa/xóa tài khoản (chỉ email trong `ADMIN_EMAILS`) |
 | `views-color.js` | Chơi → Tô màu (thùng sơn, đầu bút, bảng màu có tên tiếng Anh) |
+| `views-kids.js` | Học → Bé Mầm Tí Hon: trang bố mẹ `#be-mam` và Chế độ bé toàn màn hình (khám phá tranh, nghe chọn, vè, làm theo, lật hình, sổ sticker, hẹn giờ) |
 | `views-abc.js` | Học → Chữ cái & phiên âm (bảng chữ cái, 44 âm IPA, quy tắc cần nhớ, luyện tập) |
 | `views-help.js` | Hướng dẫn, Điều khoản sử dụng, Chính sách bảo vệ dữ liệu cá nhân (đổi nội dung đáng kể: tăng `TERMS_VER` ở đây và trong `server/app.js`) |
 | `views-social.js` | Truyện ngắn, Giao tiếp, Xếp hạng |

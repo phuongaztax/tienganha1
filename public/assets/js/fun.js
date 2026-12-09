@@ -79,7 +79,10 @@
 
   /* ---------- Màn chúc mừng (xếp hàng nếu có nhiều) ---------- */
   const celeQ = []; let celeOn = false;
-  A.celebrate = (o) => { celeQ.push(o); if (!celeOn) nextCele(); };
+  // đang ở Chế độ bé thì giữ lại, thoát ra mới hiện (bé chưa đọc được chữ)
+  const kidOn = () => document.documentElement.classList.contains('kid-on');
+  A.celebrate = (o) => { celeQ.push(o); if (!celeOn && !kidOn()) nextCele(); };
+  A.flushCelebrate = () => { if (!celeOn) nextCele(); };
   function nextCele() {
     const o = celeQ.shift(); if (!o) { celeOn = false; return; }
     celeOn = true;
@@ -177,7 +180,7 @@
     { id: 'dall4', ic: '🎆', name: 'Về đích B2', desc: 'Xong cả lộ trình B2', ok: () => A.LV === 'b2' && !!A.PATH && daysDone() >= A.PATH.length },
     { id: 'dall5', ic: '🎓', name: 'Về đích C1', desc: 'Xong cả lộ trình C1', ok: () => A.LV === 'c1' && !!A.PATH && daysDone() >= A.PATH.length },
     { id: 'dall6', ic: '🌌', name: 'Về đích C2', desc: 'Xong cả lộ trình C2', ok: () => A.LV === 'c2' && !!A.PATH && daysDone() >= A.PATH.length },
-    ...[['st', '⭐', 'Starters'], ['mv', '🌟', 'Movers'], ['fl', '🦅', 'Flyers'], ['toeic', '🎯', 'TOEIC 990']].map(([k, ic, n]) => ({ id: 'dk' + k, ic, name: 'Về đích ' + n, desc: 'Xong cả lộ trình ' + n, ok: () => A.LV === k && !!A.PATH && daysDone() >= A.PATH.length })),
+    ...[['st', '⭐', 'Starters'], ['mv', '🌟', 'Movers'], ['fl', '🦅', 'Flyers'], ['toeic', '🎯', 'TOEIC 990'], ['kt1', '🧾', 'Kế toán Cơ bản']].map(([k, ic, n]) => ({ id: 'dk' + k, ic, name: 'Về đích ' + n, desc: 'Xong cả lộ trình ' + n, ok: () => A.LV === k && !!A.PATH && daysDone() >= A.PATH.length })),
     { id: 'g10', ic: '🎮', name: 'Game thủ', desc: 'Chơi 10 lượt trò chơi', ok: () => cnt('games') >= 10 },
     { id: 'perfect', ic: '💯', name: 'Tai thính', desc: 'Nghe hiểu đúng 10/10', ok: () => !!F().perfectQuiz },
     { id: 'dict100', ic: '✍️', name: 'Chính tả chuẩn', desc: 'Chép đúng 100% một câu', ok: () => !!F().dict100 },
@@ -294,7 +297,7 @@
 
   /* ---------- Chào mừng người mới ---------- */
   A.onboard = () => {
-    if (F().onboarded || A.S.xp > 0 || document.querySelector('.cele') || document.querySelector('#ta1-app dialog[open]')) return; // không che hộp đang mở (vd đặt mật khẩu mới)
+    if (A.PRE || F().onboarded || A.S.xp > 0 || document.querySelector('.cele') || document.querySelector('#ta1-app dialog[open]')) return; // không che hộp đang mở (vd đặt mật khẩu mới)
     const words = ['hello', 'thank you', 'please', 'sorry', 'goodbye'].map((e) => (A.BY_EN[e] || [])[0]).filter(Boolean);
     let step = 0, wi = 0;
     const el = document.createElement('div'); el.className = 'cele onb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
@@ -302,7 +305,7 @@
     const finish = () => { F().onboarded = 1; origSave(); el.remove(); A.route(); };
     const render = () => {
       let body;
-      if (step === 0) body = `${A.mascot('hi', 120)}<h2>Chào bạn! Mình là Bé Mầm 🌱</h2><p>Mình sẽ cùng bạn học tiếng Anh mỗi ngày, từ con số 0 tới C2. Bạn muốn học bao nhiêu mỗi ngày?</p>
+      if (step === 0) body = `${A.mascot('hi', 120)}<h2>Chào bạn! Mình là Bé Mầm 🌱</h2><p>Mình sẽ cùng bạn học tiếng Anh mỗi ngày${A.PROF ? ', dùng được ngay trong công việc' : ', từ con số 0 tới C2'}. Bạn muốn học bao nhiêu mỗi ngày?</p>
         <div class="goalpick">${[[30, '🐢', 'Thong thả', '5 phút mỗi ngày'], [50, '🐇', 'Vừa phải', '10 phút mỗi ngày'], [100, '🚀', 'Chăm chỉ', '20 phút mỗi ngày']]
           .map(([g, ic, n, d]) => `<button class="gp" data-goal="${g}"><span aria-hidden="true">${ic}</span><b>${n}</b><small>${d} · ${g} XP</small></button>`).join('')}</div>
         ${A.LV === 'a1' && A.NEXT ? '<button class="btn ghost sm" data-x="onb-a2" style="margin-top:10px">Đã biết tiếng Anh? Chọn trình độ A2 → C2 →</button>' : ''}`;
