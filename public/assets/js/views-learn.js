@@ -90,6 +90,7 @@
   })();
   A.TOPICS.forEach((t) => { if (!ORDER.includes(t.id)) ORDER.splice(ORDER.length - 1, 0, t.id); });
   const usedStories = new Set();
+  const usedDlg = new Set();
   const PATH = [];
   const LASTR = Math.max(...ORDER.filter((x) => x[0] === '#').map((x) => +x.slice(1))); // chặng cuối = ngày tổng kết
   let dlgI = 0;
@@ -100,7 +101,14 @@
     // Truyện "bonus" là truyện đọc thêm, không gắn vào lộ trình (để ngày đã xong của người học cũ không bị đổi nhiệm vụ)
     const st = A.STORIES.find((s) => !s.bonus && s.topics.includes(t.id) && !usedStories.has(s.id));
     if (st) { usedStories.add(st.id); extra = { type: 'story', id: st.id, title: st.title }; }
-    else if (A.DIALOGUES.length) { const d = A.DIALOGUES[dlgI++ % A.DIALOGUES.length]; extra = { type: 'dlg', id: d.id, title: d.title }; }
+    else {
+      // hội thoại có topics thì gắn đúng chủ đề (mỗi bài một lần); không thì lấy lần lượt các hội thoại không gắn chủ đề
+      const dt = A.DIALOGUES.find((d) => d.topics && d.topics.includes(t.id) && !usedDlg.has(d.id));
+      const pool = dt ? null : A.DIALOGUES.filter((d) => !d.topics);
+      const d = dt || (pool.length ? pool[dlgI++ % pool.length] : null);
+      if (dt) usedDlg.add(dt.id);
+      if (d) extra = { type: 'dlg', id: d.id, title: d.title };
+    }
     PATH.push({ day: PATH.length + 1, topic: t.id, title: t.name, extra });
   });
   A.PATH = PATH;

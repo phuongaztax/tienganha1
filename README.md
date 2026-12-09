@@ -26,7 +26,7 @@ Muốn sửa phần nào thì gọi đúng thư mục đó, vd "sửa từ vựn
 |---|---|
 | `a1/` | A1: từ vựng `vocab-1..3.js`, hội thoại + truyện + phát âm + mẹo `content.js`, đề thi thử `exam-a1.js` |
 | `a2/` · `b1/` · `b2/` · `c1/` · `c2/` | Như A1: `vocab-<trình độ>-1..2.js`, `content-<trình độ>.js`, đề thi thử `exam-<trình độ>.js` (A2 Key, B1 Preliminary, B2 First, C1 Advanced, C2 Proficiency) |
-| `ke-toan/` | Chuyên ngành Kế toán (một trình độ, 11 chặng cơ bản → nâng cao): `vocab-kt.js`, `content-kt.js`, `exam-kt.js` |
+| `ke-toan/` | Chuyên ngành Kế toán (một trình độ, 11 chặng cơ bản → nâng cao): `vocab-kt.js`, `content-kt.js`, `exam-kt.js` (chặng 1–4), `vocab-kt-2.js`, `content-kt-2.js`, `exam-kt-2.js` (chặng 5–8) |
 | `pre/` | Bé Mầm Tí Hon (Pre-Starters, 3–5 tuổi): `vocab-pre.js` (8 chủ đề, mỗi từ có emoji), `content-pre.js` (giai đoạn, vè, câu lệnh vận động, gợi ý cho bố mẹ) |
 | `starters/` · `movers/` · `flyers/` | Trẻ em: `vocab-*.js`, `content-*.js`, đề thi thử `exam-*.js` |
 | `toeic/` | TOEIC 990: `vocab-toeic-1..2.js` (nền tảng 600), `vocab-toeic-3..4.js` (nâng cao 750–990), `content-toeic.js`, đề thi thử `exam-toeic.js` |

@@ -1,6 +1,6 @@
 # Đặc tả 05: Tiếng Anh chuyên ngành Kế toán (một lộ trình, cơ bản → nâng cao)
 
-Trạng thái: **Đã làm chặng 1–4 (cơ bản)** (2026-12-09): 15 chủ đề, 300 từ, 6 hội thoại, 6 truyện tình huống, 3 bài phát âm, 4 mẹo, 1 bài kiểm tra, 19 ngày. Ngày 2026-12-09 đổi thành **một trình độ "Kế toán"** (mã `kt`, trước là `kt1`), không chia cấp; mức độ thể hiện qua tên chặng. Chờ làm chặng 5–8 (tiêu chuẩn), 9–11 (nâng cao), thư viện mẫu email. Nội dung cần người có chuyên môn kế toán, thuế đọc duyệt.
+Trạng thái: **Đã làm chặng 1–8 (cơ bản + tiêu chuẩn)** (2026-12-09): 30 chủ đề, 600 từ, 14 hội thoại, 13 truyện tình huống, 6 bài phát âm, 8 mẹo, 2 bài kiểm tra, 38 ngày. Chặng 1–4 làm trước; chặng 5–8 thêm cùng ngày (file `*-kt-2.js`, chỉ nối vào cuối mảng nên mã báo lỗi và 19 ngày cũ không đổi). Một trình độ "Kế toán" (mã `kt`, trước là `kt1`), không chia cấp; mức độ thể hiện qua tên chặng. Chờ làm chặng 9–11 (nâng cao), thư viện mẫu email. Nội dung cần người có chuyên môn kế toán, thuế đọc duyệt, nhất là chặng 7 (thuế).
 
 ## 1. Mục tiêu
 
@@ -121,7 +121,7 @@ Phần Viết chấm theo tiêu chí như đề thi thử người lớn đang c
 ## 6. Cách làm trên web
 
 - Nhánh `PROF = ['kt']` trong `core.js` (`famOf` → `'prof'`, `A.PROF`), nhóm "💼 Chuyên ngành" trong hộp chọn trình độ. Sau này thêm IT, thể thao: mỗi ngành một mã trong nhánh này. Mã cũ `kt1` trong máy người học tự đổi sang `kt`.
-- Dữ liệu `data/ke-toan/`: `vocab-kt.js` (`KT_RAW`, id `kt-`), `content-kt.js` (hội thoại, truyện tình huống + tranh, phát âm, mẹo), `exam-kt.js` (mỗi giai đoạn một bài kiểm tra). Chặng sau có thể để file riêng (`vocab-kt-2.js`…) dùng `KT_RAW.push(...)`.
+- Dữ liệu `data/ke-toan/`: `vocab-kt.js` (`KT_RAW`, id `kt-`), `content-kt.js` (hội thoại, truyện tình huống + tranh, phát âm, mẹo), `exam-kt.js` (mỗi giai đoạn một bài kiểm tra). Chặng 5–8 ở file riêng `vocab-kt-2.js`, `content-kt-2.js`, `exam-kt-2.js` (dùng `push`, nạp sau file chặng 1–4). Hội thoại mới có trường `topics` để gắn đúng ngày học chủ đề đó; hội thoại không có `topics` vẫn xoay vòng như cũ.
 - Lộ trình `ORDER_KT` (11 chặng), tên chặng `SNAMES.kt`, huy hiệu về đích `dkkt`.
 - Dùng lại toàn bộ màn có sẵn: Hôm nay, Lộ trình, Từ vựng, Ôn tập, Trò chơi, Nghe, Chính tả, Giao tiếp, Truyện, Thi thử. Ngữ pháp dùng chung.
 
@@ -130,7 +130,7 @@ Phần Viết chấm theo tiêu chí như đề thi thử người lớn đang c
 | Đợt | Nội dung |
 |---|---|
 | A (đã làm) | Nhánh "Chuyên ngành" + chặng 1–4 (cơ bản) đủ nội dung |
-| B | Chặng 5–8 (tiêu chuẩn): 15 chủ đề, hội thoại, truyện, bài kiểm tra; cần duyệt kỹ phần thuế |
+| B (đã làm) | Chặng 5–8 (tiêu chuẩn): 15 chủ đề, hội thoại, truyện, bài kiểm tra; cần duyệt kỹ phần thuế |
 | C | Chặng 9–11 (nâng cao) + thư viện mẫu email, công văn |
 
 ## 8. Cần bạn quyết
