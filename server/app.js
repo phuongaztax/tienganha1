@@ -511,7 +511,17 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
     };
     const script = `<script>window.TA1 = ${JSON.stringify(cfg).replace(/</g, '\\u003c')};</script>`;
     res.writeHead(200, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-store' });
-    res.end(req.method === 'HEAD' ? undefined : html.replace('<!--TA1_CFG-->', script));
+    const canon = `<link rel="canonical" href="${appUrl}/">`;
+    res.end(req.method === 'HEAD' ? undefined : html.replace('<!--TA1_CFG-->', canon + script));
+  }
+
+  // robots.txt + sitemap.xml theo APP_URL (web một trang nên sitemap chỉ có trang chủ)
+  function serveSeo(req, res, name) {
+    const body = name === 'robots'
+      ? `User-agent: *\nDisallow: /api/\nSitemap: ${appUrl}/sitemap.xml\n`
+      : `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${appUrl}/</loc><changefreq>weekly</changefreq></url></urlset>\n`;
+    res.writeHead(200, { 'Content-Type': name === 'robots' ? 'text/plain; charset=utf-8' : 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+    res.end(req.method === 'HEAD' ? undefined : body);
   }
 
   async function serveStatic(req, res, pathname) {
@@ -541,6 +551,8 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
       if (isApi) return await handleApi(req, res, url);
       if (req.method !== 'GET' && req.method !== 'HEAD') throw new HttpError(405, 'bad_method', '');
       if (url.pathname === '/' || url.pathname === '/index.html') return await serveIndex(req, res);
+      if (url.pathname === '/robots.txt') return serveSeo(req, res, 'robots');
+      if (url.pathname === '/sitemap.xml') return serveSeo(req, res, 'sitemap');
       return await serveStatic(req, res, url.pathname);
     } catch (e) {
       const known = e instanceof HttpError;

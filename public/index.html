@@ -3,7 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tiếng Anh Mỗi Ngày: trẻ em & người lớn</title>
+<title>Học Tiếng Anh Easy: miễn phí cho trẻ em & người lớn</title>
+<meta name="description" content="Học tiếng Anh miễn phí mỗi ngày: từ vựng có hình và phát âm, ngữ pháp, truyện, hội thoại, thi thử A1–C2, Starters–Flyers, TOEIC, tiếng Anh kế toán và Bé Mầm cho bé 3–5 tuổi.">
+<script>
+/* Chuyển tên miền: tên miền cũ gửi tiến độ (localStorage 'ta1-*') sang tên miền mới qua #chuyen=…;
+   tên miền mới nhận, chỉ ghi khóa chưa có hoặc tiến độ nhiều XP hơn, rồi xóa dữ liệu khỏi thanh địa chỉ. */
+(function () {
+  var NEW = 'https://hoctienganheasy.com', OLD = ['tienganha1.soft-az.online'];
+  try {
+    if (OLD.indexOf(location.hostname) >= 0) {
+      var d = {}, k, i;
+      for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && k.indexOf('ta1-') === 0) d[k] = localStorage.getItem(k); }
+      var p = encodeURIComponent(JSON.stringify({ h: location.hash, d: d }));
+      location.replace(NEW + '/' + (p.length < 1500000 ? '#chuyen=' + p : location.hash));
+      return;
+    }
+    if (location.hash.indexOf('#chuyen=') === 0) {
+      var o = JSON.parse(decodeURIComponent(location.hash.slice(8))), xp = function (s) { try { return JSON.parse(s).xp || 0; } catch (e) { return 0; } };
+      for (var key in o.d) {
+        if (key.indexOf('ta1-') !== 0) continue;
+        var cur = localStorage.getItem(key);
+        if (cur === null || (key.indexOf('ta1-progress-') === 0 && xp(o.d[key]) > xp(cur))) localStorage.setItem(key, o.d[key]);
+      }
+      history.replaceState(null, '', location.pathname + location.search + (o.h && o.h.indexOf('#chuyen=') !== 0 ? o.h : ''));
+    }
+  } catch (e) { if (location.hash.indexOf('#chuyen=') === 0) history.replaceState(null, '', location.pathname); }
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&family=Noto+Sans:wght@400&family=Noto+Color+Emoji&display=swap">

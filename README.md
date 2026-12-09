@@ -3,7 +3,7 @@
 Web học tiếng Anh miễn phí cho người Việt: người lớn A1 → C2, trẻ em Bé Mầm Tí Hon (3–5 tuổi) → Starters → Flyers, luyện thi TOEIC 990, tiếng Anh chuyên ngành Kế toán.
 Có từ vựng kèm hình, lộ trình theo ngày, trò chơi, nghe, chính tả, phát âm, truyện tranh, giao tiếp, ngữ pháp, thi thử, đổi quà và bảng xếp hạng.
 
-Chạy thật: https://tienganha1.soft-az.online
+Chạy thật: https://hoctienganheasy.com (tên cũ https://tienganha1.soft-az.online tự chuyển sang, mang theo tiến độ)
 
 ```bash
 npm start       # mở http://localhost:3000 (cần Node.js 22.13+)
