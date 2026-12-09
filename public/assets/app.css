@@ -1308,3 +1308,16 @@ html.kid-on,html.kid-on body{overflow:hidden}
 /* mã báo lỗi (nhánh Chuyên ngành) */
 .ta1 .ref{display:inline-flex;align-items:center;vertical-align:middle;margin:0 4px;padding:1px 7px;border:1px dashed var(--line,#c9cfe0);border-radius:999px;background:transparent;color:var(--muted,#6b7280);font-family:inherit;font-weight:600;font-size:.72rem;line-height:1.5;letter-spacing:.02em;cursor:copy;white-space:nowrap}
 .ta1 .ref:hover{border-style:solid;color:var(--ink,#1f2937)}
+
+/* Trò Tai thính: 4 ô hình + thanh thời gian */
+.ta1 .ear-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:440px}
+.ta1 .ear-tile{aspect-ratio:1;display:grid;place-items:center;position:relative;background:#fff;border:3px solid color-mix(in srgb,var(--tc) 25%,var(--line));border-radius:22px;cursor:pointer;transition:transform .15s,border-color .15s;padding:0}
+.ta1 .ear-tile:hover:not([disabled]){border-color:var(--tc);transform:translateY(-3px)}
+.ta1 .ear-tile .pic.xl{font-size:4.6rem}
+.ta1 .ear-tile .pic.xl img{width:1em;height:1em}
+.ta1 .ear-tile.right{border-color:#16A36F;background:#E1F6EC}
+.ta1 .ear-tile.wrong{border-color:#E5484D;background:#FDECEC}
+.ta1 .ear-cap{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-weight:700;font-size:.95rem}
+.ta1 .ear-time{width:100%;max-width:440px;height:10px;border-radius:99px;background:color-mix(in srgb,var(--tc) 15%,#fff);overflow:hidden}
+.ta1 .ear-time i{display:block;height:100%;width:100%;background:var(--tc);border-radius:99px;transition:width .1s linear}
+@media (max-width:520px){.ta1 .ear-tile .pic.xl{font-size:3.6rem}}

@@ -78,7 +78,8 @@
     { id: 'match', ico: '🧩', name: 'Ghép cặp tính giờ', desc: 'Ghép 6 từ tiếng Anh với nghĩa tiếng Việt càng nhanh càng tốt.', c: ['#9156E8', '#F2EAFE'], unit: ' giây' },
     { id: 'scramble', ico: '🔤', name: 'Xếp chữ', desc: 'Nghe từ và xem nghĩa, rồi xếp các chữ cái thành từ đúng.', c: ['#FF7A1A', '#FFF0E3'], unit: ' từ đúng' },
     { id: 'blank', ico: '✏️', name: 'Điền từ còn thiếu', desc: 'Chọn từ đúng để hoàn thành câu ví dụ.', c: ['#16A36F', '#E1F6EC'], unit: ' câu đúng' },
-    { id: 'pic', ico: '🖼️', name: 'Nhìn hình đoán từ', desc: 'Nhìn hình, chọn đúng từ tiếng Anh rồi nghe phát âm.', c: ['#4D6BFE', '#EAEEFF'], unit: ' hình đúng' }
+    { id: 'pic', ico: '🖼️', name: 'Nhìn hình đoán từ', desc: 'Nhìn hình, chọn đúng từ tiếng Anh rồi nghe phát âm.', c: ['#4D6BFE', '#EAEEFF'], unit: ' hình đúng' },
+    { id: 'ear', ico: '👂', name: 'Tai thính', desc: 'Nghe đọc một từ, bấm thật nhanh vào hình đúng. Không cần biết chữ, bé cũng chơi được.', c: ['#E5487A', '#FDE8EF'], unit: ' điểm' }
   ];
   A.R['tro-choi'] = (main) => {
     clearInterval(tick);
@@ -92,7 +93,7 @@
       main.querySelectorAll('[data-g]').forEach((b) => (b.onclick = () => { G.game = b.dataset.g; G.st = null; A.R['tro-choi'](main); }));
       return;
     }
-    ({ match: gMatch, scramble: gScramble, blank: gBlank, pic: gPic })[G.game](main);
+    ({ match: gMatch, scramble: gScramble, blank: gBlank, pic: gPic, ear: gEar })[G.game](main);
   };
   const gHead = (title, extra = '') => `<div class="sec-h"><div><button class="back" data-x="gback">← Chọn trò khác</button><h2>${title}</h2><span class="muted">${G.topic === 'all' ? 'Tất cả chủ đề' : esc(A.TMAP[G.topic].name)}</span></div>${extra}</div>`;
   // Sân chơi: nền màu theo trò, thanh tiến độ, huy hiệu điểm
@@ -250,6 +251,66 @@
       A.speak(q.w.en); const n = main.querySelector('[data-x="next"]'); n.hidden = false; n.focus();
     }));
     main.querySelector('[data-x="next"]').onclick = () => { st.i++; st.answered = false; gPic(main); };
+  }
+
+  /* Tai thính: nghe từ rồi bấm đúng hình trong 4 hình. Mỗi lượt 8 giây (đếm sau khi đọc xong);
+     điểm = 10 + số giây còn lại, chuỗi đúng từ 3 trở lên thêm 5. */
+  const EAR_N = 10, EAR_T = 8;
+  function gEar(main) {
+    if (!G.st) {
+      let pool = poolOf(G.topic).filter((w) => w.img && w.img[0] !== '#');
+      if (G.topic === 'all') pool = pool.filter((w) => !ABSTRACT.includes(w.topic));
+      pool = uniqBy(uniqBy(pool, (w) => w.img), (w) => w.en);
+      if (pool.length < 4) { A.toast('Chủ đề này chưa đủ hình để chơi, chọn chủ đề khác nhé'); G.game = null; return A.R['tro-choi'](main); }
+      const qs = pick(pool, Math.min(EAR_N, pool.length)).map((w) => ({ w, opts: shuffle([w, ...pick(pool.filter((x) => x.en !== w.en), 3)]) }));
+      G.st = { qs, i: 0, right: 0, score: 0, combo: 0, bestCombo: 0, answered: false };
+    }
+    const st = G.st;
+    clearInterval(tick);
+    if (st.i >= st.qs.length) {
+      const rec = setBest('ear', st.score, false);
+      return endCard(main, 'Tai thính', st.score + ' điểm', st.right * 4 + (st.bestCombo >= 5 ? 5 : 0),
+        (rec ? 'Kỷ lục mới! ' : '') + st.right + '/' + st.qs.length + ' đúng · chuỗi dài nhất ' + st.bestCombo);
+    }
+    const q = st.qs[st.i];
+    main.innerHTML = `<div class="view">${gHead('Tai thính', `<div class="hud">${pill('👂', 'Lượt ' + (st.i + 1) + '/' + st.qs.length)}${pill('⭐', '<b>' + st.score + '</b> điểm', 'ok')}${pill('🔥', 'Chuỗi <b>' + st.combo + '</b>')}</div>`)}
+      ${arena(`<div class="acol">
+        <div class="row" style="justify-content:center"><button class="btn primary ear-play" data-x="say">🔊 Nghe lại</button></div>
+        <div class="ear-time" aria-hidden="true"><i data-x="bar"></i></div>
+        <div class="ear-grid">${q.opts.map((w, i) => `<button class="ear-tile" data-o="${i}" aria-label="Hình ${i + 1}">${A.pic(w, 'xl')}<span class="ear-cap" hidden>${esc(w.en)}</span></button>`).join('')}</div>
+        <div class="fb"></div>
+        <div class="row" style="justify-content:flex-end"><button class="btn primary" data-x="next" hidden>${st.i === st.qs.length - 1 ? 'Xem kết quả' : 'Lượt tiếp'}</button></div>
+      </div>`, st.i, st.qs.length)}</div>`;
+    bindBack(main);
+    const bar = main.querySelector('[data-x="bar"]');
+    let left = EAR_T * 10; // phần mười giây
+    const finish = (b) => {
+      if (st.answered) return; st.answered = true; clearInterval(tick);
+      const ok = !!b && q.opts[+b.dataset.o] === q.w;
+      main.querySelectorAll('[data-o]').forEach((x) => { x.disabled = true; x.querySelector('.ear-cap').hidden = false; if (q.opts[+x.dataset.o] === q.w) x.classList.add('right'); });
+      A.answer(ok);
+      const fb = main.querySelector('.fb');
+      if (ok) {
+        st.right++; st.combo++; st.bestCombo = Math.max(st.bestCombo, st.combo);
+        const pts = 10 + Math.ceil(left / 10) + (st.combo >= 3 ? 5 : 0); st.score += pts;
+        fb.className = 'fb ok'; fb.innerHTML = `+${pts} điểm${st.combo >= 3 ? ' · chuỗi ' + st.combo + ' 🔥' : ''}: <b>${esc(q.w.en)}</b> <span class="muted" style="font-weight:400">= ${esc(q.w.vi)}</span>`;
+      } else {
+        st.combo = 0; if (b) b.classList.add('wrong');
+        fb.className = 'fb no'; fb.innerHTML = (b ? 'Chưa đúng. ' : 'Hết giờ! ') + `Đó là <b>${esc(q.w.en)}</b> <span class="ipa">${esc(q.w.ipa)}</span> <span class="muted" style="font-weight:400">= ${esc(q.w.vi)}</span>`;
+        A.speak(q.w.en);
+      }
+      const n = main.querySelector('[data-x="next"]'); n.hidden = false; n.focus();
+    };
+    const run = () => {
+      clearInterval(tick); if (st.answered) return;
+      tick = setInterval(() => { left--; bar.style.width = Math.max(0, left / (EAR_T * 10) * 100) + '%'; if (left <= 0) finish(null); }, 100);
+    };
+    const say = () => A.speak(q.w.en);
+    main.querySelector('[data-x="say"]').onclick = () => say();
+    main.querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => finish(b)));
+    main.querySelector('[data-x="next"]').onclick = () => { st.i++; st.answered = false; gEar(main); };
+    // đọc xong mới tính giờ (máy không có giọng đọc thì tính giờ luôn)
+    setTimeout(() => { if (G.st === st && !st.answered) Promise.race([say(), new Promise((r) => setTimeout(r, 2500))]).then(run); }, 250);
   }
 
   /* ---------- Chính tả ---------- */
