@@ -28,7 +28,7 @@ if (JOBS.length) {
     '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => fs.existsSync(p));
   if (!CHROME) { console.log('Không tìm thấy Chrome'); process.exit(1); }
   const profile = fs.mkdtempSync(path.join(tmpdir(), 'ta1-tm-')); const PORT = 9700 + Math.floor(Math.random() * 200);
-  const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, 'about:blank']);
+  const chrome = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, 'about:blank']);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   let t; for (let i = 0; i < 50; i++) { try { t = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); break; } catch { await sleep(200); } }
   const ws = new WebSocket(t.find((x) => x.type === 'page').webSocketDebuggerUrl); await new Promise((r) => ws.addEventListener('open', r));

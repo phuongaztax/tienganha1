@@ -118,5 +118,4 @@ tieng-anh-a1-vscode/
 
 ## Chưa làm
 
-- Tô màu: chờ Codex vẽ tranh (`de-bai-to-mau/`).
 - Hình nền học từ vựng: chờ Codex vẽ ảnh (`de-bai-hinh-nen/`), thêm dòng tên miền khi có tên miền mới.

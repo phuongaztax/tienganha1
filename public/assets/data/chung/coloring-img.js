@@ -1,2 +1,2 @@
 /* Tranh tô màu đã có ảnh (tạo bởi tools/to-mau.mjs, đừng sửa tay): id → [rộng, cao] của img/coloring/<id>/line.png */
-window.A1_COLOR_IMG = {};
+window.A1_COLOR_IMG = {"bai-bien":[1086,1448],"buom-hoa-van":[1086,1448],"ca-vang":[1086,1448],"chu-voi":[1086,1448],"cun-con":[1086,1448],"dai-duong":[1086,1448],"dong-que":[1086,1448],"gio-trai-cay":[1086,1448],"kem":[1086,1448],"khu-vuon":[1086,1448],"khung-long":[1086,1448],"lau-dai":[1086,1448],"lop-hoc":[1086,1448],"mandala-hoa":[1086,1448],"may-bay":[1086,1448],"meo-con":[1086,1448],"meo-hoa-van":[1086,1448],"ngoi-nha":[1086,1448],"o-to":[1086,1448],"pho-hoi-an":[1086,1448],"rung-nhiet-doi":[1086,1448],"sinh-nhat":[1086,1448],"thanh-pho":[1086,1448],"trang-trai":[1086,1448],"trung-thu":[1086,1448],"vu-tru":[1086,1448]};

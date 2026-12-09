@@ -19,3 +19,6 @@ hinh-nen/
 
 # Ảnh gốc tranh tô màu Codex vẽ (chuyển bằng tools/to-mau.mjs)
 to-mau/
+
+# Thư mục Chrome tạm do công cụ để lại
+tmp-chrome-*/
