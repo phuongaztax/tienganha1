@@ -297,7 +297,7 @@
 
   /* ---------- Chào mừng người mới ---------- */
   A.onboard = () => {
-    if (A.PRE || F().onboarded || A.S.xp > 0 || document.querySelector('.cele') || document.querySelector('#ta1-app dialog[open]')) return; // không che hộp đang mở (vd đặt mật khẩu mới)
+    if (A.PRE || F().onboarded || A.S.xp > 0 || location.hash === '#phonics' || document.querySelector('.cele') || document.querySelector('#ta1-app dialog[open]')) return; // không che hộp đang mở (vd đặt mật khẩu mới)
     const words = ['hello', 'thank you', 'please', 'sorry', 'goodbye'].map((e) => (A.BY_EN[e] || [])[0]).filter(Boolean);
     let step = 0, wi = 0;
     const el = document.createElement('div'); el.className = 'cele onb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');

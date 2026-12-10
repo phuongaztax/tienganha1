@@ -1108,4 +1108,12 @@ window.A1_EMOJI_IMG = {"🥇":"1st_place_medal.webp",
 "🪀":"yoyo.webp",
 "🤪":"zany_face.webp",
 "🤐":"zippermouth_face.webp",
-"💤":"zzz.webp"};
+"💤":"zzz.webp",
+"🪭":"folding_hand_fan.webp",
+"🐂":"ox.webp",
+"🦦":"otter.webp",
+"🫒":"olive.webp",
+"🐳":"spouting_whale.webp",
+"6️⃣":"keycap_6.webp",
+"🦓":"zebra.webp",
+"🏏":"cricket_game.webp"};

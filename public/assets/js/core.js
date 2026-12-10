@@ -243,7 +243,7 @@
 
   /* ---------- khung giao diện ---------- */
   const VIEWS = [
-    ['khoa-hoc', 'Khóa học'], ['hom-nay', 'Hôm nay'], ['be-mam', 'Bé Mầm Tí Hon'], ['lo-trinh', 'Lộ trình'], ['tu-vung', 'Từ vựng'], ['ngu-phap', 'Ngữ pháp'], ['bang-chu-cai', 'Chữ cái & phiên âm'], ['tro-choi', 'Trò chơi'], ['to-mau', 'Tô màu'],
+    ['khoa-hoc', 'Khóa học'], ['hom-nay', 'Hôm nay'], ['be-mam', 'Bé Mầm Tí Hon'], ['lo-trinh', 'Lộ trình'], ['tu-vung', 'Từ vựng'], ['ngu-phap', 'Ngữ pháp'], ['bang-chu-cai', 'Chữ cái & phiên âm'], ['phonics', 'Phonics Easy'], ['tro-choi', 'Trò chơi'], ['to-mau', 'Tô màu'],
     ['nghe', 'Nghe hiểu'], ['chinh-ta', 'Chính tả'], ['truyen', 'Truyện ngắn'], ['giao-tiep', 'Giao tiếp'], ['thi-thu', 'Thi thử'], ['doi-qua', 'Đổi quà'],
     ['phat-am', 'Phát âm'], ['on-tap', 'Ôn tập'], ['xep-hang', 'Xếp hạng'], ['thanh-tich', 'Thành tích'],
     // không thuộc nhóm menu nào: mở từ chân trang, Cài đặt, hộp đăng ký (views-help.js)
@@ -255,14 +255,14 @@
   const VNAME = Object.fromEntries(VIEWS);
   // Menu chính 4 nhóm; mỗi nhóm có các mục con
   const GROUPS = [
-    { id: 'hoc', name: 'Học', ic: '📘', views: ['be-mam', 'hom-nay', 'khoa-hoc', 'lo-trinh', 'tu-vung', 'ngu-phap', 'bang-chu-cai', 'on-tap'] },
+    { id: 'hoc', name: 'Học', ic: '📘', views: ['be-mam', 'hom-nay', 'khoa-hoc', 'lo-trinh', 'tu-vung', 'ngu-phap', 'bang-chu-cai', 'phonics', 'on-tap'] },
     { id: 'luyen', name: 'Luyện', ic: '🎧', views: ['nghe', 'chinh-ta', 'phat-am', 'truyen', 'giao-tiep', 'thi-thu'] },
     { id: 'choi', name: 'Chơi', ic: '🎮', views: ['tro-choi', 'to-mau', 'doi-qua'] },
     { id: 'vang', name: 'Bảng vàng', ic: '🏆', views: ['xep-hang', 'thanh-tich', 'quan-tri'] }
   ];
   A.GROUPS = GROUPS;
   // Bé Mầm Tí Hon (pre): chỉ Góc phụ huynh, Từ vựng, Chữ cái, Truyện tranh (máy đọc), nhóm Chơi, Bảng vàng (không lộ trình)
-  const PRE_V = ['be-mam', 'khoa-hoc', 'tu-vung', 'bang-chu-cai', 'truyen', 'tro-choi', 'to-mau', 'doi-qua', 'xep-hang', 'thanh-tich', 'quan-tri', 'huong-dan', 'dieu-khoan', 'bao-mat'];
+  const PRE_V = ['be-mam', 'khoa-hoc', 'tu-vung', 'bang-chu-cai', 'phonics', 'truyen', 'tro-choi', 'to-mau', 'doi-qua', 'xep-hang', 'thanh-tich', 'quan-tri', 'huong-dan', 'dieu-khoan', 'bao-mat'];
   const shown = (id) => id === 'be-mam' ? LV === 'pre' : LV === 'pre' && !PRE_V.includes(id) ? false : id === 'quan-tri' ? !!CFG.isAdmin : id === 'to-mau' ? Object.keys(window.A1_COLOR_IMG || {}).length > 0 : id !== 'thi-thu' || A.EXAMS.length > 0 || !!(window.EXAM_INFO && window.EXAM_INFO[A.LV]);
   GROUPS.forEach((g) => (g.views = g.views.filter(shown)));
   for (let i = GROUPS.length - 1; i >= 0; i--) if (!GROUPS[i].views.length) GROUPS.splice(i, 1);
