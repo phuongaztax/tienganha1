@@ -1,7 +1,7 @@
 # Danh sách truyện cần vẽ tranh
 
 Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
-Đã có tranh: **90/98** truyện.
+Đã có tranh: **90/111** truyện.
 
 
 ## Bé Mầm Tí Hon (8 truyện)
@@ -156,3 +156,21 @@ Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
 | ✅ | ☄️ Sao chổi trên mái nhà (`c2-sao-choi`, 10 trang) | [c2/c2-sao-choi.md](c2/c2-sao-choi.md) | `truyen-ngan-c2/c2-sao-choi/` |
 | ✅ | 🫧 Khi bong bóng vỡ (`c2-bong-bong`, 10 trang) | [c2/c2-bong-bong.md](c2/c2-bong-bong.md) | `truyen-ngan-c2/c2-bong-bong/` |
 | ✅ | 🥁 Nguồn gốc chiếc trống đồng (`c2-trong-dong`, 10 trang) | [c2/c2-trong-dong.md](c2/c2-trong-dong.md) | `truyen-ngan-c2/c2-trong-dong/` |
+
+## Kế toán (13 truyện)
+
+| | Truyện | Đề bài | Lưu ảnh vào |
+|---|---|---|---|
+| ⬜ | 🧑‍💼 Ngày đầu ở phòng kế toán (`kt-ngay-dau`, 9 trang) | [kt/kt-ngay-dau.md](kt/kt-ngay-dau.md) | `truyen-ngan-kt/kt-ngay-dau/` |
+| ⬜ | 🧾 Hóa đơn thất lạc (`kt-hoa-don-that-lac`, 9 trang) | [kt/kt-hoa-don-that-lac.md](kt/kt-hoa-don-that-lac.md) | `truyen-ngan-kt/kt-hoa-don-that-lac/` |
+| ⬜ | 📒 Bút toán đầu tiên (`kt-but-toan-dau-tien`, 9 trang) | [kt/kt-but-toan-dau-tien.md](kt/kt-but-toan-dau-tien.md) | `truyen-ngan-kt/kt-but-toan-dau-tien/` |
+| ⬜ | 🛒 Đơn hàng giấy in (`kt-don-hang-giay`, 9 trang) | [kt/kt-don-hang-giay.md](kt/kt-don-hang-giay.md) | `truyen-ngan-kt/kt-don-hang-giay/` |
+| ⬜ | 🔔 Khách hàng chậm trả (`kt-khach-cham-tra`, 9 trang) | [kt/kt-khach-cham-tra.md](kt/kt-khach-cham-tra.md) | `truyen-ngan-kt/kt-khach-cham-tra/` |
+| ⬜ | 📦 Kiểm kê cuối năm (`kt-kiem-ke-cuoi-nam`, 9 trang) | [kt/kt-kiem-ke-cuoi-nam.md](kt/kt-kiem-ke-cuoi-nam.md) | `truyen-ngan-kt/kt-kiem-ke-cuoi-nam/` |
+| ⬜ | 📊 Báo cáo gửi công ty mẹ (`kt-bao-cao-cong-ty-me`, 9 trang) | [kt/kt-bao-cao-cong-ty-me.md](kt/kt-bao-cao-cong-ty-me.md) | `truyen-ngan-kt/kt-bao-cao-cong-ty-me/` |
+| ⬜ | 💧 Có lãi mà thiếu tiền (`kt-co-lai-ma-thieu-tien`, 9 trang) | [kt/kt-co-lai-ma-thieu-tien.md](kt/kt-co-lai-ma-thieu-tien.md) | `truyen-ngan-kt/kt-co-lai-ma-thieu-tien/` |
+| ⬜ | 🛠️ Chiếc máy cũ (`kt-chiec-may-cu`, 9 trang) | [kt/kt-chiec-may-cu.md](kt/kt-chiec-may-cu.md) | `truyen-ngan-kt/kt-chiec-may-cu/` |
+| ⬜ | 🧯 Khoản nợ khó đòi (`kt-du-phong-no-kho-doi`, 9 trang) | [kt/kt-du-phong-no-kho-doi.md](kt/kt-du-phong-no-kho-doi.md) | `truyen-ngan-kt/kt-du-phong-no-kho-doi/` |
+| ⬜ | 📲 Hóa đơn sai mã số thuế (`kt-hoa-don-sai-ma-so-thue`, 9 trang) | [kt/kt-hoa-don-sai-ma-so-thue.md](kt/kt-hoa-don-sai-ma-so-thue.md) | `truyen-ngan-kt/kt-hoa-don-sai-ma-so-thue/` |
+| ⬜ | 🏛️ Mùa quyết toán thuế TNDN (`kt-quyet-toan-tndn`, 9 trang) | [kt/kt-quyet-toan-tndn.md](kt/kt-quyet-toan-tndn.md) | `truyen-ngan-kt/kt-quyet-toan-tndn/` |
+| ⬜ | 🛡️ Hai hóa đơn giống nhau (`kt-hai-hoa-don-giong-nhau`, 9 trang) | [kt/kt-hai-hoa-don-giong-nhau.md](kt/kt-hai-hoa-don-giong-nhau.md) | `truyen-ngan-kt/kt-hai-hoa-don-giong-nhau/` |
