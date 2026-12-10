@@ -9,8 +9,8 @@ const SESSION_MS = 30 * 24 * 3600 * 1000;
 // Phiên bản Điều khoản sử dụng + Chính sách bảo vệ dữ liệu cá nhân hiện hành (trùng TERMS_VER trong public/assets/js/views-help.js).
 export const TERMS_VER = '2026-12-09';
 const RESET_MS = 30 * 60 * 1000; // link lấy lại mật khẩu dùng được 30 phút
-const MAX_BODY = 400_000;
-const MAX_STATE = 300_000;
+const MAX_BODY = 1_200_000;
+const MAX_STATE = 1_000_000; // tiến độ đã lưu gọn (core.js packState): học hết mọi khóa hiện có khoảng 130 KB
 const MAX_XP_JUMP = 5000; // chống gian lận đơn giản: mỗi lần lưu, XP tăng tối đa chừng này
 const LB_LIMIT = 50;
 const LEAGUES = 4;          // Đồng, Bạc, Vàng, Kim cương
@@ -102,7 +102,7 @@ function resetMail(site, name, link) {
   };
 }
 
-export function createApp({ db, publicDir, cookieSecure = false, trustProxy = false, title = 'Tiếng Anh mỗi ngày', registerPerHour = 10,
+export function createApp({ db, publicDir, cookieSecure = false, trustProxy = false, title = 'Học Tiếng Anh Easy', registerPerHour = 10,
   mailer = null, appUrl = 'http://localhost:3000', adminEmails = [] }) {
   // adminEmails: email các tài khoản quản trị (ADMIN_EMAILS trong .env), mở được trang Quản trị và /api/admin/*
   const ADMINS = new Set(adminEmails.map((e) => String(e).trim().toLowerCase()).filter(Boolean));

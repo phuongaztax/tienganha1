@@ -18,7 +18,7 @@
   A.R['huong-dan'] = (main) => {
     main.innerHTML = frame('huong-dan', 'Hướng dẫn sử dụng', '', `
       <div class="banner good"><span aria-hidden="true">🎁</span><span><b>Chương trình học tiếng Anh hoàn toàn miễn phí.</b> Không thu phí học, không cần thẻ ngân hàng. Bạn có thể học thử ngay không cần tài khoản.</span></div>
-      <div class="banner"><span aria-hidden="true">🤖</span><span><b>Nội dung được tạo với sự hỗ trợ của trí tuệ nhân tạo (AI)</b> (từ vựng, câu ví dụ, phiên âm, hội thoại, truyện, đề thi thử, tranh minh họa, giọng đọc) nên <b>có thể còn sai sót</b>. Khi thấy lỗi, bạn vui lòng báo qua email ${mail('Báo lỗi nội dung - Tiếng Anh Mỗi Ngày')} để Ban quản trị kiểm tra và chỉnh sửa. Cảm ơn bạn!</span></div>
+      <div class="banner"><span aria-hidden="true">🤖</span><span><b>Nội dung được tạo với sự hỗ trợ của trí tuệ nhân tạo (AI)</b> (từ vựng, câu ví dụ, phiên âm, hội thoại, truyện, đề thi thử, tranh minh họa, giọng đọc) nên <b>có thể còn sai sót</b>. Khi thấy lỗi, bạn vui lòng báo qua email ${mail('Báo lỗi nội dung - Học Tiếng Anh Easy')} để Ban quản trị kiểm tra và chỉnh sửa. Cảm ơn bạn!</span></div>
       ${sec('1. Bắt đầu học', ul([
         'Bấm vào <b>trình độ</b> cạnh logo để chọn: người lớn A1 → C2, trẻ em (Starters, Movers, Flyers) hoặc luyện thi TOEIC. Đổi trình độ không làm mất điểm và từ đã thuộc.',
         'Mở <b>Học → Hôm nay</b>: mỗi ngày làm theo nhiệm vụ của lộ trình (học từ mới, ôn từ cũ, nghe, đọc truyện, giao tiếp).',
@@ -42,21 +42,21 @@
         '<b>Đăng ký</b> bằng email + mật khẩu (tối thiểu 8 ký tự) và tên hiển thị để lưu tiến độ trên máy chủ, học tiếp trên máy khác và lên bảng xếp hạng. Khi đăng ký, bạn cần đọc và đồng ý <a href="#dieu-khoan">Điều khoản sử dụng</a> và <a href="#bao-mat">Chính sách bảo vệ dữ liệu cá nhân</a>.',
         'Người dưới 16 tuổi cần có cha mẹ hoặc người giám hộ đồng ý trước khi đăng ký (xem mục Trẻ em trong Chính sách bảo vệ dữ liệu cá nhân).',
         '<b>Tên hiển thị</b> hiện công khai trên bảng xếp hạng; email không hiện cho người khác. Đổi tên, đổi mật khẩu, đăng xuất hoặc <b>xóa tài khoản</b> trong <b>Cài đặt → Tài khoản</b>.',
-        `<b>Quên mật khẩu:</b> bấm <b>Đăng nhập → Quên mật khẩu?</b>, nhập email đã đăng ký. Bạn sẽ nhận thư có link đặt mật khẩu mới (dùng một lần, trong 30 phút; nhớ xem cả mục Thư rác/Quảng cáo). Đặt xong, các thiết bị khác tự đăng xuất. Không nhận được thư thì gửi email tới ${mail('Quên mật khẩu - Tiếng Anh Mỗi Ngày')} để được hỗ trợ.`
+        `<b>Quên mật khẩu:</b> bấm <b>Đăng nhập → Quên mật khẩu?</b>, nhập email đã đăng ký. Bạn sẽ nhận thư có link đặt mật khẩu mới (dùng một lần, trong 30 phút; nhớ xem cả mục Thư rác/Quảng cáo). Đặt xong, các thiết bị khác tự đăng xuất. Không nhận được thư thì gửi email tới ${mail('Quên mật khẩu - Học Tiếng Anh Easy')} để được hỗ trợ.`
       ]))}
       ${sec('5. Điểm XP và đổi quà', ul([
         'Mỗi câu đúng, bài học, bài đọc xong đều được cộng XP; học liên tục mỗi ngày để giữ chuỗi 🔥.',
         'Bảng xếp hạng tuần chia giải Đồng, Bạc, Vàng, Kim cương; điểm tuần tính lại từ thứ Hai (giờ Việt Nam).',
         'Điểm đổi quà là điểm ảo để vui học, <b>không có giá trị quy đổi thành tiền</b>; tiêu điểm không làm giảm XP và thứ hạng.'
       ]))}
-      ${sec('6. Báo lỗi, góp ý', `<p>Gửi email tới ${mail('Góp ý - Tiếng Anh Mỗi Ngày')}. Để sửa nhanh, bạn ghi rõ: trình độ (vd A2), mục (vd Từ vựng → chủ đề Gia đình), từ hoặc câu bị sai, nội dung đúng theo bạn và nếu được thì kèm ảnh chụp màn hình.</p>`)}
+      ${sec('6. Báo lỗi, góp ý', `<p>Gửi email tới ${mail('Góp ý - Học Tiếng Anh Easy')}. Để sửa nhanh, bạn ghi rõ: trình độ (vd A2), mục (vd Từ vựng → chủ đề Gia đình), từ hoặc câu bị sai, nội dung đúng theo bạn và nếu được thì kèm ảnh chụp màn hình.</p>`)}
     `);
   };
 
   /* ---------- Điều khoản sử dụng ---------- */
   A.R['dieu-khoan'] = (main) => {
-    main.innerHTML = frame('dieu-khoan', 'Điều khoản sử dụng', `Phiên bản ${TERMS_DATE}. Áp dụng cho mọi người truy cập và sử dụng website "Tiếng Anh Mỗi Ngày".`, `
-      ${sec('Điều 1. Giới thiệu và chấp nhận điều khoản', `<p>Website "Tiếng Anh Mỗi Ngày" (sau đây gọi là "Website") là chương trình học tiếng Anh trực tuyến do Ban quản trị Website (sau đây gọi là "Ban quản trị") vận hành, liên hệ qua email ${mail('Liên hệ Ban quản trị')}. Khi truy cập, sử dụng Website hoặc đăng ký tài khoản, bạn xác nhận đã đọc, hiểu và đồng ý với Điều khoản này và <a href="#bao-mat">Chính sách bảo vệ dữ liệu cá nhân</a>. Nếu không đồng ý, bạn vui lòng ngừng sử dụng Website.</p>`)}
+    main.innerHTML = frame('dieu-khoan', 'Điều khoản sử dụng', `Phiên bản ${TERMS_DATE}. Áp dụng cho mọi người truy cập và sử dụng website "Học Tiếng Anh Easy".`, `
+      ${sec('Điều 1. Giới thiệu và chấp nhận điều khoản', `<p>Website "Học Tiếng Anh Easy" (sau đây gọi là "Website") là chương trình học tiếng Anh trực tuyến do Ban quản trị Website (sau đây gọi là "Ban quản trị") vận hành, liên hệ qua email ${mail('Liên hệ Ban quản trị')}. Khi truy cập, sử dụng Website hoặc đăng ký tài khoản, bạn xác nhận đã đọc, hiểu và đồng ý với Điều khoản này và <a href="#bao-mat">Chính sách bảo vệ dữ liệu cá nhân</a>. Nếu không đồng ý, bạn vui lòng ngừng sử dụng Website.</p>`)}
       ${sec('Điều 2. Dịch vụ miễn phí', ul([
         'Website cung cấp miễn phí các bài học, bài luyện tập, trò chơi, đề thi thử và tài liệu học tiếng Anh. Ban quản trị không thu phí học và không yêu cầu thông tin thanh toán.',
         'Ban quản trị có thể bổ sung, thay đổi, tạm ngừng một phần hoặc toàn bộ nội dung, tính năng để bảo trì, nâng cấp. Nếu sau này có dịch vụ thu phí, Ban quản trị sẽ thông báo rõ ràng trước và chỉ áp dụng khi bạn đồng ý; các nội dung đang miễn phí không tự động chuyển thành thu phí đối với bạn.'
@@ -64,7 +64,7 @@
       ${sec('Điều 3. Nội dung được tạo với sự hỗ trợ của AI', ul([
         'Nhiều nội dung trên Website (từ vựng, phiên âm, nghĩa, câu ví dụ, hội thoại, truyện, câu hỏi, đề thi thử, tranh minh họa, giọng đọc) được tạo với sự hỗ trợ của công cụ trí tuệ nhân tạo và được Ban quản trị biên soạn, kiểm tra. Tuy vậy, nội dung <b>có thể còn sai sót</b> về chính tả, nghĩa, phiên âm, ngữ pháp hoặc hình ảnh.',
         `Nội dung chỉ nhằm mục đích tham khảo, hỗ trợ tự học; không thay thế giáo viên, giáo trình chính thức hay tư vấn chuyên môn. Thông tin về kỳ thi (lịch thi, lệ phí, cấu trúc đề) chỉ để tham khảo, bạn cần kiểm tra lại với đơn vị tổ chức thi. Điểm ước tính của đề thi thử không phải là điểm thi chính thức và không bảo đảm kết quả thi thật.`,
-        `Khi phát hiện sai sót, bạn vui lòng báo qua email ${mail('Báo lỗi nội dung - Tiếng Anh Mỗi Ngày')}. Ban quản trị sẽ xem xét và chỉnh sửa trong thời gian sớm nhất có thể.`
+        `Khi phát hiện sai sót, bạn vui lòng báo qua email ${mail('Báo lỗi nội dung - Học Tiếng Anh Easy')}. Ban quản trị sẽ xem xét và chỉnh sửa trong thời gian sớm nhất có thể.`
       ]))}
       ${sec('Điều 4. Tài khoản người dùng', ul([
         'Bạn có thể học mà không cần tài khoản. Để lưu tiến độ trên máy chủ và tham gia bảng xếp hạng, bạn đăng ký tài khoản bằng email, mật khẩu và tên hiển thị; bạn cam kết thông tin đăng ký là của chính mình và chính xác.',
@@ -99,7 +99,7 @@
   /* ---------- Chính sách bảo vệ dữ liệu cá nhân ---------- */
   A.R['bao-mat'] = (main) => {
     main.innerHTML = frame('bao-mat', 'Chính sách bảo vệ dữ liệu cá nhân', `Phiên bản ${TERMS_DATE}. Xây dựng theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định số 356/2025/NĐ-CP. Chính sách này là một phần của <a href="#dieu-khoan">Điều khoản sử dụng</a>.`, `
-      ${sec('1. Bên kiểm soát và xử lý dữ liệu', `<p>Ban quản trị Website "Tiếng Anh Mỗi Ngày" là bên kiểm soát và xử lý dữ liệu cá nhân của người dùng. Liên hệ về dữ liệu cá nhân: ${mail('Yêu cầu về dữ liệu cá nhân')}.</p>`)}
+      ${sec('1. Bên kiểm soát và xử lý dữ liệu', `<p>Ban quản trị Website "Học Tiếng Anh Easy" là bên kiểm soát và xử lý dữ liệu cá nhân của người dùng. Liên hệ về dữ liệu cá nhân: ${mail('Yêu cầu về dữ liệu cá nhân')}.</p>`)}
       ${sec('2. Dữ liệu chúng tôi thu thập', ul([
         '<b>Khi học thử (không đăng nhập):</b> tiến độ học và cài đặt chỉ lưu trong bộ nhớ trình duyệt (localStorage) trên máy của bạn, không gửi về máy chủ.',
         '<b>Khi đăng ký tài khoản:</b> địa chỉ email, tên hiển thị, mật khẩu. Mật khẩu chỉ được lưu dưới dạng mã băm một chiều (scrypt), không ai, kể cả Ban quản trị, đọc được mật khẩu gốc. Chúng tôi lưu kèm thời điểm và phiên bản điều khoản bạn đã đồng ý để làm bằng chứng về sự đồng ý.',

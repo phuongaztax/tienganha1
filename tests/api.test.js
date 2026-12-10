@@ -96,6 +96,14 @@ test('lưu và tải tiến độ, chặn điểm tăng bất thường', async 
   const r = await save(c, 999999, 999999);
   assert.equal(r.json.xp, 5120, 'XP chỉ tăng tối đa 5.000 mỗi lần lưu');
   assert.equal((await c('GET', '/api/progress')).json.state.xp, 5120);
+
+  // tiến độ lớn (người học nhiều khóa, đã lưu gọn L) vẫn lưu được; quá 1 MB thì từ chối
+  const L = { 'chu-de': 'x'.repeat(600_000) };
+  const big = await c('POST', '/api/progress', { state: { v: 2, xp: 5120, L }, xp: 5120, week, weekXp: 0, streak: 3, lastDay: '2026-12-07' });
+  assert.equal(big.status, 200, 'tiến độ 600 KB được lưu');
+  assert.equal((await c('GET', '/api/progress')).json.state.L['chu-de'].length, 600_000);
+  const huge = await c('POST', '/api/progress', { state: { v: 2, xp: 5120, L: { a: 'x'.repeat(1_050_000) } }, xp: 5120, week, weekXp: 0, streak: 3, lastDay: '2026-12-07' });
+  assert.equal(huge.status, 413, 'quá 1 MB bị từ chối');
 });
 
 test('bảng xếp hạng tuần và tổng, hạng của tôi', async () => {

@@ -25,5 +25,13 @@ window.A1_STORY_PICS = {
 "mon-qua":["home|📅 💐|👩","home|👦 👧 🎁|💭","home|💵|5️⃣0️⃣","market|👜 💸|❌","kitchen|🥚 🌾 🍬 🧈|🛒","kitchen|👨 🎂|👦 👧","home|💌 🌸|🖍️","home|👩 😲 😍|🎂 💌"],
 "tro-ve-nha":["home|🐕|💛","street|🚪 🐕 💨|🌇","street|👧 🔍|❓","home|👧 😭|💧","home|📱 🐕|👨","sky|📞|🌅","market|🧑 🐕|🏫","home|🤗 🐕|❤️"],
 "buoi-hoa-nhac":["home|🎧 👩|🎶","stage|🎤|🌟 📅","home|📱 🎫 🎫|✨","home|👩 👩‍🦱|❓","home|🤘 🔊|👩‍🦱 😅","stage|🎤 🕗|🙌 🙌 🙌","stage|💃 🕺|🎶 ⏱️","stage|👩 👩‍🦱 😄|⭐ 🎶"],
-"tieng-anh-moi-ngay":["street|👨‍🦳 🚕|5️⃣0️⃣","street|🚕|🧳 🧑‍🦰 👩‍🦰","street|👨‍🦳 💬|❓ 🤷","home|📱 👧|👨‍🦳","home|📱 5️⃣|📝","street|🚕 🎧|🗣️","street|🗣️ ❓|🧑‍🦰","street|😊 🏅|🚕 👍"]
+"tieng-anh-moi-ngay":["street|👨‍🦳 🚕|5️⃣0️⃣","street|🚕|🧳 🧑‍🦰 👩‍🦰","street|👨‍🦳 💬|❓ 🤷","home|📱 👧|👨‍🦳","home|📱 5️⃣|📝","street|🚕 🎧|🗣️","street|🗣️ ❓|🧑‍🦰","street|😊 🏅|🚕 👍"],
+"pre-kim-chao-ong":["village|👧|🏡 🌳","village|👧 👴|👋","village|👴 😊|🏡","village|👧 👦|🌳","village|👦 👋|👧","village|👧 😊|👋 🌅"],
+"pre-kim-cham-mui":["home|👴 👧|🎲","home|👧 👃|👴","home|👧 👂|👴","home|👏|👧 👴","home|🦶|👧","home|😆 👴 👧|🎉"],
+"pre-kim-vuon-mau":["village|👴 👧|🌳 🌻","park|🌹|👴 👧","park|🌻|👧","park|🐸|🌿","sky|☁️ ☀️|🌳","park|👧 🌈|🌸 🌻"],
+"pre-kim-anh-gia-dinh":["home|👴 📖|👧","home|👩|📖","home|👨|📖","home|👶|👧 😆","home|👵 👧|👋","home|👴 👵 👧|❤️"],
+"pre-kim-con-dieu":["village|👴 🎁|👧","village|🪁|👧 👴","sky|🪁|👴 👧","village|👧 🔴|🌳","village|🐶|🔴","village|👧 👴|🪁 ❤️"],
+"pre-kim-con-gi-day":["village|👴 👧|🐄 🦆 🐷","village|🐄|👧 👴","water|🦆|👧 👴","village|🐷|👧","village|🐔|🐥 👧","home|🐱 🐶|💤"],
+"pre-kim-bua-trua":["home|🍚 🍳|🕛","kitchen|👵 🍚|🥚","kitchen|👧 🍚|😋","kitchen|💧 🍌|👴 👧","kitchen|🍰|👧 👴 👵","kitchen|👧 👵|❤️"],
+"pre-kim-dem-ga-con":["village|👧 🐥|🐔","village|🐥 🐥 🐥|1️⃣ 2️⃣ 3️⃣","village|🐥 🐥 🐥 🐥 🐥|5️⃣","water|🦆 🦆|2️⃣","village|👴 🍎|4️⃣ 👧","village|👧 👋|👴 🌅"]
 };

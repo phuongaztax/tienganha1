@@ -1,8 +1,21 @@
 # Danh sách truyện cần vẽ tranh
 
 Tạo lại bằng `npm run de-bai`. ✅ = web đã có tranh vẽ thật.
-Đã có tranh: **90/90** truyện.
+Đã có tranh: **90/98** truyện.
 
+
+## Bé Mầm Tí Hon (8 truyện)
+
+| | Truyện | Đề bài | Lưu ảnh vào |
+|---|---|---|---|
+| ⬜ | 🙋 Kim chào ông (`pre-kim-chao-ong`, 6 trang) | [pre/pre-kim-chao-ong.md](pre/pre-kim-chao-ong.md) | `truyen-ngan-pre/pre-kim-chao-ong/` |
+| ⬜ | 👃 Trò chơi chạm mũi (`pre-kim-cham-mui`, 6 trang) | [pre/pre-kim-cham-mui.md](pre/pre-kim-cham-mui.md) | `truyen-ngan-pre/pre-kim-cham-mui/` |
+| ⬜ | 🌈 Khu vườn nhiều màu (`pre-kim-vuon-mau`, 6 trang) | [pre/pre-kim-vuon-mau.md](pre/pre-kim-vuon-mau.md) | `truyen-ngan-pre/pre-kim-vuon-mau/` |
+| ⬜ | 🏡 Cuốn ảnh gia đình (`pre-kim-anh-gia-dinh`, 6 trang) | [pre/pre-kim-anh-gia-dinh.md](pre/pre-kim-anh-gia-dinh.md) | `truyen-ngan-pre/pre-kim-anh-gia-dinh/` |
+| ⬜ | 🪁 Con diều của ông (`pre-kim-con-dieu`, 6 trang) | [pre/pre-kim-con-dieu.md](pre/pre-kim-con-dieu.md) | `truyen-ngan-pre/pre-kim-con-dieu/` |
+| ⬜ | 🐄 Ông ơi, con gì đây? (`pre-kim-con-gi-day`, 6 trang) | [pre/pre-kim-con-gi-day.md](pre/pre-kim-con-gi-day.md) | `truyen-ngan-pre/pre-kim-con-gi-day/` |
+| ⬜ | 🍚 Bữa trưa ở nhà ông (`pre-kim-bua-trua`, 6 trang) | [pre/pre-kim-bua-trua.md](pre/pre-kim-bua-trua.md) | `truyen-ngan-pre/pre-kim-bua-trua/` |
+| ⬜ | 🐥 Đếm gà con (`pre-kim-dem-ga-con`, 6 trang) | [pre/pre-kim-dem-ga-con.md](pre/pre-kim-dem-ga-con.md) | `truyen-ngan-pre/pre-kim-dem-ga-con/` |
 
 ## A1 (24 truyện)
 

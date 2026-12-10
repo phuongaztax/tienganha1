@@ -55,3 +55,72 @@ window.PRE_UNITS = {
     tips: ['Đếm bậc cầu thang khi đi lên: "One, two, three…".',
       'Đếm đồ ăn trên đĩa: "One apple, two apples!". Bé đếm sai cũng không sao, đếm lại cùng bé.'] }
 };
+
+/* Truyện tranh Bé Mầm: "Kim về quê thăm ông". Mỗi chủ đề một truyện, câu rất ngắn, máy đọc từng trang (nút "Nghe cả truyện").
+   Nhân vật: Kim (bé gái 4 tuổi) và ông ngoại ở làng quê Việt Nam. Tranh: Codex vẽ theo de-bai-tranh/pre/, chưa có thì web ghép cảnh 3D (story-pics.js). */
+window.PRE_STORIES = [
+{id:"pre-kim-chao-ong",ic:"🙋",title:"Kim chào ông",vi:"Kim về quê, chào ông và bạn mới",topics:["pre-hello"],s:[
+["Kim goes to Grandpa's house.","Kim về nhà ông ngoại."],
+["\"Hello, Grandpa!\" says Kim.","Kim nói: \"Con chào ông!\""],
+["\"Hello, Kim! I am so happy!\"","\"Ông chào Kim! Ông vui quá!\""],
+["Kim meets a new friend, Bin.","Kim gặp một bạn mới tên là Bin."],
+["\"Hello, Bin!\" Bin waves. \"Hello!\"","\"Chào Bin!\" Bin vẫy tay: \"Chào bạn!\""],
+["\"Goodbye, Bin!\" Kim is happy.","\"Tạm biệt Bin!\" Kim rất vui."]],
+q:[["Who does Kim visit?",["Grandpa","Her teacher","Bin"],0],["Is Kim happy?",["Yes","No"],0]]},
+{id:"pre-kim-cham-mui",ic:"👃",title:"Trò chơi chạm mũi",vi:"Ông và Kim chơi trò chạm vào cơ thể",topics:["pre-body"],s:[
+["Grandpa and Kim play a game.","Ông và Kim chơi một trò chơi."],
+["\"Touch your nose!\" Kim touches her nose.","\"Chạm vào mũi!\" Kim chạm vào mũi."],
+["\"Touch your ears!\" Kim touches her ears.","\"Chạm vào tai!\" Kim chạm vào tai."],
+["\"Clap your hands!\" Clap, clap, clap!","\"Vỗ tay nào!\" Bốp, bốp, bốp!"],
+["\"Stamp your feet!\" Stamp, stamp!","\"Dậm chân nào!\" Thình, thình!"],
+["Kim and Grandpa laugh. \"Again!\"","Kim và ông cười vang. \"Chơi nữa đi!\""]],
+q:[["What does Kim touch first?",["Her nose","Her foot","Her arm"],0],["What do they play?",["A game","Football","Music"],0]]},
+{id:"pre-kim-vuon-mau",ic:"🌈",title:"Khu vườn nhiều màu",vi:"Kim và ông tìm màu sắc trong vườn",topics:["pre-colours"],s:[
+["Kim and Grandpa go to the garden.","Kim và ông ra vườn."],
+["\"Look, Kim! A red flower.\"","\"Nhìn kìa Kim! Một bông hoa đỏ.\""],
+["\"A yellow flower!\" says Kim.","Kim nói: \"Một bông hoa vàng!\""],
+["A green frog jumps. Jump, jump!","Một chú ếch xanh nhảy. Nhảy, nhảy!"],
+["The sky is blue. The clouds are white.","Bầu trời màu xanh dương. Mây màu trắng."],
+["\"I like colours!\" says Kim.","Kim nói: \"Con thích màu sắc!\""]],
+q:[["What colour is the frog?",["Green","Red","Blue"],0],["What colour is the sky?",["Blue","Yellow","Black"],0]]},
+{id:"pre-kim-anh-gia-dinh",ic:"🏡",title:"Cuốn ảnh gia đình",vi:"Ông cho Kim xem ảnh cả nhà",topics:["pre-family"],s:[
+["Grandpa has a big photo book.","Ông có một cuốn ảnh to."],
+["\"Who is this?\" \"It's Mum!\"","\"Ai đây?\" \"Là mẹ ạ!\""],
+["\"Who is this?\" \"It's Dad!\"","\"Ai đây?\" \"Là bố ạ!\""],
+["\"And this is baby Kim!\" Kim laughs.","\"Còn đây là em bé Kim!\" Kim bật cười."],
+["Grandma comes. \"Hello, Grandma!\"","Bà đi tới. \"Con chào bà!\""],
+["\"I love my family!\" says Kim.","Kim nói: \"Con yêu gia đình mình!\""]],
+q:[["Who is the baby in the photo?",["Kim","Mum","Grandpa"],0],["Who comes?",["Grandma","Dad","Bin"],0]]},
+{id:"pre-kim-con-dieu",ic:"🪁",title:"Con diều của ông",vi:"Ông làm diều tặng Kim",topics:["pre-toys"],s:[
+["Grandpa has a present for Kim.","Ông có một món quà cho Kim."],
+["\"What's this?\" \"It's a kite!\"","\"Cái gì đây ạ?\" \"Là con diều!\""],
+["They fly the kite. Up, up, up!","Hai ông cháu thả diều. Lên, lên, lên cao!"],
+["Kim has a red ball, too.","Kim còn có một quả bóng đỏ."],
+["The dog runs to the ball. Woof!","Chú chó chạy tới quả bóng. Gâu!"],
+["\"Thank you, Grandpa!\"","\"Con cảm ơn ông!\""]],
+q:[["What is the present?",["A kite","A car","A teddy"],0],["What colour is the ball?",["Red","Blue","Green"],0]]},
+{id:"pre-kim-con-gi-day",ic:"🐄",title:"Ông ơi, con gì đây?",vi:"Kim hỏi ông tên các con vật trong vườn nhà",topics:["pre-farm"],s:[
+["Grandpa has many animals.","Ông có nhiều con vật."],
+["\"Grandpa, what's this?\" \"It's a cow.\" Moo!","\"Ông ơi, con gì đây?\" \"Con bò đấy.\" Ụm bò!"],
+["\"What's this?\" \"It's a duck.\" Quack, quack!","\"Con gì đây?\" \"Con vịt đấy.\" Cạp, cạp!"],
+["\"What's this?\" \"It's a pig.\" Oink, oink!","\"Con gì đây?\" \"Con heo đấy.\" Ụt, ụt!"],
+["\"And this?\" \"It's a chicken.\" Cluck, cluck!","\"Còn con này?\" \"Con gà đấy.\" Cục, cục!"],
+["The cat sleeps. The dog says, \"Woof!\"","Con mèo ngủ. Con chó kêu: \"Gâu!\""]],
+q:[["Who says \"Moo\"?",["The cow","The duck","The pig"],0],["Who says \"Quack\"?",["The duck","The cat","The cow"],0]]},
+{id:"pre-kim-bua-trua",ic:"🍚",title:"Bữa trưa ở nhà ông",vi:"Kim ăn trưa cùng ông bà",topics:["pre-food"],s:[
+["It's lunch time.","Đến giờ ăn trưa rồi."],
+["Grandma makes rice and eggs.","Bà nấu cơm và trứng."],
+["Kim eats rice. \"Yummy!\"","Kim ăn cơm. \"Ngon quá!\""],
+["Kim drinks water. Grandpa eats a banana.","Kim uống nước. Ông ăn một quả chuối."],
+["Then, a big cake!","Sau đó là một cái bánh to!"],
+["\"Thank you, Grandma!\" says Kim.","Kim nói: \"Con cảm ơn bà!\""]],
+q:[["What does Grandma make?",["Rice and eggs","Bread","Cake"],0],["What does Kim drink?",["Water","Milk","Juice"],0]]},
+{id:"pre-kim-dem-ga-con",ic:"🐥",title:"Đếm gà con",vi:"Kim đếm gà con, rồi chào ông về nhà",topics:["pre-numbers"],s:[
+["Kim counts the chicks.","Kim đếm đàn gà con."],
+["One, two, three chicks!","Một, hai, ba con gà con!"],
+["Four, five! Five little chicks.","Bốn, năm! Năm chú gà con."],
+["Kim counts the ducks. One, two!","Kim đếm vịt. Một, hai!"],
+["Grandpa gives Kim four apples.","Ông cho Kim bốn quả táo."],
+["\"Goodbye, Grandpa! See you soon!\"","\"Con chào ông! Hẹn gặp lại ông!\""]],
+q:[["How many chicks?",["Five","Two","Three"],0],["How many apples?",["Four","One","Five"],0]]}
+];

@@ -18,7 +18,7 @@ const app = createApp({
   cookieSecure: env.COOKIE_SECURE ? env.COOKIE_SECURE === '1' : env.NODE_ENV === 'production',
   // Đặt TRUST_PROXY=1 khi chạy sau Nginx / proxy để lấy đúng IP người dùng.
   trustProxy: env.TRUST_PROXY === '1',
-  title: env.APP_TITLE || 'Tiếng Anh mỗi ngày',
+  title: env.APP_TITLE || 'Học Tiếng Anh Easy',
   // Gửi email lấy lại mật khẩu: cần SMTP_HOST… (xem .env.example); APP_URL = địa chỉ web thật để tạo link trong thư.
   mailer: mailerFromEnv(env),
   appUrl: env.APP_URL || `http://localhost:${port}`,

@@ -55,7 +55,7 @@
     upTo = FAM.slice(0, FAM.indexOf(LV) + 1).map((k) => k.toUpperCase());
   // Trình độ kế tiếp (có dữ liệu) để mời học tiếp khi xong lộ trình
   const NEXT = FAM.slice(FAM.indexOf(LV) + 1).find((k) => BYLV[k].length) || null;
-  Object.assign(A, { LV, LVN: LEVELS[LV], LEVELS, LVDESC, BYLV, NEXT, KID: famOf(LV) === 'kid', TOEIC: LV === 'toeic', PRE: LV === 'pre', PROF: famOf(LV) === 'prof',
+  Object.assign(A, { LV, LVN: LEVELS[LV], LEVELS, LVDESC, BYLV, famOf, NEXT, KID: famOf(LV) === 'kid', TOEIC: LV === 'toeic', PRE: LV === 'pre', PROF: famOf(LV) === 'prof',
     // đề thi thử (trẻ em và TOEIC): data/<trình độ>/exam-<mã>.js
     EXAMS: W[U + '_EXAMS'] || [], ALL_TOPICS, TOPICS, ALLW, WMAP, BY_EN, TMAP,
     DIALOGUES: W[U + '_DIALOGUES'] || [],
@@ -74,6 +74,7 @@
   A.setLevel = (lv) => {
     if (!LEVELS[lv] || lv === LV) return;
     try { localStorage.setItem('ta1-level', lv); } catch (e) {}
+    if (location.hash === '#khoa-hoc') history.replaceState(null, '', location.pathname + location.search);
     (A.flushNow ? A.flushNow() : Promise.resolve()).finally(() => location.reload());
   };
 
@@ -111,8 +112,33 @@
   const DEF = () => ({ v: 2, xp: 0, streak: 0, lastDay: null, day: {}, learned: {}, done: {}, fin: {}, flags: {}, goal: 50, rate: 0.85, voice: '' });
   const keyFor = (uid) => 'ta1-progress-' + (uid || 'guest');
   const LS_KEY = keyFor(CFG.userId);
-  function readLS(k) { try { const r = JSON.parse(localStorage.getItem(k) || 'null'); return r ? Object.assign(DEF(), r) : null; } catch (e) { return null; } }
-  function migrate(s) { // bản cũ lưu learned theo từ tiếng Anh
+  /* Lưu gọn từ đã học: trong bộ nhớ vẫn là learned = { "chủ đề/từ": {b, due:"YYYY-MM-DD"} };
+     khi ghi ra (localStorage, máy chủ) đổi thành L = { "chủ đề": "b+hạn+từ|b+hạn+từ…" }:
+     b = hộp Leitner (1 chữ số), hạn = số ngày tính từ 2020-01-01 viết cơ số 36 đủ 3 ký tự. Gọn hơn khoảng 3 lần.
+     Đọc vào thì unpackLearned() đổi lại; bản cũ (chỉ có learned) vẫn đọc được. */
+  const D0 = Date.UTC(2020, 0, 1), DAY = 86400000;
+  const d2n = (d) => Math.round((Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) - D0) / DAY);
+  const n2d = (n) => new Date(D0 + n * DAY).toISOString().slice(0, 10);
+  function packState(st) {
+    const L = {};
+    Object.entries(st.learned || {}).forEach(([k, v]) => {
+      const i = k.indexOf('/'), b = Math.min(9, Math.max(1, v.b | 0)), n = v.due ? d2n(v.due) : 0;
+      if (i < 0 || !(n >= 0) || n >= 46656) return;
+      const t = k.slice(0, i); L[t] = (L[t] ? L[t] + '|' : '') + b + n.toString(36).padStart(3, '0') + k.slice(i + 1);
+    });
+    const out = Object.assign({}, st, { L }); delete out.learned; return out;
+  }
+  function unpackLearned(st) {
+    if (!st || !st.L || typeof st.L !== 'object') return st;
+    const learned = Object.assign({}, st.learned || {});
+    Object.entries(st.L).forEach(([t, str]) => String(str).split('|').forEach((e) => {
+      if (e.length < 5) return; learned[t + '/' + e.slice(4)] = { b: +e[0], due: n2d(parseInt(e.slice(1, 4), 36)) }; }));
+    st.learned = learned; delete st.L; return st;
+  }
+  A.packState = packState; A.unpackLearned = unpackLearned;
+  function readLS(k) { try { const r = JSON.parse(localStorage.getItem(k) || 'null'); return r ? Object.assign(DEF(), unpackLearned(r)) : null; } catch (e) { return null; } }
+  function migrate(s) { // bản cũ lưu learned theo từ tiếng Anh; bản gọn có L
+    unpackLearned(s);
     const out = {}; Object.entries(s.learned || {}).forEach(([k, v]) => {
       if (WMAP[k]) out[k] = v; else { const w = (BY_EN[k.toLowerCase()] || [])[0]; if (w) out[w.key] = v; } });
     s.learned = out; return s;
@@ -121,7 +147,7 @@
   A.getS = () => S;
   A.setS = (n) => { S = migrate(Object.assign(DEF(), n)); A.S = S; };
   A.S = S;
-  function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(A.S)); } catch (e) {} }
+  function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(packState(A.S))); } catch (e) {} }
   A.save = () => { saveLocal(); scheduleRemote(); if (A.ext && A.ext.save) A.ext.save(); };
   A.INTERVALS = INTERVALS;
   A.curStreak = () => { const t = dkey(); return (A.S.lastDay === t || A.S.lastDay === addDays(t, -1)) ? A.S.streak : 0; };
@@ -166,7 +192,7 @@
     rTimer = null;
     if (writing) { again = true; return; } writing = true;
     try {
-      await A.api('progress', { method: 'POST', keepalive, body: { state: A.S, xp: A.S.xp, week: weekId(), weekXp: A.weekXp(), streak: A.curStreak(), lastDay: A.S.lastDay || '' } });
+      await A.api('progress', { method: 'POST', keepalive, body: { state: packState(A.S), xp: A.S.xp, week: weekId(), weekXp: A.weekXp(), streak: A.curStreak(), lastDay: A.S.lastDay || '' } });
       A.syncNote = '';
     } catch (e) { A.syncNote = 'Chưa lưu được tiến độ lên tài khoản (' + e.message + '). Tiến độ vẫn được giữ trên máy này.'; }
     writing = false; if (again) { again = false; flush(); }
@@ -217,7 +243,7 @@
 
   /* ---------- khung giao diện ---------- */
   const VIEWS = [
-    ['hom-nay', 'Hôm nay'], ['be-mam', 'Bé Mầm Tí Hon'], ['lo-trinh', 'Lộ trình'], ['tu-vung', 'Từ vựng'], ['ngu-phap', 'Ngữ pháp'], ['bang-chu-cai', 'Chữ cái & phiên âm'], ['tro-choi', 'Trò chơi'], ['to-mau', 'Tô màu'],
+    ['khoa-hoc', 'Khóa học'], ['hom-nay', 'Hôm nay'], ['be-mam', 'Bé Mầm Tí Hon'], ['lo-trinh', 'Lộ trình'], ['tu-vung', 'Từ vựng'], ['ngu-phap', 'Ngữ pháp'], ['bang-chu-cai', 'Chữ cái & phiên âm'], ['tro-choi', 'Trò chơi'], ['to-mau', 'Tô màu'],
     ['nghe', 'Nghe hiểu'], ['chinh-ta', 'Chính tả'], ['truyen', 'Truyện ngắn'], ['giao-tiep', 'Giao tiếp'], ['thi-thu', 'Thi thử'], ['doi-qua', 'Đổi quà'],
     ['phat-am', 'Phát âm'], ['on-tap', 'Ôn tập'], ['xep-hang', 'Xếp hạng'], ['thanh-tich', 'Thành tích'],
     // không thuộc nhóm menu nào: mở từ chân trang, Cài đặt, hộp đăng ký (views-help.js)
@@ -229,14 +255,14 @@
   const VNAME = Object.fromEntries(VIEWS);
   // Menu chính 4 nhóm; mỗi nhóm có các mục con
   const GROUPS = [
-    { id: 'hoc', name: 'Học', ic: '📘', views: ['be-mam', 'hom-nay', 'lo-trinh', 'tu-vung', 'ngu-phap', 'bang-chu-cai', 'on-tap'] },
+    { id: 'hoc', name: 'Học', ic: '📘', views: ['be-mam', 'hom-nay', 'khoa-hoc', 'lo-trinh', 'tu-vung', 'ngu-phap', 'bang-chu-cai', 'on-tap'] },
     { id: 'luyen', name: 'Luyện', ic: '🎧', views: ['nghe', 'chinh-ta', 'phat-am', 'truyen', 'giao-tiep', 'thi-thu'] },
     { id: 'choi', name: 'Chơi', ic: '🎮', views: ['tro-choi', 'to-mau', 'doi-qua'] },
     { id: 'vang', name: 'Bảng vàng', ic: '🏆', views: ['xep-hang', 'thanh-tich', 'quan-tri'] }
   ];
   A.GROUPS = GROUPS;
-  // Bé Mầm Tí Hon (pre): chỉ Góc phụ huynh, Từ vựng, Chữ cái và nhóm Chơi, Bảng vàng (không lộ trình, không phần Luyện)
-  const PRE_V = ['be-mam', 'tu-vung', 'bang-chu-cai', 'tro-choi', 'to-mau', 'doi-qua', 'xep-hang', 'thanh-tich', 'quan-tri', 'huong-dan', 'dieu-khoan', 'bao-mat'];
+  // Bé Mầm Tí Hon (pre): chỉ Góc phụ huynh, Từ vựng, Chữ cái, Truyện tranh (máy đọc), nhóm Chơi, Bảng vàng (không lộ trình)
+  const PRE_V = ['be-mam', 'khoa-hoc', 'tu-vung', 'bang-chu-cai', 'truyen', 'tro-choi', 'to-mau', 'doi-qua', 'xep-hang', 'thanh-tich', 'quan-tri', 'huong-dan', 'dieu-khoan', 'bao-mat'];
   const shown = (id) => id === 'be-mam' ? LV === 'pre' : LV === 'pre' && !PRE_V.includes(id) ? false : id === 'quan-tri' ? !!CFG.isAdmin : id === 'to-mau' ? Object.keys(window.A1_COLOR_IMG || {}).length > 0 : id !== 'thi-thu' || A.EXAMS.length > 0 || !!(window.EXAM_INFO && window.EXAM_INFO[A.LV]);
   GROUPS.forEach((g) => (g.views = g.views.filter(shown)));
   for (let i = GROUPS.length - 1; i >= 0; i--) if (!GROUPS[i].views.length) GROUPS.splice(i, 1);
@@ -370,8 +396,8 @@
     root.innerHTML = `
       <div class="top"><div class="inner">
         <div class="bar">
-          <button class="brand" data-go="hom-nay" aria-label="Về trang Hôm nay">${A.mascot ? A.mascot('hi', 38) : ''}<span class="bt">${esc(CFG.title || 'Tiếng Anh mỗi ngày')}</span></button>
-          <button class="lvl${A.TOEIC || A.PRE || A.PROF ? ' long' : ''}" data-x="open-level" title="Đổi trình độ" aria-label="Trình độ ${A.LVN}, bấm để đổi">${A.LVN.length > 3 ? `<span class="lvf">${A.LVN}</span><span class="lvs" aria-hidden="true">${A.TOEIC ? 'TOEIC' : A.PRE ? 'Tí Hon' : A.PROF ? A.LVN : A.LVN.slice(0, 2).toUpperCase()}</span>` : A.LVN}<span class="lva" aria-hidden="true"> ▾</span></button>
+          <button class="brand" data-go="hom-nay" aria-label="Về trang Hôm nay">${A.mascot ? A.mascot('hi', 38) : ''}<span class="bt">${esc(CFG.title || 'Học Tiếng Anh Easy')}</span></button>
+          <button class="lvl crsbtn" data-go="khoa-hoc" title="Xem và đổi khóa học" aria-label="Khóa học đang học: ${esc(A.LVN)}. Bấm để xem tất cả khóa học"><span class="cb-ic" aria-hidden="true">🎓</span><span class="cb-t"><small>Khóa học</small><b class="lvf">${esc(A.LVN)}</b><b class="lvs" aria-hidden="true">${A.TOEIC ? 'TOEIC' : A.PRE ? 'Tí Hon' : A.PROF ? esc(A.LVN) : esc(A.LVN.slice(0, 2).toUpperCase())}</b></span><span class="lva" aria-hidden="true">▾</span></button>
           <nav class="gnav" aria-label="Mục chính"></nav>
           <div class="pills">
             <span class="pill fire" data-x="streak-pill" title="Chuỗi ngày học liên tiếp"><span aria-hidden="true">🔥</span><span data-x="streak">0</span></span>
@@ -386,7 +412,7 @@
       ${REMOTE && CFG.loggedIn && CFG.termsOk === false ? `<div class="inner"><div class="banner termsbar" data-x="termsbar"><span aria-hidden="true">📜</span><span>Chúng tôi đã cập nhật <a href="#dieu-khoan">Điều khoản sử dụng</a> và <a href="#bao-mat">Chính sách bảo vệ dữ liệu cá nhân</a>. Vui lòng đọc và xác nhận đồng ý để tiếp tục dùng tài khoản (nếu không đồng ý, bạn có thể xóa tài khoản trong Cài đặt).</span><button class="btn sm primary" data-x="terms-ok">Tôi đồng ý</button></div></div>` : ''}
       <div class="main inner"></div>
       <footer class="foot inner">
-        <p><b>Chương trình học tiếng Anh miễn phí.</b> Nội dung được tạo với sự hỗ trợ của AI nên có thể có sai sót: báo lỗi qua <a href="mailto:${A.CONTACT_MAIL}?subject=${encodeURIComponent('Báo lỗi nội dung - Tiếng Anh Mỗi Ngày')}">${A.CONTACT_MAIL}</a> để Ban quản trị chỉnh sửa.</p>
+        <p><b>Chương trình học tiếng Anh miễn phí.</b> Nội dung được tạo với sự hỗ trợ của AI nên có thể có sai sót: báo lỗi qua <a href="mailto:${A.CONTACT_MAIL}?subject=${encodeURIComponent('Báo lỗi nội dung - Học Tiếng Anh Easy')}">${A.CONTACT_MAIL}</a> để Ban quản trị chỉnh sửa.</p>
         <nav aria-label="Thông tin"><a href="#huong-dan">Hướng dẫn</a><a href="#dieu-khoan">Điều khoản sử dụng</a><a href="#bao-mat">Bảo vệ dữ liệu cá nhân</a></nav>
       </footer>
       <dialog data-x="settings">
@@ -414,13 +440,6 @@
           <button class="btn ghost" data-x="reset" style="color:var(--bad)">Xóa toàn bộ tiến độ</button>
           <div data-x="reset-confirm" hidden class="row" style="margin-top:8px"><span class="note">Chắc chắn xóa? Không khôi phục được.</span><button class="btn" data-x="reset-yes" style="color:var(--bad)">Xóa</button><button class="btn" data-x="reset-no">Thôi</button></div>
         </div>
-      </dialog>
-      <dialog data-x="level">
-        <h2 style="font-size:1.2rem;margin-bottom:6px">Chọn trình độ</h2>
-        <p class="muted" style="margin-bottom:12px">Mỗi trình độ có lộ trình, từ vựng, truyện và hội thoại riêng. Điểm XP, chuỗi ngày và những từ đã thuộc vẫn giữ nguyên khi đổi.</p>
-        ${['adult', 'kid', 'exam', 'prof'].map((fam) => [fam, Object.entries(LEVELS).filter(([k]) => BYLV[k].length && famOf(k) === fam)]).filter(([, ls]) => ls.length).map(([fam, ls]) => `<div class="lvfam">${fam === 'kid' ? '🧒 Trẻ em' : fam === 'exam' ? '🎯 Luyện thi' : fam === 'prof' ? '💼 Chuyên ngành' : '🧑 Người lớn'}</div><div class="lvpick">${ls.map(([k, n]) => { const ts = BYLV[k], nw = ts.reduce((s, t) => s + t.words.length, 0);
-          return `<button class="lvopt${k === LV ? ' on' : ''}" data-lv="${k}"><b>${n}</b><span>${LVDESC[k]}</span><small>${ts.length} chủ đề · ${nw} từ</small>${k === LV ? '<i>Đang học</i>' : ''}</button>`; }).join('')}</div>`).join('')}
-        <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-x="close-level">Đóng</button></div>
       </dialog>
       <dialog data-x="auth">
         <form data-x="auth-form" novalidate>
@@ -468,11 +487,7 @@
     document.querySelectorAll('[data-x="open-settings"]').forEach((b) => (b.onclick = openSettings));
     A.$$('[data-x="set-doc"]').forEach((a) => (a.onclick = () => dlg.close()));
     bindAuth();
-    const ldlg = A.$('[data-x="level"]');
-    A.openLevel = () => ldlg.showModal();
-    A.$('[data-x="open-level"]').onclick = A.openLevel;
-    A.$('[data-x="close-level"]').onclick = () => ldlg.close();
-    A.$$('[data-lv]').forEach((b) => (b.onclick = () => { if (b.dataset.lv === LV) ldlg.close(); else A.setLevel(b.dataset.lv); }));
+    A.openLevel = () => A.go('khoa-hoc'); // danh mục khóa học: views-course.js
     A.$('#ta1-voice').onchange = (e) => { A.S.voice = e.target.value; saveLocal(); };
     A.$$('[data-x="rate"] button').forEach((b) => (b.onclick = () => { A.S.rate = +b.dataset.r; syncSeg(); saveLocal(); }));
     A.$$('[data-x="goal"] button').forEach((b) => (b.onclick = () => { A.S.goal = +b.dataset.g; syncSeg(); A.save(); }));

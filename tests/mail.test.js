@@ -29,7 +29,7 @@ function fakeSmtp() {
 
 test('gửi thư qua SMTP: đăng nhập, người gửi, người nhận, nội dung UTF-8', async () => {
   const { srv, log } = fakeSmtp(); await new Promise((r) => srv.listen(0, '127.0.0.1', r));
-  const cfg = { host: '127.0.0.1', port: srv.address().port, secure: false, user: 'u@gia.local', pass: 'mk', from: 'Tiếng Anh Mỗi Ngày <u@gia.local>' };
+  const cfg = { host: '127.0.0.1', port: srv.address().port, secure: false, user: 'u@gia.local', pass: 'mk', from: 'Học Tiếng Anh Easy <u@gia.local>' };
   await sendMail(cfg, { to: 'ban@example.com', subject: 'Đặt lại mật khẩu', text: 'Xin chào\n.dòng bắt đầu bằng dấu chấm', html: '<b>Chào</b>' });
   assert.ok(log.cmds.includes('MAIL FROM:<u@gia.local>'));
   assert.ok(log.cmds.includes('RCPT TO:<ban@example.com>'));

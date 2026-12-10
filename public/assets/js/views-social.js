@@ -63,7 +63,7 @@
     document.getElementById('ta1-print')?.remove();
     const root = document.createElement('div'); root.id = 'ta1-print'; root.className = 'ta1 pr';
     root.innerHTML = list.map((s) => `<article class="pr-story">
-      <header class="pr-head"><div class="pr-ic">${emo(s.ic || '📖')}</div><div><h1>${esc(s.title)}</h1><p>${esc(s.vi)}</p><small>Truyện ngắn ${A.LVN} · Tiếng Anh mỗi ngày</small></div></header>
+      <header class="pr-head"><div class="pr-ic">${emo(s.ic || '📖')}</div><div><h1>${esc(s.title)}</h1><p>${esc(s.vi)}</p><small>Truyện ngắn ${A.LVN} · Học Tiếng Anh Easy</small></div></header>
       <div class="pr-grid">${s.s.map(([en, vi], i) => `<figure class="pr-panel">${scene(s, i)}<figcaption><b>${i + 1}.</b> ${esc(en)}<span>${esc(vi)}</span></figcaption></figure>`).join('')}</div>
       <section class="pr-q"><h2>Câu hỏi đọc hiểu</h2>${s.q.map(([q, opts], i) => `<p><b>${i + 1}. ${esc(q)}</b><br>${opts.map((o, j) => `<span>☐ ${'abc'[j]}. ${esc(o)}</span>`).join('')}</p>`).join('')}
         <p class="pr-key">Đáp án: ${s.q.map((q, i) => `${i + 1}${'abc'[q[2]]}`).join(' · ')}</p></section></article>`).join('');
@@ -96,7 +96,7 @@
       <div class="list">${list.map((s) => `<button class="lcard scard${isRead(s) ? ' read' : ''}" data-st="${s.id}" style="${A.tstyle(s.topics[0])}">
         <span class="sic${photo(s, 0) ? ' sic-ph' : ''}">${photo(s, 0) ? `<img src="${photo(s, 0)}" alt="" loading="lazy">` : emo(s.ic || '📖')}</span>
         <b>${esc(s.title)}</b><span class="muted" style="font-size:.88rem">${esc(s.vi)}</span>
-        <span class="smeta">${s.s.length} câu · ${s.bonus ? 'Đọc thêm' : 'Trong lộ trình'}${isRead(s) ? ' · <span class="done">✓ Đã đọc</span>' : ''}</span></button>`).join('')
+        <span class="smeta">${s.s.length} câu · ${A.PRE ? 'Máy đọc từng trang' : s.bonus ? 'Đọc thêm' : 'Trong lộ trình'}${isRead(s) ? ' · <span class="done">✓ Đã đọc</span>' : ''}</span></button>`).join('')
         || `<p class="muted">${ST.filter === 'new' ? '🎉 Bạn đã đọc hết các truyện!' : 'Chưa đọc truyện nào. Chọn một truyện để bắt đầu nhé.'}</p>`}</div></div>`;
       main.querySelector('[data-x="pdfall"]').onclick = () => printStories(A.STORIES, 'Truyen-ngan-' + A.LVN + '-tron-bo');
       main.querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => { ST.filter = b.dataset.f; rr(); }));

@@ -1,6 +1,6 @@
 // Gửi email qua SMTP, chỉ dùng module có sẵn (node:net, node:tls). Dùng cho thư lấy lại mật khẩu.
 // Cấu hình (biến môi trường, xem .env.example):
-//   SMTP_HOST, SMTP_PORT (465 = TLS ngay từ đầu; 587 = STARTTLS), SMTP_USER, SMTP_PASS, MAIL_FROM (vd "Tiếng Anh Mỗi Ngày <x@gmail.com>")
+//   SMTP_HOST, SMTP_PORT (465 = TLS ngay từ đầu; 587 = STARTTLS), SMTP_USER, SMTP_PASS, MAIL_FROM (vd "Học Tiếng Anh Easy <x@gmail.com>")
 // Gmail: SMTP_HOST=smtp.gmail.com, SMTP_PORT=465, SMTP_PASS = mật khẩu ứng dụng 16 ký tự (cần bật xác minh 2 bước).
 import net from 'node:net';
 import tls from 'node:tls';
