@@ -20,17 +20,17 @@ Cách gọi Codex: **"Đọc de-bai-phonics/r.md và làm theo"**. Lưu **một*
 |---|---|---|---|
 | 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Rainbow Valley"**, phong cảnh đặc trưng của Thung lũng cầu vồng hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Rainbow Valley! |
 | 2 | Ông: "Let's check the delivery list for Rainbow Valley, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Rainbow Valley, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Rabbit, 2 Ring, 3 Rose, 4 Robot, mỗi dòng có hình nhỏ món hàng. | The delivery list: rabbit, ring, rose, robot. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Rabbit, Ring, Rose, Robot. Drone chữ R bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ R hạ hộp **"Rabbit"** (con thỏ) xuống cho **the girl** (cô bé) ở Rainbow Valley; món hàng hiện rõ, người nhận rất vui. | A rabbit for the girl! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ R hạ hộp **"Ring"** (chiếc nhẫn) xuống cho **the lady** (bà cụ) ở Rainbow Valley; món hàng hiện rõ, người nhận rất vui. | A ring for the lady! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ R hạ hộp **"Rose"** (hoa hồng) xuống cho **the grandma** (bà ngoại) ở Rainbow Valley; món hàng hiện rõ, người nhận rất vui. | A rose for the grandma! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ R hạ hộp **"Robot"** (người máy (đồ chơi)) xuống cho **the boy** (cậu bé) ở Rainbow Valley; món hàng hiện rõ, người nhận rất vui. | A robot for the boy! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Rabbit, 2 Rose, 3 Rice, 4 Robot, mỗi dòng có hình nhỏ món hàng. | The delivery list: rabbit, rose, rice, robot. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Rabbit, Rose, Rice, Robot. Drone chữ R bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ R hạ hộp **"Rabbit"** (con thỏ) xuống cho **the rabbit** (chú thỏ) ở Rainbow Valley; món hàng hiện rõ, người nhận rất vui. | Hello, rabbit! This box is for you! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ R hạ hộp **"Rose"** (hoa hồng) xuống cho **the valley** (thung lũng) ở Rainbow Valley; món hàng hiện rõ, người nhận rất vui. | What a big red rose! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ R hạ hộp **"Rice"** (gạo, cơm) xuống cho **the girl** (cô bé) ở Rainbow Valley; món hàng hiện rõ, người nhận rất vui. | A rice for the girl! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ R hạ hộp **"Robot"** (người máy) xuống cho **the robot** (người máy) ở Rainbow Valley; món hàng hiện rõ, người nhận rất vui. | Hello, robot! This box is for you! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Rr"** đỏ to phát sáng vàng. | Hooray! R is shining! R says /ɹ/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Rr" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Rainbow Valley. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: rabbit, ring, rose, robot.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: rabbit, rose, rice, robot.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

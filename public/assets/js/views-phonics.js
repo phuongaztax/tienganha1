@@ -2,8 +2,7 @@
    Dữ liệu: data/phonics/phonics-lands.js (26 vùng đất), phonics.js (ga, bài), phonics-img.js (tranh Codex, bản đồ), phonics-audio.js (âm Kokoro).
    Mọi bài đều mở, không cần học theo thứ tự; trong bài các bước là thẻ bấm tự do.
    - Ga 1 Alphabet Land (bài pl-<chữ>): chọn trên bản đồ (img/phonics/ban-do.webp, vị trí từng chữ ở MAP, % theo ảnh 1536×1024)
-     → Truyện 10 trang dạng slide (máy đọc, tự lật) → Bảng đọc chữ + 4 hình → trò chơi (nghe chọn hình, âm đầu, bắt hình theo âm;
-     người lớn thêm chữ hoa – thường).
+     → Truyện 10 trang dạng slide (máy đọc, tự lật) → Bảng đọc chữ + 4 hình → trò chơi (nghe chọn hình, âm đầu, bắt hình theo âm).
    - Ga 2 (ph-<nguyên âm>): thẻ âm, nghe chọn, ghép âm, tách âm, quái vật đọc tên, truyện + vè.
    Chơi xong mọi trò của bài: A.S.fin['ph:<bài>'] (+10 XP). Thử thách mật thư mỗi ga: 8 câu, đúng ≥ 6 ghi phg:<ga> (+30 XP).
    Một phiên bản chung cho mọi người học (bé nhỏ nên có người lớn ngồi cạnh): trò chơi 3 lựa chọn, chọn sai được chọn lại,
@@ -25,7 +24,7 @@
   const V = { les: null, step: 0, q: null, slide: 0, auto: true, gate: null, intro: -1, tok: 0, grid: false };
   const fin = (k) => !!(A.S.fin && A.S.fin[k]);
   const isG1 = (les) => les.st === 'g1';
-  const STEPS1 = [['story', '📖', 'Truyện'], ['board', '🔤', 'Bảng đọc'], ['listen', '👂', 'Nghe chọn'], ['first', '🔎', 'Âm đầu'], ['catch', '🎯', 'Bắt hình'], ['case', '🔠', 'Hoa – thường']];
+  const STEPS1 = [['story', '📖', 'Truyện'], ['board', '🔤', 'Bảng đọc'], ['listen', '👂', 'Nghe chọn'], ['first', '🔎', 'Âm đầu'], ['catch', '🎯', 'Bắt hình']];
   const STEPS2 = [['card', '🃏', 'Thẻ âm'], ['listen', '👂', 'Nghe chọn'], ['blend', '🧩', 'Ghép âm'], ['gap', '✂️', 'Tách âm'], ['monster', '👾', 'Quái vật'], ['story', '📖', 'Truyện & vè']];
   const GAMES = ['listen', 'first', 'catch', 'case', 'blend', 'gap', 'monster'];
   const steps = (les) => isG1(les) ? STEPS1 : STEPS2;

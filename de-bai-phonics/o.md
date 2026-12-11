@@ -20,17 +20,17 @@ Cách gọi Codex: **"Đọc de-bai-phonics/o.md và làm theo"**. Lưu **một*
 |---|---|---|---|
 | 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Ocean World"**, phong cảnh đặc trưng của Thế giới đại dương hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Ocean World! |
 | 2 | Ông: "Let's check the delivery list for Ocean World, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Ocean World, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Octopus, 2 Otter, 3 Ox, 4 Olive, mỗi dòng có hình nhỏ món hàng. | The delivery list: octopus, otter, ox, olive. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Octopus, Otter, Ox, Olive. Drone chữ O bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ O hạ hộp **"Octopus"** (bạch tuộc (đồ chơi)) xuống cho **the diver** (chú thợ lặn) ở Ocean World; món hàng hiện rõ, người nhận rất vui. | An octopus for the diver! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ O hạ hộp **"Otter"** (rái cá) xuống cho **the keeper** (cô chăm thú) ở Ocean World; món hàng hiện rõ, người nhận rất vui. | An otter for the keeper! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ O hạ hộp **"Ox"** (con bò đực) xuống cho **the farmer** (bác nông dân) ở Ocean World; món hàng hiện rõ, người nhận rất vui. | An ox for the farmer! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ O hạ hộp **"Olive"** (quả ô-liu) xuống cho **the chef** (bác đầu bếp) ở Ocean World; món hàng hiện rõ, người nhận rất vui. | An olive for the chef! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Octopus, 2 Ox, 3 Olive, 4 Ostrich, mỗi dòng có hình nhỏ món hàng. | The delivery list: octopus, ox, olive, ostrich. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Octopus, Ox, Olive, Ostrich. Drone chữ O bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ O hạ hộp **"Octopus"** (con bạch tuộc) xuống cho **the octopus** (bạch tuộc) ở Ocean World; món hàng hiện rõ, người nhận rất vui. | Hello, octopus! This box is for you! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ O hạ hộp **"Ox"** (con bò đực) xuống cho **the ox** (bò đực) ở Ocean World; món hàng hiện rõ, người nhận rất vui. | Hello, ox! This box is for you! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ O hạ hộp **"Olive"** (quả ô-liu) xuống cho **the farmer** (bạn nông dân) ở Ocean World; món hàng hiện rõ, người nhận rất vui. | An olive for the farmer! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ O hạ hộp **"Ostrich"** (đà điểu) xuống cho **the ostrich** (đà điểu) ở Ocean World; món hàng hiện rõ, người nhận rất vui. | Hello, ostrich! This box is for you! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Oo"** đỏ to phát sáng vàng. | Hooray! O is shining! O says /ɑ/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Oo" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Ocean World. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: octopus, otter, ox, olive.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: octopus, ox, olive, ostrich.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

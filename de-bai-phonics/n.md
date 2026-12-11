@@ -20,17 +20,17 @@ Cách gọi Codex: **"Đọc de-bai-phonics/n.md và làm theo"**. Lưu **một*
 |---|---|---|---|
 | 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Night Safari"**, phong cảnh đặc trưng của Khu thú đêm hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Night Safari! |
 | 2 | Ông: "Let's check the delivery list for Night Safari, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Night Safari, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Net, 2 Nest, 3 Nut, 4 Necklace, mỗi dòng có hình nhỏ món hàng. | The delivery list: net, nest, nut, necklace. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Net, Nest, Nut, Necklace. Drone chữ N bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ N hạ hộp **"Net"** (cái lưới) xuống cho **the ranger** (chú kiểm lâm) ở Night Safari; món hàng hiện rõ, người nhận rất vui. | A net for the ranger! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ N hạ hộp **"Nest"** (cái tổ) xuống cho **the bird** (chú chim) ở Night Safari; món hàng hiện rõ, người nhận rất vui. | A nest for the bird! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ N hạ hộp **"Nut"** (hạt lạc) xuống cho **the squirrel** (chú sóc) ở Night Safari; món hàng hiện rõ, người nhận rất vui. | A nut for the squirrel! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ N hạ hộp **"Necklace"** (vòng cổ) xuống cho **the lady** (bà cụ) ở Night Safari; món hàng hiện rõ, người nhận rất vui. | A necklace for the lady! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Nut, 2 Net, 3 Nest, 4 Nose, mỗi dòng có hình nhỏ món hàng. | The delivery list: nut, net, nest, nose. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Nut, Net, Nest, Nose. Drone chữ N bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ N hạ hộp **"Nut"** (hạt dẻ) xuống cho **the ranger** (bạn kiểm lâm) ở Night Safari; món hàng hiện rõ, người nhận rất vui. | A nut for the ranger! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ N hạ hộp **"Net"** (cái vợt lưới) xuống cho **the boy** (cậu bé) ở Night Safari; món hàng hiện rõ, người nhận rất vui. | A net for the boy! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ N hạ hộp **"Nest"** (cái tổ) xuống cho **the bird** (chú chim) ở Night Safari; món hàng hiện rõ, người nhận rất vui. | A nest for the bird! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ N hạ hộp **"Nose"** (cái mũi) xuống cho **the boy** (cậu bé) ở Night Safari; món hàng hiện rõ, người nhận rất vui. | Look! The boy touches his nose! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Nn"** đỏ to phát sáng vàng. | Hooray! N is shining! N says /n/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Nn" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Night Safari. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: net, nest, nut, necklace.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: nut, net, nest, nose.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

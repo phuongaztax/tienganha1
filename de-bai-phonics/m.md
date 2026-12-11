@@ -20,17 +20,17 @@ Cách gọi Codex: **"Đọc de-bai-phonics/m.md và làm theo"**. Lưu **một*
 |---|---|---|---|
 | 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Mountain Village"**, phong cảnh đặc trưng của Làng miền núi hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Mountain Village! |
 | 2 | Ông: "Let's check the delivery list for Mountain Village, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Mountain Village, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Mitten, 2 Milk, 3 Monkey, 4 Map, mỗi dòng có hình nhỏ món hàng. | The delivery list: mitten, milk, monkey, map. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Mitten, Milk, Monkey, Map. Drone chữ M bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ M hạ hộp **"Mitten"** (găng tay) xuống cho **the climber** (chú leo núi) ở Mountain Village; món hàng hiện rõ, người nhận rất vui. | A mitten for the climber! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ M hạ hộp **"Milk"** (sữa) xuống cho **the grandma** (bà cụ) ở Mountain Village; món hàng hiện rõ, người nhận rất vui. | Milk for the grandma! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ M hạ hộp **"Monkey"** (khỉ (đồ chơi)) xuống cho **the boy** (cậu bé) ở Mountain Village; món hàng hiện rõ, người nhận rất vui. | A monkey for the boy! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ M hạ hộp **"Map"** (bản đồ) xuống cho **the hiker** (cô đi bộ đường dài) ở Mountain Village; món hàng hiện rõ, người nhận rất vui. | A map for the hiker! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Monkey, 2 Milk, 3 Money, 4 Mouse, mỗi dòng có hình nhỏ món hàng. | The delivery list: monkey, milk, money, mouse. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Monkey, Milk, Money, Mouse. Drone chữ M bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ M hạ hộp **"Monkey"** (con khỉ) xuống cho **the monkey** (chú khỉ) ở Mountain Village; món hàng hiện rõ, người nhận rất vui. | Hello, monkey! This box is for you! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ M hạ hộp **"Milk"** (sữa) xuống cho **the farmer** (bác nông dân) ở Mountain Village; món hàng hiện rõ, người nhận rất vui. | Milk for the farmer! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ M hạ hộp **"Money"** (tiền) xuống cho **the boy** (cậu bé) ở Mountain Village; món hàng hiện rõ, người nhận rất vui. | A money for the boy! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ M hạ hộp **"Mouse"** (con chuột) xuống cho **the mouse** (chú chuột) ở Mountain Village; món hàng hiện rõ, người nhận rất vui. | Hello, mouse! This box is for you! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Mm"** đỏ to phát sáng vàng. | Hooray! M is shining! M says /m/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Mm" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Mountain Village. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: mitten, milk, monkey, map.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: monkey, milk, money, mouse.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

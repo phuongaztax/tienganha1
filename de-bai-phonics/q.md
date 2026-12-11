@@ -1,4 +1,4 @@
-# Chữ Q: Queen's Garden (Vườn hoàng hậu)
+# Chữ Q: Queen's Castle (Lâu đài nữ hoàng)
 
 Cách gọi Codex: **"Đọc de-bai-phonics/q.md và làm theo"**. Lưu **một** ảnh: `../image-phonics-1/q.png` (1024×1536).
 
@@ -18,19 +18,19 @@ Cách gọi Codex: **"Đọc de-bai-phonics/q.md và làm theo"**. Lưu **một*
 
 | Khung | Bong bóng thoại (nguyên văn) | Nội dung tranh | Câu web đọc |
 |---|---|---|---|
-| 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Queen's Garden"**, phong cảnh đặc trưng của Vườn hoàng hậu hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Queen's Garden! |
-| 2 | Ông: "Let's check the delivery list for Queen's Garden, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Queen's Garden, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Quilt, 2 Quill, 3 Quail, 4 Quiz book, mỗi dòng có hình nhỏ món hàng. | The delivery list: quilt, quill, quail, quiz book. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Quilt, Quill, Quail, Quiz book. Drone chữ Q bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ Q hạ hộp **"Quilt"** (chăn bông) xuống cho **the queen** (hoàng hậu) ở Queen's Garden; món hàng hiện rõ, người nhận rất vui. | A quilt for the queen! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ Q hạ hộp **"Quill"** (bút lông chim) xuống cho **the prince** (hoàng tử) ở Queen's Garden; món hàng hiện rõ, người nhận rất vui. | A quill for the prince! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ Q hạ hộp **"Quail"** (chim cút) xuống cho **the gardener** (bác làm vườn) ở Queen's Garden; món hàng hiện rõ, người nhận rất vui. | A quail for the gardener! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ Q hạ hộp **"Quiz book"** (sách đố vui) xuống cho **the boy** (cậu bé) ở Queen's Garden; món hàng hiện rõ, người nhận rất vui. | A quiz book for the boy! |
+| 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Queen's Castle"**, phong cảnh đặc trưng của Lâu đài nữ hoàng hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Queen's Castle! |
+| 2 | Ông: "Let's check the delivery list for Queen's Castle, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Queen's Castle, Kim! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Queen, 2 Quiz, 3 Quilt, 4 Question, mỗi dòng có hình nhỏ món hàng. | The delivery list: queen, quiz, quilt, question. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Queen, Quiz, Quilt, Question. Drone chữ Q bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ Q hạ hộp **"Queen"** (nữ hoàng) xuống cho **the queen** (nữ hoàng) ở Queen's Castle; món hàng hiện rõ, người nhận rất vui. | Hello, Queen! This box is for you! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ Q hạ hộp **"Quiz"** (câu đố, bài kiểm tra) xuống cho **the boy** (cậu bé) ở Queen's Castle; món hàng hiện rõ, người nhận rất vui. | A quiz for the boy! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ Q hạ hộp **"Quilt"** (chăn bông) xuống cho **the grandma** (bà cụ) ở Queen's Castle; món hàng hiện rõ, người nhận rất vui. | A quilt for the grandma! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ Q hạ hộp **"Question"** (câu hỏi) xuống cho **the boy** (cậu bé) ở Queen's Castle; món hàng hiện rõ, người nhận rất vui. | The boy has a question! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Qq"** đỏ to phát sáng vàng. | Hooray! Q is shining! Q says /kw/. |
-| 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Qq" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Queen's Garden. | Great job! Let's go to the next delivery! |
+| 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Qq" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Queen's Castle. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: quilt, quill, quail, quiz book.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: queen, quiz, quilt, question.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

@@ -20,17 +20,17 @@ Cách gọi Codex: **"Đọc de-bai-phonics/p.md và làm theo"**. Lưu **một*
 |---|---|---|---|
 | 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Penguin Island"**, phong cảnh đặc trưng của Đảo chim cánh cụt hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Penguin Island! |
 | 2 | Ông: "Let's check the delivery list for Penguin Island, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Penguin Island, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Pizza, 2 Pen, 3 Panda, 4 Pig, mỗi dòng có hình nhỏ món hàng. | The delivery list: pizza, pen, panda, pig. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Pizza, Pen, Panda, Pig. Drone chữ P bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ P hạ hộp **"Pizza"** (bánh pi-za) xuống cho **the kids** (các bạn nhỏ) ở Penguin Island; món hàng hiện rõ, người nhận rất vui. | A pizza for the kids! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ P hạ hộp **"Pen"** (cái bút) xuống cho **the teacher** (thầy giáo) ở Penguin Island; món hàng hiện rõ, người nhận rất vui. | A pen for the teacher! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ P hạ hộp **"Panda"** (gấu trúc (đồ chơi)) xuống cho **the girl** (cô bé) ở Penguin Island; món hàng hiện rõ, người nhận rất vui. | A panda for the girl! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ P hạ hộp **"Pig"** (lợn (đồ chơi)) xuống cho **the baby** (em bé) ở Penguin Island; món hàng hiện rõ, người nhận rất vui. | A pig for the baby! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Peach, 2 Pen, 3 Panda, 4 Pineapple, mỗi dòng có hình nhỏ món hàng. | The delivery list: peach, pen, panda, pineapple. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Peach, Pen, Panda, Pineapple. Drone chữ P bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ P hạ hộp **"Peach"** (quả đào) xuống cho **the girl** (cô bé) ở Penguin Island; món hàng hiện rõ, người nhận rất vui. | A peach for the girl! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ P hạ hộp **"Pen"** (cái bút) xuống cho **the boy** (cậu bé) ở Penguin Island; món hàng hiện rõ, người nhận rất vui. | A pen for the boy! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ P hạ hộp **"Panda"** (gấu trúc) xuống cho **the panda** (gấu trúc) ở Penguin Island; món hàng hiện rõ, người nhận rất vui. | Hello, panda! This box is for you! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ P hạ hộp **"Pineapple"** (quả dứa) xuống cho **the farmer** (bác nông dân) ở Penguin Island; món hàng hiện rõ, người nhận rất vui. | A pineapple for the farmer! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Pp"** đỏ to phát sáng vàng. | Hooray! P is shining! P says /p/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Pp" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Penguin Island. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: pizza, pen, panda, pig.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: peach, pen, panda, pineapple.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

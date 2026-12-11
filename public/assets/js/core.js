@@ -255,7 +255,7 @@
   const VNAME = Object.fromEntries(VIEWS);
   // Menu chính 4 nhóm; mỗi nhóm có các mục con
   const GROUPS = [
-    { id: 'hoc', name: 'Học', ic: '📘', views: ['be-mam', 'hom-nay', 'khoa-hoc', 'lo-trinh', 'tu-vung', 'ngu-phap', 'bang-chu-cai', 'phonics', 'on-tap'] },
+    { id: 'hoc', name: 'Học', ic: '📘', views: ['be-mam', 'hom-nay', 'lo-trinh', 'tu-vung', 'ngu-phap', 'bang-chu-cai', 'on-tap'] },
     { id: 'luyen', name: 'Luyện', ic: '🎧', views: ['nghe', 'chinh-ta', 'phat-am', 'truyen', 'giao-tiep', 'thi-thu'] },
     { id: 'choi', name: 'Chơi', ic: '🎮', views: ['tro-choi', 'to-mau', 'doi-qua'] },
     { id: 'vang', name: 'Bảng vàng', ic: '🏆', views: ['xep-hang', 'thanh-tich', 'quan-tri'] }
@@ -294,6 +294,7 @@
   A.route = () => {
     A.stopSpeak(); const v = A.currentView(); A.renderTabs(v); A.renderHeader();
     (A.R[v] || A.R['hom-nay'])(main);
+    if (A.renderGuide) A.renderGuide(v);
     const top = root.getBoundingClientRect().top; if (top < 0) window.scrollBy(0, top - 10);
   };
   A.main = () => main;

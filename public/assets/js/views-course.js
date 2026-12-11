@@ -148,6 +148,9 @@
     main.innerHTML = `<div class="view crs-view">
       <div class="sec-h"><div><div class="eyebrow">Khóa học</div><h2>Chọn khóa học phù hợp</h2>
         <span class="muted">${all.length} khóa học miễn phí. Đổi khóa bất cứ lúc nào: XP, chuỗi ngày và từ đã thuộc vẫn giữ nguyên.</span></div></div>
+      <ol class="crs-how" aria-label="Cách bắt đầu"><li><b>Chọn khóa</b><span>Chưa biết trình độ? Bấm 🧪 Test trình độ.</span></li>
+        <li><b>Bấm Bắt đầu</b><span>Web mở màn <i>Hôm nay</i> với bài của ngày.</span></li>
+        <li><b>Làm lần lượt từng bước</b><span>Xong bước nào, thanh xanh phía trên chỉ bước tiếp theo.</span></li></ol>
       ${cur ? `<section class="crs-now" style="--cc:${cf.c};--cs:${cf.s}"><span class="crs-ic big" aria-hidden="true">${A.emo ? A.emo(cur.ic) : cur.ic}</span>
         <div><div class="eyebrow">Đang học</div><h3>${esc(cur.name)}</h3><p class="muted">${esc(cur.desc)}</p>
           <span class="crs-bar"><i style="width:${Math.max(3, cur.pct)}%"></i></span><small class="muted">Đã học ${cur.learned}/${cur.words} từ (${cur.pct}%)</small></div>

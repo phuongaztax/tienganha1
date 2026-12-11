@@ -137,11 +137,33 @@
   A.currentDay = () => { const i = PATH.findIndex((p) => !dayDone(p)); return i === -1 ? PATH.length + 1 : i + 1; };
   let openDay = null;
 
+  /* ---------- Dẫn đường từng bước: Hôm nay → Bước 1, 2, 3… → quay lại bước tiếp theo ---------- */
+  const TIC = { 'tu-vung': '📘', nghe: '🎧', 'tro-choi': '🎮', truyen: '📖', 'giao-tiep': '💬', 'chinh-ta': '✍️', 'on-tap': '🔁' };
+  // A.guide = {day, i, go}: đang làm bước i của ngày day (mở từ Hôm nay hoặc Lộ trình)
+  A.startTask = (day, i) => {
+    const t = tasksOf(PATH[day - 1])[i]; if (!t) return;
+    if (t.topic) A.pref.topic = t.topic; if (t.story) A.pref.story = t.story; if (t.dlg) A.pref.dlg = t.dlg;
+    A.guide = { day, i, go: t.go }; A.go(t.go);
+  };
+  A.renderGuide = (v) => {
+    let bar = document.querySelector('#ta1-app .guidebar');
+    const m = A.main && A.main(); if (!m) return;
+    if (!bar) { bar = document.createElement('div'); bar.className = 'guidebar inner'; m.parentNode.insertBefore(bar, m); }
+    const g = A.guide; v = v || A.currentView();
+    if (g && v !== g.go) A.guide = null;
+    if (!A.guide || !PATH[g.day - 1]) { bar.hidden = true; bar.innerHTML = ''; return; }
+    const ts = tasksOf(PATH[g.day - 1]), t = ts[g.i], nx = ts.findIndex((x, k) => !x.ok && k !== g.i);
+    bar.hidden = false;
+    bar.innerHTML = `<span class="gb-step">Bước ${g.i + 1}/${ts.length}</span><span class="gb-t">${t.ok ? '✅ Xong bước này! ' : ''}<b>${esc(t.label)}</b><small>${esc(t.desc)}</small></span>
+      ${t.ok && nx >= 0 ? `<button class="btn primary sm" data-gb="next">Bước ${nx + 1} →</button>` : ''}<button class="btn sm${t.ok && nx < 0 ? ' primary' : ''}" data-gb="home">${t.ok && nx < 0 ? '🎉 Xong bài hôm nay' : '← Bài hôm nay'}</button>`;
+    bar.querySelectorAll('[data-gb]').forEach((b) => (b.onclick = () => { if (b.dataset.gb === 'next') A.startTask(g.day, nx); else { A.guide = null; A.go('hom-nay'); } }));
+  };
+  { const s0 = A.save; A.save = (...a) => { const r = s0(...a); if (A.guide) A.renderGuide(); return r; }; }
+
   A.R['lo-trinh'] = (main) => {
     const cur = A.currentDay();
     if (openDay) {
       const p = PATH[openDay - 1], ts = tasksOf(p);
-      const TIC = { 'tu-vung': '📘', nghe: '🎧', 'tro-choi': '🎮', truyen: '📖', 'giao-tiep': '💬', 'chinh-ta': '✍️', 'on-tap': '🔁' };
       const nOk = ts.filter((t) => t.ok).length;
       main.innerHTML = `<div class="view">
         <div><button class="back" data-x="back">← Toàn bộ lộ trình</button></div>
@@ -153,13 +175,7 @@
       const nd = main.querySelector('[data-x="nextday"]');
       if (nd) nd.onclick = () => { if (p.day + 1 > A.currentDay()) { A.toast('Hoàn thành ngày ' + A.currentDay() + ' trước nhé'); return; } openDay = p.day + 1; A.route(); };
       main.querySelector('[data-x="back"]').onclick = () => { openDay = null; A.route(); };
-      main.querySelectorAll('[data-task]').forEach((b) => (b.onclick = () => {
-        const t = ts[+b.dataset.task];
-        if (t.topic) A.pref.topic = t.topic;
-        if (t.story) A.pref.story = t.story;
-        if (t.dlg) A.pref.dlg = t.dlg;
-        A.go(t.go);
-      }));
+      main.querySelectorAll('[data-task]').forEach((b) => (b.onclick = () => A.startTask(p.day, +b.dataset.task)));
       return;
     }
     const doneN = PATH.filter(dayDone).length;
@@ -252,9 +268,12 @@
       <section class="card hero" style="${p && p.topic ? A.tstyle(p.topic) : ''}">
         <div class="greet">${A.mascot(today >= goal ? 'yay' : 'hi', 78)}<div class="bubble">${esc(say)}</div></div>
         ${p ? `<div class="lesson"><div class="ltile" aria-hidden="true">${p.topic ? A.TMAP[p.topic].icon : '🏆'}</div>
-            <div class="linfo"><div class="eyebrow">Bài hôm nay · Ngày ${cd}/${PATH.length}</div><h2>${esc(p.title)}</h2>
-              <div class="ltasks">${ts.map((x) => `<span class="lt${x.ok ? ' ok' : ''}" title="${esc(x.label)}">${x.ok ? '✓' : ''}</span>`).join('')}<span class="note">${nOk}/${ts.length} việc</span></div></div></div>
-          <button class="btn primary big cta" data-x="today">${nOk ? 'Học tiếp' : 'Bắt đầu học'} <span aria-hidden="true">→</span></button>`
+            <div class="linfo"><div class="eyebrow">Bài hôm nay · Ngày ${cd}/${PATH.length} · ${A.LVN}</div><h2>${esc(p.title)}</h2>
+              <span class="note">Làm lần lượt từng bước bên dưới. Xong một bước, bấm nút trên thanh xanh để sang bước tiếp theo.</span></div></div>
+          <ol class="hsteps">${ts.map((x, i) => { const cur = i === ts.findIndex((y) => !y.ok);
+            return `<li class="${x.ok ? 'ok' : cur ? 'cur' : ''}"><span class="hs-n" aria-hidden="true">${x.ok ? '✓' : i + 1}</span><span class="hs-ic" aria-hidden="true">${TIC[x.go] || '⭐'}</span>
+              <span class="hs-t"><b>${esc(x.label)}</b><small>${esc(x.desc)}</small></span>
+              <button class="btn sm${cur ? ' primary' : ''}" data-hs="${i}">${x.ok ? 'Làm lại' : cur ? (nOk ? 'Làm tiếp →' : 'Bắt đầu →') : 'Làm'}</button></li>`; }).join('')}</ol>`
         : `<div class="lesson"><div class="ltile" aria-hidden="true">👑</div><div class="linfo"><h2>Bạn đã xong lộ trình ${A.LVN}!</h2><p class="muted">${A.NEXT ? `Sẵn sàng lên ${A.LEVELS[A.NEXT]}: ${esc(A.LVDESC[A.NEXT].toLowerCase())}, thêm ${A.BYLV[A.NEXT].reduce((s, t) => s + t.words.length, 0)} từ mới.` : 'Tiếp tục ôn tập và chơi trò chơi mỗi ngày để giữ từ vựng.'}</p></div></div>
           ${A.NEXT ? `<button class="btn primary big cta" data-x="to-next">Học tiếp ${A.LEVELS[A.NEXT]} <span aria-hidden="true">→</span></button>` : ''}`}
       </section>
@@ -280,7 +299,7 @@
     <section class="card tipday">${A.mascot('think', 64)}<div style="flex:1;min-width:200px"><div class="eyebrow">Mẹo của Bé Mầm</div><h3>${esc(tip[0])} ${A.ref('M' + (tipI + 1), tip[0])}</h3><p>${esc(tip[1])}</p></div><button class="btn sm ghost" data-x="tip">Mẹo khác</button></section>
     ${A.synth ? '' : '<div class="warn">Trình duyệt này không hỗ trợ giọng đọc. Hãy dùng Chrome, Edge hoặc Safari bản mới.</div>'}
     </div>`;
-    const b = main.querySelector('[data-x="today"]'); if (b) b.onclick = () => { openDay = cd; A.go('lo-trinh'); };
+    main.querySelectorAll('[data-hs]').forEach((b) => (b.onclick = () => A.startTask(cd, +b.dataset.hs)));
     const up = main.querySelector('[data-x="to-next"]'); if (up) up.onclick = () => A.setLevel(A.NEXT);
     main.querySelector('[data-x="tip"]').onclick = () => { tipI = (tipI + 1) % A.TIPS.length; A.R['hom-nay'](main); };
   };

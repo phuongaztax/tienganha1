@@ -41,7 +41,7 @@ window.PH_LESSONS = (function () {
   // ===== Ga 1: Alphabet World, mỗi chữ cái một bài (id pl-<chữ>), dựng từ PH_LANDS (phonics-lands.js)
   // Lời 10 trang khớp tranh mẫu (image-phonics-1): 1 cổng vùng đất · 2 ông nhắc xem danh sách · 3 bảng Delivery List · 4 bốn hộp, gọi drone
   // · 5–8 drone giao từng hộp · 9 toa chữ cái sáng lên · 10 đi giao chuyến sau.
-  const NOA = new Set(['honey', 'jam', 'juice', 'milk', 'yogurt', 'ink', 'underwear', 'goggles', 'jeans']);
+  const NOA = new Set(['honey', 'jam', 'juice', 'milk', 'yogurt', 'ink', 'underwear', 'goggles', 'jeans', 'money', 'rice']);
   const art = (w) => NOA.has(w) ? '' : /^[aeiou]/.test(w) && !/^u[nk]i|^uku/.test(w) ? 'an ' : 'a ';
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   (window.PH_LANDS || []).forEach(([k, land, landVi, ic, ws, note]) => {
