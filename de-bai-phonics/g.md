@@ -20,17 +20,17 @@ Cách gọi Codex: **"Đọc de-bai-phonics/g.md và làm theo"**. Lưu **một*
 |---|---|---|---|
 | 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Giant Cave"**, phong cảnh đặc trưng của Hang động khổng lồ hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Giant Cave! |
 | 2 | Ông: "Let's check the delivery list for Giant Cave, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Giant Cave, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Goat, 2 Gift, 3 Guitar, 4 Goggles, mỗi dòng có hình nhỏ món hàng. | The delivery list: goat, gift, guitar, goggles. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Goat, Gift, Guitar, Goggles. Drone chữ G bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ G hạ hộp **"Goat"** (con dê) xuống cho **the farmer** (bác nông dân) ở Giant Cave; món hàng hiện rõ, người nhận rất vui. | A goat for the farmer! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ G hạ hộp **"Gift"** (món quà) xuống cho **the birthday boy** (cậu bé sinh nhật) ở Giant Cave; món hàng hiện rõ, người nhận rất vui. | A gift for the birthday boy! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ G hạ hộp **"Guitar"** (đàn ghi-ta) xuống cho **the singer** (cô ca sĩ) ở Giant Cave; món hàng hiện rõ, người nhận rất vui. | A guitar for the singer! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ G hạ hộp **"Goggles"** (kính bảo hộ) xuống cho **the explorer** (nhà thám hiểm) ở Giant Cave; món hàng hiện rõ, người nhận rất vui. | Goggles for the explorer! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Gorilla, 2 Goat, 3 Gift, 4 Girl, mỗi dòng có hình nhỏ món hàng. | The delivery list: gorilla, goat, gift, girl. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Gorilla, Goat, Gift, Girl. Drone chữ G bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ G hạ hộp **"Gorilla"** (con khỉ đột) xuống cho **the gorilla** (chú khỉ đột) ở Giant Cave; món hàng hiện rõ, người nhận rất vui. | Hello, gorilla! This box is for you! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ G hạ hộp **"Goat"** (con dê) xuống cho **the explorer** (bạn nhà thám hiểm) ở Giant Cave; món hàng hiện rõ, người nhận rất vui. | A goat for the explorer! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ G hạ hộp **"Gift"** (món quà) xuống cho **the cave explorer** (chú thám hiểm hang) ở Giant Cave; món hàng hiện rõ, người nhận rất vui. | A gift for the cave explorer! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ G hạ hộp **"Girl"** (cô bé (búp bê)) xuống cho **the girl** (cô bé) ở Giant Cave; món hàng hiện rõ, người nhận rất vui. | Hello, girl! This box is for you! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Gg"** đỏ to phát sáng vàng. | Hooray! G is shining! G says /ɡ/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Gg" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Giant Cave. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: goat, gift, guitar, goggles.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: gorilla, goat, gift, girl.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

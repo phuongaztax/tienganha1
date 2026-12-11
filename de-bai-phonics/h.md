@@ -20,17 +20,17 @@ Cách gọi Codex: **"Đọc de-bai-phonics/h.md và làm theo"**. Lưu **một*
 |---|---|---|---|
 | 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Harbor Town"**, phong cảnh đặc trưng của Thị trấn cảng hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Harbor Town! |
 | 2 | Ông: "Let's check the delivery list for Harbor Town, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Harbor Town, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Hat, 2 Horse, 3 Hen, 4 Honey, mỗi dòng có hình nhỏ món hàng. | The delivery list: hat, horse, hen, honey. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Hat, Horse, Hen, Honey. Drone chữ H bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ H hạ hộp **"Hat"** (cái mũ) xuống cho **the sailor** (anh thủy thủ) ở Harbor Town; món hàng hiện rõ, người nhận rất vui. | A hat for the sailor! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ H hạ hộp **"Horse"** (ngựa (đồ chơi)) xuống cho **the boy** (cậu bé) ở Harbor Town; món hàng hiện rõ, người nhận rất vui. | A horse for the boy! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ H hạ hộp **"Hen"** (con gà mái) xuống cho **the farmer** (bác nông dân) ở Harbor Town; món hàng hiện rõ, người nhận rất vui. | A hen for the farmer! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ H hạ hộp **"Honey"** (mật ong) xuống cho **the fisherman** (bác ngư dân) ở Harbor Town; món hàng hiện rõ, người nhận rất vui. | Honey for the fisherman! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Horse, 2 Hat, 3 House, 4 Hot dog, mỗi dòng có hình nhỏ món hàng. | The delivery list: horse, hat, house, hot dog. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Horse, Hat, House, Hot dog. Drone chữ H bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ H hạ hộp **"Horse"** (con ngựa) xuống cho **the cowboy** (chú cao bồi) ở Harbor Town; món hàng hiện rõ, người nhận rất vui. | A horse for the cowboy! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ H hạ hộp **"Hat"** (cái mũ) xuống cho **the grandpa** (ông cụ) ở Harbor Town; món hàng hiện rõ, người nhận rất vui. | A hat for the grandpa! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ H hạ hộp **"House"** (ngôi nhà (mô hình)) xuống cho **the family** (gia đình) ở Harbor Town; món hàng hiện rõ, người nhận rất vui. | A house for the family! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ H hạ hộp **"Hot dog"** (bánh mì xúc xích) xuống cho **the cook** (chú đầu bếp) ở Harbor Town; món hàng hiện rõ, người nhận rất vui. | A hot dog for the cook! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Hh"** đỏ to phát sáng vàng. | Hooray! H is shining! H says /h/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Hh" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Harbor Town. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: hat, horse, hen, honey.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: horse, hat, house, hot dog.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

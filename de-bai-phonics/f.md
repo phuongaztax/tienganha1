@@ -20,17 +20,17 @@ Cách gọi Codex: **"Đọc de-bai-phonics/f.md và làm theo"**. Lưu **một*
 |---|---|---|---|
 | 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Flower Garden"**, phong cảnh đặc trưng của Vườn hoa hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Flower Garden! |
 | 2 | Ông: "Let's check the delivery list for Flower Garden, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Flower Garden, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Fish, 2 Fox, 3 Frog, 4 Fan, mỗi dòng có hình nhỏ món hàng. | The delivery list: fish, fox, frog, fan. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Fish, Fox, Frog, Fan. Drone chữ F bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ F hạ hộp **"Fish"** (con cá) xuống cho **the pond** (cái ao) ở Flower Garden; món hàng hiện rõ, người nhận rất vui. | A fish for the pond! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ F hạ hộp **"Fox"** (cáo (đồ chơi)) xuống cho **the girl** (cô bé) ở Flower Garden; món hàng hiện rõ, người nhận rất vui. | A fox for the girl! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ F hạ hộp **"Frog"** (con ếch) xuống cho **the gardener** (bác làm vườn) ở Flower Garden; món hàng hiện rõ, người nhận rất vui. | A frog for the gardener! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ F hạ hộp **"Fan"** (cái quạt) xuống cho **the lady** (bà cụ) ở Flower Garden; món hàng hiện rõ, người nhận rất vui. | A fan for the lady! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Fish, 2 Fan, 3 Farm, 4 Fork, mỗi dòng có hình nhỏ món hàng. | The delivery list: fish, fan, farm, fork. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Fish, Fan, Farm, Fork. Drone chữ F bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ F hạ hộp **"Fish"** (con cá) xuống cho **the fisherman** (bác ngư dân) ở Flower Garden; món hàng hiện rõ, người nhận rất vui. | A fish for the fisherman! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ F hạ hộp **"Fan"** (cái quạt) xuống cho **the lady** (cô bán hàng) ở Flower Garden; món hàng hiện rõ, người nhận rất vui. | A fan for the lady! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ F hạ hộp **"Farm"** (nông trại (mô hình)) xuống cho **the farmer** (bác nông dân) ở Flower Garden; món hàng hiện rõ, người nhận rất vui. | A farm for the farmer! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ F hạ hộp **"Fork"** (cái nĩa) xuống cho **the chef** (bác đầu bếp) ở Flower Garden; món hàng hiện rõ, người nhận rất vui. | A fork for the chef! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Ff"** đỏ to phát sáng vàng. | Hooray! F is shining! F says /f/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Ff" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Flower Garden. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: fish, fox, frog, fan.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: fish, fan, farm, fork.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

@@ -1,2 +1,2 @@
 /* Tạo bằng tools/phonics-anh.py, đừng sửa tay. Chữ cái → {n: số trang truyện, vat: [món hàng có hình]} */
-window.PH_IMG = {"a": {"n": 10, "vat": []}, "b": {"n": 10, "vat": []}, "c": {"n": 10, "vat": []}, "d": {"n": 10, "vat": []}, "e": {"n": 10, "vat": []}};
+window.PH_IMG = {"a": {"n": 10, "vat": []}, "b": {"n": 10, "vat": []}, "c": {"n": 10, "vat": []}, "d": {"n": 10, "vat": []}, "e": {"n": 10, "vat": []}, "f": {"n": 10, "vat": []}, "g": {"n": 10, "vat": []}, "h": {"n": 10, "vat": []}, "i": {"n": 10, "vat": []}, "j": {"n": 10, "vat": []}, "k": {"n": 10, "vat": []}, "l": {"n": 10, "vat": []}};

@@ -20,17 +20,17 @@ Cách gọi Codex: **"Đọc de-bai-phonics/j.md và làm theo"**. Lưu **một*
 |---|---|---|---|
 | 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Jungle Village"**, phong cảnh đặc trưng của Làng rừng nhiệt đới hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Jungle Village! |
 | 2 | Ông: "Let's check the delivery list for Jungle Village, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Jungle Village, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Jam, 2 Juice, 3 Jeans, 4 Jellyfish, mỗi dòng có hình nhỏ món hàng. | The delivery list: jam, juice, jeans, jellyfish. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Jam, Juice, Jeans, Jellyfish. Drone chữ J bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ J hạ hộp **"Jam"** (mứt) xuống cho **the baker** (bác thợ bánh) ở Jungle Village; món hàng hiện rõ, người nhận rất vui. | Jam for the baker! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ J hạ hộp **"Juice"** (nước ép) xuống cho **the explorer** (nhà thám hiểm) ở Jungle Village; món hàng hiện rõ, người nhận rất vui. | Juice for the explorer! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ J hạ hộp **"Jeans"** (quần bò) xuống cho **the boy** (cậu bé) ở Jungle Village; món hàng hiện rõ, người nhận rất vui. | Jeans for the boy! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ J hạ hộp **"Jellyfish"** (con sứa (đồ chơi)) xuống cho **the girl** (cô bé) ở Jungle Village; món hàng hiện rõ, người nhận rất vui. | A jellyfish for the girl! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Jet, 2 Jam, 3 Juice, 4 Jacket, mỗi dòng có hình nhỏ món hàng. | The delivery list: jet, jam, juice, jacket. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Jet, Jam, Juice, Jacket. Drone chữ J bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ J hạ hộp **"Jet"** (máy bay (đồ chơi)) xuống cho **the boy** (cậu bé) ở Jungle Village; món hàng hiện rõ, người nhận rất vui. | A jet for the boy! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ J hạ hộp **"Jam"** (mứt) xuống cho **the girl** (cô bé) ở Jungle Village; món hàng hiện rõ, người nhận rất vui. | Jam for the girl! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ J hạ hộp **"Juice"** (nước ép) xuống cho **the girl** (cô bé) ở Jungle Village; món hàng hiện rõ, người nhận rất vui. | Juice for the girl! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ J hạ hộp **"Jacket"** (áo khoác) xuống cho **the boy** (cậu bé) ở Jungle Village; món hàng hiện rõ, người nhận rất vui. | A jacket for the boy! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Jj"** đỏ to phát sáng vàng. | Hooray! J is shining! J says /ʤ/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Jj" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Jungle Village. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: jam, juice, jeans, jellyfish.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: jet, jam, juice, jacket.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

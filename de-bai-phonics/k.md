@@ -20,17 +20,17 @@ Cách gọi Codex: **"Đọc de-bai-phonics/k.md và làm theo"**. Lưu **một*
 |---|---|---|---|
 | 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Kangaroo Valley"**, phong cảnh đặc trưng của Thung lũng chuột túi hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Kangaroo Valley! |
 | 2 | Ông: "Let's check the delivery list for Kangaroo Valley, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Kangaroo Valley, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Kite, 2 Key, 3 Kettle, 4 Kangaroo, mỗi dòng có hình nhỏ món hàng. | The delivery list: kite, key, kettle, kangaroo. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Kite, Key, Kettle, Kangaroo. Drone chữ K bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ K hạ hộp **"Kite"** (con diều) xuống cho **the boy** (cậu bé) ở Kangaroo Valley; món hàng hiện rõ, người nhận rất vui. | A kite for the boy! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ K hạ hộp **"Key"** (chìa khóa) xuống cho **the lady** (bà cụ) ở Kangaroo Valley; món hàng hiện rõ, người nhận rất vui. | A key for the lady! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ K hạ hộp **"Kettle"** (ấm đun nước) xuống cho **the cook** (bác đầu bếp) ở Kangaroo Valley; món hàng hiện rõ, người nhận rất vui. | A kettle for the cook! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ K hạ hộp **"Kangaroo"** (chuột túi (đồ chơi)) xuống cho **the baby** (em bé) ở Kangaroo Valley; món hàng hiện rõ, người nhận rất vui. | A kangaroo for the baby! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Kangaroo, 2 Key, 3 King, 4 Kite, mỗi dòng có hình nhỏ món hàng. | The delivery list: kangaroo, key, king, kite. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Kangaroo, Key, King, Kite. Drone chữ K bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ K hạ hộp **"Kangaroo"** (con chuột túi) xuống cho **the kangaroos** (gia đình chuột túi) ở Kangaroo Valley; món hàng hiện rõ, người nhận rất vui. | Hello, kangaroo! This box is for you! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ K hạ hộp **"Key"** (chìa khóa) xuống cho **the ranger** (chú kiểm lâm) ở Kangaroo Valley; món hàng hiện rõ, người nhận rất vui. | A key for the ranger! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ K hạ hộp **"King"** (nhà vua (đồ chơi)) xuống cho **the king** (nhà vua) ở Kangaroo Valley; món hàng hiện rõ, người nhận rất vui. | Hello, king! This box is for you! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ K hạ hộp **"Kite"** (con diều) xuống cho **the boy** (cậu bé) ở Kangaroo Valley; món hàng hiện rõ, người nhận rất vui. | A kite for the boy! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Kk"** đỏ to phát sáng vàng. | Hooray! K is shining! K says /k/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Kk" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Kangaroo Valley. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: kite, key, kettle, kangaroo.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: kangaroo, key, king, kite.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

@@ -20,17 +20,17 @@ Cách gọi Codex: **"Đọc de-bai-phonics/i.md và làm theo"**. Lưu **một*
 |---|---|---|---|
 | 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Ice Kingdom"**, phong cảnh đặc trưng của Vương quốc băng hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Ice Kingdom! |
 | 2 | Ông: "Let's check the delivery list for Ice Kingdom, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Ice Kingdom, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Igloo, 2 Insect, 3 Ink, 4 Iguana, mỗi dòng có hình nhỏ món hàng. | The delivery list: igloo, insect, ink, iguana. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Igloo, Insect, Ink, Iguana. Drone chữ I bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ I hạ hộp **"Igloo"** (nhà tuyết (đồ chơi)) xuống cho **the penguin** (chú chim cánh cụt) ở Ice Kingdom; món hàng hiện rõ, người nhận rất vui. | An igloo for the penguin! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ I hạ hộp **"Insect"** (côn trùng) xuống cho **the scientist** (nhà khoa học) ở Ice Kingdom; món hàng hiện rõ, người nhận rất vui. | An insect for the scientist! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ I hạ hộp **"Ink"** (mực) xuống cho **the writer** (nhà văn) ở Ice Kingdom; món hàng hiện rõ, người nhận rất vui. | Ink for the writer! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ I hạ hộp **"Iguana"** (kỳ đà) xuống cho **the vet** (bác sĩ thú y) ở Ice Kingdom; món hàng hiện rõ, người nhận rất vui. | An iguana for the vet! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Insect, 2 Ink, 3 Igloo, 4 Iguana, mỗi dòng có hình nhỏ món hàng. | The delivery list: insect, ink, igloo, iguana. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Insect, Ink, Igloo, Iguana. Drone chữ I bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ I hạ hộp **"Insect"** (côn trùng) xuống cho **the explorer** (bạn nhà thám hiểm) ở Ice Kingdom; món hàng hiện rõ, người nhận rất vui. | An insect for the explorer! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ I hạ hộp **"Ink"** (mực) xuống cho **the scientist** (bác nhà khoa học) ở Ice Kingdom; món hàng hiện rõ, người nhận rất vui. | Ink for the scientist! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ I hạ hộp **"Igloo"** (nhà tuyết (mô hình)) xuống cho **the kids** (các bạn nhỏ) ở Ice Kingdom; món hàng hiện rõ, người nhận rất vui. | An igloo for the kids! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ I hạ hộp **"Iguana"** (kỳ đà) xuống cho **the ranger** (chú kiểm lâm) ở Ice Kingdom; món hàng hiện rõ, người nhận rất vui. | An iguana for the ranger! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Ii"** đỏ to phát sáng vàng. | Hooray! I is shining! I says /ɪ/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Ii" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Ice Kingdom. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: igloo, insect, ink, iguana.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: insect, ink, igloo, iguana.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.
