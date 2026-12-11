@@ -1,5 +1,7 @@
 # Lệnh cho Codex: vẽ nhân vật khóa Phonics Easy
 
+> **Cập nhật 2026-12-10:** nhân vật truyện đã đổi theo tranh mẫu `mau-nhan-vat/phonics-mau-a.png`, xem `LENH-PHONICS.md`. File này **chỉ còn dùng phần A (Bé Mầm)**; phần B–E bỏ.
+
 Cách gọi Codex: **"Đọc LENH-PHONICS-NHAN-VAT.md và làm theo"**. Muốn chia nhỏ thì gọi "làm phần A", "làm phần B"…
 
 Khóa **Phonics Easy** kể chuyện *Bé Mầm và chuyến tàu đi tìm Âm Thanh*:

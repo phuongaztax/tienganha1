@@ -18,6 +18,7 @@
     "hinh-nen": "node tools/hinh-nen.mjs",
     "de-bai-to-mau": "node tools/de-bai-to-mau.mjs",
     "to-mau": "node tools/to-mau.mjs",
-    "be-mam": "node tools/be-mam.mjs"
+    "be-mam": "node tools/be-mam.mjs",
+    "de-bai-phonics": "node tools/de-bai-phonics.mjs"
   }
 }

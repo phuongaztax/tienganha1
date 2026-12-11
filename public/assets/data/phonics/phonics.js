@@ -1,8 +1,8 @@
 /* Khóa Phonics Easy (đặc tả 06): "Bé Mầm và chuyến tàu đi tìm Âm Thanh". Nội dung tự viết, chỉ tham khảo phương pháp phonics chung.
    PH_STATIONS: 5 ga; ga chưa có bài thì soon:1. Mỗi ga: intro 4 khung [emoji, lời], clue (manh mối về chú chim), msg (chữ của mật thư),
      hook (đoạn kết bỏ ngỏ sau khi mở cổng), lessons (id bài).
-   PH_LESSONS[id] = {st, t, say (câu thoại mở bài), items:[{k, g, ip, tip, w:[[từ, emoji, nghĩa]…], fake?:[từ vô nghĩa]}], story:[[en, vi]…], chant:[…]}
-     Ga 1: k là chữ cái (âm đầu); Ga 2: k là họ vần (-at…), âm ghép từ âm từng chữ.
+   PH_LESSONS[id] = {st, t, say?, items:[{k, g, ip, tip, w:[[từ, emoji, nghĩa]…], fake?:[từ vô nghĩa]}], story?, chant, slides?}
+     Ga 1 (pl-<chữ>) dựng từ PH_LANDS (phonics-lands.js): truyện 10 trang + bảng đọc + trò chơi; Ga 2 (ph-<nguyên âm>): k là họ vần (-at…).
    PH_SOUND[chữ] = [IPA, từ gợi ý khi chưa có file âm thanh]. File âm: img/../audio/phonics/<chữ>.mp3 (tools/phonics-am.py). */
 window.PH_SOUND = {
   a: ['æ', 'ant'], b: ['b', 'bus'], c: ['k', 'cat'], d: ['d', 'dog'], e: ['ɛ', 'egg'], f: ['f', 'fish'], g: ['ɡ', 'goat'], h: ['h', 'hat'],
@@ -11,15 +11,18 @@ window.PH_SOUND = {
   x: ['ks', 'box'], y: ['j', 'yak'], z: ['z', 'zebra']
 };
 
+// Mẹo khẩu hình từng âm (hiện ở bảng đọc)
+window.PH_TIP = {"a": "Há miệng rộng, kéo khóe môi sang hai bên, đọc ngắn: \"a\" lai \"e\".","b": "Mím hai môi rồi bật ra thật nhẹ, không thêm \"ờ\" dài phía sau.","c": "Cuống lưỡi chạm vòm họng rồi bật hơi: \"k\" nhẹ, như chữ \"c\" tiếng Việt nhưng có hơi.","d": "Đầu lưỡi chạm lợi trên rồi bật ra, giống \"đ\" nhưng nhẹ hơn.","e": "Miệng mở vừa, đọc ngắn như \"e\" tiếng Việt.","f": "Răng trên chạm nhẹ môi dưới, thổi hơi ra: \"fff\".","g": "Cuống lưỡi chạm vòm họng, bật ra có rung cổ, như \"g\" trong \"gà\".","h": "Chỉ thở hơi ra nhẹ, như \"h\" tiếng Việt.","i": "Miệng mở hẹp, đọc thật ngắn, giữa \"i\" và \"ê\".","j": "Môi hơi chu ra, đọc như \"dj\" ngắn.","k": "Giống âm của chữ c: bật hơi \"k\".","l": "Đầu lưỡi chạm lợi trên, giữ \"lll\".","m": "Mím môi, ngân trong mũi \"mmm\".","n": "Đầu lưỡi chạm lợi trên, ngân \"nnn\".","o": "Há miệng tròn, đọc ngắn như \"o\" lai \"a\".","p": "Mím môi rồi bật hơi mạnh, đặt tay trước miệng sẽ thấy hơi gió.","q": "Qu đọc \"kw\": bật \"k\" rồi chu môi thành \"w\".","r": "Cong lưỡi lên nhưng không chạm vòm miệng, môi hơi tròn: \"rrr\".","s": "Răng khép hờ, đẩy hơi qua kẽ răng: \"sss\" như tiếng rắn.","t": "Đầu lưỡi chạm lợi trên rồi bật hơi: \"t\" có gió.","u": "Miệng mở vừa, đọc ngắn như \"ă\" tiếng Việt.","v": "Răng trên chạm môi dưới như f, nhưng rung cổ: \"vvv\".","w": "Chu tròn môi rồi mở ra: \"w\" như \"qu\" nhẹ.","x": "Đọc \"ks\", thường ở cuối từ.","y": "Lưỡi nâng cao, đọc \"d\" lai \"i\" rất nhẹ, như \"y\" trong \"yêu\".","z": "Như s nhưng rung cổ: \"zzz\" như tiếng ong."};
+
 window.PH_STATIONS = [
-  { id: 'g1', ic: '🏘️', name: 'Làng Chữ Cái', sub: 'Âm của 26 chữ cái', chr: '🐍', chrName: 'Bác bưu tá Mr. S', msg: 'You',
-    intro: [['🏘️', 'Sáng nay, mọi con chữ trong làng của Kim bỗng câm lặng. Biển chợ, sách truyện, thư của ông vẫn còn chữ, nhưng không ai đọc thành tiếng được.'],
-      ['🐦', 'Đêm qua, một chú chim nhỏ lông xám bay ngang làng, mang theo chiếc túi đựng "hạt âm". Túi thủng, hạt âm rơi khắp dọc đường ray.'],
-      ['🌱', 'Bé Mầm là hạt đậu xanh biết nảy mầm, nên chỉ Bé Mầm mới làm được hạt âm mọc lại. Ông ngoại cho chạy lại chuyến tàu cũ Easy Express.'],
-      ['🚂', 'Bạn là Trưởng toa! Mỗi âm bạn học là một hạt âm được trồng lại. Ga đầu tiên: Làng Chữ Cái, nơi bác bưu tá Mr. S đang chờ.']],
-    clue: ['🪶', 'Dưới cột thư có một chiếc lông chim màu xám tro.'],
-    hook: 'Cổng làng mở ra. Có tiếng vỗ cánh rất khẽ… Trên đường ray hiện những dấu chân chim nhỏ, đi thẳng về phía khu rừng.',
-    lessons: ['ph-abc', 'ph-def', 'ph-ghi', 'ph-jkl', 'ph-mno', 'ph-pqr', 'ph-stu', 'ph-vwx', 'ph-yz'] },
+  { id: 'g1', ic: '🚂', name: 'Alphabet World', sub: '26 vùng đất, mỗi chữ cái một chuyến giao hàng', chr: '🚁', chrName: 'Ông lái tàu, Kim và drone giao hàng', msg: 'You',
+    intro: [['🚂', 'Ông ngoại lái tàu Easy Express đi khắp Alphabet World, nơi có 26 vùng đất, mỗi vùng mang tên một chữ cái.'],
+      ['📦', 'Mỗi vùng đất có 4 hộp hàng đặc biệt. Tên món hàng đều bắt đầu bằng chữ cái của vùng đất đó: Apple Garden có apple, ant, alligator, axe.'],
+      ['🚁', 'Kim là phụ giao hàng, điều khiển drone mang từng hộp tới đúng người nhận.'],
+      ['🌱', 'Bé Mầm sẽ hướng dẫn bạn đọc chữ cái và các từ. Chọn vùng đất bạn thích để bắt đầu, không cần theo thứ tự!']],
+    clue: ['🪶', 'Trên nóc toa tàu có một chiếc lông chim màu xám tro. Ai đã ghé qua đây?'],
+    hook: 'Tàu rời Alphabet World. Có tiếng vỗ cánh rất khẽ… Trên đường ray hiện những dấu chân chim nhỏ, đi thẳng về phía khu rừng.',
+    lessons: 'abcdefghijklmnopqrstuvwxyz'.split('').map((c) => 'pl-' + c) },
   { id: 'g2', ic: '🌳', name: 'Rừng Vần Ngắn', sub: 'Âm ngắn a e i o u, ghép từ 3 chữ', chr: '👾', chrName: 'Quái vật Zat, Gop, Mib', msg: 'can',
     intro: [['🌳', 'Tàu dừng ở Rừng Vần Ngắn. Ở đây mỗi họ vần là một gia đình: nhà -at, nhà -en, nhà -ig, nhà -og, nhà -ug.'],
       ['👾', 'Ba quái vật tinh nghịch Zat, Gop và Mib chặn đường: "Muốn qua thì đọc đúng tên tụi tớ!" Tên của chúng chẳng có nghĩa gì cả.'],
@@ -34,63 +37,33 @@ window.PH_STATIONS = [
 ];
 
 window.PH_LESSONS = (function () {
-  const L = (k, tip, w) => ({ k, g: k.toUpperCase() + k, ip: '/' + window.PH_SOUND[k][0] + '/', tip, w });
-  return {
-  // ===== Ga 1: Làng Chữ Cái (âm đầu của chữ cái)
-  'ph-abc': { st: 'g1', t: 'Aa · Bb · Cc', say: 'Bác Mr. S đưa cho Kim ba lá thư đầu tiên: A, B và C!', items: [
-    L('a', 'Há miệng rộng, kéo khóe môi sang hai bên, đọc ngắn: "a" lai "e".', [['ant', '🐜', 'con kiến'], ['apple', '🍎', 'quả táo'], ['axe', '🪓', 'cái rìu'], ['alligator', '🐊', 'cá sấu']]),
-    L('b', 'Mím hai môi rồi bật ra thật nhẹ, không thêm "ờ" dài phía sau.', [['bus', '🚌', 'xe buýt'], ['bear', '🐻', 'con gấu'], ['banana', '🍌', 'quả chuối'], ['ball', '🏀', 'quả bóng']]),
-    L('c', 'Cuống lưỡi chạm vòm họng rồi bật hơi: "k" nhẹ, như chữ "c" tiếng Việt nhưng có hơi.', [['cat', '🐱', 'con mèo'], ['cup', '☕', 'cái cốc'], ['car', '🚗', 'xe ô tô'], ['cake', '🎂', 'bánh ngọt']])],
-    story: [['A cat.', 'Một con mèo.'], ['A cake.', 'Một cái bánh.'], ['A cat and a cake!', 'Một con mèo và một cái bánh!']],
-    chant: ['a, a, ant!', 'b, b, bus!', 'c, c, cat!'] },
-  'ph-def': { st: 'g1', t: 'Dd · Ee · Ff', say: 'Nhà chữ D, E, F đóng cửa im ỉm. Mình trồng hạt âm cho chúng nhé!', items: [
-    L('d', 'Đầu lưỡi chạm lợi trên rồi bật ra, giống "đ" nhưng nhẹ hơn.', [['dog', '🐶', 'con chó'], ['duck', '🦆', 'con vịt'], ['drum', '🥁', 'cái trống'], ['door', '🚪', 'cái cửa']]),
-    L('e', 'Miệng mở vừa, đọc ngắn như "e" tiếng Việt.', [['egg', '🥚', 'quả trứng'], ['elephant', '🐘', 'con voi'], ['envelope', '✉️', 'phong bì'], ['elf', '🧝', 'chú yêu tinh']]),
-    L('f', 'Răng trên chạm nhẹ môi dưới, thổi hơi ra: "fff".', [['fish', '🐟', 'con cá'], ['fox', '🦊', 'con cáo'], ['frog', '🐸', 'con ếch'], ['fan', '🪭', 'cái quạt']])],
-    story: [['A dog.', 'Một con chó.'], ['A duck.', 'Một con vịt.'], ['A dog and a duck and a fish!', 'Một con chó, một con vịt và một con cá!']],
-    chant: ['d, d, dog!', 'e, e, egg!', 'f, f, fish!'] },
-  'ph-ghi': { st: 'g1', t: 'Gg · Hh · Ii', say: 'Hạt âm G vừa nảy mầm, bên cạnh còn hạt H và hạt I.', items: [
-    L('g', 'Cuống lưỡi chạm vòm họng, bật ra có rung cổ, như "g" trong "gà".', [['goat', '🐐', 'con dê'], ['girl', '👧', 'bé gái'], ['gift', '🎁', 'món quà'], ['guitar', '🎸', 'đàn ghi-ta']]),
-    L('h', 'Chỉ thở hơi ra nhẹ, như "h" tiếng Việt.', [['hat', '🎩', 'cái mũ'], ['horse', '🐴', 'con ngựa'], ['house', '🏠', 'ngôi nhà'], ['hand', '✋', 'bàn tay']]),
-    L('i', 'Miệng mở hẹp, đọc thật ngắn, giữa "i" và "ê".', [['insect', '🐛', 'côn trùng'], ['ink', '🖋️', 'mực'], ['inch', '📏', 'đơn vị inch'], ['igloo', '🛖', 'nhà tuyết']])],
-    story: [['A girl.', 'Một bạn gái.'], ['A hat.', 'Một cái mũ.'], ['A girl and a hat and a gift!', 'Một bạn gái, một cái mũ và một món quà!']],
-    chant: ['g, g, goat!', 'h, h, hat!', 'i, i, ink!'] },
-  'ph-jkl': { st: 'g1', t: 'Jj · Kk · Ll', say: 'Mr. S kêu "sss" vui vẻ: "Cháu giỏi quá! Tiếp theo là J, K, L."', items: [
-    L('j', 'Môi hơi chu ra, đọc như "dj" ngắn.', [['jam', '🍯', 'mứt'], ['juice', '🧃', 'nước ép'], ['jeans', '👖', 'quần bò'], ['jellyfish', '🪼', 'con sứa']]),
-    L('k', 'Giống âm của chữ c: bật hơi "k".', [['kite', '🪁', 'con diều'], ['key', '🔑', 'chìa khóa'], ['king', '🤴', 'nhà vua'], ['kangaroo', '🦘', 'chuột túi']]),
-    L('l', 'Đầu lưỡi chạm lợi trên, giữ "lll".', [['lion', '🦁', 'sư tử'], ['leaf', '🍃', 'chiếc lá'], ['lemon', '🍋', 'quả chanh'], ['lamp', '🪔', 'cái đèn']])],
-    story: [['A king.', 'Một nhà vua.'], ['A kite.', 'Một con diều.'], ['A king and a kite and a lion!', 'Một nhà vua, một con diều và một sư tử!']],
-    chant: ['j, j, jam!', 'k, k, kite!', 'l, l, lion!'] },
-  'ph-mno': { st: 'g1', t: 'Mm · Nn · Oo', say: 'Hạt âm M kêu "mmm" như khi ăn món ngon đó!', items: [
-    L('m', 'Mím môi, ngân trong mũi "mmm".', [['moon', '🌙', 'mặt trăng'], ['monkey', '🐵', 'con khỉ'], ['milk', '🥛', 'sữa'], ['mouse', '🐭', 'con chuột']]),
-    L('n', 'Đầu lưỡi chạm lợi trên, ngân "nnn".', [['nose', '👃', 'cái mũi'], ['nest', '🪺', 'cái tổ'], ['net', '🥅', 'cái lưới'], ['nut', '🥜', 'hạt lạc']]),
-    L('o', 'Há miệng tròn, đọc ngắn như "o" lai "a".', [['octopus', '🐙', 'bạch tuộc'], ['ox', '🐂', 'con bò đực'], ['otter', '🦦', 'rái cá'], ['olive', '🫒', 'quả ô-liu']])],
-    story: [['A monkey.', 'Một con khỉ.'], ['A moon.', 'Mặt trăng.'], ['A monkey and a moon and a nest!', 'Một con khỉ, mặt trăng và một cái tổ!']],
-    chant: ['m, m, moon!', 'n, n, nose!', 'o, o, octopus!'] },
-  'ph-pqr': { st: 'g1', t: 'Pp · Qq · Rr', say: 'Chú ý nhé: chữ Q luôn đi cùng chữ u, đọc là "kw"!', items: [
-    L('p', 'Mím môi rồi bật hơi mạnh, đặt tay trước miệng sẽ thấy hơi gió.', [['pig', '🐷', 'con lợn'], ['pen', '🖊️', 'cái bút'], ['pizza', '🍕', 'bánh pi-za'], ['panda', '🐼', 'gấu trúc']]),
-    L('q', 'Qu đọc "kw": bật "k" rồi chu môi thành "w".', [['queen', '👸', 'nữ hoàng'], ['quiet', '🤫', 'yên lặng'], ['question', '❓', 'câu hỏi'], ['quilt', '🛏️', 'chăn bông']]),
-    L('r', 'Cong lưỡi lên nhưng không chạm vòm miệng, môi hơi tròn: "rrr".', [['rabbit', '🐰', 'con thỏ'], ['rainbow', '🌈', 'cầu vồng'], ['rose', '🌹', 'hoa hồng'], ['robot', '🤖', 'người máy']])],
-    story: [['A pig.', 'Một con lợn.'], ['A queen.', 'Một nữ hoàng.'], ['A pig and a queen and a robot!', 'Một con lợn, một nữ hoàng và một người máy!']],
-    chant: ['p, p, pig!', 'q, q, queen!', 'r, r, rabbit!'] },
-  'ph-stu': { st: 'g1', t: 'Ss · Tt · Uu', say: 'Mr. S reo lên: "Sss! Đến chữ của bác rồi!"', items: [
-    L('s', 'Răng khép hờ, đẩy hơi qua kẽ răng: "sss" như tiếng rắn.', [['sun', '☀️', 'mặt trời'], ['sock', '🧦', 'chiếc tất'], ['snake', '🐍', 'con rắn'], ['sandwich', '🥪', 'bánh mì kẹp']]),
-    L('t', 'Đầu lưỡi chạm lợi trên rồi bật hơi: "t" có gió.', [['tiger', '🐯', 'con hổ'], ['tent', '⛺', 'cái lều'], ['tomato', '🍅', 'cà chua'], ['turtle', '🐢', 'con rùa']]),
-    L('u', 'Miệng mở vừa, đọc ngắn như "ă" tiếng Việt.', [['umbrella', '☂️', 'cái ô'], ['up', '⬆️', 'lên trên'], ['uncle', '🧔', 'chú, bác'], ['underwear', '🩲', 'quần lót']])],
-    story: [['A sun.', 'Mặt trời.'], ['A tent.', 'Một cái lều.'], ['A snake in a tent!', 'Một con rắn trong lều!']],
-    chant: ['s, s, sun!', 't, t, tiger!', 'u, u, up!'] },
-  'ph-vwx': { st: 'g1', t: 'Vv · Ww · Xx', say: 'Chữ X hay đứng cuối từ, đọc "ks" như trong box!', items: [
-    L('v', 'Răng trên chạm môi dưới như f, nhưng rung cổ: "vvv".', [['van', '🚐', 'xe tải nhỏ'], ['violin', '🎻', 'đàn vi-ô-lông'], ['volcano', '🌋', 'núi lửa'], ['vest', '🦺', 'áo gi-lê']]),
-    L('w', 'Chu tròn môi rồi mở ra: "w" như "qu" nhẹ.', [['web', '🕸️', 'mạng nhện'], ['watch', '⌚', 'đồng hồ đeo tay'], ['whale', '🐳', 'cá voi'], ['worm', '🪱', 'con giun']]),
-    L('x', 'Đọc "ks", thường ở cuối từ.', [['box', '📦', 'cái hộp'], ['six', '6️⃣', 'số sáu'], ['fox', '🦊', 'con cáo'], ['taxi', '🚕', 'xe tắc-xi']])],
-    story: [['A fox.', 'Một con cáo.'], ['A box.', 'Một cái hộp.'], ['A fox in a box!', 'Một con cáo trong hộp!']],
-    chant: ['v, v, van!', 'w, w, web!', 'x, x, box!'] },
-  'ph-yz': { st: 'g1', t: 'Yy · Zz', say: 'Hai hạt âm cuối cùng của làng! Trồng xong là cổng làng sẽ hiện ra.', items: [
-    L('y', 'Lưỡi nâng cao, đọc "d" lai "i" rất nhẹ, như "y" trong "yêu".', [['yo-yo', '🪀', 'cái yo-yo'], ['yak', '🐃', 'bò tây tạng'], ['yellow', '💛', 'màu vàng'], ['yawn', '🥱', 'ngáp']]),
-    L('z', 'Như s nhưng rung cổ: "zzz" như tiếng ong.', [['zebra', '🦓', 'ngựa vằn'], ['zero', '0️⃣', 'số không'], ['zipper', '🤐', 'khóa kéo'], ['zoo', '🦒', 'sở thú']])],
-    story: [['A yak.', 'Một con bò tây tạng.'], ['A zebra.', 'Một con ngựa vằn.'], ['A yak and a zebra at the zoo!', 'Một con bò tây tạng và một con ngựa vằn ở sở thú!']],
-    chant: ['y, y, yak!', 'z, z, zebra!', 'z, z, zoo!'] },
-
+  const S = window.PH_SOUND, T = window.PH_TIP, out = {};
+  // ===== Ga 1: Alphabet World, mỗi chữ cái một bài (id pl-<chữ>), dựng từ PH_LANDS (phonics-lands.js)
+  // Lời 10 trang khớp tranh mẫu (image-phonics-1): 1 cổng vùng đất · 2 ông nhắc xem danh sách · 3 bảng Delivery List · 4 bốn hộp, gọi drone
+  // · 5–8 drone giao từng hộp · 9 toa chữ cái sáng lên · 10 đi giao chuyến sau.
+  const NOA = new Set(['honey', 'jam', 'juice', 'milk', 'yogurt', 'ink', 'underwear', 'goggles', 'jeans']);
+  const art = (w) => NOA.has(w) ? '' : /^[aeiou]/.test(w) && !/^u[nk]i|^uku/.test(w) ? 'an ' : 'a ';
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  (window.PH_LANDS || []).forEach(([k, land, landVi, ic, ws, note]) => {
+    const U = k.toUpperCase(), ip = '/' + S[k][0] + '/', w4 = ws.map((w) => w[0]);
+    out['pl-' + k] = { st: 'g1', k, t: U + k + ' · ' + land, land, landVi, ic, note,
+      items: [{ k, g: U + k, ip, tip: T[k] || '', w: ws.map(([w, e, vi]) => [w, e, vi]) }],
+      del: ws.map(([w, e, vi, who, whoVi, whoE]) => ({ w, e, vi, who, whoVi, whoE })),
+      slides: [
+        { en: 'Choo choo! Welcome to ' + land + '!', vi: 'Tu tu! Chào mừng tới ' + landVi + '!', sc: 'park|🚂 ' + ic + '|👴 👧' },
+        { en: "Let's check the delivery list for " + land + ', Kim!', vi: 'Kim ơi, cùng xem danh sách giao hàng của ' + landVi + ' nào!', sc: 'home|👴 👧|📋' },
+        { en: 'The delivery list: ' + w4.join(', ') + '.', vi: 'Danh sách giao hàng: ' + ws.map((w) => w[0] + ' (' + w[2] + ')').join(', ') + '.',
+          say: ['The delivery list:', ...w4.flatMap((w, i) => [String(i + 1), { w }])], sc: 'home|' + ws.map((w) => w[1]).join(' ') + '|📋', ws: w4 },
+        { en: "Here are the four boxes! Let's call the delivery drone!", vi: 'Đây là bốn hộp hàng! Gọi drone giao hàng thôi!', sc: 'home|📦 📦 📦 📦|👧 🚁' },
+        ...ws.map(([w, e, vi, who, whoVi, whoE, own]) => {
+          const en = own ? own[0] : cap(art(w) + w) + ' for ' + who + '!', v = own ? own[1] : cap(vi) + ' cho ' + whoVi + '!';
+          return { en, vi: v, say: [{ s: k }, { s: k }, { w }, en], sc: 'park|' + e + ' ' + whoE + '|🚁', ws: [w] }; }),
+        { en: 'Hooray! ' + U + ' is shining! ' + U + ' says ' + ip + '.', vi: 'Hoan hô! Toa chữ ' + U + ' sáng lên rồi! Chữ ' + U + ' đọc là ' + ip + '.',
+          say: ['Hooray! ' + U + ' is shining!', U + ' says', { s: k }], sc: 'sky|✨|🚂', big: U + k },
+        { en: "Great job! Let's go to the next delivery!", vi: 'Giỏi lắm! Đi giao chuyến hàng tiếp theo nào!', sc: 'sky|🚂|👴 👧' }],
+      chant: ws.map((w) => k + ', ' + k + ', ' + w[0] + '!') };
+  });
+  return Object.assign(out, {
   // ===== Ga 2: Rừng Vần Ngắn (ghép phụ âm + vần)
   'ph-a': { st: 'g2', t: 'Âm a ngắn: -at · -an · -ap', say: 'Nhà -at, nhà -an và nhà -ap đang đợi bạn gõ cửa!', items: [
     { k: 'at', g: '-at', ip: '/æt/', tip: 'a ngắn + t. Đổi chữ đầu là có từ mới: c-at, b-at, h-at.', w: [['cat', '🐱', 'con mèo'], ['bat', '🦇', 'con dơi'], ['hat', '🎩', 'cái mũ'], ['rat', '🐀', 'con chuột']], fake: ['zat', 'jat'] },
@@ -122,5 +95,5 @@ window.PH_LESSONS = (function () {
     { k: 'ub', g: '-ub', ip: '/ʌb/', tip: 'u ngắn + b.', w: [['tub', '🛁', 'bồn tắm'], ['cub', '🐻', 'gấu con'], ['rub', '🧽', 'chà, xoa'], ['sub', '🥪', 'bánh mì dài']], fake: ['mub', 'jub'] }],
     story: [['A bug in the sun.', 'Một con bọ dưới nắng.'], ['A cub in a tub.', 'Một chú gấu con trong bồn tắm.'], ['Run, bug, run!', 'Chạy đi, bọ ơi, chạy đi!'], ['Hug, hug! It is fun!', 'Ôm nào! Vui quá!']],
     chant: ['bug, mug, hug, rug!', 'sun, run, bun, fun!', 'tub, cub, rub, sub!'] }
-};
+});
 })();

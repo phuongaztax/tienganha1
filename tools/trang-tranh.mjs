@@ -22,10 +22,10 @@ if (ARG_SRC) {
   JOBS.push([ARG_SRC, ARG_ID]);
 } else {
   const w = {}; w.window = w; vm.createContext(w); const D = path.join(ROOT, 'public/assets/data');
-  for (const f of ['a1/content.js', 'a2/content-a2.js', 'b1/content-b1.js', 'b2/content-b2.js', 'starters/content-st.js', 'movers/content-mv.js', 'flyers/content-fl.js', 'toeic/content-toeic.js', 'c1/content-c1.js', 'c2/content-c2.js'])
+  for (const f of ['a1/content.js', 'a2/content-a2.js', 'b1/content-b1.js', 'b2/content-b2.js', 'starters/content-st.js', 'movers/content-mv.js', 'flyers/content-fl.js', 'toeic/content-toeic.js', 'c1/content-c1.js', 'c2/content-c2.js', 'ke-toan/content-kt.js', 'ke-toan/content-kt-2.js'])
     if (fs.existsSync(path.join(D, f))) vm.runInContext(fs.readFileSync(path.join(D, f), 'utf8'), w);
   const LEN = {}, BYTITLE = {}; const slug = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  for (const k of ['A1', 'A2', 'B1', 'B2', 'ST', 'MV', 'FL', 'TOEIC', 'C1', 'C2']) for (const s of w[k + '_STORIES'] || []) { LEN[s.id] = s.s.length; BYTITLE[slug(s.title)] = s.id; }
+  for (const k of ['A1', 'A2', 'B1', 'B2', 'ST', 'MV', 'FL', 'TOEIC', 'C1', 'C2', 'KT']) for (const s of w[k + '_STORIES'] || []) { LEN[s.id] = s.s.length; BYTITLE[slug(s.title)] = s.id; }
   const ALIAS = { 'linh-o-cong-vien': 'so-thich' }; // thư mục đặt tên tự do trước khi có AGENTS.md
   const ids = Object.keys(LEN).sort((a, b) => b.length - a.length);
   for (const top of fs.readdirSync(ROOT).filter((d) => /^truyen-ngan-/.test(d) && fs.statSync(path.join(ROOT, d)).isDirectory()))
