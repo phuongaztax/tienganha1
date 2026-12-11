@@ -16,10 +16,11 @@ window.PH_TIP = {"a": "Há miệng rộng, kéo khóe môi sang hai bên, đọc
 
 window.PH_STATIONS = [
   { id: 'g1', ic: '🚂', name: 'Alphabet World', sub: '26 vùng đất, mỗi chữ cái một chuyến giao hàng', chr: '🚁', chrName: 'Ông lái tàu, Kim và drone giao hàng', msg: 'You',
-    intro: [['🚂', 'Ông ngoại lái tàu Easy Express đi khắp Alphabet World, nơi có 26 vùng đất, mỗi vùng mang tên một chữ cái.'],
-      ['📦', 'Mỗi vùng đất có 4 hộp hàng đặc biệt. Tên món hàng đều bắt đầu bằng chữ cái của vùng đất đó: Apple Garden có apple, ant, alligator, axe.'],
-      ['🚁', 'Kim là phụ giao hàng, điều khiển drone mang từng hộp tới đúng người nhận.'],
-      ['🌱', 'Bé Mầm sẽ hướng dẫn bạn đọc chữ cái và các từ. Chọn vùng đất bạn thích để bắt đầu, không cần theo thứ tự!']],
+    intro: [['🚂', 'Ông ngoại của Kim là người lái tàu Easy Express. Ông đã lái tàu đi khắp nơi, nhưng có một vùng đất ông chưa từng tới.'],
+      ['🗺️', 'Một ngày nọ, Kim đưa ông tấm bản đồ Alphabet World. Trên bản đồ có 26 vùng đất bí ẩn, mỗi vùng mang tên một chữ cái, từ Apple Garden tới Zoo Park.'],
+      ['📦', 'Hai ông cháu quyết định lên đường khám phá. Ở mỗi vùng đất, tàu chở 4 hộp hàng có dấu hỏi. Tên món hàng đều bắt đầu bằng chữ cái của vùng đó, và Kim điều khiển drone giao từng hộp.'],
+      ['❓', 'Giao xong 4 hộp, một toa chữ cái trên tàu sáng lên. Khi đủ 26 toa cùng sáng, bí ẩn của Alphabet World sẽ được giải mã.'],
+      ['🔍', 'Hãy theo dõi cuộc hành trình của hai ông cháu để cùng giải mã bí ẩn nhé! Chọn vùng đất bạn thích để bắt đầu, không cần theo thứ tự.']],
     clue: ['🪶', 'Trên nóc toa tàu có một chiếc lông chim màu xám tro. Ai đã ghé qua đây?'],
     hook: 'Tàu rời Alphabet World. Có tiếng vỗ cánh rất khẽ… Trên đường ray hiện những dấu chân chim nhỏ, đi thẳng về phía khu rừng.',
     lessons: 'abcdefghijklmnopqrstuvwxyz'.split('').map((c) => 'pl-' + c) },

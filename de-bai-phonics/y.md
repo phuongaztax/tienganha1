@@ -20,17 +20,17 @@ Cách gọi Codex: **"Đọc de-bai-phonics/y.md và làm theo"**. Lưu **một*
 |---|---|---|---|
 | 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Yogurt Factory"**, phong cảnh đặc trưng của Nhà máy sữa chua hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Yogurt Factory! |
 | 2 | Ông: "Let's check the delivery list for Yogurt Factory, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Yogurt Factory, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Yogurt, 2 Yo-yo, 3 Yarn, 4 Yak, mỗi dòng có hình nhỏ món hàng. | The delivery list: yogurt, yo-yo, yarn, yak. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Yogurt, Yo-yo, Yarn, Yak. Drone chữ Y bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ Y hạ hộp **"Yogurt"** (sữa chua) xuống cho **the girl** (cô bé) ở Yogurt Factory; món hàng hiện rõ, người nhận rất vui. | Yogurt for the girl! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ Y hạ hộp **"Yo-yo"** (cái yo-yo) xuống cho **the boy** (cậu bé) ở Yogurt Factory; món hàng hiện rõ, người nhận rất vui. | A yo-yo for the boy! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ Y hạ hộp **"Yarn"** (cuộn len) xuống cho **the grandma** (bà ngoại) ở Yogurt Factory; món hàng hiện rõ, người nhận rất vui. | A yarn for the grandma! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ Y hạ hộp **"Yak"** (bò Tây Tạng) xuống cho **the farmer** (bác nông dân) ở Yogurt Factory; món hàng hiện rõ, người nhận rất vui. | A yak for the farmer! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Yo-yo, 2 Yak, 3 Yogurt, 4 Yacht, mỗi dòng có hình nhỏ món hàng. | The delivery list: yo-yo, yak, yogurt, yacht. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Yo-yo, Yak, Yogurt, Yacht. Drone chữ Y bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ Y hạ hộp **"Yo-yo"** (cái yo-yo) xuống cho **the factory** (nhà máy) ở Yogurt Factory; món hàng hiện rõ, người nhận rất vui. | A red yo-yo! Spin, spin! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ Y hạ hộp **"Yak"** (bò Tây Tạng) xuống cho **the yak** (bò Tây Tạng) ở Yogurt Factory; món hàng hiện rõ, người nhận rất vui. | Hello, yak! This box is for you! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ Y hạ hộp **"Yogurt"** (sữa chua) xuống cho **the factory** (nhà máy) ở Yogurt Factory; món hàng hiện rõ, người nhận rất vui. | Yummy yogurt with berries! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ Y hạ hộp **"Yacht"** (du thuyền) xuống cho **the sea** (biển) ở Yogurt Factory; món hàng hiện rõ, người nhận rất vui. | A white yacht on the sea! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Yy"** đỏ to phát sáng vàng. | Hooray! Y is shining! Y says /j/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Yy" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Yogurt Factory. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: yogurt, yo-yo, yarn, yak.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: yo-yo, yak, yogurt, yacht.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

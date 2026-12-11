@@ -1,4 +1,4 @@
-# Chữ Z: Zoo Park (Công viên sở thú)
+# Chữ Z: Zoo Park (Thảo Cầm Viên Sài Gòn)
 
 Cách gọi Codex: **"Đọc de-bai-phonics/z.md và làm theo"**. Lưu **một** ảnh: `../image-phonics-1/z.png` (1024×1536).
 
@@ -18,19 +18,19 @@ Cách gọi Codex: **"Đọc de-bai-phonics/z.md và làm theo"**. Lưu **một*
 
 | Khung | Bong bóng thoại (nguyên văn) | Nội dung tranh | Câu web đọc |
 |---|---|---|---|
-| 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Zoo Park"**, phong cảnh đặc trưng của Công viên sở thú hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Zoo Park! |
+| 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Zoo Park"**, phong cảnh đặc trưng của Thảo Cầm Viên Sài Gòn hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Zoo Park! |
 | 2 | Ông: "Let's check the delivery list for Zoo Park, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Zoo Park, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Zebra, 2 Zucchini, 3 Zipper, 4 Zoo ticket, mỗi dòng có hình nhỏ món hàng. | The delivery list: zebra, zucchini, zipper, zoo ticket. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Zebra, Zucchini, Zipper, Zoo ticket. Drone chữ Z bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ Z hạ hộp **"Zebra"** (ngựa vằn) xuống cho **the zookeeper** (chú chăm thú) ở Zoo Park; món hàng hiện rõ, người nhận rất vui. | A zebra for the zookeeper! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ Z hạ hộp **"Zucchini"** (bí ngòi) xuống cho **the cook** (bác đầu bếp) ở Zoo Park; món hàng hiện rõ, người nhận rất vui. | A zucchini for the cook! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ Z hạ hộp **"Zipper"** (khóa kéo) xuống cho **the tailor** (cô thợ may) ở Zoo Park; món hàng hiện rõ, người nhận rất vui. | A zipper for the tailor! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ Z hạ hộp **"Zoo ticket"** (vé sở thú) xuống cho **the kids** (các bạn nhỏ) ở Zoo Park; món hàng hiện rõ, người nhận rất vui. | A zoo ticket for the kids! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Zipper, 2 Zero, 3 Zoo, 4 Zebra, mỗi dòng có hình nhỏ món hàng. | The delivery list: zipper, zero, zoo, zebra. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Zipper, Zero, Zoo, Zebra. Drone chữ Z bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ Z hạ hộp **"Zipper"** (khóa kéo) xuống cho **the jacket** (áo khoác) ở Zoo Park; món hàng hiện rõ, người nhận rất vui. | Zip it up! A big blue zipper! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ Z hạ hộp **"Zero"** (số không) xuống cho **the zoo** (sở thú) ở Zoo Park; món hàng hiện rõ, người nhận rất vui. | Look! A big number zero! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ Z hạ hộp **"Zoo"** (sở thú) xuống cho **the elephants** (các bạn voi) ở Zoo Park; món hàng hiện rõ, người nhận rất vui. | Welcome to the zoo! Hello, elephants! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ Z hạ hộp **"Zebra"** (ngựa vằn) xuống cho **the zebra** (ngựa vằn) ở Zoo Park; món hàng hiện rõ, người nhận rất vui. | Hello, zebra! This box is for you! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Zz"** đỏ to phát sáng vàng. | Hooray! Z is shining! Z says /z/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Zz" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Zoo Park. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: zebra, zucchini, zipper, zoo ticket.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: zipper, zero, zoo, zebra.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

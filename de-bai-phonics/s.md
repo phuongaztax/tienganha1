@@ -20,17 +20,17 @@ Cách gọi Codex: **"Đọc de-bai-phonics/s.md và làm theo"**. Lưu **một*
 |---|---|---|---|
 | 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Sunflower Field"**, phong cảnh đặc trưng của Cánh đồng hướng dương hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Sunflower Field! |
 | 2 | Ông: "Let's check the delivery list for Sunflower Field, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Sunflower Field, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Sun hat, 2 Sock, 3 Sandwich, 4 Seed, mỗi dòng có hình nhỏ món hàng. | The delivery list: sun hat, sock, sandwich, seed. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Sun hat, Sock, Sandwich, Seed. Drone chữ S bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ S hạ hộp **"Sun hat"** (mũ rộng vành) xuống cho **the farmer** (bác nông dân) ở Sunflower Field; món hàng hiện rõ, người nhận rất vui. | A sun hat for the farmer! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ S hạ hộp **"Sock"** (chiếc tất) xuống cho **the baby** (em bé) ở Sunflower Field; món hàng hiện rõ, người nhận rất vui. | A sock for the baby! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ S hạ hộp **"Sandwich"** (bánh mì kẹp) xuống cho **the painter** (chú họa sĩ) ở Sunflower Field; món hàng hiện rõ, người nhận rất vui. | A sandwich for the painter! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ S hạ hộp **"Seed"** (hạt giống) xuống cho **the gardener** (bác làm vườn) ở Sunflower Field; món hàng hiện rõ, người nhận rất vui. | A seed for the gardener! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Seal, 2 Sun, 3 Soap, 4 Socks, mỗi dòng có hình nhỏ món hàng. | The delivery list: seal, sun, soap, socks. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Seal, Sun, Soap, Socks. Drone chữ S bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ S hạ hộp **"Seal"** (hải cẩu) xuống cho **the seal** (hải cẩu) ở Sunflower Field; món hàng hiện rõ, người nhận rất vui. | Hello, seal! This box is for you! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ S hạ hộp **"Sun"** (mặt trời) xuống cho **the sun** (mặt trời) ở Sunflower Field; món hàng hiện rõ, người nhận rất vui. | Look! The sun is smiling! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ S hạ hộp **"Soap"** (xà phòng) xuống cho **the soap** (xà phòng) ở Sunflower Field; món hàng hiện rõ, người nhận rất vui. | Soap and bubbles! Pop, pop! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ S hạ hộp **"Socks"** (đôi tất) xuống cho **the socks** (đôi tất) ở Sunflower Field; món hàng hiện rõ, người nhận rất vui. | Two socks on the line! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Ss"** đỏ to phát sáng vàng. | Hooray! S is shining! S says /s/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Ss" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Sunflower Field. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: sun hat, sock, sandwich, seed.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: seal, sun, soap, socks.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

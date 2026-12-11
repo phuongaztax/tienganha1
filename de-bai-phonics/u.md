@@ -20,17 +20,17 @@ Cách gọi Codex: **"Đọc de-bai-phonics/u.md và làm theo"**. Lưu **một*
 |---|---|---|---|
 | 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Umbrella Town"**, phong cảnh đặc trưng của Thị trấn ô hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Umbrella Town! |
 | 2 | Ông: "Let's check the delivery list for Umbrella Town, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Umbrella Town, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Umbrella, 2 Underwear, 3 Unicorn, 4 Ukulele, mỗi dòng có hình nhỏ món hàng. | The delivery list: umbrella, underwear, unicorn, ukulele. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Umbrella, Underwear, Unicorn, Ukulele. Drone chữ U bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ U hạ hộp **"Umbrella"** (cái ô) xuống cho **the lady** (bà cụ) ở Umbrella Town; món hàng hiện rõ, người nhận rất vui. | An umbrella for the lady! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ U hạ hộp **"Underwear"** (quần lót) xuống cho **the laundry lady** (cô giặt đồ) ở Umbrella Town; món hàng hiện rõ, người nhận rất vui. | Underwear for the laundry lady! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ U hạ hộp **"Unicorn"** (kỳ lân (đồ chơi)) xuống cho **the girl** (cô bé) ở Umbrella Town; món hàng hiện rõ, người nhận rất vui. | A unicorn for the girl! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ U hạ hộp **"Ukulele"** (đàn ukulele) xuống cho **the singer** (chú ca sĩ) ở Umbrella Town; món hàng hiện rõ, người nhận rất vui. | A ukulele for the singer! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Umbrella, 2 Up, 3 Uncle, 4 Umpire, mỗi dòng có hình nhỏ món hàng. | The delivery list: umbrella, up, uncle, umpire. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Umbrella, Up, Uncle, Umpire. Drone chữ U bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ U hạ hộp **"Umbrella"** (cái ô) xuống cho **the girl** (cô bé) ở Umbrella Town; món hàng hiện rõ, người nhận rất vui. | An umbrella for the girl! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ U hạ hộp **"Up"** (lên trên) xuống cho **the boy** (cậu bé) ở Umbrella Town; món hàng hiện rõ, người nhận rất vui. | The boy goes up, up, up! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ U hạ hộp **"Uncle"** (chú, bác) xuống cho **the uncle** (chú) ở Umbrella Town; món hàng hiện rõ, người nhận rất vui. | Hello, uncle! This box is for you! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ U hạ hộp **"Umpire"** (trọng tài) xuống cho **the umpire** (chú trọng tài) ở Umbrella Town; món hàng hiện rõ, người nhận rất vui. | Hello, umpire! This box is for you! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Uu"** đỏ to phát sáng vàng. | Hooray! U is shining! U says /ʌ/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Uu" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Umbrella Town. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: umbrella, underwear, unicorn, ukulele.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: umbrella, up, uncle, umpire.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

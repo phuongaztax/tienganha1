@@ -1,4 +1,4 @@
-# Chữ X: Xylophone Town (Thị trấn đàn mộc cầm)
+# Chữ X: X-mas Village (Làng Giáng sinh)
 
 Cách gọi Codex: **"Đọc de-bai-phonics/x.md và làm theo"**. Lưu **một** ảnh: `../image-phonics-1/x.png` (1024×1536).
 
@@ -18,19 +18,19 @@ Cách gọi Codex: **"Đọc de-bai-phonics/x.md và làm theo"**. Lưu **một*
 
 | Khung | Bong bóng thoại (nguyên văn) | Nội dung tranh | Câu web đọc |
 |---|---|---|---|
-| 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Xylophone Town"**, phong cảnh đặc trưng của Thị trấn đàn mộc cầm hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Xylophone Town! |
-| 2 | Ông: "Let's check the delivery list for Xylophone Town, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Xylophone Town, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Box, 2 Fox, 3 Taxi, 4 Xylophone, mỗi dòng có hình nhỏ món hàng. | The delivery list: box, fox, taxi, xylophone. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Box, Fox, Taxi, Xylophone. Drone chữ X bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ X hạ hộp **"Box"** (cái hộp) xuống cho **the musician** (chú nhạc công) ở Xylophone Town; món hàng hiện rõ, người nhận rất vui. | A box for the musician! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ X hạ hộp **"Fox"** (cáo (đồ chơi)) xuống cho **the girl** (cô bé) ở Xylophone Town; món hàng hiện rõ, người nhận rất vui. | A fox for the girl! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ X hạ hộp **"Taxi"** (tắc-xi (đồ chơi)) xuống cho **the boy** (cậu bé) ở Xylophone Town; món hàng hiện rõ, người nhận rất vui. | A taxi for the boy! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ X hạ hộp **"Xylophone"** (đàn mộc cầm) xuống cho **the teacher** (cô giáo) ở Xylophone Town; món hàng hiện rõ, người nhận rất vui. | A xylophone for the teacher! |
+| 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"X-mas Village"**, phong cảnh đặc trưng của Làng Giáng sinh hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to X-mas Village! |
+| 2 | Ông: "Let's check the delivery list for X-mas Village, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for X-mas Village, Kim! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Fox, 2 Box, 3 Six, 4 Wax, mỗi dòng có hình nhỏ món hàng. | The delivery list: fox, box, six, wax. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Fox, Box, Six, Wax. Drone chữ X bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ X hạ hộp **"Fox"** (con cáo) xuống cho **the fox** (chú cáo) ở X-mas Village; món hàng hiện rõ, người nhận rất vui. | Hello, fox! This box is for you! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ X hạ hộp **"Box"** (cái hộp) xuống cho **the village** (ngôi làng) ở X-mas Village; món hàng hiện rõ, người nhận rất vui. | A gift box! What is inside? |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ X hạ hộp **"Six"** (số sáu) xuống cho **the village** (ngôi làng) ở X-mas Village; món hàng hiện rõ, người nhận rất vui. | Look! A big number six! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ X hạ hộp **"Wax"** (sáp nến) xuống cho **the village** (ngôi làng) ở X-mas Village; món hàng hiện rõ, người nhận rất vui. | Wax candles in the snow! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Xx"** đỏ to phát sáng vàng. | Hooray! X is shining! X says /ks/. |
-| 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Xx" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Xylophone Town. | Great job! Let's go to the next delivery! |
+| 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Xx" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh X-mas Village. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: box, fox, taxi, xylophone.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: fox, box, six, wax.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

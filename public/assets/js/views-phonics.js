@@ -1,7 +1,7 @@
 /* Khóa Phonics Easy (#phonics, đặc tả 06), dùng chung mọi trình độ.
    Dữ liệu: data/phonics/phonics-lands.js (26 vùng đất), phonics.js (ga, bài), phonics-img.js (tranh Codex, bản đồ), phonics-audio.js (âm Kokoro).
    Mọi bài đều mở, không cần học theo thứ tự; trong bài các bước là thẻ bấm tự do.
-   - Ga 1 Alphabet Land (bài pl-<chữ>): chọn trên bản đồ (img/phonics/ban-do.webp, vị trí từng chữ ở MAP, % theo ảnh 1536×1024)
+   - Ga 1 Alphabet World (bài pl-<chữ>): chọn trên bản đồ (img/phonics/ban-do.webp, vị trí từng chữ ở MAP, % theo ảnh 1536×1024)
      → Truyện 10 trang dạng slide (máy đọc, tự lật) → Bảng đọc chữ + 4 hình → trò chơi (nghe chọn hình, âm đầu, bắt hình theo âm).
    - Ga 2 (ph-<nguyên âm>): thẻ âm, nghe chọn, ghép âm, tách âm, quái vật đọc tên, truyện + vè.
    Chơi xong mọi trò của bài: A.S.fin['ph:<bài>'] (+10 XP). Thử thách mật thư mỗi ga: 8 câu, đúng ≥ 6 ghi phg:<ga> (+30 XP).
@@ -101,7 +101,7 @@
   const done = (id) => fin('ph:' + id);
 
   function landsHtml(s) {
-    if (IMG._map && !V.grid) return `<div class="ph-map-img"><img src="/assets/img/phonics/ban-do.webp" alt="Bản đồ Alphabet Land: 26 vùng đất từ A đến Z">
+    if (IMG._map && !V.grid) return `<div class="ph-map-img"><img src="/assets/img/phonics/ban-do.webp" alt="Bản đồ Alphabet World: 26 vùng đất từ A đến Z">
       ${s.lessons.map((id) => { const l = LS[id], p = l && MAP[l.k]; if (!p) return '';
         return `<button class="ph-pin${done(id) ? ' ok' : ''}" style="left:${p[0]}%;top:${p[1]}%" data-les="${id}" aria-label="${l.k.toUpperCase()}: ${esc(l.land)} (${esc(l.landVi)})${done(id) ? ', đã xong' : ''}">${done(id) ? '<span class="ph-tick">✅</span>' : ''}</button>`; }).join('')}</div>
       <p class="muted ph-map-tip">Bấm vào một vùng đất trên bản đồ để học chữ đó. <button class="linkish" data-x="grid">Xem dạng danh sách</button></p>`;
@@ -118,7 +118,7 @@
         <div class="row" style="justify-content:space-between"><span class="muted">${V.intro + 1}/${st.intro.length}</span>
         <span class="row"><button class="btn ghost" data-x="intro-skip">Bỏ qua</button><button class="btn primary" data-x="intro-next">${V.intro + 1 < st.intro.length ? 'Tiếp →' : 'Lên tàu! 🚂'}</button></span></div></section>`; }
     return `<section class="ph-hero card"><div class="ph-hero-top"><h3>🚂 Chuyến tàu Easy Express</h3>
-          <p>Ông ngoại lái tàu, Kim và drone giao hàng đi khắp <b>Alphabet Land</b>. Mỗi vùng đất là một chữ cái: xem truyện 10 trang, rồi học bảng đọc và chơi trò chơi.
+          <p>Ông ngoại của Kim lái tàu Easy Express. Kim đưa ông tấm bản đồ <b>Alphabet World</b> với 26 vùng đất bí ẩn, và hai ông cháu lên đường khám phá. Mỗi vùng đất là một chữ cái: xem truyện 10 trang, rồi học bảng đọc và chơi trò chơi.
             Học đọc tiếng Anh theo âm (phonics): nhìn chữ đọc được từ, nghe từ viết được chữ. Chọn vùng đất bất kỳ, không cần theo thứ tự.</p>
           <p class="ph-adult">👨‍👩‍👧 Bé nhỏ tuổi học: nên có bố mẹ hoặc người lớn ngồi bên cạnh để đọc lời tiếng Việt, bấm giúp và cùng đọc to theo.</p></div>
         <div class="row ph-hero-row"><span class="eyebrow">Mật thư</span>${msgHtml()}<span class="muted">Đã xong ${d}/${ids.length} bài</span><button class="btn ghost" data-x="intro">📖 Truyện mở đầu</button></div></section>

@@ -24,7 +24,7 @@ Cách gọi Codex: **"Đọc de-bai-phonics/r.md và làm theo"**. Lưu **một*
 | 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Rabbit, Rose, Rice, Robot. Drone chữ R bay tới. | Here are the four boxes! Let's call the delivery drone! |
 | 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ R hạ hộp **"Rabbit"** (con thỏ) xuống cho **the rabbit** (chú thỏ) ở Rainbow Valley; món hàng hiện rõ, người nhận rất vui. | Hello, rabbit! This box is for you! |
 | 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ R hạ hộp **"Rose"** (hoa hồng) xuống cho **the valley** (thung lũng) ở Rainbow Valley; món hàng hiện rõ, người nhận rất vui. | What a big red rose! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ R hạ hộp **"Rice"** (gạo, cơm) xuống cho **the girl** (cô bé) ở Rainbow Valley; món hàng hiện rõ, người nhận rất vui. | A rice for the girl! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ R hạ hộp **"Rice"** (gạo, cơm) xuống cho **the girl** (cô bé) ở Rainbow Valley; món hàng hiện rõ, người nhận rất vui. | Rice for the girl! |
 | 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ R hạ hộp **"Robot"** (người máy) xuống cho **the robot** (người máy) ở Rainbow Valley; món hàng hiện rõ, người nhận rất vui. | Hello, robot! This box is for you! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Rr"** đỏ to phát sáng vàng. | Hooray! R is shining! R says /ɹ/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Rr" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Rainbow Valley. | Great job! Let's go to the next delivery! |

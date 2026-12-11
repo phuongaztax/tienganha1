@@ -20,17 +20,17 @@ Cách gọi Codex: **"Đọc de-bai-phonics/w.md và làm theo"**. Lưu **một*
 |---|---|---|---|
 | 1 | (không thoại) | Tàu Easy Express chạy qua cổng có biển **"Whale Bay"**, phong cảnh đặc trưng của Vịnh cá voi hai bên đường ray. Ông ngoại vẫy tay trong buồng lái. | Choo choo! Welcome to Whale Bay! |
 | 2 | Ông: "Let's check the delivery list for Whale Bay, Kim!" | Trong toa tàu: ông ngoại chỉ tay, Kim nắm tay hào hứng. | Let's check the delivery list for Whale Bay, Kim! |
-| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Watch, 2 Watermelon, 3 Whale, 4 Wagon, mỗi dòng có hình nhỏ món hàng. | The delivery list: watch, watermelon, whale, wagon. |
-| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Watch, Watermelon, Whale, Wagon. Drone chữ W bay tới. | Here are the four boxes! Let's call the delivery drone! |
-| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ W hạ hộp **"Watch"** (đồng hồ đeo tay) xuống cho **the captain** (thuyền trưởng) ở Whale Bay; món hàng hiện rõ, người nhận rất vui. | A watch for the captain! |
-| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ W hạ hộp **"Watermelon"** (dưa hấu) xuống cho **the kids** (các bạn nhỏ) ở Whale Bay; món hàng hiện rõ, người nhận rất vui. | A watermelon for the kids! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ W hạ hộp **"Whale"** (cá voi (đồ chơi)) xuống cho **the boy** (cậu bé) ở Whale Bay; món hàng hiện rõ, người nhận rất vui. | A whale for the boy! |
-| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ W hạ hộp **"Wagon"** (xe đẩy) xuống cho **the fisherman** (bác ngư dân) ở Whale Bay; món hàng hiện rõ, người nhận rất vui. | A wagon for the fisherman! |
+| 3 | (không thoại) | Ông và Kim xem máy tính bảng; bên cạnh là bảng xanh **"Delivery List"**: 1 Wolf, 2 Web, 3 Water, 4 Watch, mỗi dòng có hình nhỏ món hàng. | The delivery list: wolf, web, water, watch. |
+| 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Wolf, Web, Water, Watch. Drone chữ W bay tới. | Here are the four boxes! Let's call the delivery drone! |
+| 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ W hạ hộp **"Wolf"** (chó sói) xuống cho **the wolf** (chó sói) ở Whale Bay; món hàng hiện rõ, người nhận rất vui. | Hello, wolf! This box is for you! |
+| 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ W hạ hộp **"Web"** (mạng nhện) xuống cho **the tree** (cái cây) ở Whale Bay; món hàng hiện rõ, người nhận rất vui. | Look! A big spider web! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ W hạ hộp **"Water"** (nước) xuống cho **the bay** (vịnh) ở Whale Bay; món hàng hiện rõ, người nhận rất vui. | Cold water! Glug, glug! |
+| 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ W hạ hộp **"Watch"** (đồng hồ đeo tay) xuống cho **the rock** (tảng đá) ở Whale Bay; món hàng hiện rõ, người nhận rất vui. | A big blue watch on the rock! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Ww"** đỏ to phát sáng vàng. | Hooray! W is shining! W says /w/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Ww" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Whale Bay. | Great job! Let's go to the next delivery! |
 
 ## Kiểm tra trước khi báo xong
 - Một ảnh 1024×1536, đủ 10 khung 2 × 5, khe trắng rõ giữa các khung.
 - Ông ngoại, Kim, drone, tàu giống tranh mẫu A–E.
-- Chữ trên tranh đúng chính tả, đúng 4 từ: watch, watermelon, whale, wagon.
+- Chữ trên tranh đúng chính tả, đúng 4 từ: wolf, web, water, watch.
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.

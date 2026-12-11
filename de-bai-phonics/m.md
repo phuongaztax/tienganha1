@@ -24,7 +24,7 @@ Cách gọi Codex: **"Đọc de-bai-phonics/m.md và làm theo"**. Lưu **một*
 | 4 | Kim: "Here are the four boxes! Let's call the delivery drone!" | Kim chỉ vào 4 hộp các-tông trên toa tàu, mỗi hộp có hình và nhãn: Monkey, Milk, Money, Mouse. Drone chữ M bay tới. | Here are the four boxes! Let's call the delivery drone! |
 | 5 | (không thoại) | Kim cầm tay điều khiển, drone chữ M hạ hộp **"Monkey"** (con khỉ) xuống cho **the monkey** (chú khỉ) ở Mountain Village; món hàng hiện rõ, người nhận rất vui. | Hello, monkey! This box is for you! |
 | 6 | (không thoại) | Kim cầm tay điều khiển, drone chữ M hạ hộp **"Milk"** (sữa) xuống cho **the farmer** (bác nông dân) ở Mountain Village; món hàng hiện rõ, người nhận rất vui. | Milk for the farmer! |
-| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ M hạ hộp **"Money"** (tiền) xuống cho **the boy** (cậu bé) ở Mountain Village; món hàng hiện rõ, người nhận rất vui. | A money for the boy! |
+| 7 | (không thoại) | Kim cầm tay điều khiển, drone chữ M hạ hộp **"Money"** (tiền) xuống cho **the boy** (cậu bé) ở Mountain Village; món hàng hiện rõ, người nhận rất vui. | Money for the boy! |
 | 8 | (không thoại) | Kim cầm tay điều khiển, drone chữ M hạ hộp **"Mouse"** (con chuột) xuống cho **the mouse** (chú chuột) ở Mountain Village; món hàng hiện rõ, người nhận rất vui. | Hello, mouse! This box is for you! |
 | 9 | (không thoại) | Ông ngoại giơ ngón cái, Kim chắp tay vui sướng; toa tàu có chữ **"Mm"** đỏ to phát sáng vàng. | Hooray! M is shining! M says /m/. |
 | 10 | Ông: "Great job! Let's go to the next delivery!" | Tàu chạy tiếp, toa "Mm" sáng đèn, các toa sau vẫn có dấu "?", phía sau là cảnh Mountain Village. | Great job! Let's go to the next delivery! |
