@@ -1486,7 +1486,7 @@ html.kid-on,html.kid-on body{overflow:hidden}
 .ta1 .ph-slide-img{width:100%;max-height:62vh;object-fit:contain;display:block}
 .ta1 .ph-slide-pic .scene{width:100%}
 .ta1 .ph-slide-big{font-family:var(--f-display);font-size:7rem;font-weight:800;color:#F9A825;text-shadow:0 0 24px #FFE082;padding:30px}
-.ta1 .ph-slide-n{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.55);color:#fff;border-radius:10px;padding:2px 8px;font-size:.8rem;font-weight:700;line-height:1.4}
+.ta1 .ph-slide-n{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;border-radius:10px;padding:2px 8px;font-size:.8rem;font-weight:700;line-height:1.4}
 .ta1 .ph-slide-en{font-family:var(--f-display);font-size:1.5rem;font-weight:800;margin:12px 0 2px;text-align:center}
 .ta1 .ph-slide-ctl{justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 .ta1 .ph-auto{display:flex;align-items:center;gap:6px;font-weight:600;font-size:.9rem}
