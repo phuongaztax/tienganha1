@@ -14,7 +14,8 @@
   const QA = window.PRE_QA || {};
   const lessonWords = (u) => u.words.slice(0, 4); // phòng khi dữ liệu có chủ đề hơn 4 từ
   const GROW = [['🌰', 'Hạt'], ['🌱', 'Mầm non'], ['🌿', 'Cây non'], ['🌳', 'Cây lớn'], ['🌸', 'Ra hoa'], ['🍎', 'Ra quả']];
-  const SHOW = ['pre-hello', 'pre-colours', 'pre-family', 'pre-numbers']; // từ không đi với "the"
+  const SHOW = ['pre-hello', 'pre-colours', 'pre-family', 'pre-numbers', 'pre-actions', 'pre-size']; // từ không đi với "the"
+  const PLURAL = new Set(['shoes', 'socks', 'grapes']); // từ số nhiều: "Where are the …?"
   const UNLOCK = 2; // học 2 bài của chủ đề trước thì mở chủ đề sau
   const KP = 'ta1-kid', TP = 'ta1-kid-time';
   const K = Object.assign({ min: 8, rate: 0.8, all: false }, (() => { try { return JSON.parse(localStorage.getItem(KP)) || {}; } catch (e) { return {}; } })());
@@ -36,7 +37,7 @@
   const unlocked = (i) => { const us = units(); return K.all || i === 0 || lessonsDone(us[i - 1]) >= UNLOCK; };
   const nextLesson = (u) => { const i = PLAN.findIndex((_, k) => !A.S.fin[lkey(u, k)]); return i >= 0 ? i : Math.floor(Math.random() * PLAN.length); };
   const growIdx = () => { const L = totalDone(), max = units().length * PLAN.length || 1; return L === 0 ? 0 : Math.min(GROW.length - 1, 1 + Math.floor((L / max) * (GROW.length - 1))); };
-  const phrase = (u, w, kind) => SHOW.includes(u.id.replace(/-2$/, '')) ? (kind === 'find' ? `Find ${w}!` : `Show me ${w}!`) : (kind === 'find' ? `Find the ${w}!` : `Where is the ${w}?`);
+  const phrase = (u, w, kind) => SHOW.includes(u.id.replace(/-2$/, '')) ? (kind === 'find' ? `Find ${w}!` : `Show me ${w}!`) : (kind === 'find' ? `Find the ${w}!` : `Where ${PLURAL.has(w) ? 'are' : 'is'} the ${w}?`);
 
   // thời gian học hôm nay (giây)
   const today = () => new Date().toISOString().slice(0, 10);

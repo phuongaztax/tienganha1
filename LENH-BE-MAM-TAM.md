@@ -1,6 +1,6 @@
 # Lệnh cho Codex: vẽ bảng hình Bé Mầm Tí Hon (nhiều hình trên một tấm)
 
-Cách gọi Codex: **"Đọc LENH-BE-MAM-TAM.md và de-bai-be-mam/bm-1.md, vẽ tấm bm-1"** (lần lượt bm-1 … bm-12).
+Cách gọi Codex: **"Đọc LENH-BE-MAM-TAM.md và de-bai-be-mam/bm-13.md, vẽ tấm bm-13"** (đợt 2: lần lượt bm-13 … bm-22; đợt 1 bm-1 … bm-12 đã vẽ xong).
 
 ## Mục tiêu
 
@@ -25,6 +25,18 @@ Bé Mầm Tí Hon (bé 3–5 tuổi) cần hai bộ hình:
 | bm-10 | Vận động: Màu sắc + Gia đình (10, 2 ô cuối trắng) | 3 × 4 |
 | bm-11 | Vận động: Đồ chơi + Nông trại (10, 2 ô cuối trắng) | 3 × 4 |
 | bm-12 | Vận động: Đồ ăn + Số đếm (10, 2 ô cuối trắng) | 3 × 4 |
+| bm-13 | Giai đoạn 2: Quần áo + Thời tiết (8 từ) | 2 × 4 |
+| bm-14 | Nhà em + Giờ tắm (8 từ) | 2 × 4 |
+| bm-15 | Xe cộ + Sở thú (8 từ) | 2 × 4 |
+| bm-16 | Trái cây + Hình khối (8 từ) | 2 × 4 |
+| bm-17 | Bé làm được + To nhỏ (8 từ) | 2 × 4 |
+| bm-18 | Vận động: Quần áo + Thời tiết (10, 2 ô cuối trắng) | 3 × 4 |
+| bm-19 | Vận động: Nhà em + Giờ tắm (10) | 3 × 4 |
+| bm-20 | Vận động: Xe cộ + Sở thú (10) | 3 × 4 |
+| bm-21 | Vận động: Trái cây + Hình khối (10) | 3 × 4 |
+| bm-22 | Vận động: Bé làm được + To nhỏ (10) | 3 × 4 |
+
+**Đợt 2 (bm-13 … bm-22) phải cùng phong cách với đợt 1:** mở `image-be-mam\bm-1.png` và `bm-9.png` đã vẽ làm mẫu (nét, màu nước, ánh sáng, cỡ nhân vật, gương mặt Kim). Toàn bộ hình Bé Mầm trên web phải trông như một bộ.
 
 ## Yêu cầu chung (mọi tấm)
 

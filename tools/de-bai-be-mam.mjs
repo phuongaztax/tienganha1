@@ -1,6 +1,6 @@
 // Xuất đề bài vẽ bảng hình Bé Mầm Tí Hon (nhiều hình trên một tấm để cắt): npm run de-bai-be-mam
 // Kết quả: de-bai-be-mam/bm-1..12.md + tam.json (thứ tự ô cho tools/be-mam-tam.py). Đừng sửa tay các file đó, sửa ở đây.
-// Tấm 1–8: 61 từ vựng (mỗi chủ đề một tấm, lưới 2 cột × 4 hàng); tấm 9–12: 42 câu lệnh Vận động (hai chủ đề một tấm, lưới 3 × 4).
+// Tấm 1–12 (giai đoạn 1, đã vẽ): 61 từ + 42 Vận động. Tấm 13 trở đi: chủ đề giai đoạn 2 (hai chủ đề một tấm từ 2 × 4 và một tấm Vận động 3 × 4).
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -74,6 +74,47 @@ const D = {
   three: 'exactly THREE ripe oranges in one neat row, evenly spaced',
   four: 'exactly FOUR ripe oranges in one neat row, evenly spaced',
   five: 'exactly FIVE ripe oranges in one neat row, evenly spaced',
+  // ----- Giai đoạn 2
+  hat: 'a small yellow straw sun hat for a child, with a pink ribbon',
+  shoes: 'a pair of small red children\'s shoes',
+  shirt: 'a small light blue children\'s T-shirt, laid flat',
+  socks: 'a pair of small striped children\'s socks, pink and white',
+  sun: 'a bright warm yellow sun with soft rays, no face',
+  rain: 'a grey cloud with raindrops falling into a small puddle',
+  wind: 'swirling wind lines blowing a few green leaves and bending a small tree',
+  cloud: 'one big fluffy white cloud on a small patch of light blue sky',
+  bed: 'Kim sitting on a small wooden bed with a pink blanket and a pillow',
+  door: 'Kim knocking on a closed blue wooden door (no backpack)',
+  chair: 'Kim sitting on a small wooden chair, hands on her knees',
+  table: 'Kim crouching under a wooden table, peeking out and smiling',
+  soap: 'a bar of pink soap with a few soap bubbles',
+  towel: 'a soft folded yellow towel',
+  bath: 'Kim sitting in a small bathtub full of bubbles, laughing',
+  toothbrush: 'a child\'s pink toothbrush with a little toothpaste',
+  bus: 'a big yellow bus, side view',
+  bike: 'a small red children\'s bicycle, side view',
+  boat: 'a small wooden boat with a white sail on a little blue water',
+  plane: 'a white passenger plane flying, a small cloud behind',
+  lion: 'a friendly lion with a big golden mane, sitting',
+  monkey: 'a cheeky brown monkey hanging from a branch by one arm',
+  elephant: 'a grey elephant standing, trunk raised',
+  fish: 'a bright orange fish jumping from a little blue water splash',
+  mango: 'one ripe yellow mango with a green leaf',
+  watermelon: 'half a watermelon and one slice, red flesh with black seeds',
+  grapes: 'a bunch of green grapes',
+  pineapple: 'one whole pineapple with green spiky leaves',
+  circle: 'a simple flat red circle shape',
+  square: 'a simple flat blue square shape',
+  star: 'a simple flat yellow five-pointed star shape',
+  heart: 'a simple flat pink heart shape',
+  run: 'Kim running fast, hair flying, motion lines',
+  jump: 'Kim jumping over a small puddle',
+  swim: 'Kim swimming with a pink float ring in blue water',
+  sleep: 'Kim fast asleep, eyes closed, cheek on a pillow, a small moon and stars nearby',
+  big: 'Kim standing next to a very big red ball that is taller than her, Kim looking up amazed',
+  small: 'Kim holding a tiny red ball on her open palm, looking at it',
+  hot: 'Kim fanning her flushed face beside a steaming bowl of soup',
+  cold: 'Kim in a warm scarf and woolly hat, shivering, a few snowflakes',
 };
 // Câu lệnh Vận động: Kim làm động tác (có vệt chuyển động nhẹ), toàn thân trừ khi ghi khác
 const T = {
@@ -119,24 +160,79 @@ const T = {
   'Show me four fingers.': 'Kim holding up exactly FOUR fingers on one hand, waist-up',
   'Touch your nose one time.': 'Kim touching her nose with one finger, one small star burst',
   'Stamp five times.': 'Kim stamping one foot, with exactly FIVE small dust puffs on the ground',
+  // ----- Giai đoạn 2
+  'Put on your hat.': 'Kim putting a yellow straw hat on her head',
+  'Take off your shoes.': 'Kim sitting and pulling off one red shoe',
+  'Button your shirt.': 'Kim buttoning a light blue shirt, waist-up',
+  'Pull up your socks.': 'Kim bending down pulling up striped socks',
+  'Hang up your coat.': 'Kim hanging a small coat on a wall hook, on tiptoe',
+  'Wave to the sun!': 'Kim waving up at a bright yellow sun',
+  'Hide from the rain!': 'Kim covering her head with her hands under falling raindrops',
+  'Blow like the wind!': 'Kim puffing her cheeks and blowing, wind lines and leaves flying',
+  'Float like a cloud.': 'Kim with arms spread gently, standing on tiptoe beside a fluffy cloud',
+  'Splash in the puddle!': 'Kim in rain boots jumping into a puddle, water splashing',
+  'Open the door.': 'Kim opening a blue wooden door wide',
+  'Knock on the door.': 'Kim knocking on a closed blue door with her small fist, close view',
+  'Sit on the chair.': 'Kim about to sit down on a small wooden chair',
+  'Lie on the bed.': 'Kim lying on her back on a bed, arms open, smiling',
+  'Hide under the table!': 'Kim hiding under a table with hands over her eyes, giggling',
+  'Wash your hands.': 'Kim washing her soapy hands under a tap',
+  'Brush your teeth.': 'Kim brushing her teeth with a pink toothbrush, waist-up',
+  'Dry your face.': 'Kim drying her face with a yellow towel, waist-up',
+  'Splash, splash!': 'Kim in a bathtub splashing water with both hands',
+  'Comb your hair.': 'Kim combing her hair with a small comb, waist-up',
+  'Drive the bus!': 'Kim pretending to drive, holding an imaginary steering wheel, a small yellow bus behind',
+  'Ride the bike!': 'Kim riding a small red bicycle',
+  'Row the boat!': 'Kim in a small wooden boat rowing with two oars',
+  'Fly like a plane!': 'Kim running with arms spread wide like plane wings',
+  'Ring the bell!': 'Kim ringing a small bicycle bell with her thumb, close view',
+  'Roar like a lion!': 'Kim making claws with her hands and roaring, a friendly lion beside her',
+  'Jump like a monkey!': 'Kim jumping with arms up like a monkey, a small monkey beside her',
+  'Stomp like an elephant!': 'Kim stomping with one arm swinging like a trunk, an elephant beside her',
+  'Swim like a fish!': 'Kim with palms together wiggling like a fish, an orange fish beside her',
+  'Hop like a frog!': 'Kim squatting and hopping like a frog, a green frog beside her',
+  'Cut the watermelon.': 'Kim pretending to cut a watermelon with a toy knife, Mum helping',
+  'Peel the mango.': 'Kim holding a mango and peeling it, waist-up',
+  'Eat the grapes.': 'Kim eating one green grape from a bunch, waist-up',
+  'Smell the pineapple.': 'Kim sniffing a pineapple with eyes closed, waist-up',
+  'Share with a friend.': 'Kim giving a slice of watermelon to her friend Bin',
+  'Draw a circle!': 'Kim drawing a big circle in the air with one finger, a dotted circle path',
+  'Draw a square!': 'Kim drawing a square in the air with one finger, a dotted square path',
+  'Make a heart with your hands.': 'Kim making a heart shape with both hands, waist-up',
+  'Twinkle like a star!': 'Kim opening and closing her hands like twinkling stars, small stars around',
+  'Turn around!': 'Kim spinning around, a curved arrow of motion lines around her',
+  'Run on the spot!': 'Kim running on the spot, knees up, small motion lines',
+  'Jump up high!': 'Kim jumping very high, arms stretched to the sky',
+  'Swim, swim, swim!': 'Kim standing and moving her arms in swimming strokes',
+  'Sleep… shh!': 'Kim with hands together under her cheek, eyes closed, a finger-to-lips "shh" feeling (no text)',
+  'Wake up!': 'Kim stretching her arms and yawning, morning sun',
+  'Make yourself big!': 'Kim standing wide with arms and legs spread as big as possible',
+  'Make yourself small!': 'Kim curled up small, hugging her knees',
+  "It's hot! Fan your face.": 'Kim fanning her face with her hand, a hot sun behind',
+  "It's cold! Shiver, shiver!": 'Kim hugging herself and shivering, small snowflakes',
+  'Stretch up tall!': 'Kim on tiptoe stretching up tall, arms high',
 };
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
-const units = w.PRE_RAW.map((t) => ({ id: t[0], name: t[1], words: t[3].trim().split(/\r?\n/).map((l) => l.split('|')).map((p) => ({ en: p[0].trim(), vi: p[2].trim() })) }));
-const sheets = [];
-units.forEach((u) => sheets.push({ kind: 'tu', title: u.name, cols: 2, rows: 4, cells: u.words.map((x) => ({ key: x.en, en: x.en, vi: x.vi, d: D[x.en] })) }));
+// Tấm bm-1..12 (giai đoạn 1) đã vẽ xong: giữ nguyên trong tam.json, không xuất lại đề bài.
+// Tấm mới: các chủ đề giai đoạn 2 trở đi, hai chủ đề một tấm từ (2 × 4) và một tấm Vận động (3 × 4), đánh số tiếp theo.
+const OLD = (() => { try { return JSON.parse(fs.readFileSync(path.join(OUT, 'tam.json'), 'utf8')).filter((s) => +s.f.slice(3) <= 12); } catch { return []; } })();
+const units = w.PRE_RAW.filter((t) => (w.PRE_UNITS[t[0]] || {}).stage >= 2)
+  .map((t) => ({ id: t[0], name: t[1], words: t[3].trim().split(/\r?\n/).map((l) => l.split('|')).map((p) => ({ en: p[0].trim(), vi: p[2].trim() })) }));
+const sheets = [], tprs = [];
 for (let i = 0; i < units.length; i += 2) {
-  const us = units.slice(i, i + 2);
-  sheets.push({ kind: 'tpr', title: us.map((u) => u.name).join(' + '), cols: 3, rows: 4,
-    cells: us.flatMap((u) => w.PRE_UNITS[u.id].tpr.map(([en, vi]) => ({ key: slug(en), en, vi, d: T[en] }))) });
+  const us = units.slice(i, i + 2), title = us.map((u) => u.name).join(' + ');
+  sheets.push({ kind: 'tu', title, cols: 2, rows: 4, cells: us.flatMap((u) => u.words.map((x) => ({ key: x.en, en: x.en, vi: x.vi, d: D[x.en] }))) });
+  tprs.push({ kind: 'tpr', title, cols: 3, rows: 4, cells: us.flatMap((u) => w.PRE_UNITS[u.id].tpr.map(([en, vi]) => ({ key: slug(en), en, vi, d: T[en] }))) });
 }
+sheets.push(...tprs);
 const miss = sheets.flatMap((s) => s.cells.filter((c) => !c.d).map((c) => c.en));
 if (miss.length) { console.log('Thiếu mô tả: ' + miss.join(', ')); process.exit(1); }
 
 fs.mkdirSync(OUT, { recursive: true });
 const OPEN = 'Soft, warm picture-book illustration with gentle watercolour texture and rounded shapes (same style as the Bé Mầm Tí Hon stories), for Vietnamese toddlers aged 3–5.';
 sheets.forEach((s, i) => {
-  const n = i + 1, f = `bm-${n}`, W = 1024, H = 1536, tot = s.cols * s.rows;
+  const n = OLD.length + i + 1, f = `bm-${n}`, W = 1024, H = 1536, tot = s.cols * s.rows;
   s.f = f;
   const md = `# Bảng hình Bé Mầm ${f}: ${s.title} (${s.kind === 'tu' ? 'từ vựng' : 'Vận động'})
 
@@ -147,6 +243,7 @@ Lưu **một** ảnh dọc **${W}×${H}** vào \`D:\\VideWeb02\\TiengAnhA1\\imag
 - Lưới đều **${s.cols} cột × ${s.rows} hàng = ${tot} ô**, đọc trái → phải, trên → dưới, **đúng thứ tự bảng dưới**${s.cells.length < tot ? ` (${s.cells.length} ô có hình, ${tot - s.cells.length} ô cuối để trắng trơn)` : ''}.
 - Phong cách: ${OPEN}
 - Nhân vật giống hệt mẫu \`mau-nhan-vat/kim-ong.png\` và mô tả trong \`LENH-BE-MAM-TAM.md\`.
+- **Đồng bộ phong cách với các tấm đã vẽ**: mở \`D:\\VideWeb02\\TiengAnhA1\\image-be-mam\\bm-1.png\` (từ) và \`bm-9.png\` (Vận động) làm mẫu: cùng nét, màu, ánh sáng, cỡ nhân vật, gương mặt Kim.
 - Mỗi ô một hình, đặt giữa ô, chiếm khoảng 75% ô; **nền trắng tinh**, khe trắng rộng (≥ 40px) giữa các ô; không hình nào chạm nhau, không khung viền.
 - **Không chữ, không chữ số, không logo** trong ô. Số lượng chỉ thể hiện bằng số đồ vật.
 ${s.kind === 'tu' ? '- Các ô trong tấm phải khác nhau rõ ràng (trò chơi bắt bé chọn 1 trong 2–4 hình).' : '- Kim làm động tác thật rõ, dễ bắt chước; được thêm vệt chuyển động nhẹ.'}
@@ -159,5 +256,5 @@ ${s.cells.map((c, k) => `| ${k + 1} | **${c.en}** | ${c.vi} | ${c.d} |`).join('\
 `;
   fs.writeFileSync(path.join(OUT, f + '.md'), md);
 });
-fs.writeFileSync(path.join(OUT, 'tam.json'), JSON.stringify(sheets.map((s) => ({ f: s.f, kind: s.kind, cols: s.cols, rows: s.rows, keys: s.cells.map((c) => c.key) })), null, 1));
+fs.writeFileSync(path.join(OUT, 'tam.json'), JSON.stringify([...OLD, ...sheets.map((s) => ({ f: s.f, kind: s.kind, cols: s.cols, rows: s.rows, keys: s.cells.map((c) => c.key) }))], null, 1));
 console.log(`Đã xuất ${sheets.length} đề bài vào de-bai-be-mam/ (${sheets.filter((s) => s.kind === 'tu').length} tấm từ, ${sheets.filter((s) => s.kind === 'tpr').length} tấm Vận động).`);

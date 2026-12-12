@@ -77,5 +77,56 @@ water|/ˈwɔːtə(r)/|nước|Drink some water.|Uống chút nước nào.|💧`
 one|/wʌn/|số một|One nose.|Một cái mũi.|1️⃣
 two|/tuː/|số hai|Two eyes.|Hai con mắt.|2️⃣
 three|/θriː/|số ba|Three ducks.|Ba con vịt.|3️⃣
-four|/fɔː(r)/|số bốn|Four legs.|Bốn cái chân.|4️⃣`]
+four|/fɔː(r)/|số bốn|Four legs.|Bốn cái chân.|4️⃣`],
+  // ===== Giai đoạn 2 "Nghe và làm": 10 chủ đề, mỗi chủ đề 4 từ
+  ['pre-clothes', 'Clothes · Quần áo', '👕', `
+hat|/hæt/|cái mũ|My hat is yellow.|Mũ của mình màu vàng.|👒
+shoes|/ʃuːz/|đôi giày|Put on your shoes.|Con đi giày vào nhé.|👟
+shirt|/ʃɜːt/|cái áo|I like my shirt.|Mình thích cái áo của mình.|👕
+socks|/sɒks/|đôi tất|My socks are warm.|Tất của mình ấm lắm.|🧦`],
+  ['pre-weather', 'Weather · Thời tiết', '🌦️', `
+sun|/sʌn/|mặt trời|Hello, sun!|Chào mặt trời!|☀️
+rain|/reɪn/|mưa|Rain, rain, drip, drop!|Mưa rơi tí tách!|🌧️
+wind|/wɪnd/|gió|The wind is blowing.|Gió đang thổi.|🌬️
+cloud|/klaʊd/|đám mây|A big white cloud.|Một đám mây trắng to.|☁️`],
+  ['pre-house', 'My house · Nhà em', '🏠', `
+bed|/bed/|cái giường|Kim is on the bed.|Kim ở trên giường.|🛏️
+door|/dɔː(r)/|cái cửa|Knock on the door.|Gõ cửa nào.|🚪
+chair|/tʃeə(r)/|cái ghế|Sit on the chair.|Ngồi lên ghế nhé.|🪑
+table|/ˈteɪbl/|cái bàn|Kim is under the table.|Kim ở dưới gầm bàn.|🍽️`],
+  ['pre-bath', 'Bath time · Giờ tắm', '🛁', `
+soap|/səʊp/|xà phòng|Soap makes bubbles.|Xà phòng làm ra bong bóng.|🧼
+towel|/ˈtaʊəl/|khăn tắm|Here is your towel.|Khăn tắm của con đây.|🧖
+bath|/bɑːθ/|bồn tắm, tắm|Bath time!|Đến giờ tắm rồi!|🛁
+toothbrush|/ˈtuːθbrʌʃ/|bàn chải đánh răng|My toothbrush is pink.|Bàn chải của mình màu hồng.|🪥`],
+  ['pre-go', 'Go! · Xe cộ', '🚌', `
+bus|/bʌs/|xe buýt|The bus is big.|Xe buýt to quá.|🚌
+bike|/baɪk/|xe đạp|I ride my bike.|Mình đạp xe.|🚲
+boat|/bəʊt/|con thuyền|A boat on the water.|Con thuyền trên mặt nước.|⛵
+plane|/pleɪn/|máy bay|The plane goes up!|Máy bay bay lên!|✈️`],
+  ['pre-zoo', 'At the zoo · Sở thú', '🦁', `
+lion|/ˈlaɪən/|sư tử|The lion goes roar!|Sư tử gầm "roar"!|🦁
+monkey|/ˈmʌŋki/|con khỉ|The monkey can jump.|Con khỉ biết nhảy.|🐒
+elephant|/ˈelɪfənt/|con voi|The elephant is big.|Con voi to lắm.|🐘
+fish|/fɪʃ/|con cá|The fish can swim.|Con cá biết bơi.|🐟`],
+  ['pre-fruits', 'Fruits · Trái cây', '🥭', `
+mango|/ˈmæŋɡəʊ/|quả xoài|A yellow mango.|Một quả xoài vàng.|🥭
+watermelon|/ˈwɔːtəmelən/|dưa hấu|Watermelon is red inside.|Bên trong dưa hấu màu đỏ.|🍉
+grapes|/ɡreɪps/|quả nho|Green grapes, yum!|Nho xanh, ngon quá!|🍇
+pineapple|/ˈpaɪnæpl/|quả dứa|The pineapple is sweet.|Quả dứa ngọt lắm.|🍍`],
+  ['pre-shapes', 'Shapes · Hình khối', '⭐', `
+circle|/ˈsɜːkl/|hình tròn|Draw a circle.|Vẽ một hình tròn.|⚪
+square|/skweə(r)/|hình vuông|A blue square.|Một hình vuông xanh.|🟦
+star|/stɑː(r)/|ngôi sao|Twinkle, little star.|Lấp lánh ngôi sao nhỏ.|⭐
+heart|/hɑːt/|trái tim|A pink heart for Mummy.|Trái tim hồng tặng mẹ.|💗`],
+  ['pre-actions', 'I can! · Bé làm được', '🏃', `
+run|/rʌn/|chạy|I can run!|Mình biết chạy!|🏃
+jump|/dʒʌmp/|nhảy|Jump, jump, jump!|Nhảy, nhảy, nhảy!|🤸
+swim|/swɪm/|bơi|I can swim.|Mình biết bơi.|🏊
+sleep|/sliːp/|ngủ|Shh, the baby is sleeping.|Suỵt, em bé đang ngủ.|😴`],
+  ['pre-size', 'Big & small · To nhỏ', '🐘', `
+big|/bɪɡ/|to|A big ball!|Quả bóng to quá!|🐘
+small|/smɔːl/|nhỏ|A small ball.|Quả bóng nhỏ xíu.|🐭
+hot|/hɒt/|nóng|The soup is hot!|Canh nóng quá!|🔥
+cold|/kəʊld/|lạnh|Brr, it's cold!|Brr, lạnh quá!|🧊`]
 ];

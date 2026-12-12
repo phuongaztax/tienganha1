@@ -197,5 +197,175 @@
    "touch-your-nose-one-time",
    "stamp-five-times"
   ]
+ },
+ {
+  "f": "bm-13",
+  "kind": "tu",
+  "cols": 2,
+  "rows": 4,
+  "keys": [
+   "hat",
+   "shoes",
+   "shirt",
+   "socks",
+   "sun",
+   "rain",
+   "wind",
+   "cloud"
+  ]
+ },
+ {
+  "f": "bm-14",
+  "kind": "tu",
+  "cols": 2,
+  "rows": 4,
+  "keys": [
+   "bed",
+   "door",
+   "chair",
+   "table",
+   "soap",
+   "towel",
+   "bath",
+   "toothbrush"
+  ]
+ },
+ {
+  "f": "bm-15",
+  "kind": "tu",
+  "cols": 2,
+  "rows": 4,
+  "keys": [
+   "bus",
+   "bike",
+   "boat",
+   "plane",
+   "lion",
+   "monkey",
+   "elephant",
+   "fish"
+  ]
+ },
+ {
+  "f": "bm-16",
+  "kind": "tu",
+  "cols": 2,
+  "rows": 4,
+  "keys": [
+   "mango",
+   "watermelon",
+   "grapes",
+   "pineapple",
+   "circle",
+   "square",
+   "star",
+   "heart"
+  ]
+ },
+ {
+  "f": "bm-17",
+  "kind": "tu",
+  "cols": 2,
+  "rows": 4,
+  "keys": [
+   "run",
+   "jump",
+   "swim",
+   "sleep",
+   "big",
+   "small",
+   "hot",
+   "cold"
+  ]
+ },
+ {
+  "f": "bm-18",
+  "kind": "tpr",
+  "cols": 3,
+  "rows": 4,
+  "keys": [
+   "put-on-your-hat",
+   "take-off-your-shoes",
+   "button-your-shirt",
+   "pull-up-your-socks",
+   "hang-up-your-coat",
+   "wave-to-the-sun",
+   "hide-from-the-rain",
+   "blow-like-the-wind",
+   "float-like-a-cloud",
+   "splash-in-the-puddle"
+  ]
+ },
+ {
+  "f": "bm-19",
+  "kind": "tpr",
+  "cols": 3,
+  "rows": 4,
+  "keys": [
+   "open-the-door",
+   "knock-on-the-door",
+   "sit-on-the-chair",
+   "lie-on-the-bed",
+   "hide-under-the-table",
+   "wash-your-hands",
+   "brush-your-teeth",
+   "dry-your-face",
+   "splash-splash",
+   "comb-your-hair"
+  ]
+ },
+ {
+  "f": "bm-20",
+  "kind": "tpr",
+  "cols": 3,
+  "rows": 4,
+  "keys": [
+   "drive-the-bus",
+   "ride-the-bike",
+   "row-the-boat",
+   "fly-like-a-plane",
+   "ring-the-bell",
+   "roar-like-a-lion",
+   "jump-like-a-monkey",
+   "stomp-like-an-elephant",
+   "swim-like-a-fish",
+   "hop-like-a-frog"
+  ]
+ },
+ {
+  "f": "bm-21",
+  "kind": "tpr",
+  "cols": 3,
+  "rows": 4,
+  "keys": [
+   "cut-the-watermelon",
+   "peel-the-mango",
+   "eat-the-grapes",
+   "smell-the-pineapple",
+   "share-with-a-friend",
+   "draw-a-circle",
+   "draw-a-square",
+   "make-a-heart-with-your-hands",
+   "twinkle-like-a-star",
+   "turn-around"
+  ]
+ },
+ {
+  "f": "bm-22",
+  "kind": "tpr",
+  "cols": 3,
+  "rows": 4,
+  "keys": [
+   "run-on-the-spot",
+   "jump-up-high",
+   "swim-swim-swim",
+   "sleep-shh",
+   "wake-up",
+   "make-yourself-big",
+   "make-yourself-small",
+   "it-s-hot-fan-your-face",
+   "it-s-cold-shiver-shiver",
+   "stretch-up-tall"
+  ]
  }
 ]
