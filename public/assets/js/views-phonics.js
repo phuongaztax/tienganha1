@@ -69,6 +69,7 @@
   const ALL1 = Object.values(LS).filter(isG1).flatMap(words);
   const pickN = (arr, n, not) => shuffle(arr.filter((x) => !not || !not(x))).slice(0, n);
   const LETTERS = Object.keys(SND);
+  const SAMEK = 'ckq'; // c, k, q cùng bắt đầu bằng âm /k/: không dùng làm hình nhiễu cho nhau ở trò Bắt hình
   const nOpt = () => 3;
   const optsLetters = (ans, pool) => shuffle([ans, ...pickN([...new Set(pool.concat(LETTERS))], nOpt() - 1, (c) => c === ans)]);
   const pic = (x) => ({ v: x.w, html: `<span class="ph-pic">${picOf(x)}</span><small>${esc(x.w)}</small>` });
@@ -86,7 +87,7 @@
         .map((x) => ({ ask: 'Từ này bắt đầu bằng chữ nào?', vi: 'Từ này bắt đầu bằng chữ nào?', show: big(x), play: () => sayW(x.w), opts: optsLetters(x.k, [c]).map(L), ans: x.k, fb: `${x.w} bắt đầu bằng ${x.k}: ${x.vi}` }));
       // Bắt hình: đọc âm, rồi lần lượt sáng từng hình và đọc tên hình; mỗi hình có loa để nghe lại, nghe xong mới chọn
       if (type === 'catch') return shuffle(ws).slice(0, N).map((x) => { const r = { ask: `Nghe âm ${les.items[0].ip}. Bấm 🔊 nghe từng hình, rồi chọn hình bắt đầu bằng âm đó`, show: `<span class="ph-up">${c.toUpperCase()}${c}</span>`,
-        spk: true, opts: optsPics(x, ALL1.filter((y) => y.k !== c)), ans: x.w, fb: `${x.w} bắt đầu bằng âm ${les.items[0].ip}.` };
+        spk: true, opts: optsPics(x, ALL1.filter((y) => y.k !== c && !(SAMEK.includes(c) && SAMEK.includes(y.k)))), ans: x.w, fb: `${x.w} bắt đầu bằng âm ${les.items[0].ip}.` };
         r.play = async () => { const t = ++V.seq; await sayS(c); for (const o of r.opts) { await wait(350); if (t !== V.seq) return;
           const el = document.querySelector(`.ph-optw[data-o="${o.v}"]`); if (el) el.classList.add('hl'); await sayW(o.v); if (el) el.classList.remove('hl'); } };
         return r; });

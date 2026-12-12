@@ -1,6 +1,8 @@
 """Cắt bảng hình từ Phonics Easy (Chặng 1) lên web: python tools/phonics-tu.py
 
-Đầu vào (không lên Git): ../image-phonics-1/tu-1.png … tu-5.png, Codex vẽ theo de-bai-phonics/tu-N.md.
+Đầu vào (không lên Git): ../image-phonics-1/tu-1.png … tu-5.png, Codex vẽ theo de-bai-phonics/tu-N.md;
+  hình vẽ lại lẻ (sửa hình sai) ở ../image-phonics-1/tu-le/<từ>.png, ghi đè hình cắt từ bảng.
+  Hình cắt ra bị sai thì thêm từ vào BO (bỏ, web dùng tạm hình cắt từ truyện) cho tới khi có tu-le/<từ>.png.
 Thứ tự từ và lưới mỗi tấm đọc từ de-bai-phonics/tu.json (tạo bằng npm run de-bai-phonics).
 Kết quả: public/assets/img/phonics/tu/<từ>.webp (vuông 320px, nền trắng) và khóa "_tu" trong phonics-img.js (PH_IMG).
 Cần Pillow (pip install pillow).
@@ -43,6 +45,7 @@ def square(im, size=320):
     return bg.resize((size, size), Image.LANCZOS)
 
 
+BO = {'teacher', 'uncle'}  # Codex vẽ sai (teacher thành Kim, uncle thành ông ngoại): chờ tu-le/<từ>.png
 slug = lambda w: re.sub(r'[^a-z]+', '-', w.lower()).strip('-')
 cfg = json.load(open(CFG, encoding='utf-8'))
 data = {}
@@ -58,8 +61,20 @@ for sh in cfg:
     ys, xs = cut_at(px, W, H, sh['rows'], True), cut_at(px, W, H, sh['cols'], False)
     cells = [im.crop((xs[j], ys[i], xs[j + 1], ys[i + 1])) for i in range(sh['rows']) for j in range(sh['cols'])]
     for w, cell in zip(sh['words'], cells):
+        if w in BO and not os.path.exists(os.path.join(EXT, 'tu-le', w + '.png')):
+            p = os.path.join(OUT, slug(w) + '.webp'); have.discard(slug(w))
+            if os.path.exists(p): os.remove(p)
+            continue
         square(cell).save(os.path.join(OUT, slug(w) + '.webp'), 'WEBP', quality=84); have.add(slug(w))
     print(f"{sh['f']}: {min(len(cells), len(sh['words']))} hình")
+# Hình vẽ lại lẻ từng từ (sửa hình sai): ../image-phonics-1/tu-le/<từ>.png, ghi đè hình cắt từ bảng
+LE = os.path.join(EXT, 'tu-le')
+if os.path.isdir(LE):
+    for f in sorted(os.listdir(LE)):
+        w, ext = os.path.splitext(f)
+        if ext.lower() not in ('.png', '.jpg', '.jpeg', '.webp'): continue
+        square(Image.open(os.path.join(LE, f)).convert('RGB')).save(os.path.join(OUT, slug(w) + '.webp'), 'WEBP', quality=84); have.add(slug(w))
+        print(f'tu-le: {w}')
 data['_tu'] = sorted(have)
 with open(DATA, 'w', encoding='utf-8') as fp:
     fp.write('/* Tạo bằng tools/phonics-anh.py, đừng sửa tay. Chữ cái → {n: số trang truyện, vat: [món hàng có hình]}; _tu: từ có hình riêng (tools/phonics-tu.py) */\nwindow.PH_IMG = ' + json.dumps(data, ensure_ascii=False) + ';\n')
