@@ -56,6 +56,27 @@ window.PRE_UNITS = {
       'Đếm đồ ăn trên đĩa: "One apple, two apples!". Bé đếm sai cũng không sao, đếm lại cùng bé.'] }
 };
 
+/* Hỏi đáp mỗi bài (hoạt động "qa"): mỗi bài chỉ 4 từ (bài 1–2: 4 từ đầu, bài 3–4: 4 từ sau, bài 5: ôn 4 từ trộn hai nhóm).
+   PRE_QA[chủ đề] = [câu hỏi tiếng Anh, câu hỏi tiếng Việt cho bố mẹ, {từ: [câu trả lời tiếng Anh, tiếng Việt]}]: cùng một câu hỏi, trả lời theo từng từ. */
+window.PRE_QA = {
+  'pre-hello': ['What do you say?', 'Con nói gì nào?', { hello: ['Hello!', 'Xin chào!'], goodbye: ['Goodbye!', 'Tạm biệt!'], friend: ['You are my friend!', 'Bạn là bạn của mình!'],
+    happy: ["I'm happy!", 'Con vui lắm!'], sad: ["I'm sad.", 'Con buồn.'], yes: ['Yes, please!', 'Vâng ạ!'], no: ['No, thank you.', 'Không, cảm ơn.'], teacher: ['Hello, teacher!', 'Con chào cô ạ!'] }],
+  'pre-body': ['What is this?', 'Đây là gì?', { eye: ["It's my eye.", 'Đây là mắt của con.'], nose: ["It's my nose.", 'Đây là mũi của con.'], mouth: ["It's my mouth.", 'Đây là miệng của con.'],
+    ear: ["It's my ear.", 'Đây là tai của con.'], hand: ["It's my hand.", 'Đây là bàn tay của con.'], foot: ["It's my foot.", 'Đây là bàn chân của con.'], arm: ["It's my arm.", 'Đây là cánh tay của con.'], leg: ["It's my leg.", 'Đây là chân của con.'] }],
+  'pre-colours': ['What colour is it?', 'Màu gì đây?', { red: ["It's red.", 'Màu đỏ.'], blue: ["It's blue.", 'Màu xanh dương.'], yellow: ["It's yellow.", 'Màu vàng.'], green: ["It's green.", 'Màu xanh lá.'],
+    orange: ["It's orange.", 'Màu cam.'], purple: ["It's purple.", 'Màu tím.'], black: ["It's black.", 'Màu đen.'], white: ["It's white.", 'Màu trắng.'] }],
+  'pre-family': ['Who is this?', 'Đây là ai?', { mum: ['This is my mum.', 'Đây là mẹ của con.'], dad: ['This is my dad.', 'Đây là bố của con.'], baby: ['This is my baby.', 'Đây là em bé của con.'],
+    brother: ['This is my brother.', 'Đây là anh/em trai của con.'], sister: ['This is my sister.', 'Đây là chị/em gái của con.'], grandma: ['This is my grandma.', 'Đây là bà của con.'],
+    grandpa: ['This is my grandpa.', 'Đây là ông của con.'], family: ['This is my family.', 'Đây là gia đình của con.'] }],
+  'pre-toys': ['What is it?', 'Đây là gì?', { ball: ["It's a ball.", 'Đây là quả bóng.'], teddy: ["It's a teddy.", 'Đây là gấu bông.'], car: ["It's a car.", 'Đây là ô tô.'], kite: ["It's a kite.", 'Đây là con diều.'],
+    robot: ["It's a robot.", 'Đây là rô-bốt.'], train: ["It's a train.", 'Đây là tàu hỏa.'], balloon: ["It's a balloon.", 'Đây là bóng bay.'], drum: ["It's a drum.", 'Đây là cái trống.'] }],
+  'pre-farm': ['What is it?', 'Con gì đây?', { cow: ["It's a cow.", 'Con bò.'], pig: ["It's a pig.", 'Con lợn.'], duck: ["It's a duck.", 'Con vịt.'], chicken: ["It's a chicken.", 'Con gà.'],
+    horse: ["It's a horse.", 'Con ngựa.'], sheep: ["It's a sheep.", 'Con cừu.'], dog: ["It's a dog.", 'Con chó.'], cat: ["It's a cat.", 'Con mèo.'] }],
+  'pre-food': ['What do you like?', 'Con thích gì?', { apple: ['I like apples.', 'Con thích táo.'], banana: ['I like bananas.', 'Con thích chuối.'], milk: ['I like milk.', 'Con thích sữa.'], egg: ['I like eggs.', 'Con thích trứng.'],
+    bread: ['I like bread.', 'Con thích bánh mì.'], rice: ['I like rice.', 'Con thích cơm.'], cake: ['I like cake.', 'Con thích bánh ngọt.'], water: ['I like water.', 'Con thích nước.'] }],
+  'pre-numbers': ['How many?', 'Có mấy cái?', { one: ['One!', 'Một!'], two: ['Two!', 'Hai!'], three: ['Three!', 'Ba!'], four: ['Four!', 'Bốn!'], five: ['Five!', 'Năm!'] }]
+};
+
 /* Truyện tranh Bé Mầm: "Kim về quê thăm ông". Mỗi chủ đề một truyện, câu rất ngắn, máy đọc từng trang (nút "Nghe cả truyện").
    Nhân vật: Kim (bé gái 4 tuổi) và ông ngoại ở làng quê Việt Nam. Tranh: Codex vẽ theo de-bai-tranh/pre/, chưa có thì web ghép cảnh 3D (story-pics.js). */
 window.PRE_STORIES = [

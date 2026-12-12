@@ -2,15 +2,20 @@
    - Màn #be-mam (Góc phụ huynh): nút "Cho bé học", cài đặt thời lượng, tiến độ, lời vè, gợi ý chơi ngoài màn hình.
    - Chế độ bé: lớp phủ toàn màn hình, không cần biết chữ; thoát hoặc học thêm phải qua khóa phụ huynh; hết giờ thì nghỉ.
    Dữ liệu: data/pre/vocab-pre.js (PRE_RAW → A.BYLV.pre), data/pre/content-pre.js (PRE_UNITS, PRE_STAGES).
-   Mỗi chủ đề 5 bài theo PLAN; xong bài ghi A.S.fin['kid:<chủ đề>:<số bài>'], +5 XP, A.track('kid'). Cài đặt: localStorage 'ta1-kid'. */
+   Mỗi chủ đề 5 bài theo PLAN, mỗi bài chỉ 4 từ (lessonWords: bài 1–2 bốn từ đầu, bài 3–4 bốn từ sau, bài 5 ôn trộn) và một mẫu hỏi đáp (PRE_QA, hoạt động qa); xong bài ghi A.S.fin['kid:<chủ đề>:<số bài>'], +5 XP, A.track('kid'). Cài đặt: localStorage 'ta1-kid'. */
 (function (A) {
   'use strict';
   const { esc, shuffle } = A;
   const UNITS = window.PRE_UNITS || {}, STAGES = window.PRE_STAGES || [];
-  // mỗi bài 2–3 hoạt động; bài 5 là "Bé khoe" (ôn cả chủ đề)
-  const PLAN = [['explore', 'pick'], ['chant', 'tpr', 'pick'], ['memory', 'explore', 'chant'], ['tpr', 'memory', 'pick'], ['explore', 'pick', 'chant']];
-  const LNAME = ['Khám phá', 'Vè và vận động', 'Lật hình', 'Làm theo Bé Mầm', 'Bé khoe'];
-  const ANAME = { explore: 'Khám phá tranh', pick: 'Nghe và chọn', chant: 'Vè có nhịp', tpr: 'Làm theo Bé Mầm', memory: 'Lật hình' };
+  // mỗi bài 3 hoạt động, kết thúc bằng hỏi đáp; bài 5 là "Bé khoe" (ôn 4 từ trộn hai nhóm)
+  const PLAN = [['explore', 'pick', 'qa'], ['memory', 'tpr', 'qa'], ['explore', 'pick', 'qa'], ['memory', 'tpr', 'qa'], ['chant', 'pick', 'qa']];
+  const LNAME = ['Từ mới 1', 'Ôn từ 1', 'Từ mới 2', 'Ôn từ 2', 'Bé khoe'];
+  const ANAME = { explore: 'Khám phá tranh', pick: 'Nghe và chọn', chant: 'Vè có nhịp', tpr: 'Làm theo Bé Mầm', memory: 'Lật hình', qa: 'Hỏi đáp' };
+  const QA = window.PRE_QA || {};
+  // 4 từ của một bài: nhóm A = 4 từ đầu, nhóm B = 4 từ cuối (chủ đề 5 từ: từ 2–5); bài 5 trộn 2 từ mỗi nhóm
+  const groups = (u) => { const w = u.words; return [w.slice(0, 4), w.length > 4 ? w.slice(-4) : w]; };
+  const lessonWords = (u, li) => { const [a, b] = groups(u); if (li < 2) return a; if (li < 4) return b;
+    const pa = shuffle(a.slice()).slice(0, 2); return [...pa, ...shuffle(b.filter((x) => !pa.includes(x))).slice(0, 2)]; };
   const GROW = [['🌰', 'Hạt'], ['🌱', 'Mầm non'], ['🌿', 'Cây non'], ['🌳', 'Cây lớn'], ['🌸', 'Ra hoa'], ['🍎', 'Ra quả']];
   const SHOW = ['pre-hello', 'pre-colours', 'pre-family', 'pre-numbers']; // từ không đi với "the"
   const UNLOCK = 3; // học 3 bài của chủ đề trước thì mở chủ đề sau
@@ -117,21 +122,21 @@
 
   /* ---------- một bài học: chạy lần lượt các hoạt động ---------- */
   async function lesson(u, li) {
-    const r = ++run, acts = PLAN[li];
+    const r = ++run, acts = PLAN[li], lu = Object.assign({}, u, { words: lessonWords(u, li) });
     for (let k = 0; k < acts.length; k++) {
       if (!alive(r)) return;
       top(`<button class="kid-btn" data-k="home" aria-label="Về màn chính">${emo('🏠')}</button>
         <div class="kid-dots">${acts.map((a, j) => `<i class="${j < k ? 'on' : j === k ? 'cur' : ''}"></i>`).join('')}</div>`);
       ov.querySelector('[data-k="home"]').onclick = home;
       const box = ov.querySelector('.kid-main'); box.innerHTML = '';
-      await ACT[acts[k]](box, u, li, r);
+      await ACT[acts[k]](box, lu, li, r);
     }
     if (!alive(r)) return;
-    finishLesson(u, li, r);
+    finishLesson(u, li, r, lu.words);
   }
-  function finishLesson(u, li, r) {
+  function finishLesson(u, li, r, ws) {
     const first = A.finish(lkey(u, li));
-    if (first) { if (li === 0) u.words.forEach((w) => A.learn(w.key)); A.addXp(5, 'Bé Mầm Tí Hon'); A.track('kid'); }
+    if (first) { if (li === 0 || li === 2) ws.forEach((w) => A.learn(w.key)); A.addXp(5, 'Bé Mầm Tí Hon'); A.track('kid'); }
     A.sfx && A.sfx('win'); A.confetti && A.confetti(90);
     const st = stickerOf(u, li);
     top(`<div class="kid-grow">${emo('⭐')}<span>Great job!</span></div>`);
@@ -215,9 +220,37 @@
       show();
     }),
 
+    // Hỏi đáp: với mỗi từ của bài, Bé Mầm hỏi một câu, bé chọn câu trả lời đúng (2 thẻ có hình, bấm là nghe), rồi nói theo
+    qa: (box, u, li, r) => new Promise((done) => {
+      const qa = QA[u.id]; if (!qa) return done();
+      const [q, qvi, ans] = qa, ws = shuffle(u.words.filter((w) => ans[w.en])); let k = 0;
+      const round = () => {
+        if (!alive(r)) return; const t = ws[k];
+        const other = pick1(u.words.filter((w) => w !== t && ans[w.en] && w.img !== t.img)) || pick1(u.words.filter((w) => w !== t));
+        const opts = shuffle([t, other]);
+        box.innerHTML = `${bubble(u, q)}<div class="kq-pic">${wpic(t)}</div>
+          <div class="kq-opts">${opts.map((w, i) => `<button class="kq-a" data-i="${i}" style="--tc:${u.c[0]};--tcs:${u.c[1]}"><span class="kq-ai">${wpic(w)}</span><span>${esc(ans[w.en][0])}</span><span class="kid-sp">${emo('🔊')}</span></button>`).join('')}</div>
+          <div class="kid-vi">${esc(qvi)} · ${esc(ans[t.en][1])}</div>
+          <div class="kid-prog">${ws.map((_, j) => `<i class="${j < k ? 'on' : ''}"></i>`).join('')}</div>`;
+        box.querySelector('.kid-q').onclick = () => say(q);
+        let busy = false;
+        box.querySelectorAll('.kq-a').forEach((b) => (b.onclick = async () => {
+          if (busy || !alive(r)) return; const w = opts[+b.dataset.i]; busy = true;
+          await say(ans[w.en][0]); if (!alive(r)) return;
+          if (w === t) { b.classList.add('ok'); sparkle(b); A.sfx && A.sfx('ok'); A.answer && A.answer(true);
+            await say('Yes! Say it with me!'); if (!alive(r)) return; await sleep(200); await say(q); await sleep(300); await say(ans[t.en][0], Math.max(0.6, K.rate - 0.15));
+            if (!alive(r)) return; await sleep(900); k++; if (k >= ws.length) done(); else round(); }
+          else { b.classList.add('nope'); await sleep(500); if (!alive(r)) return; b.classList.remove('nope'); busy = false; say(q); }
+        }));
+        say(q);
+      };
+      round();
+    }),
+
     // Vè có nhịp: đọc 2 lượt (lượt 2 chậm hơn để bé đọc theo), sáng từng câu
     chant: (box, u, li, r) => new Promise((done) => {
-      const lines = UNITS[u.id].chant;
+      const all = UNITS[u.id].chant, has = all.filter(([t]) => u.words.some((w) => new RegExp('\\b' + w.en + '\\b', 'i').test(t)));
+      const lines = has.length >= 2 ? has : all;
       box.innerHTML = `<div class="kc">${lines.map(([t, e], i) => `<div class="kc-l" data-i="${i}"><span class="kc-e">${emo(e)}</span><span>${esc(t)}</span></div>`).join('')}</div>
         <div class="kid-row"><button class="kid-go" data-k="play" aria-label="Nghe lại vè">${emo('🎵')}</button><button class="kid-go ok" data-k="next" aria-label="Xong" hidden>✓</button></div>`;
       const ls = box.querySelectorAll('.kc-l'); let playing = false;
@@ -294,7 +327,8 @@
           <h4>🎵 Vè <button class="play" data-chant="${u.id}" aria-label="Nghe vè">${A.IC_PLAY}</button></h4><p class="kh-chant">${x.chant.map((l) => esc(l[0])).join('<br>')}</p>
           <h4>🤸 Vận động</h4><ul class="kh-ul">${x.tpr.map((t) => `<li><b>${esc(t[0])}</b> ${esc(t[1])}</li>`).join('')}</ul>
           <h4>🏡 Chơi ngoài màn hình</h4><ul class="kh-ul">${x.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-          <p class="note">Bài học: ${LNAME.map((n, k) => `${k + 1}. ${n}${A.S.fin[lkey(u, k)] ? ' ✓' : ''}`).join(' · ')}</p></div></details>`; }).join('')}</div>
+          ${QA[u.id] ? `<h4>💬 Hỏi đáp</h4><p class="kh-chant"><b>${esc(QA[u.id][0])}</b> (${esc(QA[u.id][1])})<br>${u.words.filter((w) => QA[u.id][2][w.en]).map((w) => esc(QA[u.id][2][w.en][0])).join(' · ')}</p>` : ''}
+          <p class="note">Mỗi bài 4 từ: ${LNAME.map((n, k) => `${k + 1}. ${n}${k < 4 ? ' (' + groups(u)[k < 2 ? 0 : 1].map((w) => w.en).join(', ') + ')' : ' (ôn trộn)'}${A.S.fin[lkey(u, k)] ? ' ✓' : ''}`).join(' · ')}</p></div></details>`; }).join('')}</div>
       <p class="note">Giai đoạn 2 (Nghe và làm) và 3 (Âm và chữ) sẽ có sau. Bé học xong có thể chuyển sang Starters.</p></div>`;
     main.querySelector('[data-x="start"]').onclick = open;
     main.querySelectorAll('[data-set]').forEach((b) => (b.onclick = () => { K[b.dataset.set] = +b.dataset.v; saveK(); A.R['be-mam'](main); }));
