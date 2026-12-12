@@ -81,6 +81,25 @@ for c in 'abcdefghijklmnopqrstuvwxyz':
     data[c] = {'n': len(pages), 'vat': [os.path.splitext(f)[0][4:] for f in vat]}
     print(f'{c.upper()}: {len(pages)} trang, {len(vat)} hình món hàng')
     if pages and len(pages) != 10: print(f'  ⚠ cần 10 trang, cắt được {len(pages)}: kiểm tra lại ảnh')
+# Chặng 2 Thung lũng Âm ngắn: ../image-phonics-2/<n>.png (1536×1024, 20 khung: nửa trái 1–10, nửa phải 11–20, mỗi nửa 2 cột × 5 hàng)
+# → img/phonics/v<n>/01–20.webp; music-plaza.png (3 cột × 2 hàng) → img/phonics/vend/01–06.webp
+EXT2 = os.path.join(os.path.dirname(ROOT), 'image-phonics-2')
+if not only and os.path.isdir(EXT2):
+    for n in range(1, 9):
+        f = os.path.join(EXT2, f'{n}.png')
+        if not os.path.exists(f): continue
+        cells = split(Image.open(f), cols=4, rows=5)  # hàng ngang: trái-1, trái-2, phải-1, phải-2
+        pages = [None] * 20
+        for r in range(5):
+            pages[2 * r], pages[2 * r + 1], pages[10 + 2 * r], pages[11 + 2 * r] = cells[4 * r:4 * r + 4]
+        od = os.path.join(OUT, f'v{n}'); os.makedirs(od, exist_ok=True)
+        for i, p in enumerate(pages, 1): save(p, os.path.join(od, f'{i:02d}.webp'), 900)
+        data[f'v{n}'] = {'n': 20, 'vat': []}; print(f'Chặng 2 · vùng {n}: 20 trang')
+    f = os.path.join(EXT2, 'music-plaza.png')
+    if os.path.exists(f):
+        od = os.path.join(OUT, 'vend'); os.makedirs(od, exist_ok=True)
+        for i, p in enumerate(split(Image.open(f), cols=3, rows=2), 1): save(p, os.path.join(od, f'{i:02d}.webp'), 900)
+        data['vend'] = {'n': 6, 'vat': []}; print('Chặng 2 · Music Plaza: 6 trang')
 # Bản đồ Alphabet Land (ảnh 1536×1024, vị trí từng vùng đất khai báo ở MAP trong views-phonics.js)
 for mp in (os.path.join(ROOT, 'phonics', 'ban-do.png'), os.path.join(SRC, 'ban-do.png')):
     if os.path.exists(mp) and not only:

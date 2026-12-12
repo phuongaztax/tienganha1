@@ -1,14 +1,13 @@
 /* Khóa Phonics Easy (#phonics, đặc tả 06), dùng chung mọi trình độ.
-   Dữ liệu: data/phonics/phonics-lands.js (26 vùng đất), phonics.js (ga, bài), phonics-img.js (tranh Codex, bản đồ), phonics-audio.js (âm Kokoro).
-   Mọi bài đều mở, không cần học theo thứ tự; trong bài các bước là thẻ bấm tự do.
-   - Ga 1 Alphabet World (bài pl-<chữ>): chọn trên bản đồ (img/phonics/ban-do.webp, vị trí từng chữ ở MAP, % theo ảnh 1536×1024)
-     → 5 bước có dẫn đường (không khóa): Truyện 10 trang dạng slide (lùi, tiến, dừng, đọc cả truyện; hết truyện chọn nghe lại hoặc
-     sang bước sau) → Luyện phát âm (chữ + 4 hình) → trò chơi (nghe chọn hình, âm đầu, bắt hình: nghe âm, bấm loa nghe từng hình rồi chọn).
-     Hình từ: img/phonics/tu/<từ>.webp (Codex vẽ bảng hình, tools/phonics-tu.py); chưa có thì cắt từ trang truyện 5–8 có món đó.
-   - Ga 2 (ph-<nguyên âm>): thẻ âm, nghe chọn, ghép âm, tách âm, quái vật đọc tên, truyện + vè.
-   Chơi xong mọi trò của bài: A.S.fin['ph:<bài>'] (+10 XP). Thử thách mật thư mỗi ga: 8 câu, đúng ≥ 6 ghi phg:<ga> (+30 XP).
-   Một phiên bản chung cho mọi người học (bé nhỏ nên có người lớn ngồi cạnh): trò chơi 3 lựa chọn, chọn sai được chọn lại,
-   đúng thì tự sang câu; thử thách mật thư chọn sai thì hiện đáp án. localStorage['ta1-ph'] = {seen, played:{bài:[trò]}}. */
+   Dữ liệu: data/phonics/phonics-lands.js (26 vùng đất), phonics.js (chặng, bài Chặng 1), phonics-valley.js (Chặng 2),
+   phonics-img.js (tranh Codex), phonics-audio.js (âm Kokoro). Mọi bài đều mở; trong bài các bước có dẫn đường nhưng không khóa.
+   Mỗi chặng có lời ông và Kim mở đầu (talk) và kết thúc (end, hiện khi xong mọi bài của chặng). Đã bỏ thử thách mật thư.
+   - Chặng 1 Alphabet World (pl-<chữ>): Truyện 10 trang → Luyện phát âm → Nghe chọn, Âm đầu, Bắt hình (nghe âm, bấm loa nghe từng hình rồi chọn).
+     Hình từ: img/phonics/tu/<từ>.webp (Codex vẽ, tools/phonics-tu.py); chưa có thì cắt từ trang truyện 5–8.
+   - Chặng 2 Thung lũng Âm ngắn (pv-1…pv-8): Truyện 20 trang (kinh khí cầu, ống nhòm, Thẻ nhạc) → Thẻ nhạc → Nghe chọn, Ghép âm, Tách âm;
+     pv-end Music Plaza chỉ có truyện 6 trang. Hình từ cắt từ trang truyện có từ đó (les.wp).
+   Truyện dạng slide: Lùi, Ngừng/Đọc trang, Tiến, Đọc toàn truyện; hết truyện chọn nghe lại hoặc sang bước sau.
+   Chơi xong mọi trò của bài: A.S.fin['ph:<bài>'] (+10 XP). localStorage['ta1-ph'] = {played:{bài:[bước]}}. */
 (function (A) {
   'use strict';
   const { esc, shuffle } = A;
@@ -30,11 +29,13 @@
   // Lời dẫn từng bước (hiện dưới thanh bước)
   const DESC = { story: 'Xem và nghe truyện. Bấm "Đọc cả truyện" để máy đọc và tự lật trang.', board: 'Nghe âm và từng từ, rồi đọc to theo.',
     listen: 'Nghe từ, chạm vào hình đúng.', first: 'Nhìn hình, nghe từ, chọn chữ cái đầu.', catch: 'Nghe âm, bấm 🔊 nghe từng hình, rồi chọn hình bắt đầu bằng âm đó.',
-    card: 'Nghe từng vần và các từ trong nhà vần.', blend: 'Bấm từng chữ nghe âm, ghép lại rồi chọn hình.', gap: 'Nghe từ, chọn chữ còn thiếu.',
+    card: 'Mỗi Thẻ nhạc là một vần: bấm vần để nghe ghép âm, bấm từng hình để nghe từ, rồi đọc to theo.', blend: 'Bấm từng chữ nghe âm, ghép lại rồi chọn hình.', gap: 'Nghe từ, chọn chữ còn thiếu.',
     monster: 'Nghe quái vật nói tên, chọn cách viết đúng.' };
-  const STEPS2 = [['card', '🃏', 'Thẻ âm'], ['listen', '👂', 'Nghe chọn'], ['blend', '🧩', 'Ghép âm'], ['gap', '✂️', 'Tách âm'], ['monster', '👾', 'Quái vật'], ['story', '📖', 'Truyện & vè']];
+  // Chặng 2 (Thung lũng Âm ngắn): truyện 20 trang → Thẻ nhạc (vần + từ) → 3 trò; Music Plaza (pv-end) chỉ có truyện
+  const STEPS2 = [['story', '📖', 'Truyện'], ['card', '🎵', 'Thẻ nhạc'], ['listen', '👂', 'Nghe chọn'], ['blend', '🧩', 'Ghép âm'], ['gap', '✂️', 'Tách âm']];
+  const STEPS_END = [['story', '📖', 'Truyện']];
   const GAMES = ['listen', 'first', 'catch', 'case', 'blend', 'gap', 'monster'];
-  const steps = (les) => isG1(les) ? STEPS1 : STEPS2;
+  const steps = (les) => isG1(les) ? STEPS1 : les.end ? STEPS_END : STEPS2;
   const games = (les) => steps(les).map((s) => s[0]).filter((t) => GAMES.includes(t));
 
   /* ---------- âm thanh: file Kokoro nếu có, không thì giọng đọc của máy ---------- */
@@ -63,9 +64,10 @@
   // Hình một từ: hình riêng Codex vẽ → hình món hàng cũ → cắt từ trang truyện 5–8 (món thứ i ở trang 5+i) → emoji
   const picOf = (x) => { if (TU.has(slug(x.w))) return `<img class="ph-img tu" src="/assets/img/phonics/tu/${slug(x.w)}.webp" alt="" loading="lazy">`;
     const s = x.c && vatSrc(x.c, x.w); if (s) return `<img class="ph-img" src="${s}" alt="">`;
+    if (x.p && IMG[x.img] && IMG[x.img].n >= x.p) return `<img class="ph-img crop2" src="/assets/img/phonics/${x.img}/${String(x.p).padStart(2, '0')}.webp" alt="" loading="lazy">`;
     if (x.c && IMG[x.c] && IMG[x.c].n >= 8 && x.i < 4) return `<img class="ph-img crop" src="/assets/img/phonics/${x.c}/0${5 + x.i}.webp" alt="" loading="lazy">`;
     return emo(x.e); };
-  const words = (les) => les.items.flatMap((it) => it.w.map(([w, e, vi], i) => ({ w, e, vi, i, k: it.k, c: isG1(les) ? it.k : '' })));
+  const words = (les) => les.items.flatMap((it) => it.w.map(([w, e, vi], i) => ({ w, e, vi, i, k: it.k, c: isG1(les) ? it.k : '', img: les.img, p: les.wp && les.wp[w] })));
   const ALL1 = Object.values(LS).filter(isG1).flatMap(words);
   const pickN = (arr, n, not) => shuffle(arr.filter((x) => !not || !not(x))).slice(0, n);
   const LETTERS = Object.keys(SND);
@@ -108,65 +110,59 @@
         return { ask: 'Quái vật nói tên mình. Tên nào đúng?', vi: 'Quái vật nói tên mình, tên nào đúng?', show: `<span class="ph-pic big">${emo(['👾', '👹', '👻'][f.charCodeAt(0) % 3])}</span>`, play: () => sayW(f), opts: shuffle([f, ...alt]).map((v) => ({ v, html: `<span class="ph-let">${esc(v)}</span>` })), ans: f, fb: `Tên quái vật là "${f}". Từ không có nghĩa, nhưng ghép âm là đọc được!` }; }); }
     return [];
   }
-  function gateRounds(st) {
-    const les = st.lessons.map((id) => LS[id]).filter(Boolean);
-    return shuffle(shuffle(les).slice(0, 8).flatMap((l) => games(l).filter((t) => t !== 'case').flatMap((t) => rounds(l, t)))).slice(0, 8);
-  }
-
   /* ---------- giao diện ---------- */
-  const msgHtml = () => `<div class="ph-msg" aria-label="Mật thư">${ST.map((s) => fin('phg:' + s.id) ? `<b>${esc(s.msg)}</b>` : '<i>___</i>').join(' ')}<span>!</span></div>`;
   const bm = (mood, t) => `<div class="ph-say">${A.mascot ? A.mascot(mood, 64) : '🌱'}<p>${t}</p></div>`;
   const done = (id) => fin('ph:' + id);
-  // Lời ông và Kim khép lại một chặng (PH_STATIONS[].talk)
-  const WHO = { ong: ['/assets/img/phonics/ong.webp', 'Ông'], kim: ['/assets/img/phonics/kim.webp', 'Kim'] };
-  const talkHtml = (st) => `<div class="ph-talk">${st.talk.map(([w, t]) => `<div class="ph-talk-l ${w}"><img src="${WHO[w][0]}" alt="${WHO[w][1]}"><p><b>${WHO[w][1]}:</b> ${esc(t)}</p></div>`).join('')}</div>`;
+  // Lời ông, Kim, dì Dung mở đầu (talk) và kết thúc (end) mỗi chặng; ke = lời kể (không hình). ong/kim: trang phục lái tàu, ong2/kim2: nhà thám hiểm
+  const WHO = { ong: ['ong', 'Ông'], kim: ['kim', 'Kim'], ong2: ['ong2', 'Ông'], kim2: ['kim2', 'Kim'], dung: ['dung', 'Dì Dung'] };
+  const talkHtml = (lines) => `<div class="ph-talk">${lines.map(([w, t]) => w === 'ke' ? `<p class="ph-talk-ke">📖 ${esc(t)}</p>`
+    : `<div class="ph-talk-l ${w.replace(/\d/, '')}"><img src="/assets/img/phonics/${WHO[w][0]}.webp" alt="${WHO[w][1]}"><p><b>${WHO[w][1]}:</b> ${esc(t)}</p></div>`).join('')}</div>`;
 
   function landsHtml(s) {
-    if (IMG._map && !V.grid) return `<div class="ph-map-img"><img src="/assets/img/phonics/ban-do.webp" alt="Bản đồ Alphabet World: 26 vùng đất từ A đến Z">
+    if (s.id === 'g1' && IMG._map && !V.grid) return `<div class="ph-map-img"><img src="/assets/img/phonics/ban-do.webp" alt="Bản đồ Alphabet World: 26 vùng đất từ A đến Z">
       ${s.lessons.map((id) => { const l = LS[id], p = l && MAP[l.k]; if (!p) return '';
         return `<button class="ph-pin${done(id) ? ' ok' : ''}" style="left:${p[0]}%;top:${p[1]}%" data-les="${id}" aria-label="${l.k.toUpperCase()}: ${esc(l.land)} (${esc(l.landVi)})${done(id) ? ', đã xong' : ''}">${done(id) ? '<span class="ph-tick">✅</span>' : ''}</button>`; }).join('')}</div>
       <p class="muted ph-map-tip">Bấm vào một vùng đất trên bản đồ để học chữ đó. <button class="linkish" data-x="grid">Xem dạng danh sách</button></p>`;
     return `<div class="ph-lands">${s.lessons.map((id) => { const l = LS[id]; if (!l) return '';
       const im = IMG[l.k] && IMG[l.k].n ? `<img src="/assets/img/phonics/${l.k}/01.webp" alt="" loading="lazy">` : `<span class="ph-land-ic">${emo(l.ic)}</span>`;
-      return `<button class="ph-land${done(id) ? ' ok' : ''}" data-les="${id}">${im}<span class="ph-land-l">${l.k.toUpperCase()}${l.k}</span><b>${esc(l.land)}</b><small>${esc(l.landVi)}</small>${done(id) ? '<span class="ph-tick">✅</span>' : ''}</button>`; }).join('')}</div>
-      ${IMG._map ? '<p class="muted ph-map-tip"><button class="linkish" data-x="grid">Xem bản đồ</button></p>' : ''}`;
+      const lab = isG1(l) ? l.k.toUpperCase() + l.k : l.end ? '🎵' : l.n;
+      return `<button class="ph-land${done(id) ? ' ok' : ''}${isG1(l) ? '' : ' v'}" data-les="${id}">${im}<span class="ph-land-l">${lab}</span><b>${esc(l.land)}</b><small>${esc(l.landVi)}</small>${done(id) ? '<span class="ph-tick">✅</span>' : ''}</button>`; }).join('')}</div>
+      ${s.id === 'g1' && IMG._map ? '<p class="muted ph-map-tip"><button class="linkish" data-x="grid">Xem bản đồ</button></p>' : ''}`;
   }
 
   function homeHtml() {
     const ids = Object.keys(LS), d = ids.filter(done).length;
-    if (V.intro >= 0) { const st = ST[0], [e, t] = st.intro[V.intro];
-      return `<section class="card ph-intro"><div class="ph-panel"><span class="ph-pic big">${emo(e)}</span><p>${esc(t)}</p></div>
-        <div class="row" style="justify-content:space-between"><span class="muted">${V.intro + 1}/${st.intro.length}</span>
-        <span class="row"><button class="btn ghost" data-x="intro-skip">Bỏ qua</button><button class="btn primary" data-x="intro-next">${V.intro + 1 < st.intro.length ? 'Tiếp →' : 'Lên tàu! 🚂'}</button></span></div></section>`; }
-    return `<section class="ph-hero card"><div class="ph-hero-top"><h3>🚂 Chuyến tàu Easy Express</h3>
-          <p>Ông ngoại của Kim lái tàu Easy Express. Kim đưa ông tấm bản đồ <b>Alphabet World</b> với 26 vùng đất bí ẩn, và hai ông cháu lên đường khám phá. Mỗi vùng đất là một chữ cái: xem truyện 10 trang, rồi học bảng đọc và chơi trò chơi.
+    return `<section class="ph-hero card"><div class="ph-hero-top"><h3>🚂 Hành trình của ông và Kim</h3>
+          <p>Chặng 1 đi tàu Easy Express qua 26 vùng đất chữ cái của <b>Alphabet World</b>; Chặng 2 bay kinh khí cầu Easy Air Balloon tới <b>Thung lũng Âm ngắn</b> tìm đồ vật thất lạc. Mỗi vùng đất: xem truyện, luyện phát âm rồi chơi trò chơi.
             Học đọc tiếng Anh theo âm (phonics): nhìn chữ đọc được từ, nghe từ viết được chữ. Chọn vùng đất bất kỳ, không cần theo thứ tự.</p>
           <p class="ph-adult">👨‍👩‍👧 Bé nhỏ tuổi học: nên có bố mẹ hoặc người lớn ngồi bên cạnh để đọc lời tiếng Việt, bấm giúp và cùng đọc to theo.</p></div>
-        <div class="row ph-hero-row"><span class="eyebrow">Mật thư</span>${msgHtml()}<span class="muted">Đã xong ${d}/${ids.length} bài</span><button class="btn ghost" data-x="intro">📖 Truyện mở đầu</button></div>
+        <div class="row ph-hero-row"><span class="muted">Đã xong ${d}/${ids.length} bài</span></div>
         ${(() => { const nx = ids.find((id) => !done(id)); return nx ? `<div class="ph-cont"><span>${d ? '👉 Học tiếp:' : '👉 Bắt đầu từ đây:'} <b>${esc(LS[nx].t)}</b></span><button class="btn primary" data-les="${nx}">${d ? 'Học tiếp →' : 'Bắt đầu →'}</button></div>` : ''; })()}</section>
-      ${ST.map((s, i) => `<section class="ph-sec"><div class="ph-sec-h"><h3><span aria-hidden="true">${emo(s.ic)}</span> Chặng ${i + 1}: ${esc(s.name)}</h3><span class="muted">${esc(s.sub)}</span>
-          ${s.soon ? '<span class="chip">Sắp mở</span>' : `<button class="btn ghost" data-gate="${s.id}">${fin('phg:' + s.id) ? '✅' : '🔐'} Thử thách mật thư</button>`}</div>
-        ${s.soon ? '' : s.id === 'g1' ? landsHtml(s)
-          : `<div class="ph-les">${s.lessons.map((id, k) => { const l = LS[id];
-            return `<button class="ph-l${done(id) ? ' ok' : ''}" data-les="${id}"><span class="ph-l-n">${done(id) ? '✅' : k + 1}</span><b>${esc(l.t)}</b><span class="ph-l-w" aria-hidden="true">${l.items.map((it) => emo(it.w[0][1])).join('')}</span></button>`; }).join('')}</div>`}
-        ${!fin('phg:' + s.id) ? '' : s.talk ? talkHtml(s) : s.clue ? `<p class="ph-hook">${emo(s.clue[0])} ${esc(s.clue[1])} ${esc(s.hook)}</p>` : ''}</section>`).join('')}`;
+      ${ST.map((s, i) => { const all = s.lessons && s.lessons.length && s.lessons.every(done);
+        return `<section class="ph-sec"><div class="ph-sec-h"><h3><span aria-hidden="true">${emo(s.ic)}</span> Chặng ${i + 1}: ${esc(s.name)}</h3><span class="muted">${esc(s.sub)}</span>
+          ${s.soon ? '<span class="chip">Sắp mở</span>' : ''}</div>
+        ${s.talk && !s.soon ? `<div class="ph-talk-box"><div class="eyebrow">💬 Mở đầu chặng</div>${talkHtml(s.talk)}</div>` : ''}
+        ${s.soon ? '' : landsHtml(s)}
+        ${s.end && !s.soon ? all ? `<div class="ph-talk-box end"><div class="eyebrow">🎉 Kết thúc chặng</div>${talkHtml(s.end)}</div>`
+          : `<p class="muted ph-endnote">🔒 Học xong ${s.lessons.length} bài của chặng để nghe lời kết của hai ông cháu.</p>` : ''}</section>`; }).join('')}`;
   }
 
   function slideHtml(les) {
-    const sl = les.slides[V.slide], n = les.slides.length, c = les.k, has = IMG[c] && IMG[c].n >= V.slide + 1, last = V.slide + 1 >= n;
+    const sl = les.slides[V.slide], n = les.slides.length, c = les.img || les.k, has = IMG[c] && IMG[c].n >= V.slide + 1, last = V.slide + 1 >= n;
     const pic = has ? `<img class="ph-slide-img" src="/assets/img/phonics/${c}/${String(V.slide + 1).padStart(2, '0')}.webp" alt="">`
       : sl.big && V.slide === n - 2 ? `<div class="ph-slide-big">${esc(sl.big)}</div>` : A.sceneRaw ? A.sceneRaw(sl.sc) : '';
     const all = V.auto && V.playing;
     return `<section class="card ph-slide"><div class="ph-slide-pic">${pic}<span class="ph-slide-n">${V.slide + 1}/${n}</span></div>
       <div class="ph-slide-txt"><p class="ph-slide-en">${esc(sl.en)}</p><p class="ph-slide-vi">${esc(sl.vi)}</p></div>
-      ${sl.ws ? `<div class="ph-slide-ws">${sl.ws.map((w) => `<button class="chip" data-lw="${esc(w)}">🔊 <b><u>${esc(w[0])}</u>${esc(w.slice(1))}</b></button>`).join('')}</div>` : ''}
+      ${sl.ws ? `<div class="ph-slide-ws">${sl.ws.map((w) => `<button class="chip" data-lw="${esc(w)}">🔊 <b>${isG1(les) ? `<u>${esc(w[0])}</u>${esc(w.slice(1))}` : mark(w)}</b></button>`).join('')}</div>` : ''}
+      ${sl.card ? `<div class="ph-slide-ws">${sl.card.split(' ').map((f) => `<button class="chip ph-mc" data-fam="${esc(f)}">🎵 Music Card <b>${esc(f)}</b></button>`).join('')}</div>` : ''}
       <div class="ph-slide-ctl"><button class="ph-cb" data-x="sprev" ${V.slide ? '' : 'disabled'}><span aria-hidden="true">◀</span><small>Lùi</small></button>
         <button class="ph-cb main" data-x="splay">${V.playing ? '<span aria-hidden="true">⏸</span><small>Ngừng</small>' : '<span aria-hidden="true">🔊</span><small>Đọc trang</small>'}</button>
         <button class="ph-cb" data-x="snextp" ${last ? 'disabled' : ''}><span aria-hidden="true">▶</span><small>Tiến</small></button></div>
       <div class="ph-slide-all"><button class="btn${all ? '' : ' primary'}" data-x="sall">${all ? '⏹ Dừng đọc' : '📖 Đọc toàn truyện'}</button></div>
       <div class="ph-dots">${les.slides.map((_, i) => `<span class="${i === V.slide ? 'on' : ''}"></span>`).join('')}</div>
       ${last && !V.playing ? `<div class="ph-end"><p>🎉 Hết truyện rồi! Bạn muốn làm gì tiếp?</p><div class="row"><button class="btn" data-x="sagain">↻ Nghe lại từ đầu</button>
-        <button class="btn primary" data-step="1">🗣️ Sang Luyện phát âm →</button></div></div>` : ''}</section>`;
+        ${steps(les)[1] ? `<button class="btn primary" data-step="1">${steps(les)[1][1]} Sang ${esc(steps(les)[1][2])} →</button>` : nextLes(les) ? '' : '<button class="btn primary" data-x="home">🗺️ Về trang chặng</button>'}</div></div>` : ''}</section>`;
   }
 
   function boardHtml(les) {
@@ -180,12 +176,16 @@
       <div class="row ph-next"><button class="btn primary" data-step="2">👂 Bước 3: Nghe chọn →</button></div>`;
   }
 
+  // Từ có phần vần tô màu (vd r<u>am</u>, c<u>a</u>t)
+  const mark = (w) => { const i = w.search(/[aeiou]/); return i < 0 ? esc(w) : esc(w.slice(0, i)) + '<u>' + esc(w.slice(i)) + '</u>'; };
   function cardHtml(les) {
-    return `${bm('hi', esc(les.say || ''))}<div class="ph-cards">${les.items.map((it) => `<section class="card ph-card">
+    return `${bm('hi', 'Mỗi <b>Thẻ nhạc</b> là một vần. Bấm vần để nghe ghép âm, bấm từng hình để nghe từ, rồi <b>đọc to theo</b>.')}<div class="ph-cards">${les.items.map((it, i) => `<section class="card ph-card ph-music">
+      <div class="ph-mc-h">🎵 Music Card</div>
       <button class="ph-big" data-fam="${esc(it.k)}" aria-label="Nghe vần ${esc(it.g)}">${esc(it.g)}</button>
       <div class="ipa">${esc(it.ip)}</div><p class="note">${esc(it.tip)}</p>
-      <div class="ph-ws">${it.w.map(([w, e, vi]) => `<button class="ph-w" data-w="${esc(w)}"><span class="ph-pic">${emo(e)}</span><b>${esc(w.slice(0, w.length - 2))}<u>${esc(w.slice(-2))}</u></b><small>${esc(vi)}</small></button>`).join('')}</div></section>`).join('')}</div>
-      <div class="row" style="justify-content:flex-end"><button class="btn primary" data-step="1">Chơi thôi →</button></div>`;
+      <div class="ph-ws">${words({ items: [it], img: les.img, wp: les.wp }).map((x) => `<button class="ph-w" data-w="${esc(x.w)}"><span class="ph-pic">${picOf(x)}</span><b>${mark(x.w)}</b><small>${esc(x.vi)}</small></button>`).join('')}</div>
+      ${les.chant[i] ? `<p class="ph-mc-chant">${A.playBtn(les.chant[i], { slow: true, label: '🐢' })}${A.playBtn(les.chant[i])}<b>${esc(les.chant[i])}</b></p>` : ''}</section>`).join('')}</div>
+      <div class="row ph-next"><button class="btn primary" data-step="2">👂 Bước 3: Nghe chọn →</button></div>`;
   }
 
   function storyHtml(les) {
@@ -212,7 +212,7 @@
     return `<section class="card ph-done">${A.mascot ? A.mascot(q.right >= all - 1 ? 'yay' : 'hi', 100) : ''}<div class="score-big">${q.right}/${all}</div>
       <p>${q.right >= all - 1 ? 'Giỏi quá!' : 'Tốt lắm! Chơi lại để giỏi hơn nhé.'}${done(V.les) ? ' Bài này đã hoàn thành ✅' : left.length ? ` Còn ${left.length} trò nữa là xong bài.` : ''}</p>
       <div class="row" style="justify-content:center"><button class="btn" data-step="${V.step}">↻ Chơi lại</button>
-        ${nxi >= 0 ? `<button class="btn primary" data-step="${nxi}">Bước ${nxi + 1}: ${esc(S[nxi][2])} →</button>` : nextLes(les) ? `<button class="btn" data-x="home">🗺️ Bản đồ</button><button class="btn primary" data-les="${nextLes(les)}">🚂 Vùng đất tiếp: ${esc(LS[nextLes(les)].t)} →</button>` : '<button class="btn primary" data-x="home">🗺️ Chọn vùng đất khác</button>'}</div></section>`;
+        ${nxi >= 0 ? `<button class="btn primary" data-step="${nxi}">Bước ${nxi + 1}: ${esc(S[nxi][2])} →</button>` : nextLes(les) ? `<button class="btn" data-x="home">🗺️ Bản đồ</button><button class="btn primary" data-les="${nextLes(les)}">${isG1(les) ? '🚂' : '🎈'} Vùng đất tiếp: ${esc(LS[nextLes(les)].t)} →</button>` : '<button class="btn primary" data-x="home">🗺️ Chọn vùng đất khác</button>'}</div></section>`;
   }
 
   const nextLes = (les) => { const ids = Object.keys(LS).filter((id) => LS[id].st === les.st), i = ids.indexOf(V.les); return ids[i + 1] || ''; };
@@ -220,21 +220,11 @@
     const S = steps(les), type = S[V.step][0], pl = P.played[V.les] || [];
     let body;
     if (GAMES.includes(type)) body = V.q && V.q.i >= V.q.list.length ? resultHtml(les) : quizHtml(S[V.step][2]);
-    else if (type === 'story') body = isG1(les) ? slideHtml(les) : storyHtml(les);
+    else if (type === 'story') body = les.slides ? slideHtml(les) : storyHtml(les);
     else if (type === 'board') body = boardHtml(les);
     else body = cardHtml(les);
     return `<div class="ph-steps" role="tablist">${S.map(([t, ic, n], i) => `<button role="tab" data-step="${i}" aria-selected="${i === V.step}" class="${i === V.step ? 'on' : ''}${pl.includes(t) ? ' ok' : ''}"><span aria-hidden="true">${pl.includes(t) ? '✅' : ic}</span><small>${i + 1}. ${n}</small></button>`).join('')}</div>
       <p class="ph-guide">👉 <b>Bước ${V.step + 1}/${S.length}: ${esc(S[V.step][2])}.</b> ${esc(DESC[type] || '')} <span class="muted">(Có thể bấm bước bất kỳ.)</span></p>${body}`;
-  }
-
-  function gateHtml(st) {
-    const g = V.q;
-    if (g.i < g.list.length) return quizHtml('Thử thách mật thư · ' + st.name);
-    const ok = g.right >= 6;
-    return `<section class="card ph-done">${A.mascot ? A.mascot(ok ? 'yay' : 'think', 110) : ''}<div class="score-big">${g.right}/${g.list.length}</div>
-      ${ok ? `<h3>Bạn mở được một chữ của mật thư!</h3><p class="ph-word">${esc(st.msg)}</p>${msgHtml()}${st.talk ? talkHtml(st) : st.clue ? `<p>${emo(st.clue[0])} ${esc(st.clue[1])}</p><p class="ph-hook">${esc(st.hook)}</p>` : ''}`
-        : '<h3>Chưa mở được</h3><p>Cần đúng ít nhất 6 câu. Ôn lại vài bài rồi thử lần nữa nhé!</p>'}
-      <div class="row" style="justify-content:center">${ok ? '' : `<button class="btn primary" data-gate="${st.id}">Thử lại</button>`}<button class="btn${ok ? ' primary' : ''}" data-x="home">Về bản đồ</button></div></section>`;
   }
 
   /* ---------- điều khiển ---------- */
@@ -255,33 +245,31 @@
   function markPlayed(type) {
     const id = V.les, pl = P.played[id] = P.played[id] || [];
     if (!pl.includes(type)) pl.push(type); saveP();
-    if (games(LS[id]).every((t) => pl.includes(t)) && A.finish('ph:' + id)) { A.addXp(10, 'Xong bài ' + LS[id].t + '!'); A.track('phonics'); }
+    if (games(LS[id]).every((t) => pl.includes(t)) && A.finish('ph:' + id)) {
+      if (LS[id].end) A.addXp(30, 'Xong Chặng 2! Nhận huy hiệu Short Vowel Explorer và Stage 2 Champion!'); else A.addXp(10, 'Xong bài ' + LS[id].t + '!');
+      A.track('phonics'); }
   }
 
   A.R['phonics'] = (main) => {
     const rr = () => { A.R['phonics'](main); };
-    const les = V.les && LS[V.les], st = V.gate && ST.find((s) => s.id === V.gate);
-    const title = st ? 'Thử thách mật thư' : les ? (isG1(les) ? `${les.k.toUpperCase()}${les.k} · ${les.land}` : les.t) : 'Phonics Easy';
-    const body = st ? gateHtml(st) : les ? lessonHtml(les) : homeHtml();
+    const les = V.les && LS[V.les];
+    const title = les ? (isG1(les) ? `${les.k.toUpperCase()}${les.k} · ${les.land}` : les.t) : 'Phonics Easy';
+    const body = les ? lessonHtml(les) : homeHtml();
     main.innerHTML = `<div class="view ph">
-      <div class="sec-h"><div><div class="eyebrow">${les ? (isG1(les) ? esc(les.landVi) : 'Rừng Vần Ngắn') : 'Khóa học đọc theo âm'}</div><h2>${esc(title)}</h2></div>
-        ${les || st ? '<button class="btn ghost" data-x="home">🗺️ Bản đồ</button>' : ''}</div>${body}</div>`;
+      <div class="sec-h"><div><div class="eyebrow">${les ? (isG1(les) ? '' : 'Thung lũng Âm ngắn · ') + esc(les.landVi) : 'Khóa học đọc theo âm'}</div><h2>${esc(title)}</h2></div>
+        ${les ? '<button class="btn ghost" data-x="home">🗺️ Các vùng đất</button>' : ''}</div>${body}</div>`;
     const on = (s, f) => main.querySelectorAll(s).forEach((b) => (b.onclick = (e) => f(b, e)));
     const top = () => window.scrollTo(0, 0);
     const goStep = (i) => { stopAll(); V.step = i; V.q = null; const type = steps(les)[i][0];
       if (GAMES.includes(type)) startQuiz(rounds(les, type));
-      if (type === 'story' && isG1(les)) { V.slide = 0; V.auto = true; V.playing = true; }
+      if (type === 'story' && les.slides) { V.slide = 0; V.auto = true; V.playing = true; }
       if (type === 'board') markPlayed('board');
-      rr(); top(); if (V.q) ask(); else if (type === 'story' && isG1(les)) readSlide(rr); };
-    on('[data-x="home"]', () => { stopAll(); V.les = null; V.gate = null; V.q = null; rr(); top(); });
+      rr(); top(); if (V.q) ask(); else if (type === 'story' && les.slides) readSlide(rr); };
+    on('[data-x="home"]', () => { stopAll(); V.les = null; V.q = null; rr(); top(); });
     on('[data-x="grid"]', () => { V.grid = !V.grid; rr(); });
-    on('[data-x="intro"]', () => { V.intro = 0; rr(); top(); });
-    on('[data-x="intro-next"]', () => { V.intro++; if (V.intro >= ST[0].intro.length) { V.intro = -1; P.seen.g1 = 1; saveP(); } rr(); top(); });
-    on('[data-x="intro-skip"]', () => { V.intro = -1; P.seen.g1 = 1; saveP(); rr(); top(); });
-    on('[data-les]', (b) => { stopAll(); V.les = b.dataset.les; V.gate = null; V.step = 0; V.q = null; V.slide = 0; V.auto = true;
-      if (isG1(LS[V.les])) V.playing = true; rr(); top(); if (isG1(LS[V.les])) readSlide(rr); });
+    on('[data-les]', (b) => { stopAll(); V.les = b.dataset.les; V.step = 0; V.q = null; V.slide = 0; V.auto = true;
+      const sl = !!LS[V.les].slides; if (sl) V.playing = true; rr(); top(); if (sl) readSlide(rr); });
     on('[data-step]', (b) => goStep(+b.dataset.step));
-    on('[data-gate]', (b) => { stopAll(); V.les = null; V.gate = b.dataset.gate; startQuiz(gateRounds(ST.find((s) => s.id === V.gate))); rr(); top(); ask(); });
     // truyện dạng slide
     // lùi/tiến: đọc trang mới (đang đọc cả truyện thì đọc tiếp tới hết); ngừng/đọc trang; đọc toàn truyện; nghe lại từ đầu
     const readFrom = (k, auto) => { stopAll(); V.slide = k; V.auto = auto; V.playing = true; rr(); readSlide(rr); };
@@ -292,7 +280,7 @@
     on('[data-x="sagain"]', () => readFrom(0, true));
     // bảng đọc, thẻ âm
     on('[data-s]', (b) => sayS(b.dataset.s));
-    on('[data-lw]', (b) => sayLW(les.k, b.dataset.lw));
+    on('[data-lw]', (b) => (isG1(les) ? sayLW(les.k, b.dataset.lw) : sayW(b.dataset.lw)));
     on('[data-w]', (b) => sayW(b.dataset.w));
     on('[data-fam]', (b) => sayBlend(b.dataset.fam));
     on('[data-tile]', (b) => sayS(b.dataset.tile));
@@ -303,8 +291,7 @@
     on('[data-x="play"]', () => { const q = V.q, r = q && q.list[q.i]; if (r) { V.seq++; r.play(); } });
     const next = () => { const q = V.q; q.i++; q.tries = 0; q.lock = false;
       if (q.i >= q.list.length) { stopAll();
-        if (V.gate) { if (q.right >= 6 && A.finish('phg:' + V.gate)) { A.addXp(30, 'Mở một chữ của mật thư!'); A.track('phonics'); } }
-        else markPlayed(steps(les)[V.step][0]); }
+        markPlayed(steps(les)[V.step][0]); }
       rr(); if (q.i < q.list.length) ask(); };
     on('[data-a]', (b) => { const q = V.q, r = q.list[q.i]; if (q.lock) return; V.seq++; const ok = b.dataset.a === r.ans, first = q.tries === 0; q.tries++;
       const f = main.querySelector('.fb');

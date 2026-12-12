@@ -1562,3 +1562,17 @@ html.kid-on,html.kid-on body{overflow:hidden}
 .ta1 .ph-talk-l p{margin:0;padding:10px 12px;border-radius:14px;background:#E3F2FD;flex:1}
 .ta1 .ph-talk-l.kim{flex-direction:row-reverse}
 .ta1 .ph-talk-l.kim p{background:#FCE4EC}
+/* Phonics: lời mở đầu/kết thúc chặng, Chặng 2 (Thẻ nhạc) */
+.ta1 .ph-talk-box{margin:10px 0 14px;padding:12px;border-radius:16px;background:var(--surface);border:2px solid var(--line)}
+.ta1 .ph-talk-box.end{border-color:#FFC107;background:#FFFDE7}
+.ta1 .ph-talk-box .ph-talk{margin-top:6px}
+.ta1 .ph-talk-ke{margin:0;font-style:italic;color:var(--muted)}
+.ta1 .ph-talk-l.dung p{background:#F3E5F5}
+.ta1 .ph-endnote{margin:10px 0 0}
+.ta1 .ph-img.crop2{width:1.6em;height:1.6em;object-fit:cover;object-position:86% 75%;border-radius:14px}
+.ta1 .ph-land.v .ph-land-l{font-size:1.3rem}
+.ta1 .ph-music{background:linear-gradient(#FFF8E1,#FFFDF5);border:3px solid #F9C74F}
+.ta1 .ph-mc-h{font-weight:800;color:#7B1FA2;margin-bottom:4px}
+.ta1 .ph-mc-chant{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 0;padding:8px 10px;border-radius:12px;background:#F3E5F5}
+.ta1 .ph-mc b{color:#C2185B}
+.ta1 .ph-card .ph-w u{color:#E0457B;text-decoration:none}

@@ -16,14 +16,13 @@ window.PH_TIP = {"a": "Há miệng rộng, kéo khóe môi sang hai bên, đọc
 
 window.PH_STATIONS = [
   { id: 'g1', ic: '🚂', name: 'Alphabet World', sub: '26 vùng đất, mỗi chữ cái một chuyến giao hàng', chr: '🚁', chrName: 'Ông lái tàu, Kim và drone giao hàng', msg: 'You',
-    intro: [['🚂', 'Ông ngoại của Kim là người lái tàu Easy Express. Ông đã lái tàu đi khắp nơi, nhưng có một vùng đất ông chưa từng tới.'],
-      ['🗺️', 'Một ngày nọ, Kim đưa ông tấm bản đồ Alphabet World. Trên bản đồ có 26 vùng đất bí ẩn, mỗi vùng mang tên một chữ cái, từ Apple Garden tới Zoo Park.'],
-      ['📦', 'Hai ông cháu quyết định lên đường khám phá. Ở mỗi vùng đất, tàu chở 4 hộp hàng có dấu hỏi. Tên món hàng đều bắt đầu bằng chữ cái của vùng đó, và Kim điều khiển drone giao từng hộp.'],
-      ['❓', 'Giao xong 4 hộp, một toa chữ cái trên tàu sáng lên. Khi đủ 26 toa cùng sáng, bí ẩn của Alphabet World sẽ được giải mã.'],
-      ['🔍', 'Hãy theo dõi cuộc hành trình của hai ông cháu để cùng giải mã bí ẩn nhé! Chọn vùng đất bạn thích để bắt đầu, không cần theo thứ tự.']],
-    // Lời khép lại chặng (hiện khi qua thử thách mật thư): [người nói 'ong' | 'kim', câu]; hình ở img/phonics/ong.webp, kim.webp
-    talk: [['ong', 'Giỏi lắm, Kim! Cả 26 toa chữ cái đều sáng rồi. Nhìn kìa, mặt sau tấm bản đồ vừa hiện ra một vùng đất mới!'],
-      ['kim', 'Ông ơi, mình đi tiếp thôi! Ở vùng đất mới, cháu sẽ ghép các chữ cái lại để đọc thành từ!']],
+    // Lời ông và Kim mở đầu (talk) và kết thúc chặng (end, hiện khi xong mọi bài): [người nói: ke = lời kể | ong | kim | ong2 | kim2 | dung, câu]
+    talk: [['ke', 'Ông ngoại của Kim là người lái tàu Easy Express. Một ngày nọ, Kim đưa ông tấm bản đồ Alphabet World với 26 vùng đất bí ẩn, mỗi vùng mang tên một chữ cái.'],
+      ['kim', 'Ông ơi, mình đi khám phá hết 26 vùng đất này nhé! Cháu sẽ điều khiển drone giao hàng.'],
+      ['ong', 'Lên tàu nào! Mỗi vùng đất có 4 hộp hàng. Giao xong, một toa chữ cái sẽ sáng lên. Đủ 26 toa là mình giải được bí ẩn!']],
+    end: [['ong', 'Giỏi lắm, Kim! Cả 26 toa chữ cái đều sáng rồi. Cháu đã biết âm của 26 chữ cái!'],
+      ['kim', 'Ông ơi, giờ cháu muốn ghép các chữ cái lại để đọc thành từ!'],
+      ['ong', 'Reng reng… Ồ, dì Dung gọi điện! Hình như ở Thung lũng Âm ngắn có chuyện rồi. Mình đi thôi!']],
     lessons: 'abcdefghijklmnopqrstuvwxyz'.split('').map((c) => 'pl-' + c) },
   { id: 'g2', ic: '🌳', name: 'Rừng Vần Ngắn', sub: 'Âm ngắn a e i o u, ghép từ 3 chữ', chr: '👾', chrName: 'Quái vật Zat, Gop, Mib', msg: 'can',
     intro: [['🌳', 'Tàu dừng ở Rừng Vần Ngắn. Ở đây mỗi họ vần là một gia đình: nhà -at, nhà -en, nhà -ig, nhà -og, nhà -ug.'],

@@ -23,7 +23,7 @@ DATA = os.path.join(ROOT, 'public', 'assets', 'data', 'phonics')
 MD = os.environ.get('KOKORO_DIR', '.')
 VOICE = os.environ.get('KOKORO_VOICE', 'af_heart')
 
-js = r"global.window={};require(process.argv[1].replace(/phonics\.js$/,'phonics-lands.js'));require(process.argv[1]);console.log(JSON.stringify({s:window.PH_SOUND,l:window.PH_LESSONS}))"
+js = r"global.window={};require(process.argv[1].replace(/phonics\.js$/,'phonics-lands.js'));require(process.argv[1]);require(process.argv[1].replace(/phonics\.js$/,'phonics-valley.js'));console.log(JSON.stringify({s:window.PH_SOUND,l:window.PH_LESSONS}))"
 d = json.loads(subprocess.check_output(['node', '-e', js, os.path.join(DATA, 'phonics.js')], text=True, encoding='utf-8'))
 S, LS = d['s'], d['l']
 
