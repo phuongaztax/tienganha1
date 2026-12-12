@@ -99,7 +99,8 @@ Mục đích: mỗi từ một hình riêng, rõ ràng, để web cắt ra dùng
 - Mỗi ô **một món duy nhất**, đặt giữa ô, chiếm khoảng 70% ô, **nền trắng tinh**, không khung, không bóng đổ ra ngoài ô.
 - Giữa các ô để **khe trắng rộng** (ít nhất 40px) để máy tự cắt; các món không chạm hoặc chồng lên nhau.
 - **Không viết chữ, không nhãn tên** trong ô (riêng "six" vẽ số 6, "zero" vẽ số 0, "up" vẽ mũi tên chỉ lên).
-- Phong cách 3D hoạt hình dễ thương, **giống hệt món đó trong tranh truyện**: xem khung ghi ở cột "Xem mẫu" trong \`../image-phonics-1/<chữ>.png\` và vẽ lại món đó (cùng màu, cùng dáng), chỉ bỏ nền và nhân vật khác.
+- **Vẽ lại mới từng món, KHÔNG cắt hay ghép từ tranh truyện.** Mở khung ghi ở cột "Xem mẫu" trong \`../image-phonics-1/<chữ>.png\` và vẽ món đó **giống hoặc gần giống truyện tranh**: cùng phong cách 3D hoạt hình, cùng dáng, màu sắc, chi tiết, nét mặt (ví dụ con hải cẩu xám đốm, mặt cười như trong truyện).
+- Chỉ vẽ món đó: bỏ phông cảnh, bỏ Kim, ông ngoại, drone, hộp các-tông và nhãn tên trên hộp. Được thêm bóng đổ nhẹ ngay dưới món cho có khối.
 - Người, con vật: vẽ cả người/con, mặt vui, nhìn thẳng. Không đáng sợ, không vật sắc nhọn hướng vào người.
 - Tự vẽ mới, không bắt chước nhân vật, hãng phim, họa sĩ hay bộ sách nào.
 

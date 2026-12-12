@@ -18,3 +18,7 @@ Câu lệnh gọi Codex: **"Đọc LENH-PHONICS.md và de-bai-phonics/f.md, vẽ
 - Bong bóng thoại chỉ ở khung 2, 4, 10, đúng nguyên văn trong đề bài. Chữ trên tranh phải đúng chính tả.
 - Khe trắng giữa các khung phải rõ để máy tự cắt; không vẽ tràn ra ngoài khung.
 - Claude chạy `python tools/phonics-anh.py` để cắt thành 10 trang và đưa lên web.
+
+## Hình từng từ
+
+Sau khi đủ truyện A–Z, vẽ hình riêng cho từng từ theo `LENH-PHONICS-HINH-TU.md` (5 tấm `tu-1` → `tu-5`).
