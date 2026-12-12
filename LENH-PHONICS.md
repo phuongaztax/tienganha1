@@ -22,3 +22,7 @@ Câu lệnh gọi Codex: **"Đọc LENH-PHONICS.md và de-bai-phonics/f.md, vẽ
 ## Hình từng từ
 
 Sau khi đủ truyện A–Z, vẽ hình riêng cho từng từ theo `LENH-PHONICS-HINH-TU.md` (5 tấm `tu-1` → `tu-5`).
+
+## Chặng 2
+
+Truyện Chặng 2 ở `image-phonics-2/` (đủ 8 vùng + Music Plaza). Hình từng từ Chặng 2: `LENH-PHONICS-HINH-TU-2.md` (4 tấm `tu2-1` → `tu2-4`).

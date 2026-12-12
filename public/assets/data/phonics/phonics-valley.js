@@ -72,6 +72,25 @@
         w: ws.map((w) => [w, W[w][0], W[w][1]]) })),
       chant: fams.map(([k2, , ip, ws]) => ws.join(', ') + '! ' + k2 + ', ' + k2 + '!') };
   });
+  // Vùng 5 Insect Island: tranh theo bố cục riêng (trang 2 giới thiệu 4 thẻ, big/dig không có trang riêng, trang 18–19 ăn mừng, chụp ảnh)
+  (function () {
+    const l = out['pv-5'], S = (en, vi, x) => Object.assign({ en, vi, sc: 'park|🐞|👴 👧' }, x || {});
+    const K = (w) => { const [en, vi] = see(w); return S(en, 'Kim: ' + vi, { say: [{ w }, en], ws: [w], sc: 'park|' + W[w][0] + '|👧 🔭' }); };
+    l.slides = [S('Welcome to Insect Island!', 'Chào mừng tới Đảo côn trùng!'),
+      S('Welcome to Insect Island! Can you find these words? in, ig, it, ix.', 'Chào mừng tới Đảo côn trùng! Hai ông cháu tìm giúp các vần này nhé: in, ig, it, ix.', { card: 'in ig it ix' }),
+      K('pin'), K('fin'), K('bin'), K('win'),
+      S('Great! Here are your Music Cards: in and ig!', 'Giỏi lắm! Đây là Thẻ nhạc in và ig!', { card: 'in ig' }),
+      S("Now, let's find these four words: fig, wig, big and dig.", 'Giờ tìm bốn từ này nhé: fig (quả sung), wig (tóc giả), big (to lớn), dig (đào).', { ws: ['fig', 'wig', 'big', 'dig'] }),
+      K('fig'), K('wig'), K('pit'), K('hit'),
+      S('Great! Here are your Music Cards: it and ix!', 'Giỏi lắm! Đây là Thẻ nhạc it và ix!', { card: 'it ix' }),
+      S("Now, let's find the last two words: six and mix.", 'Giờ tìm hai từ cuối: six (số sáu) và mix (trộn).', { ws: ['six', 'mix'] }),
+      K('six'), K('mix'),
+      S('Excellent! You found all the words! Here is your last Music Card!', 'Tuyệt vời! Cháu tìm được hết rồi! Đây là Thẻ nhạc cuối cùng!', { card: 'ix' }),
+      S('You did it! You completed the adventure!', 'Hai ông cháu làm được rồi! Xong chuyến phiêu lưu ở Đảo côn trùng!'),
+      S('Smile! Let\'s take a photo together!', 'Cười lên nào! Cùng chụp một tấm ảnh kỷ niệm!'),
+      S("Thank you, Insect Island! Let's go to our next destination!", 'Cảm ơn Đảo côn trùng! Mình đi tới vùng đất tiếp theo thôi!')];
+    l.wp = {}; l.slides.forEach((x, i) => { if (x.say) l.wp[x.ws[0]] = i + 1; });
+  })();
   // Kết thúc chặng: Music Plaza (6 trang, chỉ có truyện)
   out['pv-end'] = { st: 'g2', n: 9, img: 'vend', k: 'vend', land: 'Music Plaza', landVi: 'Quảng trường Âm nhạc', ic: '🎵', t: 'Music Plaza', end: true, wp: {}, items: [], chant: [],
     slides: [

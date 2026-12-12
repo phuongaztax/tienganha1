@@ -60,9 +60,13 @@
   /* ---------- hình ---------- */
   const slug = (w) => w.toLowerCase().replace(/[^a-z]+/g, '-');
   const vatSrc = (c, w) => IMG[c] && (IMG[c].vat || []).includes(slug(w)) ? `/assets/img/phonics/${c}/vat-${slug(w)}.webp` : '';
-  const TU = new Set(IMG._tu || []);
+  const TU = new Set(IMG._tu || []), TU2 = new Set(IMG._tu2 || []);
   // Hình một từ: hình riêng Codex vẽ → hình món hàng cũ → cắt từ trang truyện 5–8 (món thứ i ở trang 5+i) → emoji
-  const picOf = (x) => { if (TU.has(slug(x.w))) return `<img class="ph-img tu" src="/assets/img/phonics/tu/${slug(x.w)}.webp" alt="" loading="lazy">`;
+  // Chặng 2 (x.img): hình riêng tu2 → cắt từ trang truyện có từ đó → emoji (không dùng hình Chặng 1 vì khác tranh)
+  const picOf = (x) => { if (x.img) { if (TU2.has(slug(x.w))) return `<img class="ph-img tu" src="/assets/img/phonics/tu2/${slug(x.w)}.webp" alt="" loading="lazy">`;
+      if (x.p && IMG[x.img] && IMG[x.img].n >= x.p) return `<img class="ph-img crop2" src="/assets/img/phonics/${x.img}/${String(x.p).padStart(2, '0')}.webp" alt="" loading="lazy">`;
+      return emo(x.e); }
+    if (TU.has(slug(x.w))) return `<img class="ph-img tu" src="/assets/img/phonics/tu/${slug(x.w)}.webp" alt="" loading="lazy">`;
     const s = x.c && vatSrc(x.c, x.w); if (s) return `<img class="ph-img" src="${s}" alt="">`;
     if (x.p && IMG[x.img] && IMG[x.img].n >= x.p) return `<img class="ph-img crop2" src="/assets/img/phonics/${x.img}/${String(x.p).padStart(2, '0')}.webp" alt="" loading="lazy">`;
     if (x.c && IMG[x.c] && IMG[x.c].n >= 8 && x.i < 4) return `<img class="ph-img crop" src="/assets/img/phonics/${x.c}/0${5 + x.i}.webp" alt="" loading="lazy">`;

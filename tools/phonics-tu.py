@@ -1,6 +1,7 @@
 """Cắt bảng hình từ Phonics Easy (Chặng 1) lên web: python tools/phonics-tu.py
 
-Đầu vào (không lên Git): ../image-phonics-1/tu-1.png … tu-5.png, Codex vẽ theo de-bai-phonics/tu-N.md;
+Đầu vào (không lên Git): ../image-phonics-1/tu-1.png … tu-5.png (Chặng 1) và ../image-phonics-2/tu2-N.png (Chặng 2 → img/phonics/tu2/, khóa _tu2),
+  Codex vẽ theo de-bai-phonics/tu-N.md, tu2-N.md;
   hình vẽ lại lẻ (sửa hình sai) ở ../image-phonics-1/tu-le/<từ>.png, ghi đè hình cắt từ bảng.
   Hình cắt ra bị sai thì thêm từ vào BO (bỏ, web dùng tạm hình cắt từ truyện) cho tới khi có tu-le/<từ>.png.
 Thứ tự từ và lưới mỗi tấm đọc từ de-bai-phonics/tu.json (tạo bằng npm run de-bai-phonics).
@@ -52,16 +53,17 @@ data = {}
 if os.path.exists(DATA):
     m = re.search(r'=\s*(\{.*\})\s*;', open(DATA, encoding='utf-8').read(), re.S)
     if m: data = json.loads(m.group(1))
-have = set(data.get('_tu', []))
-os.makedirs(OUT, exist_ok=True)
+HAVE = {}  # thư mục hình ('tu' Chặng 1, 'tu2' Chặng 2) → tập từ đã có hình
 for sh in cfg:
-    src = os.path.join(EXT, sh['f'] + '.png')
+    d = sh.get('dir', 'tu'); have = HAVE.setdefault(d, set(data.get('_' + d, [])))
+    OUT = os.path.join(ROOT, 'public', 'assets', 'img', 'phonics', d); os.makedirs(OUT, exist_ok=True)
+    src = os.path.join(os.path.dirname(ROOT), sh.get('src', 'image-phonics-1'), sh['f'] + '.png')
     if not os.path.exists(src): print(f"{sh['f']}: chưa có ảnh"); continue
     im = Image.open(src).convert('RGB'); W, H = im.size; px = im.load()
     ys, xs = cut_at(px, W, H, sh['rows'], True), cut_at(px, W, H, sh['cols'], False)
     cells = [im.crop((xs[j], ys[i], xs[j + 1], ys[i + 1])) for i in range(sh['rows']) for j in range(sh['cols'])]
     for w, cell in zip(sh['words'], cells):
-        if w in BO and not os.path.exists(os.path.join(EXT, 'tu-le', w + '.png')):
+        if d == 'tu' and w in BO and not os.path.exists(os.path.join(EXT, 'tu-le', w + '.png')):
             p = os.path.join(OUT, slug(w) + '.webp'); have.discard(slug(w))
             if os.path.exists(p): os.remove(p)
             continue
@@ -70,11 +72,12 @@ for sh in cfg:
 # Hình vẽ lại lẻ từng từ (sửa hình sai): ../image-phonics-1/tu-le/<từ>.png, ghi đè hình cắt từ bảng
 LE = os.path.join(EXT, 'tu-le')
 if os.path.isdir(LE):
+    OUT = os.path.join(ROOT, 'public', 'assets', 'img', 'phonics', 'tu'); have = HAVE.setdefault('tu', set(data.get('_tu', [])))
     for f in sorted(os.listdir(LE)):
         w, ext = os.path.splitext(f)
         if ext.lower() not in ('.png', '.jpg', '.jpeg', '.webp'): continue
         square(Image.open(os.path.join(LE, f)).convert('RGB')).save(os.path.join(OUT, slug(w) + '.webp'), 'WEBP', quality=84); have.add(slug(w))
         print(f'tu-le: {w}')
-data['_tu'] = sorted(have)
+for d, have in HAVE.items(): data['_' + d] = sorted(have)
 with open(DATA, 'w', encoding='utf-8') as fp:
     fp.write('/* Tạo bằng tools/phonics-anh.py, đừng sửa tay. Chữ cái → {n: số trang truyện, vat: [món hàng có hình]}; _tu: từ có hình riêng (tools/phonics-tu.py) */\nwindow.PH_IMG = ' + json.dumps(data, ensure_ascii=False) + ';\n')

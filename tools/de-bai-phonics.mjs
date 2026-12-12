@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'de-bai-phonics'), SHEETS = path.join(ROOT, '..', 'image-phonics-1');
 const ctx = { window: {} }; vm.createContext(ctx);
-for (const f of ['phonics-lands.js', 'phonics.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, 'public/assets/data/phonics', f), 'utf8'), ctx);
+for (const f of ['phonics-lands.js', 'phonics.js', 'phonics-valley.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, 'public/assets/data/phonics', f), 'utf8'), ctx);
 const { PH_LESSONS } = ctx.window;
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
@@ -83,6 +83,42 @@ const G1 = Object.values(PH_LESSONS).filter((l) => l.st === 'g1');
 const SHEETS_TU = [['tu-1', 'abcdef', 4, 6, '1024×1536 (dọc)'], ['tu-2', 'ghijkl', 4, 6, '1024×1536 (dọc)'], ['tu-3', 'mnopqr', 4, 6, '1024×1536 (dọc)'],
   ['tu-4', 'stuvwx', 4, 6, '1024×1536 (dọc)'], ['tu-5', 'yz', 4, 2, '1536×1024 (ngang)']];
 const tuCfg = SHEETS_TU.map(([f, ls, cols, rows]) => ({ f, cols, rows, words: G1.filter((l) => ls.includes(l.k)).flatMap((l) => l.del.map((d) => d.w)) }));
+// ===== Chặng 2: bảng hình từ tu2-N (vẽ lại giống truyện tranh image-phonics-2, không cắt), lưu ../image-phonics-2/tu2-N.png
+const SH2 = path.join(ROOT, '..', 'image-phonics-2'), CARD = { in: 'i-o.png (thẻ IN)', ig: 'i-o.png (thẻ IG)', it: 'i-o.png (thẻ IT-IX)' };
+const G2 = Object.values(PH_LESSONS).filter((l) => l.st === 'g2' && !l.end), seen2 = new Map();
+for (const l of G2) for (const it of l.items) for (const [w, , vi] of it.w) if (!seen2.has(w))
+  seen2.set(w, { w, vi, land: l.land, ref: l.wp[w] ? `\`${l.n}.png\` khung ${l.wp[w]}` : `\`${CARD[it.k] || 'thẻ nhạc'}\`` });
+const W2 = [...seen2.values()], N2 = Math.ceil(W2.length / 24);
+for (let k = 0; k < N2; k++) {
+  const ws = W2.slice(k * 24, k * 24 + 24), f = 'tu2-' + (k + 1), rows = 6;
+  tuCfg.push({ f, cols: 4, rows, src: 'image-phonics-2', dir: 'tu2', words: ws.map((x) => x.w) });
+  const has = fs.existsSync(path.join(SH2, f + '.png'));
+  list.push(`- ${has ? '✅' : '⬜'} **Bảng hình từ Chặng 2 ${f}**: ${ws.length} từ → [${f}.md](${f}.md)`);
+  fs.writeFileSync(path.join(OUT, f + '.md'), `# Bảng hình từ Chặng 2 ${f} (Thung lũng Âm ngắn)
+
+Cách gọi Codex: **"Đọc LENH-PHONICS-HINH-TU-2.md và de-bai-phonics/${f}.md, vẽ tấm ${f}"**.
+Lưu **một** ảnh dọc **1024×1536** vào \`D:\\VideWeb02\\TiengAnhA1\\image-phonics-2\\${f}.png\`.
+
+## Yêu cầu
+- Lưới đều **4 cột × 6 hàng = 24 ô**${ws.length < 24 ? ` (chỉ vẽ ${ws.length} ô đầu, các ô còn lại để trắng)` : ''}, đọc trái → phải, trên → dưới, đúng thứ tự bảng dưới.
+- **Vẽ lại mới, KHÔNG cắt hay ghép từ tranh truyện.** Mỗi món **giống hoặc gần giống** món đó trong truyện tranh Chặng 2: mở khung ghi ở cột "Xem mẫu" trong \`D:\\VideWeb02\\TiengAnhA1\\image-phonics-2\\\` và vẽ lại cùng phong cách 3D hoạt hình, dáng, màu, chi tiết, nét mặt.
+- Chỉ vẽ món đó: bỏ phông cảnh, Kim, ông, drone, **bong bóng thoại và chữ "I see a…"**. Nền trắng tinh, có thể có bóng đổ nhẹ dưới món.
+- **Không chữ** trong ô (riêng "ten" vẽ số 10, "six" vẽ số 6).
+- Từ chỉ hành động/tính chất thì vẽ cảnh nhỏ thể hiện nghĩa, giống tranh truyện: nap = bé ngủ, sip = bé hút nước, hit = mũi tên trúng bia, dig = bé xúc đất, run = bé chạy, hug = hai bạn ôm nhau, hum = bé đeo tai nghe ngân nga, fun = các bạn cười vui, wet = vũng nước, hot = mặt trời nóng, red = vết sơn đỏ, in = quả bóng trong hộp, big = con voi to, mix = bát trộn bột, cut = cây kéo cắt giấy, pop = bóng bay nổ, win = cúp vàng.
+- Mỗi món đặt giữa ô, chiếm khoảng 70% ô, khe trắng rộng (≥ 40px) giữa các ô để máy tự cắt; không món nào chạm nhau.
+- Người, con vật: mặt vui, hiền. Tự vẽ mới, không bắt chước nhân vật, hãng phim, họa sĩ hay bộ sách nào.
+
+## Thứ tự ${ws.length} ô
+
+| Ô | Từ | Nghĩa | Xem mẫu (trong image-phonics-2) |
+|---|---|---|---|
+${ws.map((x, i) => `| ${i + 1} | **${x.w}** | ${x.vi} | ${x.ref} (${x.land}) |`).join('\n')}
+
+## Kiểm tra trước khi báo xong
+- Đúng thứ tự, mỗi ô một món, nền trắng, không chữ, không bong bóng thoại, giống món trong truyện.
+- **Không commit, không deploy.** Báo lại để Claude chạy \`npm run phonics-tu\` đưa lên web.
+`);
+}
 fs.writeFileSync(path.join(OUT, 'tu.json'), JSON.stringify(tuCfg, null, 1) + '\n');
 for (const [f, ls, cols, rows, size] of SHEETS_TU) {
   const ws = G1.filter((l) => ls.includes(l.k)).flatMap((l) => l.del.map((d, i) => ({ ...d, c: l.k, land: l.land, panel: 5 + i })));
@@ -116,4 +152,4 @@ ${ws.map((d, i) => `| ${i + 1} | **${d.w}** | ${d.vi} | \`${d.c}.png\` khung ${d
 `);
 }
 fs.writeFileSync(path.join(OUT, 'DANH-SACH.md'), list.join('\n') + '\n');
-console.log('Đã ghi đề bài 26 vùng đất + 5 bảng hình từ vào de-bai-phonics/.');
+console.log('Đã ghi đề bài 26 vùng đất, 5 bảng hình từ Chặng 1 và ' + N2 + ' bảng hình từ Chặng 2 vào de-bai-phonics/.');
