@@ -117,6 +117,9 @@
   const msgHtml = () => `<div class="ph-msg" aria-label="Mật thư">${ST.map((s) => fin('phg:' + s.id) ? `<b>${esc(s.msg)}</b>` : '<i>___</i>').join(' ')}<span>!</span></div>`;
   const bm = (mood, t) => `<div class="ph-say">${A.mascot ? A.mascot(mood, 64) : '🌱'}<p>${t}</p></div>`;
   const done = (id) => fin('ph:' + id);
+  // Lời ông và Kim khép lại một chặng (PH_STATIONS[].talk)
+  const WHO = { ong: ['/assets/img/phonics/ong.webp', 'Ông'], kim: ['/assets/img/phonics/kim.webp', 'Kim'] };
+  const talkHtml = (st) => `<div class="ph-talk">${st.talk.map(([w, t]) => `<div class="ph-talk-l ${w}"><img src="${WHO[w][0]}" alt="${WHO[w][1]}"><p><b>${WHO[w][1]}:</b> ${esc(t)}</p></div>`).join('')}</div>`;
 
   function landsHtml(s) {
     if (IMG._map && !V.grid) return `<div class="ph-map-img"><img src="/assets/img/phonics/ban-do.webp" alt="Bản đồ Alphabet World: 26 vùng đất từ A đến Z">
@@ -146,7 +149,7 @@
         ${s.soon ? '' : s.id === 'g1' ? landsHtml(s)
           : `<div class="ph-les">${s.lessons.map((id, k) => { const l = LS[id];
             return `<button class="ph-l${done(id) ? ' ok' : ''}" data-les="${id}"><span class="ph-l-n">${done(id) ? '✅' : k + 1}</span><b>${esc(l.t)}</b><span class="ph-l-w" aria-hidden="true">${l.items.map((it) => emo(it.w[0][1])).join('')}</span></button>`; }).join('')}</div>`}
-        ${fin('phg:' + s.id) && s.clue ? `<p class="ph-hook">${emo(s.clue[0])} ${esc(s.clue[1])} ${esc(s.hook)}</p>` : ''}</section>`).join('')}`;
+        ${!fin('phg:' + s.id) ? '' : s.talk ? talkHtml(s) : s.clue ? `<p class="ph-hook">${emo(s.clue[0])} ${esc(s.clue[1])} ${esc(s.hook)}</p>` : ''}</section>`).join('')}`;
   }
 
   function slideHtml(les) {
@@ -229,7 +232,7 @@
     if (g.i < g.list.length) return quizHtml('Thử thách mật thư · ' + st.name);
     const ok = g.right >= 6;
     return `<section class="card ph-done">${A.mascot ? A.mascot(ok ? 'yay' : 'think', 110) : ''}<div class="score-big">${g.right}/${g.list.length}</div>
-      ${ok ? `<h3>Bạn mở được một chữ của mật thư!</h3><p class="ph-word">${esc(st.msg)}</p>${msgHtml()}${st.clue ? `<p>${emo(st.clue[0])} ${esc(st.clue[1])}</p><p class="ph-hook">${esc(st.hook)}</p>` : ''}`
+      ${ok ? `<h3>Bạn mở được một chữ của mật thư!</h3><p class="ph-word">${esc(st.msg)}</p>${msgHtml()}${st.talk ? talkHtml(st) : st.clue ? `<p>${emo(st.clue[0])} ${esc(st.clue[1])}</p><p class="ph-hook">${esc(st.hook)}</p>` : ''}`
         : '<h3>Chưa mở được</h3><p>Cần đúng ít nhất 6 câu. Ôn lại vài bài rồi thử lần nữa nhé!</p>'}
       <div class="row" style="justify-content:center">${ok ? '' : `<button class="btn primary" data-gate="${st.id}">Thử lại</button>`}<button class="btn${ok ? ' primary' : ''}" data-x="home">Về bản đồ</button></div></section>`;
   }

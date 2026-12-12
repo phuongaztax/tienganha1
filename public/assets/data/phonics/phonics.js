@@ -21,8 +21,9 @@ window.PH_STATIONS = [
       ['📦', 'Hai ông cháu quyết định lên đường khám phá. Ở mỗi vùng đất, tàu chở 4 hộp hàng có dấu hỏi. Tên món hàng đều bắt đầu bằng chữ cái của vùng đó, và Kim điều khiển drone giao từng hộp.'],
       ['❓', 'Giao xong 4 hộp, một toa chữ cái trên tàu sáng lên. Khi đủ 26 toa cùng sáng, bí ẩn của Alphabet World sẽ được giải mã.'],
       ['🔍', 'Hãy theo dõi cuộc hành trình của hai ông cháu để cùng giải mã bí ẩn nhé! Chọn vùng đất bạn thích để bắt đầu, không cần theo thứ tự.']],
-    clue: ['🪶', 'Trên nóc toa tàu có một chiếc lông chim màu xám tro. Ai đã ghé qua đây?'],
-    hook: 'Tàu rời Alphabet World. Có tiếng vỗ cánh rất khẽ… Trên đường ray hiện những dấu chân chim nhỏ, đi thẳng về phía khu rừng.',
+    // Lời khép lại chặng (hiện khi qua thử thách mật thư): [người nói 'ong' | 'kim', câu]; hình ở img/phonics/ong.webp, kim.webp
+    talk: [['ong', 'Giỏi lắm, Kim! Cả 26 toa chữ cái đều sáng rồi. Nhìn kìa, mặt sau tấm bản đồ vừa hiện ra một vùng đất mới!'],
+      ['kim', 'Ông ơi, mình đi tiếp thôi! Ở vùng đất mới, cháu sẽ ghép các chữ cái lại để đọc thành từ!']],
     lessons: 'abcdefghijklmnopqrstuvwxyz'.split('').map((c) => 'pl-' + c) },
   { id: 'g2', ic: '🌳', name: 'Rừng Vần Ngắn', sub: 'Âm ngắn a e i o u, ghép từ 3 chữ', chr: '👾', chrName: 'Quái vật Zat, Gop, Mib', msg: 'can',
     intro: [['🌳', 'Tàu dừng ở Rừng Vần Ngắn. Ở đây mỗi họ vần là một gia đình: nhà -at, nhà -en, nhà -ig, nhà -og, nhà -ug.'],

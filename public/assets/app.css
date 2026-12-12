@@ -1556,3 +1556,9 @@ html.kid-on,html.kid-on body{overflow:hidden}
 .ta1 .ph-optw.hl{box-shadow:0 0 0 4px #FFC107;transform:scale(1.04)}
 .ta1 .ph-spk{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 0;font-size:1.2rem;cursor:pointer}
 @media (max-width:560px){.ta1 .ph-cb{min-width:68px}.ta1 .ph-slide-all .btn{width:100%}}
+.ta1 .ph-talk{display:flex;flex-direction:column;gap:10px;margin-top:12px;text-align:left}
+.ta1 .ph-talk-l{display:flex;align-items:center;gap:10px}
+.ta1 .ph-talk-l img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.ta1 .ph-talk-l p{margin:0;padding:10px 12px;border-radius:14px;background:#E3F2FD;flex:1}
+.ta1 .ph-talk-l.kim{flex-direction:row-reverse}
+.ta1 .ph-talk-l.kim p{background:#FCE4EC}
