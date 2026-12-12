@@ -34,13 +34,17 @@ def cut_at(px, W, H, n, horiz):
     return out + [L]
 
 
-def square(im, size=512):
-    """Bỏ viền trắng, đặt vào ô vuông nền trắng, chừa lề 6%. Ô trắng trơn → None."""
+KEEP = {'one', 'two', 'three', 'four', 'five'}  # số đếm: ô vuông ít nhất 45% bề ngang ô gốc để 1 quả không bị phóng quá to
+
+
+def square(im, size=512, keep=False):
+    """Bỏ viền trắng, đặt vào ô vuông nền trắng, chừa lề 6% (keep: cạnh tối thiểu 45% bề ngang ô). Ô trắng trơn → None."""
     g = im.convert('L').point(lambda v: 255 if v < 238 else 0)
     b = g.getbbox()
     if not b or (b[2] - b[0]) * (b[3] - b[1]) < im.width * im.height * 0.02: return None
+    mn = im.width * 0.45 if keep else 0
     im = im.crop(b)
-    s = round(max(im.size) * 1.12)
+    s = round(max(*im.size, mn) * 1.12)
     bg = Image.new('RGB', (s, s), 'white'); bg.paste(im, ((s - im.width) // 2, (s - im.height) // 2))
     return bg.resize((size, size), Image.LANCZOS)
 
@@ -54,7 +58,7 @@ KIND = {k: s['kind'] for s in cfg for k in s['keys']}
 
 
 def save(kind, key, im):
-    sq = square(im)
+    sq = square(im, keep=key in KEEP)
     if sq is None: return False
     d = IMG if kind == 'tu' else os.path.join(IMG, 'tpr'); os.makedirs(d, exist_ok=True)
     sq.save(os.path.join(d, key + '.webp'), 'WEBP', quality=84)
