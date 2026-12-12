@@ -76,6 +76,10 @@ window.PRE_QA = {
     bread: ['I like bread.', 'Con thích bánh mì.'], rice: ['I like rice.', 'Con thích cơm.'], cake: ['I like cake.', 'Con thích bánh ngọt.'], water: ['I like water.', 'Con thích nước.'] }],
   'pre-numbers': ['How many?', 'Có mấy cái?', { one: ['One!', 'Một!'], two: ['Two!', 'Hai!'], three: ['Three!', 'Ba!'], four: ['Four!', 'Bốn!'], five: ['Five!', 'Năm!'] }]
 };
+// Chủ đề <id>-2 (nửa sau, 4 từ) dùng chung vè, vận động, gợi ý, hỏi đáp với chủ đề gốc
+(window.PRE_RAW || []).forEach(([id]) => { const b = id.replace(/-2$/, ''); if (b === id) return;
+  if (!window.PRE_UNITS[id] && window.PRE_UNITS[b]) window.PRE_UNITS[id] = Object.assign({}, window.PRE_UNITS[b], { scene: undefined });
+  if (!window.PRE_QA[id] && window.PRE_QA[b]) window.PRE_QA[id] = window.PRE_QA[b]; });
 
 /* Truyện tranh Bé Mầm: "Kim về quê thăm ông". Mỗi chủ đề một truyện, câu rất ngắn, máy đọc từng trang (nút "Nghe cả truyện").
    Nhân vật: Kim (bé gái 4 tuổi) và ông ngoại ở làng quê Việt Nam. Tranh: Codex vẽ theo de-bai-tranh/pre/, chưa có thì web ghép cảnh 3D (story-pics.js). */

@@ -2,23 +2,20 @@
    - Màn #be-mam (Góc phụ huynh): nút "Cho bé học", cài đặt thời lượng, tiến độ, lời vè, gợi ý chơi ngoài màn hình.
    - Chế độ bé: lớp phủ toàn màn hình, không cần biết chữ; thoát hoặc học thêm phải qua khóa phụ huynh; hết giờ thì nghỉ.
    Dữ liệu: data/pre/vocab-pre.js (PRE_RAW → A.BYLV.pre), data/pre/content-pre.js (PRE_UNITS, PRE_STAGES).
-   Mỗi chủ đề 5 bài theo PLAN, mỗi bài chỉ 4 từ (lessonWords: bài 1–2 bốn từ đầu, bài 3–4 bốn từ sau, bài 5 ôn trộn) và một mẫu hỏi đáp (PRE_QA, hoạt động qa); xong bài ghi A.S.fin['kid:<chủ đề>:<số bài>'], +5 XP, A.track('kid'). Cài đặt: localStorage 'ta1-kid'. */
+   Mỗi chủ đề chỉ 4 từ, 3 bài theo PLAN (Từ mới, Ôn từ, Bé khoe), mỗi bài kết thúc bằng một mẫu hỏi đáp (PRE_QA, hoạt động qa); xong bài ghi A.S.fin['kid:<chủ đề>:<số bài>'], +5 XP, A.track('kid'). Cài đặt: localStorage 'ta1-kid'. */
 (function (A) {
   'use strict';
   const { esc, shuffle } = A;
   const UNITS = window.PRE_UNITS || {}, STAGES = window.PRE_STAGES || [];
-  // mỗi bài 3 hoạt động, kết thúc bằng hỏi đáp; bài 5 là "Bé khoe" (ôn 4 từ trộn hai nhóm)
-  const PLAN = [['explore', 'pick', 'qa'], ['memory', 'tpr', 'qa'], ['explore', 'pick', 'qa'], ['memory', 'tpr', 'qa'], ['chant', 'pick', 'qa']];
-  const LNAME = ['Từ mới 1', 'Ôn từ 1', 'Từ mới 2', 'Ôn từ 2', 'Bé khoe'];
+  // mỗi chủ đề 4 từ, 3 bài, mỗi bài 3 hoạt động kết thúc bằng hỏi đáp
+  const PLAN = [['explore', 'pick', 'qa'], ['memory', 'tpr', 'qa'], ['chant', 'pick', 'qa']];
+  const LNAME = ['Từ mới', 'Ôn từ', 'Bé khoe'];
   const ANAME = { explore: 'Khám phá tranh', pick: 'Nghe và chọn', chant: 'Vè có nhịp', tpr: 'Làm theo Bé Mầm', memory: 'Lật hình', qa: 'Hỏi đáp' };
   const QA = window.PRE_QA || {};
-  // 4 từ của một bài: nhóm A = 4 từ đầu, nhóm B = 4 từ cuối (chủ đề 5 từ: từ 2–5); bài 5 trộn 2 từ mỗi nhóm
-  const groups = (u) => { const w = u.words; return [w.slice(0, 4), w.length > 4 ? w.slice(-4) : w]; };
-  const lessonWords = (u, li) => { const [a, b] = groups(u); if (li < 2) return a; if (li < 4) return b;
-    const pa = shuffle(a.slice()).slice(0, 2); return [...pa, ...shuffle(b.filter((x) => !pa.includes(x))).slice(0, 2)]; };
+  const lessonWords = (u) => u.words.slice(0, 4); // phòng khi dữ liệu có chủ đề hơn 4 từ
   const GROW = [['🌰', 'Hạt'], ['🌱', 'Mầm non'], ['🌿', 'Cây non'], ['🌳', 'Cây lớn'], ['🌸', 'Ra hoa'], ['🍎', 'Ra quả']];
   const SHOW = ['pre-hello', 'pre-colours', 'pre-family', 'pre-numbers']; // từ không đi với "the"
-  const UNLOCK = 3; // học 3 bài của chủ đề trước thì mở chủ đề sau
+  const UNLOCK = 2; // học 2 bài của chủ đề trước thì mở chủ đề sau
   const KP = 'ta1-kid', TP = 'ta1-kid-time';
   const K = Object.assign({ min: 8, rate: 0.8, all: false }, (() => { try { return JSON.parse(localStorage.getItem(KP)) || {}; } catch (e) { return {}; } })());
   const saveK = () => { try { localStorage.setItem(KP, JSON.stringify(K)); } catch (e) {} };
@@ -39,7 +36,7 @@
   const unlocked = (i) => { const us = units(); return K.all || i === 0 || lessonsDone(us[i - 1]) >= UNLOCK; };
   const nextLesson = (u) => { const i = PLAN.findIndex((_, k) => !A.S.fin[lkey(u, k)]); return i >= 0 ? i : Math.floor(Math.random() * PLAN.length); };
   const growIdx = () => { const L = totalDone(), max = units().length * PLAN.length || 1; return L === 0 ? 0 : Math.min(GROW.length - 1, 1 + Math.floor((L / max) * (GROW.length - 1))); };
-  const phrase = (u, w, kind) => SHOW.includes(u.id) ? (kind === 'find' ? `Find ${w}!` : `Show me ${w}!`) : (kind === 'find' ? `Find the ${w}!` : `Where is the ${w}?`);
+  const phrase = (u, w, kind) => SHOW.includes(u.id.replace(/-2$/, '')) ? (kind === 'find' ? `Find ${w}!` : `Show me ${w}!`) : (kind === 'find' ? `Find the ${w}!` : `Where is the ${w}?`);
 
   // thời gian học hôm nay (giây)
   const today = () => new Date().toISOString().slice(0, 10);
@@ -331,7 +328,7 @@
           <h4>🤸 Vận động</h4><ul class="kh-ul">${x.tpr.map((t) => `<li><b>${esc(t[0])}</b> ${esc(t[1])}</li>`).join('')}</ul>
           <h4>🏡 Chơi ngoài màn hình</h4><ul class="kh-ul">${x.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
           ${QA[u.id] ? `<h4>💬 Hỏi đáp</h4><p class="kh-chant"><b>${esc(QA[u.id][0])}</b> (${esc(QA[u.id][1])})<br>${u.words.filter((w) => QA[u.id][2][w.en]).map((w) => esc(QA[u.id][2][w.en][0])).join(' · ')}</p>` : ''}
-          <p class="note">Mỗi bài 4 từ: ${LNAME.map((n, k) => `${k + 1}. ${n}${k < 4 ? ' (' + groups(u)[k < 2 ? 0 : 1].map((w) => w.en).join(', ') + ')' : ' (ôn trộn)'}${A.S.fin[lkey(u, k)] ? ' ✓' : ''}`).join(' · ')}</p></div></details>`; }).join('')}</div>
+          <p class="note">Chủ đề 4 từ (${u.words.map((w) => w.en).join(', ')}), 3 bài: ${LNAME.map((n, k) => `${k + 1}. ${n}${A.S.fin[lkey(u, k)] ? ' ✓' : ''}`).join(' · ')}</p></div></details>`; }).join('')}</div>
       <p class="note">Giai đoạn 2 (Nghe và làm) và 3 (Âm và chữ) sẽ có sau. Bé học xong có thể chuyển sang Starters.</p></div>`;
     main.querySelector('[data-x="start"]').onclick = open;
     main.querySelectorAll('[data-set]').forEach((b) => (b.onclick = () => { K[b.dataset.set] = +b.dataset.v; saveK(); A.R['be-mam'](main); }));
