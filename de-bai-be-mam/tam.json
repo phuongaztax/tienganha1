@@ -1,0 +1,201 @@
+[
+ {
+  "f": "bm-1",
+  "kind": "tu",
+  "cols": 2,
+  "rows": 4,
+  "keys": [
+   "hello",
+   "goodbye",
+   "friend",
+   "happy",
+   "sad",
+   "yes",
+   "no",
+   "teacher"
+  ]
+ },
+ {
+  "f": "bm-2",
+  "kind": "tu",
+  "cols": 2,
+  "rows": 4,
+  "keys": [
+   "eye",
+   "nose",
+   "mouth",
+   "ear",
+   "hand",
+   "foot",
+   "arm",
+   "leg"
+  ]
+ },
+ {
+  "f": "bm-3",
+  "kind": "tu",
+  "cols": 2,
+  "rows": 4,
+  "keys": [
+   "red",
+   "blue",
+   "yellow",
+   "green",
+   "orange",
+   "purple",
+   "black",
+   "white"
+  ]
+ },
+ {
+  "f": "bm-4",
+  "kind": "tu",
+  "cols": 2,
+  "rows": 4,
+  "keys": [
+   "mum",
+   "dad",
+   "baby",
+   "brother",
+   "sister",
+   "grandma",
+   "grandpa",
+   "family"
+  ]
+ },
+ {
+  "f": "bm-5",
+  "kind": "tu",
+  "cols": 2,
+  "rows": 4,
+  "keys": [
+   "ball",
+   "teddy",
+   "car",
+   "kite",
+   "robot",
+   "train",
+   "balloon",
+   "drum"
+  ]
+ },
+ {
+  "f": "bm-6",
+  "kind": "tu",
+  "cols": 2,
+  "rows": 4,
+  "keys": [
+   "cow",
+   "pig",
+   "duck",
+   "chicken",
+   "horse",
+   "sheep",
+   "dog",
+   "cat"
+  ]
+ },
+ {
+  "f": "bm-7",
+  "kind": "tu",
+  "cols": 2,
+  "rows": 4,
+  "keys": [
+   "apple",
+   "banana",
+   "milk",
+   "egg",
+   "bread",
+   "rice",
+   "cake",
+   "water"
+  ]
+ },
+ {
+  "f": "bm-8",
+  "kind": "tu",
+  "cols": 2,
+  "rows": 4,
+  "keys": [
+   "one",
+   "two",
+   "three",
+   "four",
+   "five"
+  ]
+ },
+ {
+  "f": "bm-9",
+  "kind": "tpr",
+  "cols": 3,
+  "rows": 4,
+  "keys": [
+   "wave-your-hand",
+   "clap-your-hands",
+   "jump",
+   "sit-down",
+   "stand-up",
+   "smile",
+   "touch-your-nose",
+   "touch-your-ears",
+   "open-your-mouth",
+   "close-your-eyes",
+   "arms-up",
+   "stamp-your-feet"
+  ]
+ },
+ {
+  "f": "bm-10",
+  "kind": "tpr",
+  "cols": 3,
+  "rows": 4,
+  "keys": [
+   "find-something-red",
+   "find-something-blue",
+   "find-something-yellow",
+   "find-something-green",
+   "clap-for-white",
+   "hug-mummy",
+   "kiss-daddy",
+   "high-five",
+   "wave-to-grandma",
+   "rock-the-baby"
+  ]
+ },
+ {
+  "f": "bm-11",
+  "kind": "tpr",
+  "cols": 3,
+  "rows": 4,
+  "keys": [
+   "kick-the-ball",
+   "fly-the-kite",
+   "drive-the-car-beep-beep",
+   "play-the-drum-boom-boom",
+   "hug-your-teddy",
+   "moo-like-a-cow",
+   "quack-like-a-duck",
+   "run-like-a-horse",
+   "flap-like-a-chicken",
+   "meow-like-a-cat"
+  ]
+ },
+ {
+  "f": "bm-12",
+  "kind": "tpr",
+  "cols": 3,
+  "rows": 4,
+  "keys": [
+   "eat-an-apple-crunch",
+   "drink-your-milk",
+   "peel-the-banana",
+   "rub-your-tummy-yummy",
+   "blow-on-the-cake",
+   "clap-two-times",
+   "jump-three-times",
+   "show-me-four-fingers",
+   "touch-your-nose-one-time",
+   "stamp-five-times"
+  ]
+ }
+]

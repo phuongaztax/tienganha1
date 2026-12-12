@@ -25,6 +25,9 @@
   const emo = (e) => (A.emo ? A.emo(e) : esc(e));
   const PIMG = window.PRE_IMG || {};
   // Dùng tranh chân thật nếu đã có; từ còn thiếu vẫn dùng emoji như cũ.
+  const TPRI = new Set(PIMG._tpr || []), tslug = (en) => en.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+  // Hình Vận động: Kim làm động tác (img/pre/tpr/<khóa>.webp), chưa có thì dùng emoji
+  const tpic = (en, e) => TPRI.has(tslug(en)) ? `<img class="kreal" src="/assets/img/pre/tpr/${tslug(en)}.webp" alt="" draggable="false">` : emo(e);
   const wpic = (w) => PIMG[w.en] ? `<img class="kreal" src="/assets/img/pre/${encodeURIComponent(w.en)}.webp" alt="" draggable="false">` : emo(w.img);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const pick1 = (a) => a[Math.floor(Math.random() * a.length)];
@@ -208,7 +211,7 @@
       const cmds = shuffle(UNITS[u.id].tpr.slice()).slice(0, 4); let k = 0;
       const show = () => {
         if (!alive(r)) return; const [en, vi, e, an] = cmds[k];
-        box.innerHTML = `<div class="kt"><div class="kt-m kt-${an}">${A.mascot('yay', 150)}</div><div class="kt-e">${emo(e)}</div></div>
+        box.innerHTML = `<div class="kt"><div class="kt-m kt-${an}">${A.mascot('yay', 150)}</div><div class="kt-e${TPRI.has(tslug(en)) ? ' pic' : ''}">${tpic(en, e)}</div></div>
           <button class="kid-q big" data-k="again">${esc(en)} <span class="kid-sp">${emo('🔊')}</span></button><div class="kid-vi">${esc(vi)}</div>
           <button class="kid-go ok" data-k="did" aria-label="Bé làm rồi">✓</button>
           <div class="kid-prog">${cmds.map((_, j) => `<i class="${j < k ? 'on' : ''}"></i>`).join('')}</div>`;

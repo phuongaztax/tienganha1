@@ -76,12 +76,14 @@ if (jobs.length) {
   }
 }
 
+const old = fs.existsSync(DATA) ? fs.readFileSync(DATA, 'utf8').match(/"_tpr":(\[[^\]]*\])/) : null;
 const present = {};
 if (fs.existsSync(IMG)) for (const file of fs.readdirSync(IMG)) {
   const match = file.match(/^(.+)\.webp$/i);
   if (match && IDS.has(match[1])) present[match[1]] = 1;
 }
+if (old) present._tpr = JSON.parse(old[1]); // giữ danh sách hình Vận động của tools/be-mam-tam.py
 fs.mkdirSync(path.dirname(DATA), { recursive: true });
 fs.writeFileSync(DATA, `/* Từ Bé Mầm đã có hình vẽ chân thật (tạo bởi tools/be-mam.mjs, đừng sửa tay) */\nwindow.PRE_IMG = ${JSON.stringify(present)};\n`);
 const missing = [...IDS].filter((word) => !present[word]);
-console.log(`Xong: ${jobs.length} ảnh. Web có ${Object.keys(present).length}/${IDS.size} hình${missing.length ? `; còn thiếu: ${missing.join(', ')}` : ''}.`);
+console.log(`Xong: ${jobs.length} ảnh. Web có ${Object.keys(present).filter((k) => k[0] !== '_').length}/${IDS.size} hình${missing.length ? `; còn thiếu: ${missing.join(', ')}` : ''}.`);

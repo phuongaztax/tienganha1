@@ -19,6 +19,8 @@
     "de-bai-to-mau": "node tools/de-bai-to-mau.mjs",
     "to-mau": "node tools/to-mau.mjs",
     "be-mam": "node tools/be-mam.mjs",
+    "de-bai-be-mam": "node tools/de-bai-be-mam.mjs",
+    "be-mam-tam": "python tools/be-mam-tam.py",
     "de-bai-phonics": "node tools/de-bai-phonics.mjs",
     "phonics-tu": "python tools/phonics-tu.py"
   }
