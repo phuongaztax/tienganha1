@@ -1532,3 +1532,27 @@ html.kid-on,html.kid-on body{overflow:hidden}
 .ta1 .crs-how li{counter-increment:h;display:flex;flex-direction:column;gap:2px;padding:10px 12px 10px 44px;position:relative;border-radius:14px;background:var(--surface);border:2px solid var(--line)}
 .ta1 .crs-how li::before{content:counter(h);position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--brand,#4D6BFE)}
 .ta1 .crs-how span{color:var(--muted);font-size:.85rem}
+/* Phonics: hình từ, truyện dạng slide (lùi/ngừng/tiến, đọc toàn truyện), dẫn đường từng bước, bắt hình có loa */
+.ta1 .ph-img.tu{width:1.45em;height:1.45em;border-radius:14px;background:#fff}
+.ta1 .ph-img.crop{width:1.5em;height:1.5em;object-fit:cover;object-position:88% 75%;border-radius:14px}
+.ta1 .ph-slide-txt{text-align:center;margin:12px 0 6px}
+.ta1 .ph-slide-txt .ph-slide-en{margin:0 0 4px}
+.ta1 .ph-slide-vi{margin:0;color:var(--muted);font-size:1rem}
+.ta1 .ph-slide-ctl{display:flex;justify-content:center;align-items:stretch;gap:12px;margin-top:10px}
+.ta1 .ph-cb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:76px;padding:8px 10px;border-radius:16px;border:2px solid var(--line);background:var(--surface);font-size:1.3rem;cursor:pointer}
+.ta1 .ph-cb small{font-size:.75rem;font-weight:700}
+.ta1 .ph-cb.main{min-width:96px;background:#E9FFD9;border-color:#47B547}
+.ta1 .ph-cb:disabled{opacity:.35;cursor:default}
+.ta1 .ph-slide-all{display:flex;justify-content:center;margin-top:10px}
+.ta1 .ph-slide-all .btn{min-width:220px}
+.ta1 .ph-end{margin-top:12px;padding:12px;border-radius:14px;background:#FFF8E1;text-align:center}
+.ta1 .ph-end p{margin:0 0 8px;font-weight:700}
+.ta1 .ph-end .row{justify-content:center;gap:8px;flex-wrap:wrap}
+.ta1 .ph-guide{margin:0 0 12px;padding:8px 12px;border-radius:12px;background:#E9FFD9;font-size:.92rem}
+.ta1 .ph-next{justify-content:flex-end}
+.ta1 .ph-cont{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:12px;background:#E9FFD9}
+.ta1 .ph-optw{display:flex;flex-direction:column;gap:6px;border-radius:16px;transition:box-shadow .2s,transform .2s}
+.ta1 .ph-optw .opt{flex:1}
+.ta1 .ph-optw.hl{box-shadow:0 0 0 4px #FFC107;transform:scale(1.04)}
+.ta1 .ph-spk{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 0;font-size:1.2rem;cursor:pointer}
+@media (max-width:560px){.ta1 .ph-cb{min-width:68px}.ta1 .ph-slide-all .btn{width:100%}}

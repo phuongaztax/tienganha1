@@ -28,3 +28,8 @@ Tạo lại bằng `npm run de-bai-phonics`. Đọc `CHUNG.md` trước. ✅ = �
 - ✅ **X** · X-mas Village (Làng Giáng sinh) · fox, box, six, wax → [x.md](x.md)
 - ✅ **Y** · Yogurt Factory (Nhà máy sữa chua) · yo-yo, yak, yogurt, yacht → [y.md](y.md)
 - ✅ **Z** · Zoo Park (Thảo Cầm Viên Sài Gòn) · zipper, zero, zoo, zebra → [z.md](z.md)
+- ⬜ **Bảng hình từ tu-1** (A, B, C, D, E, F): 24 từ → [tu-1.md](tu-1.md)
+- ⬜ **Bảng hình từ tu-2** (G, H, I, J, K, L): 24 từ → [tu-2.md](tu-2.md)
+- ⬜ **Bảng hình từ tu-3** (M, N, O, P, Q, R): 24 từ → [tu-3.md](tu-3.md)
+- ⬜ **Bảng hình từ tu-4** (S, T, U, V, W, X): 24 từ → [tu-4.md](tu-4.md)
+- ⬜ **Bảng hình từ tu-5** (Y, Z): 8 từ → [tu-5.md](tu-5.md)

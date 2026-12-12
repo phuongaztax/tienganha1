@@ -77,5 +77,42 @@ ${panels.map(([say, sc], i) => `| ${i + 1} | ${say} | ${sc} | ${l.slides[i].en} 
 - **Không commit, không deploy.** Báo lại để Claude xem và đưa lên web.
 `);
 }
+
+// ===== Bảng hình từ (mỗi từ một hình riêng, dùng ở bảng phát âm và trò chơi): 5 tấm, cắt bằng python tools/phonics-tu.py
+const G1 = Object.values(PH_LESSONS).filter((l) => l.st === 'g1');
+const SHEETS_TU = [['tu-1', 'abcdef', 4, 6, '1024×1536 (dọc)'], ['tu-2', 'ghijkl', 4, 6, '1024×1536 (dọc)'], ['tu-3', 'mnopqr', 4, 6, '1024×1536 (dọc)'],
+  ['tu-4', 'stuvwx', 4, 6, '1024×1536 (dọc)'], ['tu-5', 'yz', 4, 2, '1536×1024 (ngang)']];
+const tuCfg = SHEETS_TU.map(([f, ls, cols, rows]) => ({ f, cols, rows, words: G1.filter((l) => ls.includes(l.k)).flatMap((l) => l.del.map((d) => d.w)) }));
+fs.writeFileSync(path.join(OUT, 'tu.json'), JSON.stringify(tuCfg, null, 1) + '\n');
+for (const [f, ls, cols, rows, size] of SHEETS_TU) {
+  const ws = G1.filter((l) => ls.includes(l.k)).flatMap((l) => l.del.map((d, i) => ({ ...d, c: l.k, land: l.land, panel: 5 + i })));
+  const has = fs.existsSync(path.join(SHEETS, f + '.png'));
+  list.push(`- ${has ? '✅' : '⬜'} **Bảng hình từ ${f}** (${ls.toUpperCase().split('').join(', ')}): ${ws.length} từ → [${f}.md](${f}.md)`);
+  fs.writeFileSync(path.join(OUT, f + '.md'), `# Bảng hình từ ${f}: chữ ${ls.toUpperCase().split('').join(', ')}
+
+Cách gọi Codex: **"Đọc de-bai-phonics/${f}.md và làm theo"**. Lưu **một** ảnh: \`../image-phonics-1/${f}.png\` (${size}).
+
+Mục đích: mỗi từ một hình riêng, rõ ràng, để web cắt ra dùng ở bảng phát âm và trò chơi (thay emoji, vì nhiều điện thoại không hiện emoji).
+
+## Yêu cầu
+- Một ảnh ${size}, chia lưới đều **${cols} cột × ${rows} hàng = ${cols * rows} ô**, đọc trái → phải, trên → dưới, đúng thứ tự bảng dưới.
+- Mỗi ô **một món duy nhất**, đặt giữa ô, chiếm khoảng 70% ô, **nền trắng tinh**, không khung, không bóng đổ ra ngoài ô.
+- Giữa các ô để **khe trắng rộng** (ít nhất 40px) để máy tự cắt; các món không chạm hoặc chồng lên nhau.
+- **Không viết chữ, không nhãn tên** trong ô (riêng "six" vẽ số 6, "zero" vẽ số 0, "up" vẽ mũi tên chỉ lên).
+- Phong cách 3D hoạt hình dễ thương, **giống hệt món đó trong tranh truyện**: xem khung ghi ở cột "Xem mẫu" trong \`../image-phonics-1/<chữ>.png\` và vẽ lại món đó (cùng màu, cùng dáng), chỉ bỏ nền và nhân vật khác.
+- Người, con vật: vẽ cả người/con, mặt vui, nhìn thẳng. Không đáng sợ, không vật sắc nhọn hướng vào người.
+- Tự vẽ mới, không bắt chước nhân vật, hãng phim, họa sĩ hay bộ sách nào.
+
+## Thứ tự ${ws.length} ô
+
+| Ô | Từ | Nghĩa | Xem mẫu |
+|---|---|---|---|
+${ws.map((d, i) => `| ${i + 1} | **${d.w}** | ${d.vi} | \`${d.c}.png\` khung ${d.panel} (${d.land}) |`).join('\n')}
+
+## Kiểm tra trước khi báo xong
+- Đúng ${cols * rows} ô, đúng thứ tự, mỗi ô một món, nền trắng, không chữ.
+- **Không commit, không deploy.** Báo lại để Claude chạy \`python tools/phonics-tu.py\` đưa lên web.
+`);
+}
 fs.writeFileSync(path.join(OUT, 'DANH-SACH.md'), list.join('\n') + '\n');
-console.log('Đã ghi đề bài 26 vùng đất vào de-bai-phonics/.');
+console.log('Đã ghi đề bài 26 vùng đất + 5 bảng hình từ vào de-bai-phonics/.');
