@@ -106,8 +106,10 @@
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const pick = (a, n) => shuffle(a).slice(0, n);
   Object.assign(A, { dkey, addDays, weekDays, weekId, esc, shuffle, pick });
-  // Hình minh họa của từ: emoji, hoặc chữ/số khi hình bắt đầu bằng #
-  A.pic = (w, size = '') => { const v = (w && w.img) || ''; return v[0] === '#' ? `<span class="pic txt ${size}" aria-hidden="true">${esc(v.slice(1))}</span>` : `<span class="pic ${size}" aria-hidden="true">${v}</span>`; };
+  // Hình minh họa của từ: hình vẽ nếu có (WORD_IMG theo khóa "<chủ đề>/<từ>", tools/tu-tre-em.py), emoji, hoặc chữ/số khi hình bắt đầu bằng #
+  A.pic = (w, size = '') => { const v = (w && w.img) || '', r = w && (window.WORD_IMG || {})[w.key];
+    if (r && v[0] !== '#') return `<span class="pic real ${size}" aria-hidden="true"><img class="wimg" src="/assets/img/${r}" alt="" draggable="false" loading="lazy"></span>`;
+    return v[0] === '#' ? `<span class="pic txt ${size}" aria-hidden="true">${esc(v.slice(1))}</span>` : `<span class="pic ${size}" aria-hidden="true">${v}</span>`; };
 
   /* ---------- trạng thái ---------- */
   const INTERVALS = [0, 1, 2, 4, 7, 15];

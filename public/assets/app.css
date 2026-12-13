@@ -479,6 +479,7 @@
 
 /* hình minh họa từ vựng */
 .ta1 .pic{font-family:var(--f-emoji);display:inline-grid;place-items:center;line-height:1;flex:none;font-style:normal}
+.ta1 .pic.real img.wimg{width:1.3em;height:1.3em;object-fit:cover;border-radius:.22em;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .ta1 .pic.sm{font-size:1.25rem;width:1.6rem}
 .ta1 .pic.md{font-size:1.6rem;vertical-align:middle}
 .ta1 .pic.lg{font-size:3.6rem}
