@@ -21,7 +21,7 @@
   const CEFR = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'], GROWN = new Set((window.PRE_IMG || {})._chu || []);
   const cic = (x) => { const i = CEFR.indexOf(x.k);
     return i >= 0 && GROWN.has('grow-' + i) ? `<img class="kreal" src="/assets/img/pre/chu/grow-${i}.webp" alt="" draggable="false">` : (A.emo ? A.emo(x.ic) : x.ic); };
-  const SOON = [['💻', 'Tiếng Anh IT', 'prof'], ['⚽', 'Tiếng Anh thể thao', 'prof']];
+  const SOON = [['⚽', 'Tiếng Anh thể thao', 'prof']];
   const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   const CS = { fam: 'all', q: '', test: null };
 
