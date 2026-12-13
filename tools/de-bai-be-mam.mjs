@@ -317,12 +317,13 @@ const C = {
   'pre-shapes': 'a red circle, a blue square, a yellow star and a pink heart as toy blocks',
   'pre-actions': 'Kim running, jumping and swimming shown as three little Kims in a row',
   'pre-size': 'a big elephant next to a tiny mouse, both smiling',
-  'grow-0': 'one green mung bean seed lying on brown soil',
-  'grow-1': 'a tiny green sprout with two little round leaves coming out of soil',
-  'grow-2': 'a young plant with a few green leaves in soil',
-  'grow-3': 'a small round green tree',
-  'grow-4': 'a small round green tree covered with pink flowers',
-  'grow-5': 'a small round green tree with red fruits',
+  // Cây đậu xanh 6 giai đoạn: dùng chung cho cây Bé Mầm (Chế độ bé) và biểu tượng khóa A1–C2. Cùng một cây, cùng chậu đất nâu, cùng góc nhìn.
+  'grow-0': 'stage 1 seed: three small dry mung beans (shiny green seed coat, tiny white mark) resting on moist brown soil in a small round clay pot',
+  'grow-1': 'stage 2 germination: the same pot, one mung bean swollen and split open, a little white root going down and a tiny pale-green hooked shoot coming up',
+  'grow-2': 'stage 3 seedling: the same pot, a thin green stem with two round seed leaves opened and the first two small true leaves (trifoliate) on top',
+  'grow-3': 'stage 4 mature plant: the same pot, a bushy leafy mung bean plant about knee high, several branches, many green trifoliate leaves, no flowers yet',
+  'grow-4': 'stage 5 flowering: the same plant with small pale-yellow flowers in clusters and a few thin young green bean pods',
+  'grow-5': 'stage 6 ripe pods: the same plant with long ripe pods turning brown-black, one pod split open showing a row of green mung beans, a few beans in a tiny bowl beside the pot',
 };
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
@@ -346,7 +347,7 @@ for (let i = 0; i < base.length; i += 3) {
     cells: bs.flatMap((t) => w.PRE_UNITS[t[0]].chant.map(([en], k) => { const key = t[0].slice(4) + '-' + (k + 1); return { key, en, vi: t[1].split(' · ')[1], d: V[key] }; })) });
 }
 const chu = [...w.PRE_RAW.map((t) => ({ key: t[0], en: t[1].split(' · ')[0], vi: t[1].split(' · ')[1] })),
-  ...['Hạt', 'Mầm non', 'Cây non', 'Cây lớn', 'Ra hoa', 'Ra quả'].map((vi, k) => ({ key: 'grow-' + k, en: 'Bé Mầm ' + (k + 1), vi }))];
+  ...['Hạt giống · A1', 'Nảy mầm · A2', 'Cây con · B1', 'Cây trưởng thành · B2', 'Ra hoa, đậu quả · C1', 'Quả chín · C2'].map((vi, k) => ({ key: 'grow-' + k, en: 'Đậu xanh ' + (k + 1), vi }))];
 for (let i = 0; i < chu.length; i += 12)
   sheets.push({ kind: 'chu', title: 'Hình chủ đề ' + (i / 12 + 1), cols: 3, rows: 4, cells: chu.slice(i, i + 12).map((c) => ({ ...c, d: C[c.key] })) });
 const miss = sheets.flatMap((s) => s.cells.filter((c) => !c.d).map((c) => c.en));
@@ -357,7 +358,7 @@ const KN = {
   tu: ['từ vựng', 'Từ', '- Các ô trong tấm phải khác nhau rõ ràng (trò chơi bắt bé chọn 1 trong 2–4 hình).'],
   tpr: ['Vận động', 'Câu lệnh', '- Kim làm động tác thật rõ, dễ bắt chước; được thêm vệt chuyển động nhẹ.'],
   ve: ['vè', 'Câu vè', '- Mỗi ô minh họa đúng một câu vè (hiện cạnh câu đó khi bé đọc theo), cảnh đơn giản, nhân vật to rõ.'],
-  chu: ['hình chủ đề', 'Chủ đề', '- Hình chủ đề là khung cảnh nhỏ gói cả chủ đề (ô bấm ở màn chính của bé), dễ nhận ra khi nhỏ cỡ 80px, mỗi ô khác hẳn nhau. Ô "Bé Mầm 1–6" là cây đậu xanh lớn dần, cùng một cây, cùng góc nhìn.'],
+  chu: ['hình chủ đề', 'Chủ đề', '- Hình chủ đề là khung cảnh nhỏ gói cả chủ đề (ô bấm ở màn chính của bé), dễ nhận ra khi nhỏ cỡ 80px, mỗi ô khác hẳn nhau. Ô "Bé Mầm 1–6" là cây đậu xanh lớn dần (cũng là biểu tượng 6 khóa A1 → C2): cùng một chậu, cùng góc nhìn, đúng hình dạng cây đậu xanh thật (cây thân thảo lá kép ba lá chét, hoa vàng nhạt, quả dài), **không** vẽ thành cây gỗ; nét đơn giản, nhìn rõ khi nhỏ 40px.'],
 };
 const OPEN = 'Soft, warm picture-book illustration with gentle watercolour texture and rounded shapes (same style as the Bé Mầm Tí Hon stories), for Vietnamese toddlers aged 3–5.';
 sheets.forEach((s, i) => {

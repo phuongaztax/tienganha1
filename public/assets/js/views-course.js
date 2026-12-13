@@ -17,6 +17,10 @@
     pre: ['🐣', '3–5 tuổi · học cùng bố mẹ'], st: ['⭐', '6–8 tuổi · Cambridge Starters'], mv: ['🚲', '8–10 tuổi · Cambridge Movers'], fl: ['✈️', '10–12 tuổi · Cambridge Flyers'],
     toeic: ['🎯', 'Mục tiêu 990 điểm'], kt: ['🧮', 'Đầu vào A2 · 11 chặng']
   };
+  // A1–C2: 6 giai đoạn cây đậu xanh (hình chung với cây Bé Mầm, img/pre/chu/grow-<i>.webp; chưa có thì emoji)
+  const CEFR = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'], GROWN = new Set((window.PRE_IMG || {})._chu || []);
+  const cic = (x) => { const i = CEFR.indexOf(x.k);
+    return i >= 0 && GROWN.has('grow-' + i) ? `<img class="kreal" src="/assets/img/pre/chu/grow-${i}.webp" alt="" draggable="false">` : (A.emo ? A.emo(x.ic) : x.ic); };
   const SOON = [['💻', 'Tiếng Anh IT', 'prof'], ['⚽', 'Tiếng Anh thể thao', 'prof']];
   const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   const CS = { fam: 'all', q: '', test: null };
@@ -28,7 +32,7 @@
   });
 
   const card = (x, f) => `<div class="crs${x.k === A.LV ? ' on' : ''}" style="--cc:${f.c};--cs:${f.s}">
-      <span class="crs-ic" aria-hidden="true">${A.emo ? A.emo(x.ic) : x.ic}</span>
+      <span class="crs-ic" aria-hidden="true">${cic(x)}</span>
       <span class="crs-b"><b>${esc(x.name)}</b><small class="crs-tag">${esc(x.tag)}</small><span class="crs-d">${esc(x.desc)}</span>
         <small class="muted">${x.topics} chủ đề · ${x.words} từ${x.learned ? ` · đã học ${x.learned}` : ''}</small>
         ${x.learned ? `<span class="crs-bar" aria-label="Đã học ${x.pct}%"><i style="width:${Math.max(3, x.pct)}%"></i></span>` : ''}</span>
@@ -151,7 +155,7 @@
       <ol class="crs-how" aria-label="Cách bắt đầu"><li><b>Chọn khóa</b><span>Chưa biết trình độ? Bấm 🧪 Test trình độ.</span></li>
         <li><b>Bấm Bắt đầu</b><span>Web mở màn <i>Hôm nay</i> với bài của ngày.</span></li>
         <li><b>Làm lần lượt từng bước</b><span>Xong bước nào, thanh xanh phía trên chỉ bước tiếp theo.</span></li></ol>
-      ${cur ? `<section class="crs-now" style="--cc:${cf.c};--cs:${cf.s}"><span class="crs-ic big" aria-hidden="true">${A.emo ? A.emo(cur.ic) : cur.ic}</span>
+      ${cur ? `<section class="crs-now" style="--cc:${cf.c};--cs:${cf.s}"><span class="crs-ic big" aria-hidden="true">${cic(cur)}</span>
         <div><div class="eyebrow">Đang học</div><h3>${esc(cur.name)}</h3><p class="muted">${esc(cur.desc)}</p>
           <span class="crs-bar"><i style="width:${Math.max(3, cur.pct)}%"></i></span><small class="muted">Đã học ${cur.learned}/${cur.words} từ (${cur.pct}%)</small></div>
         <button class="btn primary" data-go="${A.PRE ? 'be-mam' : 'hom-nay'}">Học tiếp →</button></section>` : ''}

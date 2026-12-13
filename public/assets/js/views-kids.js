@@ -13,7 +13,7 @@
   const ANAME = { explore: 'Khám phá tranh', pick: 'Nghe và chọn', chant: 'Vè có nhịp', tpr: 'Làm theo Bé Mầm', memory: 'Lật hình', qa: 'Hỏi đáp' };
   const QA = window.PRE_QA || {};
   const lessonWords = (u) => u.words.slice(0, 4); // phòng khi dữ liệu có chủ đề hơn 4 từ
-  const GROW = [['🌰', 'Hạt'], ['🌱', 'Mầm non'], ['🌿', 'Cây non'], ['🌳', 'Cây lớn'], ['🌸', 'Ra hoa'], ['🍎', 'Ra quả']];
+  const GROW = [['🫘', 'Hạt giống'], ['🌱', 'Nảy mầm'], ['🌿', 'Cây con'], ['🪴', 'Cây lớn'], ['🌼', 'Ra hoa'], ['🌾', 'Quả chín']]; // cây đậu xanh, cùng hình với biểu tượng A1–C2
   const SHOW = ['pre-hello', 'pre-colours', 'pre-family', 'pre-numbers', 'pre-actions', 'pre-size']; // từ không đi với "the"
   const PLURAL = new Set(['shoes', 'socks', 'grapes']); // từ số nhiều: "Where are the …?"
   const UNLOCK = 2; // học 2 bài của chủ đề trước thì mở chủ đề sau

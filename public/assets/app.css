@@ -1359,6 +1359,7 @@ html.kid-on,html.kid-on body{overflow:hidden}
 .ta1 .crs-ic img{width:42px;height:42px}
 .ta1 .crs-ic.big{width:76px;height:76px;border-radius:20px;background:#fff}
 .ta1 .crs-ic.big img{width:56px;height:56px}
+.ta1 .crs-ic img.kreal{width:100%;height:100%;border-radius:inherit;box-shadow:none}
 .ta1 .crs-b{display:grid;gap:3px;flex:1}
 .ta1 .crs-b b{font:800 1.25rem var(--f-display)}
 .ta1 .crs-tag{font-weight:700;color:var(--cc);font-size:.8rem}
