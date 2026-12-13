@@ -163,14 +163,17 @@
         <div class="chips" role="group" aria-label="Lọc theo nhóm"><button class="chip" data-cf="all" aria-pressed="${CS.fam === 'all'}">Tất cả</button>${FAMS.filter((f) => all.some((x) => x.fam === f.id)).map((f) => `<button class="chip" data-cf="${f.id}" aria-pressed="${CS.fam === f.id}"><span aria-hidden="true">${f.ic}</span> ${f.name}</button>`).join('')}</div>
         <input class="crs-q" type="search" placeholder="Tìm khóa học: trẻ em, TOEIC, B1…" aria-label="Tìm khóa học" value="${esc(CS.q)}">
       </div>
-      ${CS.fam === 'all' && (!q || fold('phonics easy doc theo am chu cai phien am ipa bang chu cai danh van be tre em nguoi lon').includes(q)) ? `<section class="crs-fam">
+      ${CS.fam === 'all' && (!q || fold('phonics easy doc theo am chu cai phien am ipa bang chu cai danh van dong tu bat quy tac irregular verbs v2 v3 be tre em nguoi lon').includes(q)) ? `<section class="crs-fam">
         <div class="crs-fh" style="--cc:#2FA34A"><h3><span aria-hidden="true">🔤</span> Kỹ năng đọc</h3><span class="muted">Học song song với mọi khóa, không đổi khóa đang học</span></div>
         <div class="crs-grid">${window.PH_STATIONS ? `<div class="crs" style="--cc:#2FA34A;--cs:#E9FFD9"><span class="crs-ic" aria-hidden="true">${A.emo ? A.emo('🚂') : '🚂'}</span>
           <span class="crs-b"><b>Phonics Easy</b><small class="crs-tag">Đọc theo âm · 5 chặng · ${Object.keys(window.PH_LESSONS || {}).length} bài đã mở</small><span class="crs-d">Học đọc theo âm cùng Bé Mầm và chuyến tàu Easy Express: nhìn chữ đọc được từ. Cho bé từ 4 tuổi và người lớn mới bắt đầu.</span></span>
           <span class="crs-acts"><button class="crs-go" data-go="phonics">Lên tàu →</button></span></div>` : ''}
           <div class="crs" style="--cc:#2FA34A;--cs:#E9FFD9"><span class="crs-ic" aria-hidden="true">${A.emo ? A.emo('🔤') : '🔤'}</span>
           <span class="crs-b"><b>Chữ cái & phiên âm</b><small class="crs-tag">26 chữ cái · 44 âm IPA · luyện tập</small><span class="crs-d">Bảng chữ cái, đánh vần tên và email, đọc phiên âm IPA, đuôi -s/-es, -ed. Dùng chung cho mọi khóa.</span></span>
-          <span class="crs-acts"><button class="crs-go" data-go="bang-chu-cai">Mở bảng →</button></span></div></div></section>` : ''}
+          <span class="crs-acts"><button class="crs-go" data-go="bang-chu-cai">Mở bảng →</button></span></div>
+          <div class="crs" style="--cc:#2FA34A;--cs:#E9FFD9"><span class="crs-ic" aria-hidden="true">${A.emo ? A.emo('📋') : '📋'}</span>
+          <span class="crs-b"><b>Động từ bất quy tắc</b><small class="crs-tag">${(window.A1_IRR || '').trim().split('\n').length} động từ · V1, V2, V3 · luyện tập</small><span class="crs-d">Bảng đầy đủ có nghĩa tiếng Việt, nghe phát âm, học theo nhóm dễ nhớ (cut – cut – cut, buy – bought – bought…) và luyện gõ V2, V3.</span></span>
+          <span class="crs-acts"><button class="crs-go" data-go="dong-tu-bat-quy-tac">Mở bảng →</button></span></div></div></section>` : ''}
       ${fams.length ? fams.map(({ f, items, soon }) => `<section class="crs-fam">
         <div class="crs-fh" style="--cc:${f.c}"><h3><span aria-hidden="true">${f.ic}</span> ${f.name}</h3><span class="muted">${f.desc}</span></div>
         <div class="crs-grid">${items.map((x) => card(x, f)).join('')}${soon.map(([ic, n]) => `<div class="crs soon" style="--cc:${f.c};--cs:${f.s}"><span class="crs-ic" aria-hidden="true">${A.emo ? A.emo(ic) : ic}</span><span class="crs-b"><b>${esc(n)}</b><span class="crs-d">Đang chuẩn bị</span></span><span class="crs-go">Sắp có</span></div>`).join('')}</div>

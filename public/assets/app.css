@@ -1595,3 +1595,24 @@ html.kid-on,html.kid-on body{overflow:hidden}
 .ta1 .kq-a.ok{border-color:#4ADE80;transform:scale(1.05)}
 .ta1 .kq-a.nope{animation:kidshake2 .45s}
 .ta1 .kt-e.pic img{width:min(210px,52vw);height:min(210px,52vw);border-radius:28px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.12);animation:kidyay2 2.4s ease-in-out infinite}
+
+/* Động từ bất quy tắc (views-irr.js) */
+.ta1 .irr-tools{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
+.ta1 .irr-note{margin:0;font-size:.9rem}
+.ta1 .irr-t td{padding:6px 10px;vertical-align:middle}
+.ta1 .irr-t td:first-child{width:40px;padding:4px}
+.ta1 .irr-t tr.irr-top td:nth-child(2) b{color:var(--accent-d)}
+.ta1 .irr-vi{color:var(--muted);font-size:.9rem}
+.ta1 .irr-say{width:32px;height:32px;border-radius:50%;border:0;background:var(--soft);color:var(--accent-d);display:grid;place-items:center;cursor:pointer;padding:0}
+.ta1 .irr-say svg{width:18px;height:18px}
+.ta1 .irr-g h3{margin:0 0 4px}
+.ta1 .irr-q{display:flex;flex-direction:column;gap:10px}
+.ta1 .irr-q label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.9rem}
+.ta1 .irr-qv{font-size:1.6rem}
+.ta1 .irr>*{min-width:0;max-width:100%}
+.ta1 .irr .shop-tabs{overflow-x:auto}
+.ta1 .irr-in{width:100%;box-sizing:border-box}
+.ta1 .irr-t{min-width:0}
+.ta1 .irr-vi2{display:none}
+@media (max-width:560px){.ta1 .irr-t{font-size:.88rem}.ta1 .irr-t th,.ta1 .irr-t td{padding:5px 6px}.ta1 .irr-t .irr-vi{display:none}
+  .ta1 .irr-vi2{display:block;font-size:.75rem;color:var(--muted);font-weight:400;line-height:1.25;margin-top:2px}}
