@@ -93,7 +93,8 @@
     const rr = () => { const y = window.scrollY; A.R['bang-chu-cai'](main); window.scrollTo(0, y); };
     const body = V.tab === 'ipa' ? ipaHtml() : V.tab === 'rule' ? ruleHtml() : V.tab === 'quiz' ? quizHtml() : abcHtml();
     main.innerHTML = `<div class="view abc">
-      <div class="sec-h"><div><div class="eyebrow">Nền tảng</div><h2>Bảng chữ cái & phiên âm cần nhớ</h2></div></div>
+      <a class="back" href="#khoa-hoc">← Kỹ năng đọc</a>
+      <div class="sec-h"><div><div class="eyebrow">Kỹ năng đọc</div><h2>Bảng chữ cái & phiên âm cần nhớ</h2></div></div>
       <div class="seg shop-tabs">${TABS.map(([k, ic, n]) => `<button data-t="${k}" aria-pressed="${V.tab === k}"><span aria-hidden="true">${ic}</span> ${n}</button>`).join('')}</div>
       ${body}</div>`;
     const on = (s, f) => main.querySelectorAll(s).forEach((b) => (b.onclick = () => f(b)));

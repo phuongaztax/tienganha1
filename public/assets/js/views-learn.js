@@ -68,7 +68,12 @@
     'kt-ifrs', 'kt-ghi-nhan-doanh-thu', 'kt-thue-tai-san', 'kt-hop-nhat', '#9',
     'kt-kiem-toan', 'kt-thanh-tra-thue', 'kt-gia-chuyen-nhuong', 'kt-hop-dong', '#10',
     'kt-phan-tich', 'kt-ke-hoach', 'kt-sap-nhap', 'kt-thuyet-trinh', '#11'];
-  const ORDERS = { a1: ORDER_A1, a2: ORDER_A2, b1: ORDER_B1, b2: ORDER_B2, c1: ORDER_C1, c2: ORDER_C2, st: ORDER_ST, mv: ORDER_MV, fl: ORDER_FL, toeic: ORDER_TOEIC, kt: ORDER_KT };
+  // Công nghệ thông tin, Du lịch: cùng khuôn Kế toán (cơ bản → tiêu chuẩn → nâng cao); chủ đề chưa có dữ liệu tự bỏ qua
+  const ORDER_IT = ['it-nghe-it', 'it-phan-cung', 'it-phan-mem', 'it-internet', '#1',
+    'it-lap-trinh', 'it-du-lieu', 'it-web', 'it-loi', '#2'];
+  const ORDER_DL = ['dl-nghe-du-lich', 'dl-khach-san', 'dl-dat-tour', 'dl-di-lai', '#1',
+    'dl-bien-dao', 'dl-di-san', 'dl-nui-rung', 'dl-am-thuc', '#2'];
+  const ORDERS = { a1: ORDER_A1, a2: ORDER_A2, b1: ORDER_B1, b2: ORDER_B2, c1: ORDER_C1, c2: ORDER_C2, st: ORDER_ST, mv: ORDER_MV, fl: ORDER_FL, toeic: ORDER_TOEIC, kt: ORDER_KT, it: ORDER_IT, dl: ORDER_DL };
   const ORDER = (ORDERS[A.LV] || A.TOPICS.map((t) => t.id).concat('#4')).filter((x, i, o) => {
     // bỏ chủ đề chưa có dữ liệu, và ngày ôn của chặng không còn chủ đề nào (lộ trình viết sẵn cho các chặng sau)
     if (x[0] !== '#') return !!A.TMAP[x];
@@ -190,7 +195,8 @@
   };
   // Chia lộ trình thành các chặng, mỗi chặng kết thúc bằng một ngày ôn tập
   const PATH_TITLE = { a1: 'Hành trình từ con số 0 đến A1', a2: 'Từ A1 vững vàng lên A2', b1: 'Từ A2 tiến lên B1', b2: 'Từ B1 vươn tới B2', c1: 'Từ B2 chinh phục C1', c2: 'Từ C1 chạm đỉnh C2', st: 'Bé vui học tiếng Anh: Starters',
-    mv: 'Bé tự tin cùng Movers', fl: 'Bay cao cùng Flyers', toeic: 'Chinh phục TOEIC 990', kt: 'Tiếng Anh Kế toán: từ chứng từ đến báo cáo' };
+    mv: 'Bé tự tin cùng Movers', fl: 'Bay cao cùng Flyers', toeic: 'Chinh phục TOEIC 990', kt: 'Tiếng Anh Kế toán: từ chứng từ đến báo cáo',
+    it: 'Tiếng Anh IT: từ bàn phím đến dòng code', dl: 'Tiếng Anh Du lịch: đưa khách khám phá Việt Nam' };
   const SCOL = [['#FF7A1A', '#FFF0E3'], ['#16A36F', '#E1F6EC'], ['#4D6BFE', '#EAEEFF'], ['#9156E8', '#F2EAFE']];
   const SNAMES = { a1: ['Làm quen', 'Cuộc sống hằng ngày', 'Thế giới quanh ta', 'Tự tin giao tiếp'],
     a2: ['Kể về bản thân', 'Đi đây đi đó', 'Sống khỏe, sống vui', 'Công việc & thế giới số'],
@@ -204,6 +210,8 @@
     kt: ['Cơ bản · Nghề & con số', 'Cơ bản · Sổ sách & chứng từ', 'Cơ bản · Mua bán & tiền', 'Cơ bản · Làm việc mỗi ngày',
       'Tiêu chuẩn · Báo cáo tài chính', 'Tiêu chuẩn · Khóa sổ cuối kỳ', 'Tiêu chuẩn · Thuế', 'Tiêu chuẩn · Quản trị & báo cáo',
       'Nâng cao · Chuẩn mực quốc tế', 'Nâng cao · Kiểm toán & thanh tra', 'Nâng cao · Phân tích & chiến lược'],
+    it: ['Cơ bản · Máy tính & mạng', 'Cơ bản · Lập trình & sửa lỗi'],
+    dl: ['Cơ bản · Đón khách & đi lại', 'Cơ bản · Điểm đến Việt Nam'],
     toeic: ['Nơi công sở', 'Giao dịch & kinh doanh', 'Đi lại & dịch vụ', 'Nền tảng 600', 'Quản lý & điều hành', 'Đàm phán & thị trường', 'Tài chính & vận hành', 'Chạm mốc 990'] };
   const SN = (SNAMES[A.LV] || ['Chặng 1', 'Chặng 2', 'Chặng 3', 'Chặng 4']).slice();
   while (SN.length < LASTR) SN.push('Từ cốt lõi Oxford ' + (SN.length - OX_STAGE0 + 1)); // chặng Oxford bổ sung
