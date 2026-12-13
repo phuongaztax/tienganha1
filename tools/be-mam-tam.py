@@ -4,6 +4,7 @@
 Thứ tự ô và lưới đọc từ de-bai-be-mam/tam.json (npm run de-bai-be-mam).
 Hình vẽ lại lẻ (sửa ô sai) ở ../image-be-mam/le/<khóa>.png (khóa = từ, hoặc câu lệnh dạng wave-your-hand), ghi đè hình cắt từ tấm.
 Kết quả: tấm từ → public/assets/img/pre/<từ>.webp (thay hình cũ); tấm Vận động → img/pre/tpr/<khóa>.webp;
+  tấm vè → img/pre/ve/<chủ đề>-<câu>.webp; tấm hình chủ đề → img/pre/chu/<id chủ đề | grow-i>.webp;
   ghi lại data/pre/pre-img.js (PRE_IMG: từ → 1, _tpr: [khóa]). Cần Pillow.
 """
 import json, os, re, sys
@@ -54,16 +55,19 @@ if os.path.exists(DATA):
     m = re.search(r'=\s*(\{.*\})\s*;', open(DATA, encoding='utf-8').read(), re.S)
     if m: data = json.loads(m.group(1))
 tpr = set(data.get('_tpr', []))
+SUB = {'tu': '', 'tpr': 'tpr', 've': 've', 'chu': 'chu'}  # thư mục con trong img/pre theo loại tấm
+LIST = {k: set(data.get('_' + k, [])) for k in ('ve', 'chu')}
 KIND = {k: s['kind'] for s in cfg for k in s['keys']}
 
 
 def save(kind, key, im):
     sq = square(im, keep=key in KEEP)
     if sq is None: return False
-    d = IMG if kind == 'tu' else os.path.join(IMG, 'tpr'); os.makedirs(d, exist_ok=True)
+    d = os.path.join(IMG, SUB[kind]) if SUB[kind] else IMG; os.makedirs(d, exist_ok=True)
     sq.save(os.path.join(d, key + '.webp'), 'WEBP', quality=84)
     if kind == 'tu': data[key] = 1
-    else: tpr.add(key)
+    elif kind == 'tpr': tpr.add(key)
+    else: LIST[kind].add(key)
     return True
 
 
@@ -82,6 +86,7 @@ if os.path.isdir(LE):
         if ext.lower() in ('.png', '.jpg', '.jpeg', '.webp') and k in KIND:
             save(KIND[k], k, Image.open(os.path.join(LE, f)).convert('RGB')); print(f'le: {k}')
 data['_tpr'] = sorted(tpr)
+for k, v in LIST.items(): data['_' + k] = sorted(v)
 with open(DATA, 'w', encoding='utf-8') as fp:
-    fp.write('/* Từ Bé Mầm đã có hình (tools/be-mam.mjs, tools/be-mam-tam.py, đừng sửa tay); _tpr: câu lệnh Vận động có hình img/pre/tpr/<khóa>.webp */\nwindow.PRE_IMG = ' + json.dumps(data, ensure_ascii=False) + ';\n')
-print(f"PRE_IMG: {len([k for k in data if not k.startswith('_')])} từ, {len(tpr)} câu Vận động có hình.")
+    fp.write('/* Từ Bé Mầm đã có hình (tools/be-mam.mjs, tools/be-mam-tam.py, đừng sửa tay); _tpr: câu lệnh Vận động có hình img/pre/tpr/<khóa>.webp; _ve: câu vè img/pre/ve/<chủ đề>-<câu>.webp; _chu: hình chủ đề/cây img/pre/chu/<khóa>.webp */\nwindow.PRE_IMG = ' + json.dumps(data, ensure_ascii=False) + ';\n')
+print(f"PRE_IMG: {len([k for k in data if not k.startswith('_')])} từ, {len(tpr)} câu Vận động, {len(LIST['ve'])} câu vè, {len(LIST['chu'])} hình chủ đề/cây có hình.")

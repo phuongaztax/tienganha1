@@ -1251,6 +1251,8 @@ html.kid-on,html.kid-on body{overflow:hidden}
 .ta1 .kc-l{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:10px 14px;font-size:clamp(1.1rem,4.4vw,1.55rem);font-weight:600;box-shadow:0 3px 0 #C9D8EA;opacity:.6;transition:.25s}
 .ta1 .kc-l.cur{opacity:1;transform:scale(1.04);background:#FFF6C8}
 .ta1 .kc-e img{width:46px;height:46px}
+.ta1 .kc-e img.kreal{width:min(88px,22vw);height:min(88px,22vw);border-radius:20px}
+.ta1 .kid-grow img.kreal{border-radius:50%}
 .ta1 .kc-l.cur .kc-e img{animation:kidyay .6s ease-in-out infinite}
 /* lật hình */
 .ta1 .km{display:grid;grid-template-columns:repeat(3,minmax(0,150px));gap:12px;justify-content:center;width:100%}

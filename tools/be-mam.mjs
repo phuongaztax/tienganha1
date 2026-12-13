@@ -76,13 +76,13 @@ if (jobs.length) {
   }
 }
 
-const old = fs.existsSync(DATA) ? fs.readFileSync(DATA, 'utf8').match(/"_tpr":(\[[^\]]*\])/) : null;
+const old = fs.existsSync(DATA) ? JSON.parse((fs.readFileSync(DATA, 'utf8').match(/=\s*(\{.*\})\s*;/s) || [0, '{}'])[1]) : {};
 const present = {};
 if (fs.existsSync(IMG)) for (const file of fs.readdirSync(IMG)) {
   const match = file.match(/^(.+)\.webp$/i);
   if (match && IDS.has(match[1])) present[match[1]] = 1;
 }
-if (old) present._tpr = JSON.parse(old[1]); // giữ danh sách hình Vận động của tools/be-mam-tam.py
+for (const k of Object.keys(old)) if (k[0] === '_') present[k] = old[k]; // giữ danh sách _tpr/_ve/_chu của tools/be-mam-tam.py
 fs.mkdirSync(path.dirname(DATA), { recursive: true });
 fs.writeFileSync(DATA, `/* Từ Bé Mầm đã có hình vẽ chân thật (tạo bởi tools/be-mam.mjs, đừng sửa tay) */\nwindow.PRE_IMG = ${JSON.stringify(present)};\n`);
 const missing = [...IDS].filter((word) => !present[word]);

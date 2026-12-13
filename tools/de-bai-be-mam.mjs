@@ -1,6 +1,7 @@
 // Xuất đề bài vẽ bảng hình Bé Mầm Tí Hon (nhiều hình trên một tấm để cắt): npm run de-bai-be-mam
 // Kết quả: de-bai-be-mam/bm-1..12.md + tam.json (thứ tự ô cho tools/be-mam-tam.py). Đừng sửa tay các file đó, sửa ở đây.
-// Tấm 1–12 (giai đoạn 1, đã vẽ): 61 từ + 42 Vận động. Tấm 13 trở đi: chủ đề giai đoạn 2 (hai chủ đề một tấm từ 2 × 4 và một tấm Vận động 3 × 4).
+// Tấm 1–12 (giai đoạn 1, đã vẽ): 61 từ + 42 Vận động. Tấm 13–22: chủ đề giai đoạn 2 (hai chủ đề một tấm từ 2 × 4 và một tấm Vận động 3 × 4).
+// Tấm 23–28: hình cho 72 câu vè; tấm 29–31: hình chủ đề (25) + cây Bé Mầm lớn dần (6), đều 3 × 4.
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -213,6 +214,117 @@ const T = {
   'Stretch up tall!': 'Kim on tiptoe stretching up tall, arms high',
 };
 
+// Vè: mỗi câu một hình minh họa (khóa = <chủ đề gốc bỏ "pre-">-<số câu>), Kim làm theo lời vè
+const V = {
+  'hello-1': 'Kim waving hello to her friend Bin, both smiling',
+  'hello-2': 'Kim with a big happy smile pointing to herself, little sparkles of joy',
+  'hello-3': 'Kim waving one hand side to side, motion lines',
+  'hello-4': 'Kim waving goodbye to Bin at the school gate, both waving',
+  'body-1': 'Kim pointing to her eyes and ears with both hands, waist-up',
+  'body-2': 'Kim bending down touching her toes',
+  'body-3': 'Kim with arms up high, one foot stamping',
+  'body-4': 'Kim proudly showing her whole body, arms wide, three small stars',
+  'colours-1': 'a rainbow with Kim under it holding red, yellow, green and blue crayons',
+  'colours-2': 'Kim looking through a cardboard tube like a telescope at colourful flowers',
+  'colours-3': 'Kim painting with a brush on paper, splashes of orange, purple, black and white',
+  'colours-4': 'Kim holding up a bright painting of colourful stars that shine',
+  'family-1': 'Mum and Dad holding the baby, smiling, waist-up',
+  'family-2': 'Kim hugging her brother Nam and sister Mai, small hearts',
+  'family-3': 'Kim hugging Grandma and Grandpa together',
+  'family-4': 'the whole family in front of a small Vietnamese house, a big heart above',
+  'toys-1': 'a ball, a teddy bear, a toy car and a wooden train on the floor',
+  'toys-2': 'Kim and Bin playing happily with toys on a mat',
+  'toys-3': 'a kite flying high and Kim playing a toy drum below',
+  'toys-4': 'a friendly toy robot holding Kim\'s hand, walking together',
+  'farm-1': 'a brown cow mooing, small musical notes',
+  'farm-2': 'a white duck quacking beside a pond',
+  'farm-3': 'a fluffy sheep and a pink pig standing together, both calling',
+  'farm-4': 'Kim and Grandpa clapping in a farmyard with a cow and a duck nearby',
+  'food-1': 'Kim crunching an apple, a banana in her other hand',
+  'food-2': 'a plate with a boiled egg and a small bánh mì, Kim smiling at it',
+  'food-3': 'Kim drinking from a glass, a glass of milk and a glass of water on the table',
+  'food-4': 'Kim rubbing her full tummy, very happy',
+  'numbers-1': 'Kim holding up one open hand showing five fingers',
+  'numbers-2': 'three cute bees flying around a round beehive',
+  'numbers-3': 'Kim counting down on her fingers, a few small stars falling',
+  'numbers-4': 'Kim jumping happily with confetti',
+  'clothes-1': 'Kim wearing a straw hat and red shoes, pointing to her head and feet',
+  'clothes-2': 'Kim in a light blue T-shirt and striped socks, standing neatly',
+  'clothes-3': 'Kim getting dressed, pulling a T-shirt over her head, clothes around',
+  'clothes-4': 'Kim posing proudly in hat, shirt, socks and shoes, arms out "ta-da"',
+  'weather-1': 'a bright sun shining over Kim wearing a sun hat',
+  'weather-2': 'Kim under a small umbrella, raindrops falling',
+  'weather-3': 'Kim holding a pinwheel spinning in the wind, leaves flying',
+  'weather-4': 'Kim lying on grass pointing up at fluffy clouds in the sky',
+  'house-1': 'Kim knocking on the blue front door of a small house',
+  'house-2': 'Kim sitting on a small wooden chair',
+  'house-3': 'Kim eating a bowl of rice at a wooden table',
+  'house-4': 'Kim asleep in bed under a blanket',
+  'bath-1': 'a bar of soap with big soap bubbles, one bubble popping',
+  'bath-2': 'Kim splashing in a bubble bath, water drops flying',
+  'bath-3': 'Kim wrapped in a yellow towel, drying her hair',
+  'bath-4': 'Kim brushing her teeth in front of a small mirror, sparkly clean smile',
+  'go-1': 'a yellow bus on a road, Kim waving from the window',
+  'go-2': 'Kim riding a red bike, ringing the bell',
+  'go-3': 'a small sailing boat on a calm river, Kim and Grandpa in it',
+  'go-4': 'a plane flying up into the sky, Kim pointing at it from below',
+  'zoo-1': 'a friendly lion roaring, mouth open (not scary)',
+  'zoo-2': 'a monkey swinging on a branch, cheeky face',
+  'zoo-3': 'an elephant stomping, small dust puffs',
+  'zoo-4': 'two orange fish swimming in blue water with bubbles',
+  'fruits-1': 'Kim holding a big yellow mango',
+  'fruits-2': 'a big round watermelon, one slice cut showing red flesh',
+  'fruits-3': 'Kim picking green grapes one by one from a bunch',
+  'fruits-4': 'Kim hugging a pineapple, smiling, licking her lips',
+  'shapes-1': 'Kim spinning a big red hoop around her waist',
+  'shapes-2': 'Kim sitting on a blue square mat on the ground',
+  'shapes-3': 'a yellow star twinkling high in a night sky, Kim looking up',
+  'shapes-4': 'Kim holding a pink heart-shaped card and waving bye',
+  'actions-1': 'Kim running in a park, hair flying',
+  'actions-2': 'Kim jumping on the spot, arms up',
+  'actions-3': 'Kim swimming with a float ring in a pool',
+  'actions-4': 'Kim sleeping peacefully, finger to lips "shh", moon outside',
+  'size-1': 'Kim standing beside a very big tree, looking up',
+  'size-2': 'a tiny bee sitting on Kim\'s fingertip',
+  'size-3': 'a big hot sun, Kim fanning herself',
+  'size-4': 'Kim licking an ice cream cone, shivering a little and smiling',
+};
+// Hình đại diện chủ đề (ô màn chính, sổ sticker, trang bố mẹ) và cây Bé Mầm lớn dần (grow-0..5).
+// Hình chủ đề là khung cảnh nhỏ gói cả chủ đề, khác hình từ để bé nhận ra chủ đề.
+const C = {
+  'pre-hello': 'Kim and Bin waving hello to each other in front of a preschool gate',
+  'pre-hello-2': 'Kim giving a thumbs up and Miss Lan smiling beside her',
+  'pre-body': 'Kim\'s face close-up with a hand mirror, pointing to her nose',
+  'pre-body-2': 'Kim doing a star jump, arms and legs spread',
+  'pre-colours': 'a painter\'s palette with red, blue, yellow and green paint, and a brush',
+  'pre-colours-2': 'four crayons: orange, purple, black and white, standing in a cup',
+  'pre-family': 'Mum, Dad, the baby and Nam together, a small house behind',
+  'pre-family-2': 'Grandma and Grandpa with Mai and Kim on a bamboo bench',
+  'pre-toys': 'a toy box overflowing with a ball, a teddy bear, a car and a kite',
+  'pre-toys-2': 'a toy robot, a wooden train, a red balloon and a drum together',
+  'pre-farm': 'a red barn with a cow, a pig, a duck and a hen in front',
+  'pre-farm-2': 'a horse, a sheep, a puppy and a cat together on grass',
+  'pre-food': 'a basket with an apple, a banana, a glass of milk and an egg',
+  'pre-food-2': 'a lunch table with a bowl of rice, bánh mì, a small cake and a glass of water',
+  'pre-numbers': 'four colourful wooden building blocks with 1, 2, 3, 4 dots on them (dots, no digits)',
+  'pre-clothes': 'a small clothes rack with a hat, a T-shirt, socks and shoes',
+  'pre-weather': 'half sunny and half rainy sky with a sun, a cloud and raindrops',
+  'pre-house': 'a cosy small Vietnamese house with a blue door and a tiled roof',
+  'pre-bath': 'a bathtub full of bubbles with a rubber duck and a toothbrush beside it',
+  'pre-go': 'a bus, a bike, a boat and a plane together in a small round scene',
+  'pre-zoo': 'a zoo gate with a lion, a monkey and an elephant peeking out',
+  'pre-fruits': 'a fruit basket with a mango, grapes, a watermelon slice and a pineapple',
+  'pre-shapes': 'a red circle, a blue square, a yellow star and a pink heart as toy blocks',
+  'pre-actions': 'Kim running, jumping and swimming shown as three little Kims in a row',
+  'pre-size': 'a big elephant next to a tiny mouse, both smiling',
+  'grow-0': 'one green mung bean seed lying on brown soil',
+  'grow-1': 'a tiny green sprout with two little round leaves coming out of soil',
+  'grow-2': 'a young plant with a few green leaves in soil',
+  'grow-3': 'a small round green tree',
+  'grow-4': 'a small round green tree covered with pink flowers',
+  'grow-5': 'a small round green tree with red fruits',
+};
+
 const slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 // Tấm bm-1..12 (giai đoạn 1) đã vẽ xong: giữ nguyên trong tam.json, không xuất lại đề bài.
 // Tấm mới: các chủ đề giai đoạn 2 trở đi, hai chủ đề một tấm từ (2 × 4) và một tấm Vận động (3 × 4), đánh số tiếp theo.
@@ -226,15 +338,32 @@ for (let i = 0; i < units.length; i += 2) {
   tprs.push({ kind: 'tpr', title, cols: 3, rows: 4, cells: us.flatMap((u) => w.PRE_UNITS[u.id].tpr.map(([en, vi]) => ({ key: slug(en), en, vi, d: T[en] }))) });
 }
 sheets.push(...tprs);
+// Đợt 3: vè (3 chủ đề gốc một tấm, 4 câu mỗi chủ đề) rồi hình chủ đề + cây Bé Mầm (12 ô một tấm)
+const base = w.PRE_RAW.filter((t) => !/-2$/.test(t[0]));
+for (let i = 0; i < base.length; i += 3) {
+  const bs = base.slice(i, i + 3);
+  sheets.push({ kind: 've', title: 'Vè ' + bs.map((t) => t[1].split(' · ')[1]).join(' + '), cols: 3, rows: 4,
+    cells: bs.flatMap((t) => w.PRE_UNITS[t[0]].chant.map(([en], k) => { const key = t[0].slice(4) + '-' + (k + 1); return { key, en, vi: t[1].split(' · ')[1], d: V[key] }; })) });
+}
+const chu = [...w.PRE_RAW.map((t) => ({ key: t[0], en: t[1].split(' · ')[0], vi: t[1].split(' · ')[1] })),
+  ...['Hạt', 'Mầm non', 'Cây non', 'Cây lớn', 'Ra hoa', 'Ra quả'].map((vi, k) => ({ key: 'grow-' + k, en: 'Bé Mầm ' + (k + 1), vi }))];
+for (let i = 0; i < chu.length; i += 12)
+  sheets.push({ kind: 'chu', title: 'Hình chủ đề ' + (i / 12 + 1), cols: 3, rows: 4, cells: chu.slice(i, i + 12).map((c) => ({ ...c, d: C[c.key] })) });
 const miss = sheets.flatMap((s) => s.cells.filter((c) => !c.d).map((c) => c.en));
 if (miss.length) { console.log('Thiếu mô tả: ' + miss.join(', ')); process.exit(1); }
 
 fs.mkdirSync(OUT, { recursive: true });
+const KN = {
+  tu: ['từ vựng', 'Từ', '- Các ô trong tấm phải khác nhau rõ ràng (trò chơi bắt bé chọn 1 trong 2–4 hình).'],
+  tpr: ['Vận động', 'Câu lệnh', '- Kim làm động tác thật rõ, dễ bắt chước; được thêm vệt chuyển động nhẹ.'],
+  ve: ['vè', 'Câu vè', '- Mỗi ô minh họa đúng một câu vè (hiện cạnh câu đó khi bé đọc theo), cảnh đơn giản, nhân vật to rõ.'],
+  chu: ['hình chủ đề', 'Chủ đề', '- Hình chủ đề là khung cảnh nhỏ gói cả chủ đề (ô bấm ở màn chính của bé), dễ nhận ra khi nhỏ cỡ 80px, mỗi ô khác hẳn nhau. Ô "Bé Mầm 1–6" là cây đậu xanh lớn dần, cùng một cây, cùng góc nhìn.'],
+};
 const OPEN = 'Soft, warm picture-book illustration with gentle watercolour texture and rounded shapes (same style as the Bé Mầm Tí Hon stories), for Vietnamese toddlers aged 3–5.';
 sheets.forEach((s, i) => {
   const n = OLD.length + i + 1, f = `bm-${n}`, W = 1024, H = 1536, tot = s.cols * s.rows;
   s.f = f;
-  const md = `# Bảng hình Bé Mầm ${f}: ${s.title} (${s.kind === 'tu' ? 'từ vựng' : 'Vận động'})
+  const md = `# Bảng hình Bé Mầm ${f}: ${s.title} (${KN[s.kind][0]})
 
 Cách gọi Codex: **"Đọc LENH-BE-MAM-TAM.md và de-bai-be-mam/${f}.md, vẽ tấm ${f}"**.
 Lưu **một** ảnh dọc **${W}×${H}** vào \`D:\\VideWeb02\\TiengAnhA1\\image-be-mam\\${f}.png\`.
@@ -246,15 +375,15 @@ Lưu **một** ảnh dọc **${W}×${H}** vào \`D:\\VideWeb02\\TiengAnhA1\\imag
 - **Đồng bộ phong cách với các tấm đã vẽ**: mở \`D:\\VideWeb02\\TiengAnhA1\\image-be-mam\\bm-1.png\` (từ) và \`bm-9.png\` (Vận động) làm mẫu: cùng nét, màu, ánh sáng, cỡ nhân vật, gương mặt Kim.
 - Mỗi ô một hình, đặt giữa ô, chiếm khoảng 75% ô; **nền trắng tinh**, khe trắng rộng (≥ 40px) giữa các ô; không hình nào chạm nhau, không khung viền.
 - **Không chữ, không chữ số, không logo** trong ô. Số lượng chỉ thể hiện bằng số đồ vật.
-${s.kind === 'tu' ? '- Các ô trong tấm phải khác nhau rõ ràng (trò chơi bắt bé chọn 1 trong 2–4 hình).' : '- Kim làm động tác thật rõ, dễ bắt chước; được thêm vệt chuyển động nhẹ.'}
+${KN[s.kind][2]}
 
 ## Thứ tự ${s.cells.length} ô
 
-| Ô | ${s.kind === 'tu' ? 'Từ' : 'Câu lệnh'} | Nghĩa | Vẽ gì (tiếng Anh) |
+| Ô | ${KN[s.kind][1]} | Nghĩa | Vẽ gì (tiếng Anh) |
 |---|---|---|---|
 ${s.cells.map((c, k) => `| ${k + 1} | **${c.en}** | ${c.vi} | ${c.d} |`).join('\n')}
 `;
   fs.writeFileSync(path.join(OUT, f + '.md'), md);
 });
 fs.writeFileSync(path.join(OUT, 'tam.json'), JSON.stringify([...OLD, ...sheets.map((s) => ({ f: s.f, kind: s.kind, cols: s.cols, rows: s.rows, keys: s.cells.map((c) => c.key) }))], null, 1));
-console.log(`Đã xuất ${sheets.length} đề bài vào de-bai-be-mam/ (${sheets.filter((s) => s.kind === 'tu').length} tấm từ, ${sheets.filter((s) => s.kind === 'tpr').length} tấm Vận động).`);
+console.log(`Đã xuất ${sheets.length} đề bài vào de-bai-be-mam/ (${Object.keys(KN).map((k) => sheets.filter((s) => s.kind === k).length + ' tấm ' + KN[k][0]).join(', ')}).`);

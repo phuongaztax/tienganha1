@@ -27,6 +27,12 @@
   // Hình Vận động: Kim làm động tác (img/pre/tpr/<khóa>.webp), chưa có thì dùng emoji
   const tpic = (en, e) => TPRI.has(tslug(en)) ? `<img class="kreal" src="/assets/img/pre/tpr/${tslug(en)}.webp" alt="" draggable="false">` : emo(e);
   const wpic = (w) => PIMG[w.en] ? `<img class="kreal" src="/assets/img/pre/${encodeURIComponent(w.en)}.webp" alt="" draggable="false">` : emo(w.img);
+  // Hình chủ đề (img/pre/chu/<id>.webp), cây Bé Mầm đang lớn (grow-<i>), vè (img/pre/ve/<chủ đề gốc>-<câu>.webp): chưa có thì emoji
+  const CHU = new Set(PIMG._chu || []), VE = new Set(PIMG._ve || []);
+  const rpic = (d, k) => `<img class="kreal" src="/assets/img/pre/${d}/${k}.webp" alt="" draggable="false">`;
+  const upic = (u) => CHU.has(u.id) ? rpic('chu', u.id) : emo(u.icon);
+  const gpic = (i) => CHU.has('grow-' + i) ? rpic('chu', 'grow-' + i) : emo(GROW[i][0]);
+  const vpic = (u, i, e) => { const k = u.id.replace(/^pre-|-2$/g, '') + '-' + (i + 1); return VE.has(k) ? rpic('ve', k) : emo(e); };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const pick1 = (a) => a[Math.floor(Math.random() * a.length)];
 
@@ -93,13 +99,13 @@
   function home() {
     run++; delete ov.dataset.rest; const us = units(), gi = growIdx(), nowI = us.findIndex((x, i) => unlocked(i) && lessonsDone(x) < PLAN.length);
     top(`<button class="kid-btn" data-k="lock" aria-label="Dành cho bố mẹ">${emo('🔒')}</button>
-      <div class="kid-grow" title="Bé Mầm đang lớn">${emo(GROW[gi][0])}<span>${GROW[gi][1]}</span></div>
+      <div class="kid-grow" title="Bé Mầm đang lớn">${gpic(gi)}<span>${GROW[gi][1]}</span></div>
       <button class="kid-btn" data-k="book" aria-label="Sổ sticker">${emo('📒')}</button>`);
     const m = ov.querySelector('.kid-main');
     m.innerHTML = `<div class="kid-hi">${A.mascot('hi', 92)}<div class="kid-say">Hello! Let's play!</div></div>
       <div class="kid-units">${us.map((u, i) => { const ok = unlocked(i), d = lessonsDone(u);
         return `<button class="kid-u${ok ? '' : ' lock'}${i === nowI ? ' now' : ''}" data-u="${i}" style="--tc:${u.c[0]};--tcs:${u.c[1]}" aria-label="${ok ? esc(u.name) : 'Chưa mở'}">
-          <span class="kid-ui">${emo(u.icon)}</span><span class="kid-st">${PLAN.map((_, k) => `<i class="${A.S.fin[lkey(u, k)] ? 'on' : ''}"></i>`).join('')}</span></button>`; }).join('')}</div>`;
+          <span class="kid-ui">${upic(u)}</span><span class="kid-st">${PLAN.map((_, k) => `<i class="${A.S.fin[lkey(u, k)] ? 'on' : ''}"></i>`).join('')}</span></button>`; }).join('')}</div>`;
     ov.querySelector('[data-k="lock"]').onclick = () => gate(close, 'Thoát Chế độ bé');
     ov.querySelector('[data-k="book"]').onclick = () => book();
     m.querySelector('.kid-say').onclick = () => say("Hello! Let's play!");
@@ -111,12 +117,12 @@
   }
 
   // sổ sticker: mỗi chủ đề 5 ô, xong bài nào dán sticker bài đó
-  const stickerOf = (u, i) => u.words[i % u.words.length].img;
+  const stickerOf = (u, i) => wpic(u.words[i % u.words.length]);
   function book() {
     run++; const us = units();
     top(`<button class="kid-btn" data-k="home" aria-label="Về màn chính">${emo('🏠')}</button><div class="kid-grow">${emo('📒')}<span>Sticker</span></div>`);
-    ov.querySelector('.kid-main').innerHTML = `<div class="kid-book">${us.map((u) => `<div class="kid-page" style="--tc:${u.c[0]};--tcs:${u.c[1]}"><span class="kid-pi">${emo(u.icon)}</span>
-      ${PLAN.map((_, i) => A.S.fin[lkey(u, i)] ? `<button class="kid-stk" data-w="${esc(u.words[i % u.words.length].en)}">${emo(stickerOf(u, i))}</button>` : '<span class="kid-stk empty"></span>').join('')}</div>`).join('')}</div>`;
+    ov.querySelector('.kid-main').innerHTML = `<div class="kid-book">${us.map((u) => `<div class="kid-page" style="--tc:${u.c[0]};--tcs:${u.c[1]}"><span class="kid-pi">${upic(u)}</span>
+      ${PLAN.map((_, i) => A.S.fin[lkey(u, i)] ? `<button class="kid-stk" data-w="${esc(u.words[i % u.words.length].en)}">${stickerOf(u, i)}</button>` : '<span class="kid-stk empty"></span>').join('')}</div>`).join('')}</div>`;
     ov.querySelector('[data-k="home"]').onclick = home;
     ov.querySelectorAll('.kid-stk[data-w]').forEach((b) => (b.onclick = () => { say(b.dataset.w); b.classList.add('pop'); setTimeout(() => b.classList.remove('pop'), 400); }));
   }
@@ -141,7 +147,7 @@
     A.sfx && A.sfx('win'); A.confetti && A.confetti(90);
     const st = stickerOf(u, li);
     top(`<div class="kid-grow">${emo('⭐')}<span>Great job!</span></div>`);
-    ov.querySelector('.kid-main').innerHTML = `<div class="kid-end">${A.mascot('yay', 120)}<div class="kid-sticker">${emo(st)}</div>
+    ov.querySelector('.kid-main').innerHTML = `<div class="kid-end">${A.mascot('yay', 120)}<div class="kid-sticker">${st}</div>
       <div class="kid-big">Great job!</div><button class="kid-go" data-k="home" aria-label="Về màn chính">${emo('🏠')}</button></div>`;
     say('Great job! Here is your sticker!');
     ov.querySelector('.kid-end [data-k="home"]').onclick = home;
@@ -252,7 +258,7 @@
     chant: (box, u, li, r) => new Promise((done) => {
       const all = UNITS[u.id].chant, has = all.filter(([t]) => u.words.some((w) => new RegExp('\\b' + w.en + '\\b', 'i').test(t)));
       const lines = has.length >= 2 ? has : all;
-      box.innerHTML = `<div class="kc">${lines.map(([t, e], i) => `<div class="kc-l" data-i="${i}"><span class="kc-e">${emo(e)}</span><span>${esc(t)}</span></div>`).join('')}</div>
+      box.innerHTML = `<div class="kc">${lines.map(([t, e], i) => `<div class="kc-l" data-i="${i}"><span class="kc-e">${vpic(u, all.findIndex((x) => x[0] === t), e)}</span><span>${esc(t)}</span></div>`).join('')}</div>
         <div class="kid-row"><button class="kid-go" data-k="play" aria-label="Nghe lại vè">${emo('🎵')}</button><button class="kid-go ok" data-k="next" aria-label="Xong" hidden>✓</button></div>`;
       const ls = box.querySelectorAll('.kc-l'); let playing = false;
       const play = async (rate) => {
@@ -322,7 +328,7 @@
         <li><b>Mang tiếng Anh ra đời thật</b>: mỗi chủ đề có gợi ý "Chơi ngoài màn hình" bên dưới.</li></ul></section>
       <h3 class="kh-st">Giai đoạn 1 · ${esc((STAGES[0] || {}).name || '')} <span class="note">${esc((STAGES[0] || {}).desc || '')}</span></h3>
       <div class="kh-units">${us.map((u, i) => { const x = UNITS[u.id], d = lessonsDone(u);
-        return `<details class="card kh-u" style="--tc:${u.c[0]};--tcs:${u.c[1]}"><summary><span class="kh-ic">${emo(u.icon)}</span><span><b>${esc(u.name)}</b><small>${unlocked(i) ? `${d}/${PLAN.length} bài` : '🔒 Chưa mở'}</small></span>
+        return `<details class="card kh-u" style="--tc:${u.c[0]};--tcs:${u.c[1]}"><summary><span class="kh-ic">${upic(u)}</span><span><b>${esc(u.name)}</b><small>${unlocked(i) ? `${d}/${PLAN.length} bài` : '🔒 Chưa mở'}</small></span>
           <span class="kh-dots">${PLAN.map((_, k) => `<i class="${A.S.fin[lkey(u, k)] ? 'on' : ''}"></i>`).join('')}</span></summary>
           <div class="kh-body"><div class="kh-words">${u.words.map((w) => `<button class="kh-w" data-say="${esc(w.en)}">${wpic(w)}<b>${esc(w.en)}</b><small>${esc(w.vi)}</small></button>`).join('')}</div>
           <h4>🎵 Vè <button class="play" data-chant="${u.id}" aria-label="Nghe vè">${A.IC_PLAY}</button></h4><p class="kh-chant">${x.chant.map((l) => esc(l[0])).join('<br>')}</p>
