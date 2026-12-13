@@ -54,7 +54,22 @@
     ['#0096B7', '#DFF5FA'], ['#E0499A', '#FDE9F3'], ['#5E8A0E', '#EEF6DC'], ['#C9642A', '#FBEDE2'], ['#3550D6', '#E6EBFC'], ['#0E9E92', '#DFF4F2']];
   Object.values(BYLV).forEach((ts) => ts.forEach((t, i) => { t.c = PAL[i % PAL.length]; }));
   // Biểu tượng chủ đề: hình vẽ img/topics/<id>.webp nếu có (TOPIC_IMG, tools/chu-de-tam.py), không thì emoji
-  A.ticon = (tid) => (window.TOPIC_IMG || {})[tid] ? `<img class="tic" src="/assets/img/topics/${tid}.webp" alt="" draggable="false">` : (TMAP[tid] ? TMAP[tid].icon : '');
+  // Số từ tối đa mỗi bài trong lộ trình (Bé Mầm 4 từ/chủ đề sẵn). Chủ đề dài hơn chia đều thành "phần" ảo
+  // id "<chủ đề>~<phần>" (chỉ thêm vào TMAP, dùng chung đối tượng từ nên tiến độ theo từ không đổi).
+  const MAXW = { st: 6, mv: 8, fl: 10, a1: 10, a2: 12, b1: 15, b2: 15, c1: 20, c2: 20, toeic: 20, kt: 10, it: 10, dl: 10, gt: 10 };
+  const PARTS = {};
+  (BYLV[LV] || []).forEach((t) => {
+    const n = t.words.length, mx = MAXW[LV]; if (!mx || n <= mx + 2) return;
+    const k = Math.ceil(n / mx), ids = [];
+    for (let p = 0, s = 0; p < k; p++) {
+      const len = Math.floor(n / k) + (p < n % k ? 1 : 0), id = t.id + '~' + (p + 1);
+      TMAP[id] = Object.assign({}, t, { id, base: t.id, part: p + 1, parts: k, name: `${t.name} · phần ${p + 1}/${k}`, words: t.words.slice(s, s + len), sofar: t.words.slice(0, s + len) });
+      ids.push(id); s += len;
+    }
+    PARTS[t.id] = ids;
+  });
+  const baseOf = (tid) => (TMAP[tid] && TMAP[tid].base) || tid;
+  A.ticon = (tid) => (tid = baseOf(tid), (window.TOPIC_IMG || {})[tid]) ? `<img class="tic" src="/assets/img/topics/${tid}.webp" alt="" draggable="false">` : (TMAP[tid] ? TMAP[tid].icon : '');
   A.tstyle = (tid) => { const t = TMAP[tid]; return t ? `--tc:${t.c[0]};--tcs:${t.c[1]}` : ''; };
   const W = window, U = LV.toUpperCase(), FAM = LVKEYS.filter((k) => famOf(k) === famOf(LV)),
     upTo = FAM.slice(0, FAM.indexOf(LV) + 1).map((k) => k.toUpperCase());
@@ -62,7 +77,7 @@
   const NEXT = FAM.slice(FAM.indexOf(LV) + 1).find((k) => BYLV[k].length) || null;
   Object.assign(A, { LV, LVN: LEVELS[LV], LEVELS, LVDESC, BYLV, famOf, NEXT, KID: famOf(LV) === 'kid', TOEIC: LV === 'toeic', PRE: LV === 'pre', PROF: famOf(LV) === 'prof',
     // đề thi thử (trẻ em và TOEIC): data/<trình độ>/exam-<mã>.js
-    EXAMS: W[U + '_EXAMS'] || [], ALL_TOPICS, TOPICS, ALLW, WMAP, BY_EN, TMAP,
+    EXAMS: W[U + '_EXAMS'] || [], ALL_TOPICS, TOPICS, ALLW, WMAP, BY_EN, TMAP, PARTS, MAXW, baseOf,
     DIALOGUES: W[U + '_DIALOGUES'] || [],
     // phát âm: bài của trình độ hiện tại trước, rồi bài các trình độ dưới
     PRON: upTo.slice().reverse().flatMap((u) => W[u + '_PRON'] || []),

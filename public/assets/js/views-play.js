@@ -2,9 +2,11 @@
 (function (A) {
   'use strict';
   const { esc, shuffle, pick, playBtn } = A;
-  const poolOf = (tid) => (tid && tid !== 'all' && A.TMAP[tid]) ? A.TMAP[tid].words : A.ALLW;
+  // bài là một phần chủ đề (A.PARTS): luyện mọi từ từ đầu chủ đề tới hết phần này
+  const poolOf = (tid) => (tid && tid !== 'all' && A.TMAP[tid]) ? (A.TMAP[tid].sofar || A.TMAP[tid].words) : A.ALLW;
+  const passN = (n) => Math.ceil(n * 0.7); // đạt: đúng từ 70% (7/10)
   // Ô chọn chủ đề (thay cho hàng chục nút chip)
-  const topicSel = (cur) => `<label class="tsel"><span class="eyebrow">Chủ đề</span><select data-tsel><option value="all"${cur === 'all' ? ' selected' : ''}>🌈 Tất cả chủ đề</option>${A.TOPICS.map((t) => `<option value="${t.id}"${cur === t.id ? ' selected' : ''}>${t.icon} ${esc(t.name)} (${A.topicLearned(t.id)}/${t.words.length})</option>`).join('')}</select></label>`;
+  const topicSel = (cur) => `<label class="tsel"><span class="eyebrow">Chủ đề</span><select data-tsel><option value="all"${cur === 'all' ? ' selected' : ''}>🌈 Tất cả chủ đề</option>${A.TMAP[cur] && A.TMAP[cur].base ? `<option value="${cur}" selected>${A.TMAP[cur].icon} ${esc(A.TMAP[cur].name)}</option>` : ''}${A.TOPICS.map((t) => `<option value="${t.id}"${cur === t.id ? ' selected' : ''}>${t.icon} ${esc(t.name)} (${A.topicLearned(t.id)}/${t.words.length})</option>`).join('')}</select></label>`;
   const onTopic = (main, set) => { main.querySelector('[data-tsel]').onchange = (e) => set(e.target.value); };
   const uniqBy = (arr, f) => { const s = new Set(); return arr.filter((x) => { const k = f(x); if (s.has(k)) return false; s.add(k); return true; }); };
   const gameDone = (tid) => { if (tid === 'all') A.bump(A.LK('gameAll')); else A.flag('game:' + tid); };
@@ -34,10 +36,10 @@
       main.querySelector('[data-x="start"]').onclick = start; return;
     }
     if (Q.i >= Q.qs.length) {
-      const pass = Q.right >= 7;
-      main.innerHTML = `<div class="view"><section class="card result">${A.mascot(pass ? 'yay' : Q.right >= 5 ? 'hi' : 'think', 110)}
+      const pass = Q.right >= passN(Q.qs.length);
+      main.innerHTML = `<div class="view"><section class="card result">${A.mascot(pass ? 'yay' : Q.right >= Q.qs.length / 2 ? 'hi' : 'think', 110)}
         <div class="eyebrow">Kết quả · ${Q.topic === 'all' ? 'Tất cả chủ đề' : esc(A.TMAP[Q.topic].name)}</div><div class="score-big">${Q.right}/${Q.qs.length}</div>
-        <p class="muted">${pass ? 'Tai bạn rất tốt! Đã tính vào lộ trình.' : Q.right >= 5 ? 'Khá lắm. Đúng từ 7 câu để hoàn thành bài trong lộ trình.' : 'Đừng lo, học lại từ vựng rồi thử lại nhé.'} Bạn nhận ${Q.right * 10} XP.</p>
+        <p class="muted">${pass ? 'Tai bạn rất tốt! Đã tính vào lộ trình.' : Q.right >= Q.qs.length / 2 ? `Khá lắm. Đúng từ ${passN(Q.qs.length)} câu để hoàn thành bài trong lộ trình.` : 'Đừng lo, học lại từ vựng rồi thử lại nhé.'} Bạn nhận ${Q.right * 10} XP.</p>
         <div class="row" style="justify-content:center;margin-top:10px"><button class="btn primary" data-x="again">Làm lượt mới</button><button class="btn" data-x="menu">Đổi chủ đề</button><button class="btn" data-go="lo-trinh">Về lộ trình</button></div></section></div>`;
       main.querySelector('[data-x="again"]').onclick = start;
       main.querySelector('[data-x="menu"]').onclick = () => { Q.qs = null; rr(); }; return;
@@ -65,8 +67,8 @@
     }));
     main.querySelector('[data-x="next"]').onclick = () => {
       Q.i++; Q.answered = false;
-      if (Q.i >= Q.qs.length) { A.track('quiz'); if (Q.right === Q.qs.length) A.S.flags.perfectQuiz = 1; if (Q.right >= 7) { A.sfx('win'); A.confetti(Q.right === Q.qs.length ? 160 : 90); } }
-      if (Q.i >= Q.qs.length && Q.right >= 7) { if (Q.topic === 'all') A.bump(A.LK('quizAll')); else A.flag('quiz:' + Q.topic); }
+      if (Q.i >= Q.qs.length) { A.track('quiz'); if (Q.right === Q.qs.length) A.S.flags.perfectQuiz = 1; if (Q.right >= passN(Q.qs.length)) { A.sfx('win'); A.confetti(Q.right === Q.qs.length ? 160 : 90); } }
+      if (Q.i >= Q.qs.length && Q.right >= passN(Q.qs.length)) { if (Q.topic === 'all') A.bump(A.LK('quizAll')); else A.flag('quiz:' + Q.topic); }
       rr(); if (Q.i < Q.qs.length) A.speak(Q.qs[Q.i].say);
     };
   };

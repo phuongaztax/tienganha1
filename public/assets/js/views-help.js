@@ -22,7 +22,9 @@
       ${sec('1. Bắt đầu học', ul([
         'Bấm vào <b>trình độ</b> cạnh logo để chọn: người lớn A1 → C2, trẻ em (Starters, Movers, Flyers) hoặc luyện thi TOEIC. Đổi trình độ không làm mất điểm và từ đã thuộc.',
         'Mở <b>Học → Hôm nay</b>: mỗi ngày làm theo nhiệm vụ của lộ trình (học từ mới, ôn từ cũ, nghe, đọc truyện, giao tiếp).',
-        '<b>Học → Lộ trình</b> chia thành các chặng; xong một ngày mới mở ngày tiếp theo.',
+        '<b>Học → Lộ trình</b> chia thành các chặng; xong một bài mới mở bài tiếp theo.',
+        'Số từ mới mỗi bài vừa sức từng trình độ: Bé Mầm 4 từ, Starters tối đa 6, Movers 8, Flyers 10; người lớn A1 10, A2 12, B1–B2 15, C1–C2 và TOEIC 20; chuyên ngành 10. Chủ đề dài được chia đều thành nhiều phần.',
+        '<b>Đây là mức tối thiểu, không phải giới hạn.</b> Tùy khả năng: nếu đã biết nhiều từ hoặc còn thời gian, bạn cứ học tiếp bài sau trong cùng ngày, học càng nhiều càng tốt. Chỉ nên giữ đều đặn mỗi ngày và làm hết phần Ôn tập để không quên từ cũ.',
         '<b>Học → Ôn tập</b> nhắc lại những từ sắp quên (lặp lại ngắt quãng). Số trên biểu tượng là số từ cần ôn hôm nay.',
         'Đặt mục tiêu mỗi ngày (30, 50 hoặc 100 XP) trong <b>Cài đặt</b> (nút cuối cùng ở góc trên bên phải).'
       ]))}

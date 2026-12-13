@@ -104,6 +104,9 @@
   ORDER.forEach((id) => {
     if (id[0] === '#') { const n = +id.slice(1); PATH.push({ day: PATH.length + 1, review: n, final: n === LASTR, title: n === LASTR ? 'Tổng kết ' + A.LVN : 'Ôn tập tổng hợp ' + n }); return; }
     const t = A.TMAP[id]; if (!t || t.lv !== A.LV) return;
+    // chủ đề dài chia thành nhiều bài (A.PARTS, core.js); truyện/hội thoại gắn vào phần cuối
+    const parts = A.PARTS[id] || [];
+    parts.slice(0, -1).forEach((pid) => PATH.push({ day: PATH.length + 1, topic: pid, title: A.TMAP[pid].name }));
     let extra;
     // Truyện "bonus" là truyện đọc thêm, không gắn vào lộ trình (để ngày đã xong của người học cũ không bị đổi nhiệm vụ)
     const st = A.STORIES.find((s) => !s.bonus && s.topics.includes(t.id) && !usedStories.has(s.id));
@@ -116,7 +119,8 @@
       if (dt) usedDlg.add(dt.id);
       if (d) extra = { type: 'dlg', id: d.id, title: d.title };
     }
-    PATH.push({ day: PATH.length + 1, topic: t.id, title: t.name, extra });
+    const last = parts.length ? A.TMAP[parts[parts.length - 1]] : t;
+    PATH.push({ day: PATH.length + 1, topic: last.id, title: last.name, extra });
   });
   A.PATH = PATH;
 
@@ -131,10 +135,12 @@
       ];
     }
     const t = A.TMAP[p.topic], n = A.topicLearned(p.topic);
+    // bài là một phần của chủ đề: đã làm Nghe/Trò chơi cả chủ đề (người học cũ) cũng tính là xong
+    const fl = (k) => !!(A.S.flags[k + ':' + p.topic] || (t.base && A.S.flags[k + ':' + t.base]));
     return [
       { label: `Học thuộc ${t.words.length} từ "${t.name}"`, desc: `Đã thuộc ${n}/${t.words.length}`, ok: n === t.words.length, go: 'tu-vung', topic: p.topic },
-      { label: 'Nghe hiểu chủ đề này', desc: 'Đúng từ 7/10 câu', ok: !!A.S.flags['quiz:' + p.topic], go: 'nghe', topic: p.topic },
-      { label: 'Chơi một trò chơi từ vựng', desc: 'Ghép cặp, xếp chữ hoặc điền từ', ok: !!A.S.flags['game:' + p.topic], go: 'tro-choi', topic: p.topic },
+      { label: t.base ? 'Nghe hiểu các từ đã học' : 'Nghe hiểu chủ đề này', desc: 'Đúng từ 70% số câu', ok: fl('quiz'), go: 'nghe', topic: p.topic },
+      { label: 'Chơi một trò chơi từ vựng', desc: 'Ghép cặp, xếp chữ hoặc điền từ', ok: fl('game'), go: 'tro-choi', topic: p.topic },
       !p.extra ? null : p.extra.type === 'story'
         ? { label: `Đọc truyện "${p.extra.title}"`, desc: 'Đọc và trả lời câu hỏi', ok: !!A.S.fin['story:' + p.extra.id], go: 'truyen', story: p.extra.id }
         : { label: `Luyện hội thoại "${p.extra.title}"`, desc: 'Nghe hoặc nhập vai rồi bấm "Tôi đã luyện xong"', ok: !!A.S.fin['dlg:' + p.extra.id], go: 'giao-tiep', dlg: p.extra.id }
@@ -189,7 +195,7 @@
     main.innerHTML = `<div class="view">
       <div class="sec-h"><div><div class="eyebrow">Lộ trình ${PATH.length} ngày</div><h2>${PATH_TITLE[A.LV] || 'Lộ trình ' + A.LVN}</h2></div><span class="pill">🏁 ${doneN}/${PATH.length} ngày</span></div>
       <div class="prog big"><i style="width:${doneN / PATH.length * 100}%"></i></div>
-      <p class="muted">Mỗi ngày 4 việc nhỏ, khoảng 15 phút. Xong ngày này thì ngày sau mở ra. Cuối mỗi chặng có một trạm ôn tập 🏆.</p>
+      <p class="muted">Mỗi bài 4 việc nhỏ, khoảng 15 phút${A.MAXW[A.LV] ? `, tối đa ${A.MAXW[A.LV]} từ mới` : ''}. Xong bài này thì bài sau mở ra: biết rồi hoặc còn sức thì cứ học tiếp nhiều bài trong ngày. Cuối mỗi chặng có một trạm ôn tập 🏆.</p>
       ${stages().map((s, i) => stageHtml(s, i, cur)).join('')}
     </div>`;
     main.querySelectorAll('[data-day]').forEach((b) => (b.onclick = () => { const d = +b.dataset.day; if (d > cur) { A.toast('Hoàn thành ngày ' + cur + ' để mở khóa'); return; } openDay = d; A.route(); }));
@@ -353,7 +359,7 @@
     $('[data-x="prev"]').onclick = () => { FC.i--; FC.flip = false; rerender(); A.speak(tp.words[FC.i].en); };
     $('[data-x="next"]').onclick = () => {
       if (FC.i < tp.words.length - 1) { FC.i++; FC.flip = false; rerender(); A.speak(tp.words[FC.i].en); }
-      else { A.toast('Xong chủ đề! Kiểm tra nghe nhé'); A.pref.topic = tp.id; A.go('nghe'); }
+      else { A.toast(tp.base ? 'Xong phần này! Kiểm tra nghe nhé' : 'Xong chủ đề! Kiểm tra nghe nhé'); A.pref.topic = tp.id; A.go('nghe'); }
     };
     if ($('[data-x="know"]')) $('[data-x="know"]').onclick = () => { if (A.learn(w.key)) { A.sfx('ok'); A.addXp(5, 'từ mới'); } A.renderTabs('tu-vung'); $('[data-x="next"]').click(); };
     if ($('[data-x="all"]')) $('[data-x="all"]').onclick = () => { let k = 0; tp.words.forEach((x) => { if (A.learn(x.key)) k++; }); if (k) A.addXp(k * 2, k + ' từ'); A.renderTabs('tu-vung'); rerender(); };
