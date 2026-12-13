@@ -11,7 +11,7 @@
   // Trình độ đang học (lưu riêng trên máy; đổi trình độ thì tải lại trang). Thêm trình độ mới: thêm vào LEVELS và
   // nạp dữ liệu window.<MÃ>_RAW, <MÃ>_DIALOGUES, <MÃ>_STORIES, <MÃ>_PRON, <MÃ>_TIPS (vd B1_RAW).
   // Ba nhánh: người lớn (A1 → A2 → B1 → B2 → C1 → C2), trẻ em (Starters → Movers → Flyers) và luyện thi (TOEIC 990). Phát âm, mẹo, trình độ kế tiếp tính trong cùng nhánh.
-  const LEVELS = { a1: 'A1', a2: 'A2', b1: 'B1', b2: 'B2', c1: 'C1', c2: 'C2', pre: 'Bé Mầm Tí Hon', st: 'Starters', mv: 'Movers', fl: 'Flyers', toeic: 'TOEIC 990', kt: 'Kế toán', it: 'Công nghệ thông tin', dl: 'Du lịch' };
+  const LEVELS = { a1: 'A1', a2: 'A2', b1: 'B1', b2: 'B2', c1: 'C1', c2: 'C2', pre: 'Bé Mầm Tí Hon', st: 'Starters', mv: 'Movers', fl: 'Flyers', toeic: 'TOEIC 990', kt: 'Kế toán', it: 'Công nghệ thông tin', dl: 'Du lịch', gt: 'Giao tiếp hằng ngày' };
   const LVDESC = { a1: 'Mới bắt đầu', a2: 'Sơ cấp: quá khứ, so sánh, kể chuyện', b1: 'Trung cấp: công việc, xã hội, nêu ý kiến',
     b2: 'Trung cao cấp: lập luận, kinh tế, khoa học, thành ngữ',
     c1: 'Cao cấp: học thuật, chính sách, sắc thái, thành ngữ',
@@ -22,11 +22,12 @@
     toeic: 'Tiếng Anh công sở từ cơ bản đến nâng cao, đề thi thử Nghe – Đọc, mục tiêu 990 điểm',
     kt: 'Tiếng Anh chuyên ngành kế toán, thuế: từ chứng từ, sổ sách đến báo cáo, IFRS, kiểm toán (đầu vào A2)',
     it: 'Tiếng Anh cho người làm IT: phần cứng, phần mềm, lập trình, dữ liệu, báo lỗi (đầu vào A2)',
-    dl: 'Tiếng Anh du lịch, khách sạn: đón khách, đặt tour, giới thiệu điểm đến Việt Nam (đầu vào A2)' };
+    dl: 'Tiếng Anh du lịch, khách sạn: đón khách, đặt tour, giới thiệu điểm đến Việt Nam (đầu vào A2)',
+    gt: 'Mẫu câu cho tình huống thường gặp: chào hỏi, mua sắm, ăn uống, hỏi đường, gọi điện, đi khám, hẹn gặp, xử lý sự cố (đầu vào A1)' };
   const KIDS = ['pre', 'st', 'mv', 'fl'];
   const EXAMF = ['toeic'];
   // Chuyên ngành (đặc tả 05): mỗi ngành một trình độ, lộ trình đi từ cơ bản đến nâng cao qua các chặng; sau này thêm IT, thể thao vào đây
-  const PROF = ['kt', 'it', 'dl'];
+  const PROF = ['gt', 'kt', 'it', 'dl'];
   const famOf = (k) => KIDS.includes(k) ? 'kid' : EXAMF.includes(k) ? 'exam' : PROF.includes(k) ? 'prof' : 'adult';
   let LV = 'a1'; try { let v = localStorage.getItem('ta1-level'); if (v === 'kt1') v = 'kt'; /* tên cũ của Kế toán */ if (LEVELS[v]) LV = v; } catch (e) {}
   const mkTopics = (raw, lv) => (raw || []).map(([id, name, icon, txt]) => ({
@@ -94,7 +95,7 @@
   // Người học bấm mã để chép rồi nhắn yêu cầu sửa. Mã tính theo thứ tự trong file dữ liệu nên chỉ được THÊM VÀO CUỐI, không chèn giữa.
   //   KT 7.3 = chủ đề thứ 7, từ thứ 3 · KT T2.5 = truyện 2, câu 5 (T2.Q1 = câu hỏi 1) · KT H3.4 = hội thoại 3, câu 4
   //   KT K1.2 = bài kiểm tra 1, phần 2 · KT P1 = bài phát âm 1 · KT M2 = mẹo 2
-  const RP = { kt: 'KT', it: 'IT', dl: 'DL' }[LV] || '';
+  const RP = { kt: 'KT', it: 'IT', dl: 'DL', gt: 'GT' }[LV] || '';
   A.REFP = RP;
   if (RP) TOPICS.forEach((t, i) => { t.no = i + 1; t.words.forEach((w, j) => { w.no = (i + 1) + '.' + (j + 1); }); });
   A.ref = (code, what) => RP ? `<button type="button" class="ref" data-ref="${esc(RP + ' ' + code)}" data-what="${esc(what || '')}" title="Mã để báo lỗi: bấm để chép">${esc(RP + ' ' + code)}</button>` : '';
@@ -404,7 +405,7 @@
       <div class="top"><div class="inner">
         <div class="bar">
           <button class="brand" data-go="hom-nay" aria-label="Về trang Hôm nay">${A.mascot ? A.mascot('hi', 38) : ''}<span class="bt">${esc(CFG.title || 'Học Tiếng Anh Easy')}</span></button>
-          <button class="lvl crsbtn" data-go="khoa-hoc" title="Xem và đổi khóa học" aria-label="Khóa học đang học: ${esc(A.LVN)}. Bấm để xem tất cả khóa học"><span class="cb-ic" aria-hidden="true">🎓</span><span class="cb-t"><small>Khóa học</small><b class="lvf">${esc(A.LVN)}</b><b class="lvs" aria-hidden="true">${A.TOEIC ? 'TOEIC' : A.PRE ? 'Tí Hon' : A.PROF ? esc({ it: 'IT' }[A.LV] || A.LVN) : esc(A.LVN.slice(0, 2).toUpperCase())}</b></span><span class="lva" aria-hidden="true">▾</span></button>
+          <button class="lvl crsbtn" data-go="khoa-hoc" title="Xem và đổi khóa học" aria-label="Khóa học đang học: ${esc(A.LVN)}. Bấm để xem tất cả khóa học"><span class="cb-ic" aria-hidden="true">🎓</span><span class="cb-t"><small>Khóa học</small><b class="lvf">${esc(A.LVN)}</b><b class="lvs" aria-hidden="true">${A.TOEIC ? 'TOEIC' : A.PRE ? 'Tí Hon' : A.PROF ? esc({ it: 'IT', gt: 'GT' }[A.LV] || A.LVN) : esc(A.LVN.slice(0, 2).toUpperCase())}</b></span><span class="lva" aria-hidden="true">▾</span></button>
           <nav class="gnav" aria-label="Mục chính"></nav>
           <div class="pills">
             <span class="pill fire" data-x="streak-pill" title="Chuỗi ngày học liên tiếp"><span aria-hidden="true">🔥</span><span data-x="streak">0</span></span>

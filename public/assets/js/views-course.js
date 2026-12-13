@@ -15,13 +15,13 @@
   const COURSE = {
     a1: ['🌱', 'CEFR A1 · Mới bắt đầu'], a2: ['🌿', 'CEFR A2'], b1: ['🌳', 'CEFR B1'], b2: ['🏔️', 'CEFR B2'], c1: ['🚀', 'CEFR C1'], c2: ['👑', 'CEFR C2'],
     pre: ['🐣', '3–5 tuổi · học cùng bố mẹ'], st: ['⭐', '6–8 tuổi · Cambridge Starters'], mv: ['🚲', '8–10 tuổi · Cambridge Movers'], fl: ['✈️', '10–12 tuổi · Cambridge Flyers'],
-    toeic: ['🎯', 'Mục tiêu 990 điểm'], kt: ['🧮', 'Đầu vào A2 · 11 chặng'], it: ['💻', 'Đầu vào A2 · cơ bản'], dl: ['🧳', 'Đầu vào A2 · điểm đến Việt Nam']
+    toeic: ['🎯', 'Mục tiêu 990 điểm'], kt: ['🧮', 'Đầu vào A2 · 11 chặng'], it: ['💻', 'Đầu vào A2 · cơ bản'], dl: ['🧳', 'Đầu vào A2 · điểm đến Việt Nam'], gt: ['💬', 'Đầu vào A1 · tình huống đời sống']
   };
   // A1–C2: 6 giai đoạn cây đậu xanh (hình chung với cây Bé Mầm, img/pre/chu/grow-<i>.webp; chưa có thì emoji)
   const CEFR = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'], GROWN = new Set((window.PRE_IMG || {})._chu || []);
   const cic = (x) => { const i = CEFR.indexOf(x.k);
     return i >= 0 && GROWN.has('grow-' + i) ? `<img class="kreal" src="/assets/img/pre/chu/grow-${i}.webp" alt="" draggable="false">` : (A.emo ? A.emo(x.ic) : x.ic); };
-  const SOON = [['⚽', 'Tiếng Anh thể thao', 'prof']];
+  const SOON = [];
   const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   const CS = { fam: 'all', q: '', test: null };
 
@@ -44,7 +44,7 @@
      Thang trình độ theo nhóm; khóa luyện thi/chuyên ngành dùng thang người lớn, bắt đầu từ trình độ đầu vào (NEED).
      Mỗi trình độ 4 câu từ vựng của chính trình độ đó, đúng ≥ 3 là "vững". Vững thì lên trình độ trên, chưa vững thì xuống trình độ dưới,
      tối đa 4 trình độ (16 câu). Trình độ nên học = trình độ thấp nhất chưa vững (ngay trên trình độ cuối cùng còn vững). */
-  const NEED = { toeic: 'b1', kt: 'a2', it: 'a2', dl: 'a2' };
+  const NEED = { toeic: 'b1', kt: 'a2', it: 'a2', dl: 'a2', gt: 'a1' };
   const PER = 4, PASS = 3, MAXLV = 4;
   let LAST = {}; try { LAST = JSON.parse(localStorage.getItem('ta1-placement') || '{}'); } catch (e) {}
   const ladderOf = (k) => { const fam = A.famOf(k) === 'kid' ? 'kid' : 'adult';
