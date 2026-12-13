@@ -50,6 +50,8 @@
   const PAL = [['#FF7A1A', '#FFF0E3'], ['#4D6BFE', '#EAEEFF'], ['#16A36F', '#E1F6EC'], ['#E5484D', '#FDECEC'], ['#9156E8', '#F2EAFE'], ['#D99A00', '#FFF6D9'],
     ['#0096B7', '#DFF5FA'], ['#E0499A', '#FDE9F3'], ['#5E8A0E', '#EEF6DC'], ['#C9642A', '#FBEDE2'], ['#3550D6', '#E6EBFC'], ['#0E9E92', '#DFF4F2']];
   Object.values(BYLV).forEach((ts) => ts.forEach((t, i) => { t.c = PAL[i % PAL.length]; }));
+  // Biểu tượng chủ đề: hình vẽ img/topics/<id>.webp nếu có (TOPIC_IMG, tools/chu-de-tam.py), không thì emoji
+  A.ticon = (tid) => (window.TOPIC_IMG || {})[tid] ? `<img class="tic" src="/assets/img/topics/${tid}.webp" alt="" draggable="false">` : (TMAP[tid] ? TMAP[tid].icon : '');
   A.tstyle = (tid) => { const t = TMAP[tid]; return t ? `--tc:${t.c[0]};--tcs:${t.c[1]}` : ''; };
   const W = window, U = LV.toUpperCase(), FAM = LVKEYS.filter((k) => famOf(k) === famOf(LV)),
     upTo = FAM.slice(0, FAM.indexOf(LV) + 1).map((k) => k.toUpperCase());

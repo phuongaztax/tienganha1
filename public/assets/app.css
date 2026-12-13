@@ -266,6 +266,7 @@
 .ta1 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .ta1 .topic{border:2px solid var(--line);border-radius:18px;background:var(--surface);padding:14px;text-align:left;display:grid;gap:6px;box-shadow:0 4px 0 var(--line);transition:transform .12s,border-color .12s}
 .ta1 .topic:hover{transform:translateY(-3px);border-color:var(--tc)}
+.ta1 .tic{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;background:#fff}
 .ta1 .topic .ic{font-family:var(--f-emoji);font-size:1.8rem;line-height:1;width:54px;height:54px;border-radius:16px;background:var(--tcs);display:grid;place-items:center}
 .ta1 .topic b{font-size:.98rem;font-family:var(--f-display)}
 .ta1 .topic span:not(.ic):not(.prog){font-size:.8rem;color:var(--muted)}

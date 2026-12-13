@@ -167,7 +167,7 @@
       const nOk = ts.filter((t) => t.ok).length;
       main.innerHTML = `<div class="view">
         <div><button class="back" data-x="back">← Toàn bộ lộ trình</button></div>
-        <section class="card dayhead" style="${p.topic ? A.tstyle(p.topic) : ''}"><div class="ltile" aria-hidden="true">${p.topic ? A.TMAP[p.topic].icon : '🏆'}</div>
+        <section class="card dayhead" style="${p.topic ? A.tstyle(p.topic) : ''}"><div class="ltile" aria-hidden="true">${p.topic ? A.ticon(p.topic) : '🏆'}</div>
           <div style="flex:1"><div class="eyebrow">Ngày ${p.day} / ${PATH.length}</div><h2>${esc(p.title)}</h2><div class="prog" style="margin-top:8px"><i style="width:${nOk / ts.length * 100}%"></i></div><span class="note">${nOk}/${ts.length} việc đã xong</span></div></section>
         <div style="display:grid;gap:10px">${ts.map((t, i) => `<div class="task${t.ok ? ' ok' : ''}"><span class="tic" aria-hidden="true">${TIC[t.go] || '⭐'}</span><div class="tx"><b>${esc(t.label)}</b><span>${esc(t.desc)}</span></div>${t.ok ? '<span class="ck" aria-label="Đã xong">✓</span>' : ''}<button class="btn${t.ok ? '' : ' primary'}" data-task="${i}">${t.ok ? 'Làm lại' : 'Làm ngay'}</button></div>`).join('')}</div>
         ${dayDone(p) ? `<div class="banner good"><span aria-hidden="true">🎉</span><span>Xong ngày ${p.day}! ${p.day < PATH.length ? 'Ngày tiếp theo đã mở.' : 'Bạn đã hoàn thành lộ trình ' + A.LVN + '.'}</span>${p.day < PATH.length ? `<button class="btn sm" data-x="nextday">Sang ngày ${p.day + 1}</button>` : ''}</div>` : ''}
@@ -224,7 +224,7 @@
     const done = days.filter(dayDone).length;
     const nodes = days.map((p, i) => {
       const st = dayDone(p) ? 'done' : p.day === cur ? 'cur' : 'lock';
-      const ic = p.review ? (p.final ? '👑' : '🏆') : A.TMAP[p.topic].icon;
+      const ic = p.review ? (p.final ? '👑' : '🏆') : A.ticon(p.topic);
       return `<button class="node ${st}${p.review ? ' rv' : ''}" style="left:${xs[i]}%;top:${ys[i]}px;${p.topic ? A.tstyle(p.topic) : `--tc:${c1};--tcs:${c2}`}" data-day="${p.day}"
         aria-label="Ngày ${p.day}: ${esc(p.title)}${st === 'lock' ? ' (chưa mở)' : st === 'done' ? ' (đã xong)' : ''}">
         <span class="disc" aria-hidden="true">${ic}${st === 'done' ? '<i class="star">⭐</i>' : ''}${st === 'lock' ? '<i class="lk">🔒</i>' : ''}</span>
@@ -267,7 +267,7 @@
     <div class="home-grid">
       <section class="card hero" style="${p && p.topic ? A.tstyle(p.topic) : ''}">
         <div class="greet">${A.mascot(today >= goal ? 'yay' : 'hi', 78)}<div class="bubble">${esc(say)}</div></div>
-        ${p ? `<div class="lesson"><div class="ltile" aria-hidden="true">${p.topic ? A.TMAP[p.topic].icon : '🏆'}</div>
+        ${p ? `<div class="lesson"><div class="ltile" aria-hidden="true">${p.topic ? A.ticon(p.topic) : '🏆'}</div>
             <div class="linfo"><div class="eyebrow">Bài hôm nay · Ngày ${cd}/${PATH.length} · ${A.LVN}</div><h2>${esc(p.title)}</h2>
               <span class="note">Làm lần lượt từng bước bên dưới. Xong một bước, bấm nút trên thanh xanh để sang bước tiếp theo.</span></div></div>
           <ol class="hsteps">${ts.map((x, i) => { const cur = i === ts.findIndex((y) => !y.ok);
@@ -356,7 +356,7 @@
         ${q ? `<div class="results">${res.length ? res.map((w) => `<div class="row" style="flex-wrap:nowrap;gap:4px"><button class="wi" data-open="${esc(w.key)}"><span class="dot${A.S.learned[w.key] ? ' on' : ''}"></span>${A.pic(w, 'sm')}<span class="en">${esc(w.en)}</span><span class="ipa" style="font-size:.85rem">${esc(w.ipa)}</span><span class="vv">${esc(w.vi)} · ${esc(A.TMAP[w.topic].name)}</span></button>${playBtn(w.en)}</div>`).join('') : '<p class="muted">Không tìm thấy từ này trong bộ A1.</p>'}</div>` : ''}
       </div>
       <div class="topics">${A.TOPICS.map((t) => { const n = A.topicLearned(t.id), full = n === t.words.length;
-        return `<button class="topic${full ? ' full' : ''}" data-tp="${t.id}" style="${A.tstyle(t.id)}"><span class="ic" aria-hidden="true">${t.icon}</span><b>${esc(t.name)}</b><span>${full ? '⭐ Đã thuộc hết' : `${n}/${t.words.length} từ`}</span><span class="prog"><i style="width:${n / t.words.length * 100}%"></i></span></button>`; }).join('')}</div>
+        return `<button class="topic${full ? ' full' : ''}" data-tp="${t.id}" style="${A.tstyle(t.id)}"><span class="ic" aria-hidden="true">${A.ticon(t.id)}</span><b>${esc(t.name)}</b><span>${full ? '⭐ Đã thuộc hết' : `${n}/${t.words.length} từ`}</span><span class="prog"><i style="width:${n / t.words.length * 100}%"></i></span></button>`; }).join('')}</div>
     </div>`;
     const inp = main.querySelector('#ta1-q');
     inp.oninput = () => { FC.q = inp.value; const pos = inp.selectionStart; topicGrid(main); const n = main.querySelector('#ta1-q'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} };

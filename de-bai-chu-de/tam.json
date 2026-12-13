@@ -1,0 +1,76 @@
+[
+ {
+  "f": "cd-1",
+  "cols": 3,
+  "rows": 4,
+  "keys": [
+   "st-mau-sac",
+   "st-so-dem",
+   "st-dong-vat",
+   "st-co-the",
+   "st-quan-ao",
+   "st-gia-dinh",
+   "st-do-an",
+   "st-nha-cua",
+   "st-truong-hoc",
+   "st-do-choi",
+   "st-the-thao",
+   "st-hanh-dong"
+  ]
+ },
+ {
+  "f": "cd-2",
+  "cols": 3,
+  "rows": 4,
+  "keys": [
+   "st-tinh-tu",
+   "st-thien-nhien",
+   "st-phuong-tien",
+   "st-vi-tri",
+   "mv-gia-dinh",
+   "mv-suc-khoe",
+   "mv-thoi-tiet",
+   "mv-noi-chon",
+   "mv-duong-di",
+   "mv-dong-vat",
+   "mv-do-an",
+   "mv-nghe-nghiep"
+  ]
+ },
+ {
+  "f": "cd-3",
+  "cols": 3,
+  "rows": 4,
+  "keys": [
+   "mv-nha-cua",
+   "mv-quan-ao",
+   "mv-the-thao",
+   "mv-tinh-tu",
+   "mv-thien-nhien",
+   "mv-thoi-gian",
+   "mv-dong-tu",
+   "mv-so-dem",
+   "fl-nghe-nghiep",
+   "fl-dong-vat",
+   "fl-thang-mua",
+   "fl-vu-tru"
+  ]
+ },
+ {
+  "f": "cd-4",
+  "cols": 3,
+  "rows": 4,
+  "keys": [
+   "fl-thien-nhien",
+   "fl-noi-chon",
+   "fl-do-an",
+   "fl-quan-ao",
+   "fl-tinh-tu",
+   "fl-the-thao",
+   "fl-thoi-gian",
+   "fl-dong-tu",
+   "fl-lien-lac",
+   "fl-do-vat"
+  ]
+ }
+]
