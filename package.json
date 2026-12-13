@@ -26,6 +26,8 @@
     "de-bai-phonics": "node tools/de-bai-phonics.mjs",
     "phonics-tu": "python tools/phonics-tu.py",
     "de-bai-tu-tre-em": "node tools/de-bai-tu-tre-em.mjs",
-    "tu-tre-em": "python tools/tu-tre-em.py"
+    "tu-tre-em": "python tools/tu-tre-em.py",
+    "de-bai-de-thi": "node tools/de-bai-de-thi.mjs",
+    "de-thi-tam": "python tools/de-thi-tam.py"
   }
 }

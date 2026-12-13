@@ -688,6 +688,9 @@
 .ta1 .xpic{font-size:2.6rem;line-height:1;font-family:var(--f-emoji);display:inline-flex;gap:2px}
 .ta1 .xpic img,.ta1 .xopt img,.ta1 .sic img,.ta1 .gstage img,.ta1 .gb img,.ta1 .macc img{width:1em;height:1em;display:block}
 .ta1 .xpic.big{font-size:3.6rem}
+.ta1 .xsimg{aspect-ratio:3/2;background:#fff;border-radius:16px;overflow:hidden}
+.ta1 .xsimg img{width:100%;height:100%;object-fit:cover;display:block}
+.ta1 .xpic img.wimg,.ta1 .xopt img.wimg{width:1.7em;height:1.7em;object-fit:cover;border-radius:.2em;background:#fff}
 .ta1 .xword{font-size:1.15rem;min-width:110px}
 .ta1 .xsent{flex:1;min-width:200px;font-size:1.05rem}
 .ta1 .xopts{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}

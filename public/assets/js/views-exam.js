@@ -7,7 +7,10 @@
   const SK = { L: ['🎧', 'Nghe'], R: ['📖', A.KID ? 'Đọc & Viết' : 'Đọc'], W: ['✍️', 'Viết'], S: ['🗣️', 'Nói'] };
   const EX = { cur: null, pi: 0, ans: {}, checked: {}, tiles: {}, rec: null };
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const emo = (t) => (A.emo ? A.emo(t) : esc(t));
+  // Đề trẻ em: hình vẽ thay emoji (data/chung/exam-img.js, tools/de-thi-tam.py): hình câu hỏi theo emoji, tranh theo "<đề>/<phần>"
+  const XI = window.EXAM_IMG || {}, EPIC = (XI.pic || {})[A.LV] || {}, nE = (t) => String(t).replace(/️/g, '').trim();
+  const emo = (t) => EPIC[nE(t)] ? `<img class="wimg" src="/assets/img/${EPIC[nE(t)]}" alt="" draggable="false" loading="lazy">` : (A.emo ? A.emo(t) : esc(t));
+  const xscene = (k, raw) => (XI.scene || {})[k] ? `<div class="xsimg"><img src="/assets/img/${XI.scene[k]}" alt="" loading="lazy"></div>` : (A.sceneRaw ? A.sceneRaw(raw) : '');
   // Đề viết đáp án đúng ở đầu cho dễ soạn: xoay thứ tự lựa chọn read-pick theo vị trí câu (cố định, không ngẫu nhiên)
   // (read-pick và các dạng TOEIC photo, listen-resp, passage: lựa chọn ở it[1], đáp án it[2]; listen-q: lựa chọn it[2], đáp án it[3])
   const ROT = { 'read-pick': 1, photo: 1, 'listen-resp': 1, passage: 1, 'listen-q': 2, 'read-q': 2 };
@@ -64,7 +67,7 @@
     const fb = (ii, right) => chk && !isRight(part, part.items[ii], ans[ii]) ? `<div class="xfix">Đáp án: <b>${esc(right)}</b></div>` : '';
     const sel = (ii, v) => ans[ii] === v ? ' sel' : '';
     let body = '';
-    const sc = part.scene && A.sceneRaw ? `<div class="xscene">${A.sceneRaw(part.scene)}</div>` : '';
+    const sc = part.scene ? `<div class="xscene">${xscene(ex.id + '/' + pi, part.scene)}</div>` : '';
     switch (part.kind) {
       case 'listen-pick':
         body = part.items.map((it, ii) => `<div class="xq${mark(ii)}"><span class="xn">${ii + 1}</span>
