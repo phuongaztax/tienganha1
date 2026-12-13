@@ -1616,3 +1616,4 @@ html.kid-on,html.kid-on body{overflow:hidden}
 .ta1 .irr-vi2{display:none}
 @media (max-width:560px){.ta1 .irr-t{font-size:.88rem}.ta1 .irr-t th,.ta1 .irr-t td{padding:5px 6px}.ta1 .irr-t .irr-vi{display:none}
   .ta1 .irr-vi2{display:block;font-size:.75rem;color:var(--muted);font-weight:400;line-height:1.25;margin-top:2px}}
+.irr-g h3 img{width:1.4em;height:1.4em;vertical-align:-.3em;display:inline-block}

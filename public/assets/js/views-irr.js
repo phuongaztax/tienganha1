@@ -1,6 +1,6 @@
 /* Màn hình Kỹ năng đọc → Động từ bất quy tắc (#dong-tu-bat-quy-tac), dùng chung mọi trình độ, mở từ thẻ trong màn Khóa học.
    Dữ liệu: data/chung/irregular-verbs.js (A1_IRR). 3 phần: bảng đầy đủ (tìm kiếm, lọc thường gặp, bấm để nghe),
-   học theo nhóm (AAA, ABB, ABA, ABC), luyện tập (nhìn V1 + nghĩa, gõ V2 và V3; đúng cả hai +2 XP, gọi A.answer). */
+   học theo nhóm (AAA, ABB, ABA, ABC), mẹo nhớ (A1_IRR_TIPS), luyện tập (nhìn V1 + nghĩa, gõ V2 và V3; đúng cả hai +2 XP, gọi A.answer). */
 (function (A) {
   'use strict';
   const { esc, shuffle } = A;
@@ -16,7 +16,8 @@
     ['aba', 'A – B – A', 'V3 giống V1', 'Chỉ cần nhớ V2 (come – came – come, run – ran – run).'],
     ['abc', 'A – B – C', 'Ba dạng khác nhau', 'Khó nhất, nên học theo vần: sing – sang – sung, drink – drank – drunk; write – wrote – written; know – knew – known.']];
   const V = { tab: 'table', q: '', top: true, quiz: null };
-  const TABS = [['table', '📋', 'Bảng đầy đủ'], ['group', '🧩', 'Học theo nhóm'], ['quiz', '🎯', 'Luyện tập']];
+  const TABS = [['table', '📋', 'Bảng đầy đủ'], ['group', '🧩', 'Học theo nhóm'], ['tips', '💡', 'Mẹo nhớ'], ['quiz', '🎯', 'Luyện tập']];
+  const BYV = Object.fromEntries(VERBS.map((v) => [v.v1, v]));
   const fold = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
   const sayOf = (v) => [v.v1, v.v2.split('/')[0], v.v3.split('/')[0]].join(', ');
   const row = (v) => `<tr${v.top ? ' class="irr-top"' : ''}><td><button class="irr-say" data-say="${esc(sayOf(v))}" aria-label="Nghe ${esc(sayOf(v))}">${A.IC_PLAY}</button></td>
@@ -37,6 +38,10 @@
     return GROUPS.map(([g, name, sub, tip]) => { const list = pool().filter((v) => v.g === g);
       return `<section class="card irr-g"><h3>${name} <small class="muted">· ${sub} · ${list.length} từ</small></h3><p class="note">${esc(tip)}</p>${table(list)}</section>`; }).join('')
       + `<p class="muted">Đang hiện ${V.top ? 'động từ thường gặp' : 'tất cả động từ'}; đổi ở tab Bảng đầy đủ.</p>`;
+  }
+  function tipsHtml() {
+    return (window.A1_IRR_TIPS || []).map((t, i) => { const list = t.ex.split(' ').map((k) => BYV[k]).filter(Boolean);
+      return `<section class="card irr-g"><h3>${A.emo ? A.emo(t.ic) : t.ic} ${i + 1}. ${esc(t.t)}</h3><p class="note">${esc(t.note)}</p>${list.length ? table(list) : ''}</section>`; }).join('');
   }
   const alts = (s) => s.split('/').map((x) => x.trim().toLowerCase());
   function newQuiz(set) {
@@ -60,7 +65,7 @@
 
   A.R['dong-tu-bat-quy-tac'] = (main) => {
     const rr = () => { const y = window.scrollY; A.R['dong-tu-bat-quy-tac'](main); window.scrollTo(0, y); };
-    const body = V.tab === 'group' ? groupHtml() : V.tab === 'quiz' ? quizHtml() : tableHtml();
+    const body = V.tab === 'group' ? groupHtml() : V.tab === 'tips' ? tipsHtml() : V.tab === 'quiz' ? quizHtml() : tableHtml();
     main.innerHTML = `<div class="view irr">
       <a class="back" href="#khoa-hoc">← Kỹ năng đọc</a>
       <div class="sec-h"><div><div class="eyebrow">Kỹ năng đọc</div><h2>Bảng động từ bất quy tắc</h2></div></div>
