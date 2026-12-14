@@ -29,6 +29,8 @@
   // Chuyên ngành (đặc tả 05): mỗi ngành một trình độ, lộ trình đi từ cơ bản đến nâng cao qua các chặng; sau này thêm IT, thể thao vào đây
   const PROF = ['gt', 'kt', 'it', 'dl'];
   const famOf = (k) => KIDS.includes(k) ? 'kid' : EXAMF.includes(k) ? 'exam' : PROF.includes(k) ? 'prof' : 'adult';
+  // Trang SEO mở đúng khóa qua /?hoc=<mã trình độ>#màn: lưu trình độ rồi bỏ tham số khỏi thanh địa chỉ
+  try { const q = new URLSearchParams(location.search).get('hoc'); if (q !== null) { if (LEVELS[q]) localStorage.setItem('ta1-level', q); history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
   let LV = 'a1'; try { let v = localStorage.getItem('ta1-level'); if (v === 'kt1') v = 'kt'; /* tên cũ của Kế toán */ if (LEVELS[v]) LV = v; } catch (e) {}
   const mkTopics = (raw, lv) => (raw || []).map(([id, name, icon, txt]) => ({
     id, name, icon, lv,

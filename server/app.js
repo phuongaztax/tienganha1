@@ -2,6 +2,7 @@
 import { readFile, stat } from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import path from 'node:path';
+import { createSeo } from './seo.js';
 import { hashPassword, verifyPassword, DUMMY_HASH, newToken, hashToken, createLimiter } from './auth.js';
 
 const SID = 'ta1_sid';
@@ -110,6 +111,7 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
   // appUrl: địa chỉ web dùng trong link gửi qua email (không lấy từ header Host để tránh bị giả mạo link).
   appUrl = String(appUrl).replace(/\/+$/, '');
   publicDir = path.resolve(publicDir);
+  const seo = createSeo({ publicDir, appUrl, siteName: title });
   const q = {
     userByEmail: db.prepare('SELECT id, email, password_hash, display_name, status FROM users WHERE email = ?'),
     userById: db.prepare('SELECT id, password_hash FROM users WHERE id = ?'),
@@ -512,16 +514,28 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
     const script = `<script>window.TA1 = ${JSON.stringify(cfg).replace(/</g, '\\u003c')};</script>`;
     res.writeHead(200, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-store' });
     const canon = `<link rel="canonical" href="${appUrl}/">`;
-    res.end(req.method === 'HEAD' ? undefined : html.replace('<!--TA1_CFG-->', canon + script));
+    res.end(req.method === 'HEAD' ? undefined : html.replace('<!--TA1_CFG-->', canon + script).replace('<!--TA1_SEO-->', seo.links()).replaceAll('%APP_URL%', appUrl));
   }
 
-  // robots.txt + sitemap.xml theo APP_URL (web một trang nên sitemap chỉ có trang chủ)
+  // robots.txt + sitemap.xml (trang chủ + mọi trang SEO trong seo.js)
   function serveSeo(req, res, name) {
-    const body = name === 'robots'
-      ? `User-agent: *\nDisallow: /api/\nSitemap: ${appUrl}/sitemap.xml\n`
-      : `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${appUrl}/</loc><changefreq>weekly</changefreq></url></urlset>\n`;
+    const body = name === 'robots' ? `User-agent: *\nDisallow: /api/\nSitemap: ${appUrl}/sitemap.xml\n` : seo.sitemap();
     res.writeHead(200, { 'Content-Type': name === 'robots' ? 'text/plain; charset=utf-8' : 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
     res.end(req.method === 'HEAD' ? undefined : body);
+  }
+
+  // Trang SEO (server/seo.js); đường dẫn có "/" cuối thì chuyển 301 về bản không có
+  function servePage(req, res, pathname) {
+    if (pathname.length > 1 && pathname.endsWith('/')) {
+      const p = pathname.replace(/\/+$/, '');
+      if (seo.page(p)) { res.writeHead(301, { Location: p }); res.end(); return true; }
+      return false;
+    }
+    const html = seo.page(pathname);
+    if (!html) return false;
+    res.writeHead(200, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'public, max-age=3600' });
+    res.end(req.method === 'HEAD' ? undefined : html);
+    return true;
   }
 
   async function serveStatic(req, res, pathname) {
@@ -553,6 +567,7 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
       if (url.pathname === '/' || url.pathname === '/index.html') return await serveIndex(req, res);
       if (url.pathname === '/robots.txt') return serveSeo(req, res, 'robots');
       if (url.pathname === '/sitemap.xml') return serveSeo(req, res, 'sitemap');
+      if (!url.pathname.startsWith('/assets/') && servePage(req, res, url.pathname)) return;
       return await serveStatic(req, res, url.pathname);
     } catch (e) {
       const known = e instanceof HttpError;

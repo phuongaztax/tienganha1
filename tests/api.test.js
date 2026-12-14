@@ -278,3 +278,23 @@ test('trang quản trị: chỉ tài khoản quản trị, thống kê, khóa/x�
   assert.equal((await ad('POST', '/api/admin/user', { id, action: 'delete' })).status, 200);
   assert.equal((await ad('GET', '/api/admin/users?q=hocvien')).json.total, 0);
 });
+
+test('trang SEO: chủ đề, ngữ pháp, sitemap, 404, chuyển 301 khi có "/" cuối', async () => {
+  const r = await fetch(base + '/tu-vung/chao-hoi');
+  assert.equal(r.status, 200);
+  const h = await r.text();
+  assert.match(h, /<link rel="canonical" href="https:\/\/vd\.example\/tu-vung\/chao-hoi">/);
+  assert.match(h, /application\/ld\+json/);
+  assert.match(h, /hello/);
+  assert.equal((await fetch(base + '/ngu-phap/u01')).status, 200);
+  assert.equal((await fetch(base + '/tu-vung/khong-co-chu-de')).status, 404);
+  const r3 = await fetch(base + '/ngu-phap/', { redirect: 'manual' });
+  assert.equal(r3.status, 301);
+  assert.equal(r3.headers.get('location'), '/ngu-phap');
+  const sm = await (await fetch(base + '/sitemap.xml')).text();
+  assert.ok((sm.match(/<url>/g) || []).length > 500);
+  assert.match(sm, /https:\/\/vd\.example\/khoa-hoc\/tieng-anh-a1/);
+  const home = await (await fetch(base + '/')).text();
+  assert.match(home, /class="seo-links"/);
+  assert.match(home, /og:url" content="https:\/\/vd\.example\/"/);
+});
