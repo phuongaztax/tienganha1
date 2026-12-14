@@ -697,6 +697,7 @@
 .ta1 .xsimg{aspect-ratio:3/2;background:#fff;border-radius:16px;overflow:hidden}
 .ta1 .xsimg img{width:100%;height:100%;object-fit:cover;display:block}
 .ta1 .xpic img.wimg,.ta1 .xopt img.wimg{width:1.7em;height:1.7em;object-fit:cover;border-radius:.2em;background:#fff}
+.ta1 .xpic.xtomau img.wimg{width:2.1em;height:2.1em;filter:grayscale(1) opacity(.3);transition:filter .2s}.ta1 .xpic.xtomau img.wimg.done{filter:none}.ta1 .xopt.mau img{width:1.6em;height:1.6em}
 .ta1 .xword{font-size:1.15rem;min-width:110px}
 .ta1 .xsent{flex:1;min-width:200px;font-size:1.05rem}
 .ta1 .xopts{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}

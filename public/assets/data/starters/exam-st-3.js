@@ -55,7 +55,7 @@ window.ST_EXAMS.push(
 ["How many children are playing? Four children.","4|four","Có mấy bạn đang chơi?"]]},
 {sk:"L",kind:"listen-pick",title:"Listen and colour",vi:"Nghe và chọn màu để tô.",items:[
 ["Colour the chair red.",["🔴","🔵","🟢"],0,"🪑"],
-["Now the cat. Make it grey.",["🟡","⚫","🟣"],1,"🐱"],
+["Now the cat. Make it grey.",["🟡","🩶","🟣"],1,"🐱"],
 ["Colour the flower orange.",["🩷","🟢","🟠"],2,"🌻"],
 ["Can you see the bag? Colour it blue.",["🔵","🟤","🟡"],0,"🎒"],
 ["Colour the car pink.",["⚪","🩷","🟢"],1,"🚗"]]},
@@ -134,7 +134,7 @@ window.ST_EXAMS.push(
 ["What's the name of the class pet? It's a fish called Sue. S, U, E.","Sue","Con cá của lớp tên là gì?"],
 ["How many computers are there? Two computers.","2|two","Có mấy cái máy tính?"]]},
 {sk:"L",kind:"listen-pick",title:"Listen and colour",vi:"Nghe và chọn màu để tô.",items:[
-["Colour the elephant grey.",["⚫","🟢","🟡"],0,"🐘"],
+["Colour the elephant grey.",["🩶","🟢","🟡"],0,"🐘"],
 ["Can you see the shoe? Make it red.",["🔵","🔴","🟣"],1,"👟"],
 ["Colour the flower pink.",["🟢","🟤","🩷"],2,"🌸"],
 ["Colour the fish orange.",["🟠","⚪","🔵"],0,"🐟"],

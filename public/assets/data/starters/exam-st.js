@@ -8,7 +8,7 @@
    - spell       : [hình, từ]                                            xếp chữ cái thành từ
    - read-pick   : [câu có ___, [lựa chọn], vị trí đúng]                 chọn từ điền chỗ trống
    - answer      : [câu hỏi, đáp án (|)]  (dùng tranh scene của phần)     viết một từ trả lời
-   - speak       : [hình, câu hỏi AI đọc, đáp án chấp nhận (| ; * = câu nào cũng được), câu mẫu]
+   - speak       : [hình (emoji, hoặc "img:<đường dẫn trong /assets/img/>"), câu hỏi AI đọc, đáp án chấp nhận (| ; * = câu nào cũng được), câu mẫu]
    Tranh scene: "nền|hình chính|hình phụ" như tranh truyện. */
 window.ST_EXAMS = [
 {id:"st-de-1",title:"Đề thi thử số 1",parts:[
@@ -47,7 +47,7 @@ window.ST_EXAMS = [
 {sk:"S",kind:"speak",title:"Speaking",vi:"Nghe câu hỏi rồi trả lời bằng tiếng Anh (nói vào micro hoặc gõ câu trả lời).",items:[
 ["🐶","What's this?","dog","It's a dog."],
 ["🍎🍎🍎","How many apples are there?","three|3","There are three apples."],
-["⚽","What colour is the ball?","red|white|black|blue|green|yellow|orange|pink|purple|brown|grey","It's black and white."],
+["img:exam/ball-black-white.webp","What colour is the ball?","black|white|black and white","It's black and white."],
 ["👦","How old are you?","*","I'm seven."],
 ["🍦","Do you like ice cream?","yes|no","Yes, I do."]]}
 ]},

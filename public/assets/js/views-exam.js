@@ -16,7 +16,38 @@
   let C, SK, EPIC;
   const setCtx = (lv) => { C = ctxOf(lv); EPIC = (XI.pic || {})[lv] || {}; SK = { L: ['🎧', 'Nghe'], R: ['📖', C.kid ? 'Đọc & Viết' : 'Đọc'], W: ['✍️', 'Viết'], S: ['🗣️', 'Nói'] }; };
   setCtx(A.LV);
-  const emo = (t) => EPIC[nE(t)] ? `<img class="wimg" src="/assets/img/${EPIC[nE(t)]}" alt="" draggable="false" loading="lazy">` : (A.emo ? A.emo(t) : esc(t));
+  // "img:<đường dẫn trong /assets/img/>" = dùng thẳng hình đó, vd quả bóng đen trắng "img:exam/ball-black-white.webp"
+  const emo = (t) => /^img:/.test(t) ? `<img class="wimg" src="/assets/img/${esc(String(t).slice(4))}" alt="" draggable="false" loading="lazy">` : EPIC[nE(t)] ? `<img class="wimg" src="/assets/img/${EPIC[nE(t)]}" alt="" draggable="false" loading="lazy">` : (A.emo ? A.emo(t) : esc(t));
+  // Phần "Listen and colour": lựa chọn là emoji màu → hình vệt màu (img/exam/mau/), hình bên loa vẽ thành tranh tô màu (nét viền),
+  // chọn màu nào thì canvas tô hình bằng màu đó (giữ nét và bóng). 🩶 = màu xám.
+  const COL = { '🔴': ['red', '#E53935'], '🟠': ['orange', '#FB8C00'], '🟡': ['yellow', '#FDD835'], '🟢': ['green', '#43A047'], '🔵': ['blue', '#1E88E5'], '🟣': ['purple', '#8E24AA'],
+    '🩷': ['pink', '#F06292'], '🟤': ['brown', '#8D5524'], '⚫': ['black', '#3A3A3A'], '🩶': ['grey', '#9E9E9E'], '⚪': ['white', '#FFFFFF'] };
+  const colOf = (o) => COL[nE(o)];
+  const srcOf = (t) => { const m = /src="([^"]+)"/.exec(emo(t)); return m ? m[1] : ''; };
+  const PAINT = new Map();
+  function paint(img) {
+    const src = img.dataset.src, hex = img.dataset.hex || '', key = src + '|' + hex;
+    if (PAINT.has(key)) { img.src = PAINT.get(key); img.classList.add('done'); return; }
+    const im = new Image();
+    im.onload = () => {
+      const n = Math.min(256, im.naturalWidth || 256), cv = document.createElement('canvas'); cv.width = cv.height = n;
+      const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, n, n); x.drawImage(im, 0, 0, n, n);
+      const d = x.getImageData(0, 0, n, n), p = d.data, g = new Float32Array(n * n), sat = new Float32Array(n * n);
+      for (let i = 0; i < n * n; i++) { const r = p[i * 4], gg = p[i * 4 + 1], b = p[i * 4 + 2]; g[i] = (0.299 * r + 0.587 * gg + 0.114 * b) / 255; sat[i] = (Math.max(r, gg, b) - Math.min(r, gg, b)) / 255; }
+      const c = hex ? [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16)) : null;
+      for (let y = 0; y < n; y++) for (let xx = 0; xx < n; xx++) {
+        const i = y * n + xx, at = (a, b2) => g[Math.min(n - 1, Math.max(0, y + b2)) * n + Math.min(n - 1, Math.max(0, xx + a))];
+        const gx = at(1, -1) + 2 * at(1, 0) + at(1, 1) - at(-1, -1) - 2 * at(-1, 0) - at(-1, 1), gy = at(-1, 1) + 2 * at(0, 1) + at(1, 1) - at(-1, -1) - 2 * at(0, -1) - at(1, -1);
+        const edge = Math.min(1, Math.max(0, (Math.hypot(gx, gy) - 0.12) * 2.2)), bg = g[i] > 0.93 && sat[i] < 0.08, o = i * 4;
+        for (let k = 0; k < 3; k++) {
+          const v = bg ? 255 : c ? c[k] * Math.min(1, 0.45 + g[i] * 0.75) : 255 - (1 - g[i]) * 40;
+          p[o + k] = v * (1 - edge * 0.85);
+        }
+      }
+      x.putImageData(d, 0, 0); const url = cv.toDataURL('image/png'); PAINT.set(key, url); img.src = url; img.classList.add('done');
+    };
+    im.src = src;
+  }
   const xscene = (k, raw) => (XI.scene || {})[k] ? `<div class="xsimg"><img src="/assets/img/${XI.scene[k]}" alt="" loading="lazy"></div>` : (A.sceneRaw ? A.sceneRaw(raw) : '');
   // Đề viết đáp án đúng ở đầu cho dễ soạn: xoay thứ tự lựa chọn read-pick theo vị trí câu (cố định, không ngẫu nhiên)
   // (read-pick và các dạng TOEIC photo, listen-resp, passage: lựa chọn ở it[1], đáp án it[2]; listen-q: lựa chọn it[2], đáp án it[3])
@@ -77,9 +108,10 @@
     const sc = part.scene ? `<div class="xscene">${xscene(ex.id + '/' + pi, part.scene)}</div>` : '';
     switch (part.kind) {
       case 'listen-pick':
-        body = part.items.map((it, ii) => `<div class="xq${mark(ii)}"><span class="xn">${ii + 1}</span>
-          <button class="big-play sm" data-say="${esc(it[0])}" aria-label="Nghe câu ${ii + 1}">${A.IC_PLAY}</button>${it[3] ? `<span class="xpic">${emo(it[3])}</span>` : ''}
-          <div class="xopts">${it[1].map((o, k) => `<button class="xopt pic${sel(ii, k)}${chk && k === it[2] ? ' right' : ''}" data-i="${ii}" data-v="${k}" ${chk ? 'disabled' : ''} aria-label="Hình ${k + 1}">${emo(o)}</button>`).join('')}</div></div>`).join('');
+        body = part.items.map((it, ii) => { const col = it[1].every(colOf), cs = col && it[3] ? srcOf(it[3]) : '', pk = ans[ii] != null && colOf(it[1][ans[ii]]);
+          return `<div class="xq${mark(ii)}"><span class="xn">${ii + 1}</span>
+          <button class="big-play sm" data-say="${esc(it[0])}" aria-label="Nghe câu ${ii + 1}">${A.IC_PLAY}</button>${it[3] ? `<span class="xpic${cs ? ' xtomau' : ''}">${cs ? `<img class="wimg" src="${esc(cs)}" data-src="${esc(cs)}" data-hex="${pk ? pk[1] : ''}" alt="" draggable="false">` : emo(it[3])}</span>` : ''}
+          <div class="xopts">${it[1].map((o, k) => `<button class="xopt pic${col ? ' mau' : ''}${sel(ii, k)}${chk && k === it[2] ? ' right' : ''}" data-i="${ii}" data-v="${k}" ${chk ? 'disabled' : ''} aria-label="${col ? 'Màu ' + colOf(o)[0] : 'Hình ' + (k + 1)}">${col ? `<img src="/assets/img/exam/mau/${colOf(o)[0]}.webp" alt="" draggable="false">` : emo(o)}</button>`).join('')}</div></div>`; }).join('');
         break;
       case 'listen-write': case 'answer':
         body = sc + part.items.map((it, ii) => `<div class="xq${mark(ii)}"><span class="xn">${ii + 1}</span>
@@ -168,6 +200,7 @@
         : `<button class="btn primary" data-x="check" ${nDone < part.items.length ? 'disabled' : ''}>Kiểm tra</button>`}</div></div>`;
 
     const $ = (s) => main.querySelector(s), $$ = (s) => main.querySelectorAll(s);
+    $$('.xtomau img').forEach(paint);
     $('[data-x="quit"]').onclick = () => { EX.cur = null; A.stopSpeak(); rr(); };
     $$('[data-v]').forEach((b) => (b.onclick = () => { ans[+b.dataset.i] = +b.dataset.v; rr(); }));
     $$('[data-b]').forEach((b) => (b.onclick = () => { ans[+b.dataset.i] = b.dataset.b === 'true'; rr(); }));
