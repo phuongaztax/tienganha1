@@ -108,6 +108,11 @@ GHEP = {
         ((698, 1018), ((4, 308), (312, 614), (618, 922), (926, 1228), (1232, 1533)), ('mean', 'meaning', 'have to', 'main', 'final'))],
         {'get': 'dong-tu-2', 'use': 'dong-tu-2', 'can': 'dong-tu-2', 'try': 'dong-tu-2', 'let': 'dong-tu-3', 'mean': 'giao-tiep-y-kien',
          'meaning': 'giao-tiep-y-kien', 'have to': 'a1-ox-01', 'main': 'tinh-tu-2', 'final': 'tinh-tu-2'}),
+    'ngon-ngu': bang('quoc-gia', [((96, 540), ((4, 388), (392, 770), (774, 1152), (1156, 1533)), ('English', 'Vietnamese', 'American', 'Chinese')),
+                                  ((548, 1018), ((4, 520), (524, 1012), (1016, 1533)), ('Japanese', 'Korean', 'French'))], {'Vietnamese': 'truong-hoc'})
+        + [('truong-hoc/English', (4, 96, 388, 540))],
+    'giao-tiep': bang('trang-tu', [((96, 556), ((4, 516), (520, 1016), (1020, 1533)), ('OK', 'Mr', 'Mrs')), ((562, 1018), None, ('yeah', 'oh', 'hey'))],
+                      {'OK': 'chao-hoi', 'Mr': 'chao-hoi', 'Mrs': 'chao-hoi'}),
 }
 ghep = {}
 for name, boxes in GHEP.items():
