@@ -163,6 +163,12 @@
         <div class="chips" role="group" aria-label="Lọc theo nhóm"><button class="chip" data-cf="all" aria-pressed="${CS.fam === 'all'}">Tất cả</button>${FAMS.filter((f) => all.some((x) => x.fam === f.id)).map((f) => `<button class="chip" data-cf="${f.id}" aria-pressed="${CS.fam === f.id}"><span aria-hidden="true">${f.ic}</span> ${f.name}</button>`).join('')}</div>
         <input class="crs-q" type="search" placeholder="Tìm khóa học: trẻ em, TOEIC, B1…" aria-label="Tìm khóa học" value="${esc(CS.q)}">
       </div>
+      ${CS.fam === 'all' && A.GRAMMAR && A.GRAMMAR.length && (!q || fold('ngu phap grammar thi cau bi dong menh de quan he gioi tu phrasal verbs a1 a2 b1 b2').includes(q)) ? ((G, gd) => `<section class="crs-fam">
+        <div class="crs-fh" style="--cc:#6C4FD8"><h3><span aria-hidden="true">📐</span> Ngữ pháp</h3><span class="muted">Chương trình riêng, học song song với mọi khóa</span></div>
+        <div class="crs-grid"><div class="crs" style="--cc:#6C4FD8;--cs:#EFEAFF"><span class="crs-ic" aria-hidden="true">${A.emo ? A.emo('📐') : '📐'}</span>
+          <span class="crs-b"><b>Ngữ pháp tiếng Anh</b><small class="crs-tag">${G.length} bài · A1 → B2 · ${A.GRAMMAR_SECS.length} nhóm chủ điểm</small><span class="crs-d">Từ các thì cơ bản đến câu bị động, câu tường thuật, mệnh đề quan hệ, giới từ, cụm động từ. Mỗi bài có giải thích tiếng Việt, câu ví dụ có đọc mẫu và 6 câu luyện tập.</span>
+          <span class="crs-bar"><i style="width:${Math.max(3, Math.round(gd / G.length * 100))}%"></i></span><small class="muted">Đã xong ${gd}/${G.length} bài</small></span>
+          <span class="crs-acts"><button class="crs-go" data-go="ngu-phap">${gd ? 'Học tiếp →' : 'Bắt đầu →'}</button></span></div></div></section>`)(A.GRAMMAR, A.GRAMMAR.filter((x) => A.S.fin['gram:' + x.id]).length) : ''}
       ${CS.fam === 'all' && (!q || fold('phonics easy doc theo am chu cai phien am ipa bang chu cai danh van dong tu bat quy tac irregular verbs v2 v3 be tre em nguoi lon').includes(q)) ? `<section class="crs-fam">
         <div class="crs-fh" style="--cc:#2FA34A"><h3><span aria-hidden="true">🔤</span> Kỹ năng đọc</h3><span class="muted">Học song song với mọi khóa, không đổi khóa đang học</span></div>
         <div class="crs-grid">${window.PH_STATIONS ? `<div class="crs" style="--cc:#2FA34A;--cs:#E9FFD9"><span class="crs-ic" aria-hidden="true">${A.emo ? A.emo('🚂') : '🚂'}</span>

@@ -279,7 +279,7 @@
   const VNAME = Object.fromEntries(VIEWS);
   // Menu chính 4 nhóm; mỗi nhóm có các mục con
   const GROUPS = [
-    { id: 'hoc', name: 'Học', ic: '📘', views: ['be-mam', 'hom-nay', 'lo-trinh', 'tu-vung', 'ngu-phap', 'on-tap'] }, // Chữ cái & phiên âm, Phonics: mở từ nhóm Kỹ năng đọc trong Khóa học
+    { id: 'hoc', name: 'Học', ic: '📘', views: ['be-mam', 'hom-nay', 'lo-trinh', 'tu-vung', 'on-tap'] }, // Ngữ pháp: chương trình riêng trong Khóa học; Chữ cái & phiên âm, Phonics: nhóm Kỹ năng đọc trong Khóa học
     { id: 'luyen', name: 'Luyện', ic: '🎧', views: ['nghe', 'chinh-ta', 'phat-am', 'truyen', 'giao-tiep', 'thi-thu'] },
     { id: 'choi', name: 'Chơi', ic: '🎮', views: ['tro-choi', 'to-mau', 'doi-qua'] },
     { id: 'vang', name: 'Bảng vàng', ic: '🏆', views: ['xep-hang', 'thanh-tich', 'quan-tri'] }

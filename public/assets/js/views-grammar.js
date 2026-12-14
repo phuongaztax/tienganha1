@@ -27,7 +27,7 @@
     if (!g) {
       GR.cur = null;
       const n = FL.filter(done).length;
-      main.innerHTML = `<div class="view"><div class="sec-h"><div><div class="eyebrow">Ngữ pháp</div><h2>${L.length} bài theo chủ điểm</h2></div><span class="pill">✅ ${n}/${FL.length} bài${flv === 'all' ? '' : ' ' + flv.toUpperCase()}</span></div>
+      main.innerHTML = `<div class="view"><a class="back" href="#khoa-hoc">← Khóa học</a><div class="sec-h"><div><div class="eyebrow">Ngữ pháp</div><h2>${L.length} bài theo chủ điểm</h2></div><span class="pill">✅ ${n}/${FL.length} bài${flv === 'all' ? '' : ' ' + flv.toUpperCase()}</span></div>
         <div class="glvbar" role="group" aria-label="Lọc theo trình độ"><span class="muted">Trình độ:</span>${['all', ...GLVS].map((v) => `<button class="chip${v === flv ? ' on' : ''}" data-glv="${v}" aria-pressed="${v === flv}">${v === 'all' ? 'Tất cả' : v.toUpperCase()} <small>${v === 'all' ? L.length : L.filter((x) => x.lv === v).length}</small></button>`).join('')}</div>
         <div class="prog big"><i style="width:${FL.length ? n / FL.length * 100 : 0}%"></i></div>
         <p class="muted">Mỗi bài: đọc giải thích, nghe câu ví dụ, rồi làm 6 câu luyện tập. Đúng từ ${PASS}/6 câu là xong bài, nhận <b>+20 XP</b>.</p>
