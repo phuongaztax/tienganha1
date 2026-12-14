@@ -1,22 +1,29 @@
-/* Màn hình: Thi thử (Luyện → Thi thử). Đề mô phỏng 3 kỹ năng Nghe · Đọc & Viết · Nói cho trình độ trẻ em, và đề TOEIC (Nghe phần 1–4, Đọc phần 5–7).
-   Dữ liệu: window.<MÃ>_EXAMS (vd data/starters/exam-st.js, định dạng ghi ở đầu file đó).
+/* Màn hình: Luyện thi (#luyen-thi, Luyện → Luyện thi, thẻ trong Chọn khóa học). Gom đề thi thử của MỌI khóa: màn chính chia nhóm
+   (Cambridge người lớn, trẻ em, TOEIC, kiểm tra cuối khóa), chọn một khóa thì vào danh sách đề của khóa đó mà không đổi khóa đang học.
+   #thi-thu (link cũ) mở thẳng đề của khóa đang học. Dữ liệu: window.<MÃ>_EXAMS (định dạng ghi ở đầu data/starters/exam-st.js, data/a1/exam-a1.js).
    Làm từng phần, bấm "Kiểm tra" để xem đúng/sai, hết đề thì chấm điểm theo kỹ năng (1–5 sao) và lưu điểm cao nhất vào A.S.exams. */
 (function (A) {
   'use strict';
   const { esc, shuffle } = A;
-  const SK = { L: ['🎧', 'Nghe'], R: ['📖', A.KID ? 'Đọc & Viết' : 'Đọc'], W: ['✍️', 'Viết'], S: ['🗣️', 'Nói'] };
   const EX = { cur: null, pi: 0, ans: {}, checked: {}, tiles: {}, rec: null };
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   // Đề trẻ em: hình vẽ thay emoji (data/chung/exam-img.js, tools/de-thi-tam.py): hình câu hỏi theo emoji, tranh theo "<đề>/<phần>"
-  const XI = window.EXAM_IMG || {}, EPIC = (XI.pic || {})[A.LV] || {}, nE = (t) => String(t).replace(/️/g, '').trim();
+  const XI = window.EXAM_IMG || {}, nE = (t) => String(t).replace(/\uFE0F/g, '').trim();
+  // C = khóa đang xem đề (mặc định khóa đang học); XS.lv = khóa chọn ở màn Luyện thi (null = màn chính)
+  const examsOf = (lv) => window[lv.toUpperCase() + '_EXAMS'] || [];
+  const ctxOf = (lv) => ({ lv, exams: examsOf(lv), kid: A.famOf(lv) === 'kid', toeic: lv === 'toeic', prof: A.famOf(lv) === 'prof', name: A.LEVELS[lv] });
+  const XS = { lv: null };
+  let C, SK, EPIC;
+  const setCtx = (lv) => { C = ctxOf(lv); EPIC = (XI.pic || {})[lv] || {}; SK = { L: ['🎧', 'Nghe'], R: ['📖', C.kid ? 'Đọc & Viết' : 'Đọc'], W: ['✍️', 'Viết'], S: ['🗣️', 'Nói'] }; };
+  setCtx(A.LV);
   const emo = (t) => EPIC[nE(t)] ? `<img class="wimg" src="/assets/img/${EPIC[nE(t)]}" alt="" draggable="false" loading="lazy">` : (A.emo ? A.emo(t) : esc(t));
   const xscene = (k, raw) => (XI.scene || {})[k] ? `<div class="xsimg"><img src="/assets/img/${XI.scene[k]}" alt="" loading="lazy"></div>` : (A.sceneRaw ? A.sceneRaw(raw) : '');
   // Đề viết đáp án đúng ở đầu cho dễ soạn: xoay thứ tự lựa chọn read-pick theo vị trí câu (cố định, không ngẫu nhiên)
   // (read-pick và các dạng TOEIC photo, listen-resp, passage: lựa chọn ở it[1], đáp án it[2]; listen-q: lựa chọn it[2], đáp án it[3])
   const ROT = { 'read-pick': 1, photo: 1, 'listen-resp': 1, passage: 1, 'listen-q': 2, 'read-q': 2 };
-  A.EXAMS.forEach((e) => e.parts.forEach((p, pi) => { const oi = ROT[p.kind]; if (!oi || p._rot) return; p._rot = 1;
+  Object.keys(A.LEVELS).forEach((lv) => examsOf(lv).forEach((e) => e.parts.forEach((p, pi) => { const oi = ROT[p.kind]; if (!oi || p._rot) return; p._rot = 1;
     p.items.forEach((it, ii) => { const n = it[oi].length, r = (pi + ii * 2) % n; if (!r) return;
-      const o = it[oi].map((_, k) => it[oi][(k + r) % n]); it[oi + 1] = (it[oi + 1] - r + n) % n; it[oi] = o; }); }));
+      const o = it[oi].map((_, k) => it[oi][(k + r) % n]); it[oi + 1] = (it[oi + 1] - r + n) % n; it[oi] = o; }); })));
   const ABC = 'ABCD';
   // so khớp câu trả lời viết/nói: bỏ dấu câu, chữ thường; "*" = câu nào cũng được
   const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -56,9 +63,9 @@
   const starHtml = (n) => `<span class="xstars" aria-label="${n} trên 5 sao">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
   const store = () => (A.S.exams = A.S.exams || {});
 
-  A.R['thi-thu'] = (main) => {
-    const rr = () => { const y = window.scrollY; A.R['thi-thu'](main); window.scrollTo(0, y); };
-    const ex = A.EXAMS.find((e) => e.id === EX.cur);
+  function exam(main) {
+    const rr = () => { const y = window.scrollY; A.R['luyen-thi'](main); window.scrollTo(0, y); };
+    const ex = C.exams.find((e) => e.id === EX.cur);
     if (!ex) return list(main, rr);
     if (EX.pi >= ex.parts.length) return result(main, ex, rr);
     const part = ex.parts[EX.pi], pi = EX.pi, ans = (EX.ans[pi] = EX.ans[pi] || {}), chk = !!EX.checked[pi];
@@ -152,8 +159,8 @@
     const [ic, skn] = SK[part.sk];
     const nOk = part.items.filter((it, i) => isRight(part, it, ans[i])).length;
     main.innerHTML = `<div class="view">
-      <div class="sec-h"><div><button class="back" data-x="quit">← Thoát đề</button><div class="eyebrow">${esc(ex.title)} · Phần ${pi + 1}/${ex.parts.length}</div>
-        <h2><span aria-hidden="true">${ic}</span> ${skn}: ${esc(part.title)} ${A.ref('K' + (A.EXAMS.indexOf(ex) + 1) + '.' + (pi + 1), part.title + ', ghi thêm số câu')}</h2><span class="muted">${esc(part.vi)}</span></div>${chk ? `<span class="pill">${nOk}/${part.items.length} đúng</span>` : `<span class="pill">${nDone}/${part.items.length}</span>`}</div>
+      <div class="sec-h"><div><button class="back" data-x="quit">← Thoát đề</button><div class="eyebrow">${esc(C.name)} · ${esc(ex.title)} · Phần ${pi + 1}/${ex.parts.length}</div>
+        <h2><span aria-hidden="true">${ic}</span> ${skn}: ${esc(part.title)} ${C.lv === A.LV ? A.ref('K' + (C.exams.indexOf(ex) + 1) + '.' + (pi + 1), part.title + ', ghi thêm số câu') : ''}</h2><span class="muted">${esc(part.vi)}</span></div>${chk ? `<span class="pill">${nOk}/${part.items.length} đúng</span>` : `<span class="pill">${nDone}/${part.items.length}</span>`}</div>
       <div class="prog"><i style="width:${(pi / ex.parts.length) * 100}%"></i></div>
       <section class="card xpart">${body}</section>
       <div class="row" style="justify-content:flex-end;margin-top:12px">${chk
@@ -182,14 +189,14 @@
       const ok = part.items.filter((it, ii) => isRight(part, it, ans[ii])).length;
       A.sfx && A.sfx(ok >= part.items.length / 2 ? 'ok' : 'no'); rr();
     };
-    const n = $('[data-x="next"]'); if (n) n.onclick = () => { EX.pi++; A.R['thi-thu'](main); window.scrollTo(0, 0); };
+    const n = $('[data-x="next"]'); if (n) n.onclick = () => { EX.pi++; A.R['luyen-thi'](main); window.scrollTo(0, 0); };
     // phần đang trả lời chính tả: ô chữ cái đã điền đủ
     if (part.kind === 'spell' && !chk) {
       const full = part.items.every((it, ii) => ans[ii] && ans[ii].u && ans[ii].u.length === it[1].length);
       if (c) c.disabled = !full;
       const pill = main.querySelector('.sec-h .pill'); if (pill) pill.textContent = part.items.filter((it, ii) => ans[ii] && ans[ii].u && ans[ii].u.length === it[1].length).length + '/' + part.items.length;
     }
-  };
+  }
 
   // Nói vào micro (Chrome, Edge…): chép lời nói thành chữ vào ô trả lời
   function listen(ii, ans, rr) {
@@ -206,7 +213,7 @@
 
   // Thông tin kỳ thi thật (data/chung/exam-info.js), mỗi kỳ thi một khối gập/mở
   function infoHtml(open) {
-    const inf = window.EXAM_INFO && window.EXAM_INFO[A.LV]; if (!inf) return '';
+    const inf = window.EXAM_INFO && window.EXAM_INFO[C.lv]; if (!inf) return '';
     return `<section class="card xinfo"><div class="eyebrow">Về kỳ thi thật</div>
       ${inf.note ? `<p class="xinote">${esc(inf.note)}</p>` : ''}
       ${inf.exams.map((e, i) => `<details class="xinfo-ex"${open && i === 0 ? ' open' : ''}><summary><span aria-hidden="true">${e.ic}</span> ${esc(e.name)}</summary>
@@ -216,24 +223,25 @@
   }
 
   function list(main, rr) {
-    if (!A.EXAMS.length) {
+    if (!C.exams.length) {
       main.innerHTML = `<div class="view">
-        <div class="sec-h"><div><div class="eyebrow">Thi thử ${esc(A.LVN)}</div><h2>Kỳ thi cho trình độ ${esc(A.LVN)}</h2></div></div>
+        <div class="sec-h"><div><button class="back" data-x="hub">← Luyện thi</button><div class="eyebrow">Luyện thi ${esc(C.name)}</div><h2>Kỳ thi cho trình độ ${esc(C.name)}</h2></div></div>
         <p class="muted">Đề thi thử cho trình độ này đang được soạn. Trong lúc chờ, hãy tìm hiểu kỳ thi thật bên dưới và luyện đều Ôn tập, Nghe hiểu, Ngữ pháp.</p>
         ${infoHtml(true)}</div>`;
-      return;
+      hubBack(main); return;
     }
     const st = store();
     main.innerHTML = `<div class="view">
-      <div class="sec-h"><div><div class="eyebrow">Thi thử ${esc(A.LVN)}</div><h2>Làm bài thi như thật</h2></div></div>
-      <p class="muted">${A.TOEIC ? 'Mỗi đề mô phỏng đủ 7 phần của bài thi TOEIC: 🎧 Nghe (phần 1–4) và 📖 Đọc (phần 5–7), ít câu hơn đề thật. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án và lời thoại. Hết đề có <b>điểm ước tính</b> theo thang 990.' : A.PROF ? 'Mỗi giai đoạn (cơ bản, tiêu chuẩn, nâng cao) có một bài kiểm tra gồm các tình huống công việc thật: 🎧 nghe cuộc gọi, 📖 đọc chứng từ và email, ✍️ viết email, 🗣️ trả lời câu hỏi. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án. Đây là bài tự luyện, không phải kỳ thi cấp chứng chỉ.' : A.KID ? 'Mỗi đề có 3 kỹ năng: 🎧 Nghe, 📖 Đọc & Viết, 🗣️ Nói. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án. Hết đề, mỗi kỹ năng được chấm từ 1 đến 5 sao.' : 'Mỗi đề mô phỏng bài thi Cambridge ' + (A.EXAMS[0] && A.EXAMS[0].cam ? '' : '(mức dễ hơn, để làm quen) ') + 'với 4 kỹ năng: 🎧 Nghe, 📖 Đọc, ✍️ Viết, 🗣️ Nói, ít câu hơn đề thật. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án, lời thoại và bài mẫu.' + (A.EXAMS[0] && A.EXAMS[0].cam ? ' Hết đề có <b>điểm ước tính</b> theo thang Cambridge English Scale.' : '')} Làm xong đề lần đầu được <b>+40 XP</b>.</p>
-      <div class="xlist">${A.EXAMS.map((e) => { const b = st[e.id];
+      <div class="sec-h"><div><button class="back" data-x="hub">← Luyện thi</button><div class="eyebrow">Luyện thi ${esc(C.name)}</div><h2>Làm bài thi như thật</h2></div></div>
+      <p class="muted">${C.toeic ? 'Mỗi đề mô phỏng đủ 7 phần của bài thi TOEIC: 🎧 Nghe (phần 1–4) và 📖 Đọc (phần 5–7), ít câu hơn đề thật. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án và lời thoại. Hết đề có <b>điểm ước tính</b> theo thang 990.' : C.prof ? 'Mỗi giai đoạn (cơ bản, tiêu chuẩn, nâng cao) có một bài kiểm tra gồm các tình huống công việc thật: 🎧 nghe cuộc gọi, 📖 đọc chứng từ và email, ✍️ viết email, 🗣️ trả lời câu hỏi. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án. Đây là bài tự luyện, không phải kỳ thi cấp chứng chỉ.' : C.kid ? 'Mỗi đề có 3 kỹ năng: 🎧 Nghe, 📖 Đọc & Viết, 🗣️ Nói. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án. Hết đề, mỗi kỹ năng được chấm từ 1 đến 5 sao.' : 'Mỗi đề mô phỏng bài thi Cambridge ' + (C.exams[0] && C.exams[0].cam ? '' : '(mức dễ hơn, để làm quen) ') + 'với 4 kỹ năng: 🎧 Nghe, 📖 Đọc, ✍️ Viết, 🗣️ Nói, ít câu hơn đề thật. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án, lời thoại và bài mẫu.' + (C.exams[0] && C.exams[0].cam ? ' Hết đề có <b>điểm ước tính</b> theo thang Cambridge English Scale.' : '')} Làm xong đề lần đầu được <b>+40 XP</b>.</p>
+      <div class="xlist">${C.exams.map((e) => { const b = st[e.id];
         return `<button class="card xcard" data-ex="${e.id}"><span class="xcic" aria-hidden="true">📝</span><span class="xct"><b>${esc(e.title)}</b>
           <span class="muted">${e.parts.length} phần · ${e.parts.reduce((s, p) => s + p.items.length, 0)} câu</span>
           ${b ? `<span class="xbest">${Object.keys(SK).map((k) => b[k] ? `<span>${SK[k][0]} ${starHtml(stars(b[k][0], b[k][1]))}</span>` : '').join('')}</span>` : '<span class="note">Chưa làm</span>'}</span>
           <span class="btn sm primary">${b ? 'Làm lại' : 'Bắt đầu'}</span></button>`; }).join('')}</div>
       ${infoHtml(false)}
-      ${A.TOEIC ? '<section class="card"><div class="eyebrow" style="margin-bottom:6px">Mẹo làm bài</div><p class="muted" style="margin:0">Phần 1–2 trong đề thật chỉ được nghe một lần: hãy cố không bấm nghe lại. Phần 3–4 đọc câu hỏi trước khi bấm nghe. Phần 5–7 đừng dừng quá lâu ở một câu: bài thật có 100 câu đọc trong 75 phút.</p></section>' : !A.KID ? '<section class="card"><div class="eyebrow" style="margin-bottom:6px">Mẹo làm bài</div><p class="muted" style="margin:0">Phần Nghe trong đề thật được nghe 2 lần: lần đầu nắm ý, lần hai kiểm tra đáp án. Phần Viết: đọc kỹ đề, trả lời <b>đủ mọi ý</b> được hỏi và viết đủ số từ, vì thiếu ý là mất điểm nhiều nhất. Phần Nói: trả lời thành câu đầy đủ, thêm lý do hoặc ví dụ thay vì chỉ nói Yes/No.</p></section>' : '<section class="card"><div class="eyebrow" style="margin-bottom:6px">Mẹo cho phụ huynh</div><p class="muted" style="margin:0">Ngồi cạnh con khi làm bài Nghe và Nói. Phần Nói dùng micro của máy (Chrome, Edge trên máy tính hoặc Android); nếu máy không hỗ trợ, con có thể gõ câu trả lời.</p></section>'}</div>`;
+      ${C.toeic ? '<section class="card"><div class="eyebrow" style="margin-bottom:6px">Mẹo làm bài</div><p class="muted" style="margin:0">Phần 1–2 trong đề thật chỉ được nghe một lần: hãy cố không bấm nghe lại. Phần 3–4 đọc câu hỏi trước khi bấm nghe. Phần 5–7 đừng dừng quá lâu ở một câu: bài thật có 100 câu đọc trong 75 phút.</p></section>' : !C.kid ? '<section class="card"><div class="eyebrow" style="margin-bottom:6px">Mẹo làm bài</div><p class="muted" style="margin:0">Phần Nghe trong đề thật được nghe 2 lần: lần đầu nắm ý, lần hai kiểm tra đáp án. Phần Viết: đọc kỹ đề, trả lời <b>đủ mọi ý</b> được hỏi và viết đủ số từ, vì thiếu ý là mất điểm nhiều nhất. Phần Nói: trả lời thành câu đầy đủ, thêm lý do hoặc ví dụ thay vì chỉ nói Yes/No.</p></section>' : '<section class="card"><div class="eyebrow" style="margin-bottom:6px">Mẹo cho phụ huynh</div><p class="muted" style="margin:0">Ngồi cạnh con khi làm bài Nghe và Nói. Phần Nói dùng micro của máy (Chrome, Edge trên máy tính hoặc Android); nếu máy không hỗ trợ, con có thể gõ câu trả lời.</p></section>'}</div>`;
+    hubBack(main);
     main.querySelectorAll('[data-ex]').forEach((b) => (b.onclick = () => { EX.cur = b.dataset.ex; EX.pi = 0; EX.ans = {}; EX.checked = {}; EX.tiles = {}; rr(); window.scrollTo(0, 0); }));
   }
 
@@ -249,7 +257,7 @@
     }
     const total = Object.values(r).reduce((s, x) => s + stars(x[0], x[1]), 0), maxS = Object.keys(r).length * 5, hi = total >= maxS * 0.8, mid = total >= maxS * 0.6;
     // TOEIC: quy tỷ lệ đúng mỗi kỹ năng ra thang 5–495 (làm tròn 5 điểm), chỉ để tham khảo
-    const sc5 = (x) => Math.max(5, Math.round(x[0] / x[1] * 99) * 5), est = A.TOEIC ? Object.values(r).reduce((s, x) => s + sc5(x), 0) : 0;
+    const sc5 = (x) => Math.max(5, Math.round(x[0] / x[1] * 99) * 5), est = C.toeic ? Object.values(r).reduce((s, x) => s + sc5(x), 0) : 0;
     // Cambridge (ex.cam = key | pet | fce | cae | cpe): quy tỷ lệ đúng ra thang Cambridge English Scale theo các mốc gần đúng, chỉ để tham khảo
     const CAM = { key: { pts: [[0, 82], [0.45, 100], [0.7, 120], [0.85, 140], [1, 150]], need: 120, lv: [[140, 'B1 (Grade A)'], [133, 'A2 (Grade B)'], [120, 'A2 (Grade C)'], [100, 'A1'], [0, 'dưới A1']] },
       pet: { pts: [[0, 102], [0.45, 120], [0.7, 140], [0.85, 160], [1, 170]], need: 140, lv: [[160, 'B2 (Grade A)'], [153, 'B1 (Grade B)'], [140, 'B1 (Grade C)'], [120, 'A2'], [0, 'dưới A2']] },
@@ -261,13 +269,41 @@
     const camLv = CAM ? CAM.lv.find(([m]) => camAll >= m)[1] : '';
     main.innerHTML = `<div class="view">
       <div class="sec-h"><div><div class="eyebrow">${esc(ex.title)} · Kết quả</div><h2>${hi ? 'Xuất sắc! 🏆' : mid ? 'Giỏi lắm! 🎉' : 'Cố gắng thêm nhé! 💪'}</h2></div></div>
-      <section class="card xres">${Object.entries(SK).filter(([k]) => r[k]).map(([k, [ic, n]]) => `<div class="xrow"><span class="xric" aria-hidden="true">${ic}</span><b>${A.TOEIC && k === 'R' ? 'Đọc' : n}</b>
-        <span class="muted">${r[k][0]}/${r[k][1]} ${k === 'W' ? 'tiêu chí đạt' : 'câu đúng'}${A.TOEIC ? ' · khoảng ' + sc5(r[k]) + ' điểm' : CAM ? ' · khoảng ' + camSc(r[k]) + ' điểm' : ''}</span>${starHtml(stars(r[k][0], r[k][1]))}</div>`).join('')}
+      <section class="card xres">${Object.entries(SK).filter(([k]) => r[k]).map(([k, [ic, n]]) => `<div class="xrow"><span class="xric" aria-hidden="true">${ic}</span><b>${C.toeic && k === 'R' ? 'Đọc' : n}</b>
+        <span class="muted">${r[k][0]}/${r[k][1]} ${k === 'W' ? 'tiêu chí đạt' : 'câu đúng'}${C.toeic ? ' · khoảng ' + sc5(r[k]) + ' điểm' : CAM ? ' · khoảng ' + camSc(r[k]) + ' điểm' : ''}</span>${starHtml(stars(r[k][0], r[k][1]))}</div>`).join('')}
         ${CAM ? `<div class="xtoeic"><span>Điểm ước tính thang Cambridge</span><b>${camAll}</b><span>→ ${camLv} · cần ${CAM.need} để đạt</span></div>` : ''}
-        ${A.TOEIC ? `<div class="xtoeic"><span>Điểm ước tính</span><b>${est}</b><span>/ 990</span></div>` : ''}
-        <p class="muted" style="margin:10px 0 0">Tổng ${total}/${maxS} sao. ${A.TOEIC ? (est >= 900 ? 'Xuất sắc, bạn đã ở mức 900+. ' : est >= 750 ? 'Bạn đã vượt mốc 750, cố lên để chạm 900+. ' : est >= 600 ? 'Bạn đã qua mốc 600, học tiếp các chặng nâng cao để lên 750+. ' : 'Ôn lại từ vựng ở Lộ trình, xem lại lời thoại những câu sai rồi làm lại đề. ') + 'Điểm chỉ để tham khảo vì đề ngắn hơn đề thật.' : CAM ? (camAll >= CAM.need ? 'Bạn đã đạt mức qua của kỳ thi thật. ' : 'Xem lại câu sai và bài mẫu phần Viết rồi làm lại đề. ') + 'Điểm chỉ để tham khảo: đề ngắn hơn đề thật và phần Viết, Nói chỉ được máy chấm sơ bộ.' : hi ? (A.KID ? 'Con' : 'Bạn') + ' đã sẵn sàng cho kỳ thi thật!' : 'Ôn lại từ vựng ở Lộ trình rồi làm lại đề để được nhiều sao hơn.'}</p></section>
+        ${C.toeic ? `<div class="xtoeic"><span>Điểm ước tính</span><b>${est}</b><span>/ 990</span></div>` : ''}
+        <p class="muted" style="margin:10px 0 0">Tổng ${total}/${maxS} sao. ${C.toeic ? (est >= 900 ? 'Xuất sắc, bạn đã ở mức 900+. ' : est >= 750 ? 'Bạn đã vượt mốc 750, cố lên để chạm 900+. ' : est >= 600 ? 'Bạn đã qua mốc 600, học tiếp các chặng nâng cao để lên 750+. ' : 'Ôn lại từ vựng ở Lộ trình, xem lại lời thoại những câu sai rồi làm lại đề. ') + 'Điểm chỉ để tham khảo vì đề ngắn hơn đề thật.' : CAM ? (camAll >= CAM.need ? 'Bạn đã đạt mức qua của kỳ thi thật. ' : 'Xem lại câu sai và bài mẫu phần Viết rồi làm lại đề. ') + 'Điểm chỉ để tham khảo: đề ngắn hơn đề thật và phần Viết, Nói chỉ được máy chấm sơ bộ.' : hi ? (C.kid ? 'Con' : 'Bạn') + ' đã sẵn sàng cho kỳ thi thật!' : 'Ôn lại từ vựng ở Lộ trình rồi làm lại đề để được nhiều sao hơn.'}</p></section>
       <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn" data-x="list">Danh sách đề</button><button class="btn primary" data-x="again">Làm lại đề này</button></div></div>`;
     main.querySelector('[data-x="list"]').onclick = () => { EX.cur = null; EX.saved = false; rr(); };
     main.querySelector('[data-x="again"]').onclick = () => { EX.pi = 0; EX.ans = {}; EX.checked = {}; EX.tiles = {}; EX.saved = false; rr(); window.scrollTo(0, 0); };
   }
+
+  // ---------- Màn chính Luyện thi: mọi khóa có đề hoặc có thông tin kỳ thi ----------
+  const HUB = [['🎓', 'Người lớn · Cambridge English', ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']], ['🧒', 'Trẻ em · Cambridge Young Learners', ['st', 'mv', 'fl']],
+    ['💼', 'TOEIC', ['toeic']], ['🧩', 'Kiểm tra cuối khóa', ['gt', 'kt', 'it', 'dl']]];
+  const CERT = { a1: 'Đề làm quen theo khuôn A2 Key, mức dễ', a2: 'A2 Key (KET)', b1: 'B1 Preliminary (PET)', b2: 'B2 First (FCE)', c1: 'C1 Advanced (CAE)', c2: 'C2 Proficiency (CPE)',
+    st: 'Pre A1 Starters', mv: 'A1 Movers', fl: 'A2 Flyers', toeic: 'TOEIC Listening & Reading', gt: 'Bài kiểm tra khóa Giao tiếp', kt: 'Bài kiểm tra theo giai đoạn', it: 'Bài kiểm tra theo giai đoạn', dl: 'Bài kiểm tra theo giai đoạn' };
+  const hasExam = (lv) => A.LEVELS[lv] && (examsOf(lv).length > 0 || !!(window.EXAM_INFO && window.EXAM_INFO[lv]));
+  A.EXAM_TOTAL = () => Object.keys(A.LEVELS).reduce((s, lv) => s + examsOf(lv).length, 0);
+  function hubBack(main) { const b = main.querySelector('[data-x="hub"]'); if (b) b.onclick = () => { XS.lv = null; EX.cur = null; A.R['luyen-thi'](main); window.scrollTo(0, 0); }; }
+  function hub(main) {
+    const st = store(), total = A.EXAM_TOTAL();
+    const card = (lv) => { const ex = examsOf(lv), done = ex.filter((e) => st[e.id]).length;
+      return `<button class="card xcard" data-lv="${lv}"><span class="xcic" aria-hidden="true">📝</span><span class="xct"><b>${esc(A.LEVELS[lv])}${lv === A.LV ? ' <span class="crs-rec">Khóa đang học</span>' : ''}</b>
+        <span class="muted">${esc(CERT[lv] || '')}</span><span class="note">${ex.length ? `${ex.length} đề · đã làm ${done}/${ex.length}` : 'Thông tin kỳ thi thật'}</span></span>
+        <span class="btn sm primary">${done ? 'Luyện tiếp' : 'Vào luyện'}</span></button>`; };
+    main.innerHTML = `<div class="view">
+      <div class="sec-h"><div><div class="eyebrow">Luyện thi</div><h2>Đề thi thử cho mọi khóa</h2></div></div>
+      <p class="muted">${total} đề mô phỏng đúng khuôn kỳ thi thật: Nghe, Đọc, Viết, Nói (TOEIC: Nghe và Đọc). Chọn kỳ thi bạn muốn luyện, không cần đổi khóa đang học. Mỗi đề có đáp án, lời thoại và điểm ước tính.</p>
+      ${HUB.map(([ic, name, lvs]) => { const L = lvs.filter(hasExam); return L.length ? `<section class="xhub"><h3><span aria-hidden="true">${A.emo ? A.emo(ic) : ic}</span> ${esc(name)}</h3><div class="xlist">${L.map(card).join('')}</div></section>` : ''; }).join('')}</div>`;
+    main.querySelectorAll('[data-lv]').forEach((b) => (b.onclick = () => { XS.lv = b.dataset.lv; EX.cur = null; A.R['luyen-thi'](main); window.scrollTo(0, 0); }));
+  }
+  A.R['luyen-thi'] = (main) => {
+    if (!XS.lv) { A.stopSpeak && A.stopSpeak(); return hub(main); }
+    if (C.lv !== XS.lv) setCtx(XS.lv);
+    exam(main);
+  };
+  // link cũ #thi-thu: mở thẳng đề của khóa đang học
+  A.R['thi-thu'] = () => { XS.lv = A.LV; A.go('luyen-thi'); };
 })(window.TA1APP);

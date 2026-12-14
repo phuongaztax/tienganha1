@@ -140,6 +140,7 @@
     const G = A.GRAMMAR || [], gd = G.filter((x) => A.S.fin['gram:' + x.id]).length;
     return [
       G.length && ['📐', 'Ngữ pháp tiếng Anh', `${G.length} bài · A1 → B2`, 'Từ các thì cơ bản đến câu bị động, câu tường thuật, mệnh đề quan hệ, cụm động từ. Giải thích tiếng Việt, ví dụ có đọc mẫu, 6 câu luyện tập mỗi bài.', 'ngu-phap', gd ? 'Học tiếp →' : 'Bắt đầu →', gd, G.length],
+      A.EXAM_TOTAL && A.EXAM_TOTAL() && ['📝', 'Luyện thi', `${A.EXAM_TOTAL()} đề thi thử · mọi khóa`, 'Đề mô phỏng Cambridge A1–C2, Starters, Movers, Flyers, TOEIC và bài kiểm tra các khóa chuyên ngành. Có đáp án, lời thoại, điểm ước tính.', 'luyen-thi', 'Vào luyện →'],
       window.PH_STATIONS && ['🚂', 'Phonics Easy', 'Đọc theo âm · cho bé từ 4 tuổi và người mới bắt đầu', 'Nhìn chữ đọc được từ cùng chuyến tàu Easy Express.', 'phonics', 'Lên tàu →'],
       ['🔤', 'Chữ cái & phiên âm', '26 chữ cái · 44 âm IPA', 'Bảng chữ cái, đánh vần tên và email, đọc phiên âm, đuôi -s/-es, -ed.', 'bang-chu-cai', 'Mở →'],
       ['📋', 'Động từ bất quy tắc', `${(window.A1_IRR || '').trim().split('\n').length} động từ · V1, V2, V3`, 'Bảng đầy đủ có nghĩa, nghe phát âm, học theo nhóm dễ nhớ và luyện gõ.', 'dong-tu-bat-quy-tac', 'Mở →']

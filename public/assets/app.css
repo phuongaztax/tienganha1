@@ -678,6 +678,7 @@
 .ta1 .xlist{display:grid;gap:12px;margin:14px 0}
 .ta1 .xcard{display:flex;align-items:center;gap:14px;text-align:left;width:100%;cursor:pointer}
 .ta1 .xcard:hover{border-color:var(--accent)}
+.ta1 .xhub{margin-top:18px}.ta1 .xhub h3{display:flex;align-items:center;gap:8px;font-size:1.05rem;margin:0 0 10px}.ta1 .xhub h3 img{width:24px;height:24px}.ta1 .xcard .xct .crs-rec{font-size:.72rem;vertical-align:middle}
 .ta1 .xcic{font-size:2rem;font-family:var(--f-emoji)}
 .ta1 .xct{flex:1;display:grid;gap:3px}
 .ta1 .xbest{display:flex;flex-wrap:wrap;gap:10px;font-size:.9rem}

@@ -268,7 +268,7 @@
   /* ---------- khung giao diện ---------- */
   const VIEWS = [
     ['khoa-hoc', 'Chọn khóa học'], ['hom-nay', 'Hôm nay'], ['be-mam', 'Bé Mầm Tí Hon'], ['lo-trinh', 'Lộ trình'], ['tu-vung', 'Từ vựng'], ['ngu-phap', 'Ngữ pháp'], ['bang-chu-cai', 'Chữ cái & phiên âm'], ['dong-tu-bat-quy-tac', 'Động từ bất quy tắc'], ['phonics', 'Phonics Easy'], ['tro-choi', 'Trò chơi'], ['to-mau', 'Tô màu'],
-    ['nghe', 'Nghe hiểu'], ['chinh-ta', 'Chính tả'], ['truyen', 'Truyện ngắn'], ['giao-tiep', 'Giao tiếp'], ['thi-thu', 'Thi thử'], ['doi-qua', 'Đổi quà'],
+    ['nghe', 'Nghe hiểu'], ['chinh-ta', 'Chính tả'], ['truyen', 'Truyện ngắn'], ['giao-tiep', 'Giao tiếp'], ['thi-thu', 'Thi thử'], ['luyen-thi', 'Luyện thi'], ['doi-qua', 'Đổi quà'],
     ['phat-am', 'Phát âm'], ['on-tap', 'Ôn tập'], ['xep-hang', 'Xếp hạng'], ['thanh-tich', 'Thành tích'],
     // không thuộc nhóm menu nào: mở từ chân trang, Cài đặt, hộp đăng ký (views-help.js)
     ['quan-tri', 'Quản trị'], // chỉ hiện với tài khoản quản trị (views-admin.js)
@@ -280,7 +280,7 @@
   // Menu chính 4 nhóm; mỗi nhóm có các mục con
   const GROUPS = [
     { id: 'hoc', name: 'Học', ic: '📘', views: ['be-mam', 'hom-nay', 'lo-trinh', 'tu-vung', 'on-tap'] }, // Ngữ pháp: chương trình riêng trong Khóa học; Chữ cái & phiên âm, Phonics: nhóm Kỹ năng đọc trong Khóa học
-    { id: 'luyen', name: 'Luyện', ic: '🎧', views: ['nghe', 'chinh-ta', 'phat-am', 'truyen', 'giao-tiep', 'thi-thu'] },
+    { id: 'luyen', name: 'Luyện', ic: '🎧', views: ['nghe', 'chinh-ta', 'phat-am', 'truyen', 'giao-tiep', 'luyen-thi'] }, // Luyện thi: đề thi thử của mọi khóa (views-exam.js); #thi-thu cũ chuyển sang đây
     { id: 'choi', name: 'Chơi', ic: '🎮', views: ['tro-choi', 'to-mau', 'doi-qua'] },
     { id: 'vang', name: 'Bảng vàng', ic: '🏆', views: ['xep-hang', 'thanh-tich', 'quan-tri'] }
   ];
