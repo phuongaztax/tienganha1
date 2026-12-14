@@ -93,7 +93,7 @@ export function createSeo({ publicDir, appUrl, siteName }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(url)}">
@@ -135,7 +135,7 @@ main{overflow-wrap:anywhere}
 ${json}
 </head>
 <body>
-<header><a class="logo" href="/"><img src="/assets/img/logo-96.webp" alt="" width="40" height="40">${esc(siteName)}</a>
+<header><a class="logo" href="/"><img src="/assets/img/logo-96.webp?v=2" alt="" width="40" height="40">${esc(siteName)}</a>
 <nav><a href="/tu-vung">Từ vựng</a> <a href="/ngu-phap">Ngữ pháp</a> <a href="/dong-tu-bat-quy-tac">Động từ BQT</a></nav>
 <a class="btn" href="${esc(cta || '/')}">Học miễn phí</a></header>
 <main>

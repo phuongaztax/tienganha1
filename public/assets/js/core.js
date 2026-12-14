@@ -421,7 +421,7 @@
     root.innerHTML = `
       <div class="top"><div class="inner">
         <div class="bar">
-          <button class="brand" data-go="hom-nay" aria-label="Về trang Hôm nay"><img class="logo" src="/assets/img/logo-96.webp" alt="" width="40" height="40"><span class="bt">${esc(CFG.title || 'Học Tiếng Anh Easy')}</span></button>
+          <button class="brand" data-go="hom-nay" aria-label="Về trang Hôm nay"><img class="logo" src="/assets/img/logo-96.webp?v=2" alt="" width="40" height="40"><span class="bt">${esc(CFG.title || 'Học Tiếng Anh Easy')}</span></button>
           <button class="lvl crsbtn" data-go="khoa-hoc" title="Chọn khóa học" aria-label="Đang học khóa ${esc(A.LVN)}. Bấm để chọn khóa học khác"><span class="cb-ic" aria-hidden="true">${A.emo ? A.emo('🎓') : '🎓'}</span><span class="cb-t"><small>Chọn khóa học</small><b class="lvf">${esc(A.LVN)}</b><b class="lvs" aria-hidden="true">${A.TOEIC ? 'TOEIC' : A.PRE ? 'Tí Hon' : A.PROF ? esc({ it: 'IT', gt: 'GT' }[A.LV] || A.LVN) : esc(A.LVN.slice(0, 2).toUpperCase())}</b></span><span class="lva" aria-hidden="true">▾</span></button>
           <nav class="gnav" aria-label="Mục chính"></nav>
           <div class="pills">
