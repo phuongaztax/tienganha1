@@ -60,6 +60,9 @@ GHEP = {
         ((408, 712), ((4, 302), (306, 598), (602, 898), (902, 1196), (1200, 1533)), ('other', 'another', 'many', 'much', 'a lot of')),
         ((718, 1018), ((4, 264), (268, 508), (512, 770), (774, 1026), (1030, 1280), (1284, 1533)), ('few', 'little', 'more', 'most', 'enough', 'else')))
         for (x0, x1), w in zip(xs, row)],
+    # 8 từ sở hữu: lưới 4 × 2
+    'so-huu': [('dai-tu/' + w, (x0, y0, x1, y1)) for (y0, y1), row in zip(((106, 542), (552, 1020)), (('my', 'your', 'his', 'its'), ('our', 'their', 'own', 'yourself')))
+               for (x0, x1), w in zip(((4, 384), (388, 766), (770, 1148), (1152, 1533)), row)],
 }
 ghep = {}
 for name, boxes in GHEP.items():
