@@ -93,6 +93,7 @@ export function createSeo({ publicDir, appUrl, siteName }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(url)}">
@@ -112,7 +113,7 @@ export function createSeo({ publicDir, appUrl, siteName }) {
 *{box-sizing:border-box}body{margin:0;background:#EEF1FA;color:#18223D;font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
 a{color:#2E47D9}header,main,footer{max-width:960px;margin:0 auto;padding:0 16px}
 header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-top:14px;padding-bottom:14px}
-header .logo{font-weight:700;font-size:19px;color:#18223D;text-decoration:none;margin-right:auto}
+header .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;color:#18223D;text-decoration:none;margin-right:auto}header .logo img{width:40px;height:40px}
 header nav a{margin-right:12px;text-decoration:none;font-weight:600}
 .btn{display:inline-block;background:#3D5AFE;color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:12px}
 main{background:#fff;border-radius:18px;padding:20px 22px 26px;box-shadow:0 2px 10px #18223D14}
@@ -134,7 +135,7 @@ main{overflow-wrap:anywhere}
 ${json}
 </head>
 <body>
-<header><a class="logo" href="/">📗 ${esc(siteName)}</a>
+<header><a class="logo" href="/"><img src="/assets/img/logo-96.webp" alt="" width="40" height="40">${esc(siteName)}</a>
 <nav><a href="/tu-vung">Từ vựng</a> <a href="/ngu-phap">Ngữ pháp</a> <a href="/dong-tu-bat-quy-tac">Động từ BQT</a></nav>
 <a class="btn" href="${esc(cta || '/')}">Học miễn phí</a></header>
 <main>

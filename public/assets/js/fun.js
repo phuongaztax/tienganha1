@@ -308,7 +308,7 @@
       if (step === 0) body = `${A.mascot('hi', 120)}<h2>Chào bạn! Mình là Bé Mầm 🌱</h2><p>Mình sẽ cùng bạn học tiếng Anh mỗi ngày${A.PROF ? ', dùng được ngay trong công việc' : ', từ con số 0 tới C2'}. Bạn muốn học bao nhiêu mỗi ngày?</p>
         <div class="goalpick">${[[30, '🐢', 'Thong thả', '5 phút mỗi ngày'], [50, '🐇', 'Vừa phải', '10 phút mỗi ngày'], [100, '🚀', 'Chăm chỉ', '20 phút mỗi ngày']]
           .map(([g, ic, n, d]) => `<button class="gp" data-goal="${g}"><span aria-hidden="true">${ic}</span><b>${n}</b><small>${d} · ${g} XP</small></button>`).join('')}</div>
-        ${A.LV === 'a1' && A.NEXT ? '<button class="btn ghost sm" data-x="onb-a2" style="margin-top:10px">Đã biết tiếng Anh? Chọn trình độ A2 → C2 →</button>' : ''}`;
+        ${A.placement ? '<button class="btn ghost sm" data-x="onb-a2" style="margin-top:10px">Đã biết tiếng Anh? Làm bài test trình độ →</button>' : ''}`;
       else if (step === 1) { const w = words[wi];
         body = `<div class="eyebrow">Học thử · từ ${wi + 1}/${words.length}</div><div class="onb-pic">${A.pic(w, 'xl')}</div><div class="onb-word">${esc(w.en)}</div>
           <div class="row" style="justify-content:center">${A.playBtn(w.en)}<span class="ipa">${esc(w.ipa)}</span></div>
@@ -320,7 +320,7 @@
       el.innerHTML = `<div class="cele-card">${step < 2 ? '<button class="onb-skip" data-x="skip">Bỏ qua</button>' : ''}<div class="dots3">${[0, 1, 2].map((i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>${body}</div>`;
       const $ = (s) => el.querySelector(s);
       if ($('[data-x="skip"]')) $('[data-x="skip"]').onclick = finish;
-      if ($('[data-x="onb-a2"]')) $('[data-x="onb-a2"]').onclick = () => { F().onboarded = 1; origSave(); el.remove(); A.route(); A.openLevel(); };
+      if ($('[data-x="onb-a2"]')) $('[data-x="onb-a2"]').onclick = () => { F().onboarded = 1; origSave(); el.remove(); A.placement(); };
       el.querySelectorAll('[data-goal]').forEach((b) => (b.onclick = () => { A.S.goal = +b.dataset.goal; step = 1; render(); A.speak(words[0].en); }));
       if ($('[data-x="next"]')) $('[data-x="next"]').onclick = () => {
         if (wi < words.length - 1) { wi++; render(); A.speak(words[wi].en); return; }

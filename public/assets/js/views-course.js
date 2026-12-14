@@ -1,54 +1,49 @@
-/* Màn hình: Khóa học (#khoa-hoc): danh mục mọi khóa học (trình độ) chia theo nhóm, có lọc và tìm kiếm.
+/* Màn hình: Chọn khóa học (#khoa-hoc). Từ trên xuống: khóa đang học → ô test trình độ (bỏ qua được) → lọc theo nhóm
+   → các nhóm khóa học → "Học thêm" (chương trình dùng chung: Ngữ pháp, Phonics, Chữ cái & phiên âm, Động từ bất quy tắc).
    Thêm khóa mới: khai báo dữ liệu + LEVELS/LVDESC trong core.js như cũ, rồi thêm một dòng vào COURSE bên dưới (biểu tượng, nhãn).
    Khóa chưa có dữ liệu tự ẩn. SOON: các khóa đang chuẩn bị (chỉ để giới thiệu, không bấm được). */
 (function (A) {
   'use strict';
   const esc = A.esc || ((s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
+  const E = (e) => (A.emo ? A.emo(e) : e);
   // Nhóm khóa học: tên, mô tả ngắn, màu
   const FAMS = [
-    { id: 'adult', ic: '🧑', name: 'Người lớn', desc: 'Lộ trình chuẩn châu Âu CEFR từ A1 đến C2', c: '#3D5AFE', s: '#ECEFFF' },
-    { id: 'kid', ic: '🧒', name: 'Trẻ em', desc: 'Từ 3 tuổi, theo khung Cambridge Pre-A1 đến Flyers', c: '#F0742E', s: '#FFF1E8' },
+    { id: 'adult', ic: '🧑', name: 'Người lớn', desc: 'Chuẩn châu Âu CEFR từ A1 đến C2', c: '#3D5AFE', s: '#ECEFFF' },
+    { id: 'kid', ic: '🧒', name: 'Trẻ em', desc: 'Từ 3 tuổi, theo khung Cambridge', c: '#F0742E', s: '#FFF1E8' },
     { id: 'exam', ic: '🎯', name: 'Luyện thi', desc: 'Ôn thi chứng chỉ, có đề thi thử', c: '#8B5CF6', s: '#F3EDFF' },
-    { id: 'prof', ic: '💼', name: 'Chuyên ngành', desc: 'Tiếng Anh cho công việc cụ thể', c: '#0E9F8E', s: '#E6F7F4' }
+    { id: 'prof', ic: '💼', name: 'Chuyên ngành', desc: 'Tiếng Anh cho công việc và đời sống', c: '#0E9F8E', s: '#E6F7F4' }
   ];
+  const XF = { id: 'extra', ic: '📚', name: 'Học thêm', desc: 'Dùng chung cho mọi khóa, không đổi khóa đang học', c: '#2FA34A', s: '#E9FFD9' };
   // Thông tin hiển thị từng khóa: biểu tượng, nhãn (độ tuổi / chuẩn)
   const COURSE = {
     a1: ['🌱', 'CEFR A1 · Mới bắt đầu'], a2: ['🌿', 'CEFR A2'], b1: ['🌳', 'CEFR B1'], b2: ['🏔️', 'CEFR B2'], c1: ['🚀', 'CEFR C1'], c2: ['👑', 'CEFR C2'],
     pre: ['🐣', '3–5 tuổi · học cùng bố mẹ'], st: ['⭐', '6–8 tuổi · Cambridge Starters'], mv: ['🚲', '8–10 tuổi · Cambridge Movers'], fl: ['✈️', '10–12 tuổi · Cambridge Flyers'],
-    toeic: ['🎯', 'Mục tiêu 990 điểm'], kt: ['🧮', 'Đầu vào A2 · 11 chặng'], it: ['💻', 'Đầu vào A2 · cơ bản'], dl: ['🧳', 'Đầu vào A2 · điểm đến Việt Nam'], gt: ['💬', 'Đầu vào A1 · tình huống đời sống']
+    toeic: ['🎯', 'Mục tiêu 990 điểm · đầu vào B1'], kt: ['🧮', 'Đầu vào A2 · 11 chặng'], it: ['💻', 'Đầu vào A2 · cơ bản'], dl: ['🧳', 'Đầu vào A2 · điểm đến Việt Nam'], gt: ['💬', 'Đầu vào A1 · tình huống đời sống']
   };
   // A1–C2: 6 giai đoạn cây đậu xanh (hình chung với cây Bé Mầm, img/pre/chu/grow-<i>.webp; chưa có thì emoji)
   const CEFR = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'], GROWN = new Set((window.PRE_IMG || {})._chu || []);
   const cic = (x) => { const i = CEFR.indexOf(x.k);
-    return i >= 0 && GROWN.has('grow-' + i) ? `<img class="kreal" src="/assets/img/pre/chu/grow-${i}.webp" alt="" draggable="false">` : (A.emo ? A.emo(x.ic) : x.ic); };
+    return i >= 0 && GROWN.has('grow-' + i) ? `<img class="kreal" src="/assets/img/pre/chu/grow-${i}.webp" alt="" draggable="false">` : E(x.ic); };
   const SOON = [];
-  const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
-  const CS = { fam: 'all', q: '', test: null };
+  const CS = { fam: 'all', test: null };
+  const home = () => A.go(A.PRE ? 'be-mam' : 'hom-nay');
 
   const list = () => Object.keys(A.LEVELS).filter((k) => A.BYLV[k] && A.BYLV[k].length).map((k) => {
     const ts = A.BYLV[k], words = ts.flatMap((t) => t.words), learned = words.filter((w) => A.S.learned[w.key]).length;
     const [ic, tag] = COURSE[k] || ['📘', ''];
-    return { k, name: A.LEVELS[k], desc: A.LVDESC[k] || '', ic, tag, fam: A.famOf(k), topics: ts.length, words: words.length, learned, pct: words.length ? Math.round((learned / words.length) * 100) : 0 };
+    return { k, name: A.LEVELS[k], desc: A.LVDESC[k] || '', ic, tag, fam: A.famOf(k), learned, words: words.length, pct: words.length ? Math.round((learned / words.length) * 100) : 0 };
   });
 
-  const card = (x, f) => `<div class="crs${x.k === A.LV ? ' on' : ''}" style="--cc:${f.c};--cs:${f.s}">
-      <span class="crs-ic" aria-hidden="true">${cic(x)}</span>
-      <span class="crs-b"><b>${esc(x.name)}</b><small class="crs-tag">${esc(x.tag)}</small><span class="crs-d">${esc(x.desc)}</span>
-        <small class="muted">${x.topics} chủ đề · ${x.words} từ${x.learned ? ` · đã học ${x.learned}` : ''}</small>
-        ${x.learned ? `<span class="crs-bar" aria-label="Đã học ${x.pct}%"><i style="width:${Math.max(3, x.pct)}%"></i></span>` : ''}</span>
-      ${LAST[x.k] ? `<small class="crs-last">🧪 Test lần trước: nên học <b>${esc(A.LEVELS[LAST[x.k]] || '')}</b></small>` : ''}
-      <span class="crs-acts"><button class="crs-go" data-crs="${x.k}">${x.k === A.LV ? 'Đang học' : x.learned ? 'Học tiếp →' : 'Bắt đầu →'}</button>
-        <button class="crs-test" data-test="${x.k}">🧪 Test trình độ</button></span></div>`;
-
-  /* ---------- Test trình độ ----------
-     Thang trình độ theo nhóm; khóa luyện thi/chuyên ngành dùng thang người lớn, bắt đầu từ trình độ đầu vào (NEED).
-     Mỗi trình độ 4 câu từ vựng của chính trình độ đó, đúng ≥ 3 là "vững". Vững thì lên trình độ trên, chưa vững thì xuống trình độ dưới,
-     tối đa 4 trình độ (16 câu). Trình độ nên học = trình độ thấp nhất chưa vững (ngay trên trình độ cuối cùng còn vững). */
-  const NEED = { toeic: 'b1', kt: 'a2', it: 'a2', dl: 'a2', gt: 'a1' };
-  const PER = 4, PASS = 3, MAXLV = 4;
-  let LAST = {}; try { LAST = JSON.parse(localStorage.getItem('ta1-placement') || '{}'); } catch (e) {}
-  const ladderOf = (k) => { const fam = A.famOf(k) === 'kid' ? 'kid' : 'adult';
-    return Object.keys(A.LEVELS).filter((x) => A.famOf(x) === fam && A.BYLV[x] && A.BYLV[x].length); };
+  /* ---------- Test trình độ: làm một lần cho cả web ----------
+     Chọn Người lớn (A1 → C2) hoặc Trẻ em (Bé Mầm → Flyers). Đi từ trình độ thấp nhất lên: mỗi trình độ 4 câu từ vựng của chính trình độ đó,
+     đúng ≥ 3 là "vững" thì lên tiếp; gặp trình độ chưa vững thì dừng, đó là trình độ nên học (vững hết thì nên học trình độ cao nhất).
+     Kết quả lưu localStorage['ta1-placement'] = {fam, rec, res, at}; bấm "Bỏ qua" lưu {skip: 1} để ẩn ô gợi ý (vẫn làm được sau). */
+  const NEED = { toeic: 'b1', kt: 'a2', it: 'a2', dl: 'a2', gt: 'a1' }; // trình độ đầu vào nên có của khóa luyện thi/chuyên ngành
+  const PER = 4, PASS = 3;
+  let PT = {}; try { PT = JSON.parse(localStorage.getItem('ta1-placement') || '{}'); } catch (e) {}
+  if (!PT.rec && !PT.skip) PT = {}; // bản cũ (mỗi khóa một kết quả) bỏ qua
+  const savePT = () => { try { localStorage.setItem('ta1-placement', JSON.stringify(PT)); } catch (e) {} };
+  const ladderOf = (fam) => Object.keys(A.LEVELS).filter((x) => A.famOf(x) === fam && A.BYLV[x] && A.BYLV[x].length);
   const isKid = (lv) => A.famOf(lv) === 'kid';
   const goodPic = (w) => w.img && w.img[0] !== '#';
   function makeQs(lv) {
@@ -79,51 +74,50 @@
     }
     return out;
   }
-  const startTest = (course) => {
-    const ladder = ladderOf(course), start = ladder.indexOf(NEED[course] || course);
-    CS.test = { course, ladder, i: start < 0 ? 0 : start, dir: 0, n: 0, res: {}, qs: [], qi: 0, right: 0, pick: null, rec: null };
-    nextBlock();
-  };
-  const nextBlock = () => { const T = CS.test; T.qs = makeQs(T.ladder[T.i]); T.qi = 0; T.right = 0; T.pick = null; T.n++; };
+  const startTest = (fam) => { CS.test = { fam, ladder: ladderOf(fam), i: 0, res: {}, qs: [], qi: 0, right: 0, pick: null, rec: null }; nextBlock(); };
+  const nextBlock = () => { const T = CS.test; T.qs = makeQs(T.ladder[T.i]); T.qi = 0; T.right = 0; T.pick = null; };
   const endBlock = () => {
     const T = CS.test, lv = T.ladder[T.i], ok = T.right >= PASS; T.res[lv] = [T.right, T.qs.length];
-    if (!T.dir) T.dir = ok ? 1 : -1;
-    const step = T.i + T.dir, more = step >= 0 && step < T.ladder.length && T.n < MAXLV;
-    if (T.dir > 0) { if (ok && more) { T.i = step; return nextBlock(); } T.rec = ok ? T.ladder[Math.min(T.i + 1, T.ladder.length - 1)] : lv; T.top = ok && T.i === T.ladder.length - 1; }
-    else { if (!ok && more) { T.i = step; return nextBlock(); } T.rec = ok ? T.ladder[T.i + 1] : lv; }
-    LAST[T.course] = T.rec; try { localStorage.setItem('ta1-placement', JSON.stringify(LAST)); } catch (e) {}
+    if (ok && T.i < T.ladder.length - 1) { T.i++; return nextBlock(); }
+    T.rec = lv; T.top = ok;
+    PT = { fam: T.fam, rec: lv, top: ok ? 1 : 0, res: T.res, at: new Date().toISOString().slice(0, 10) }; savePT();
     if (A.sfx) A.sfx('win');
   };
-  function advice(T) {
-    const N = (k) => esc(A.LEVELS[k]), c = T.course, r = T.rec, L = T.ladder;
-    if (NEED[c]) { const need = NEED[c];
-      return L.indexOf(r) > L.indexOf(need)
-        ? { t: `Bạn đủ nền để học ${N(c)}`, d: `Khóa ${N(c)} cần đầu vào khoảng ${N(need)}, bạn đã vững mức này. Muốn học thêm tiếng Anh tổng quát thì hợp với ${N(r)}.`, go: [c, r] }
-        : { t: `Nên học ${N(r)} trước`, d: `Khóa ${N(c)} cần đầu vào khoảng ${N(need)}. Bạn học ${N(r)} trước, xong rồi vào ${N(c)} sẽ dễ theo hơn.`, go: [r, c] }; }
-    if (T.top) return { t: `Bạn đã rất vững, có thể học ${N(r)}`, d: 'Bạn trả lời tốt cả trình độ cao nhất. Học khóa này để giữ phong độ và mở rộng vốn từ.', go: [r] };
-    if (r === c) return { t: `Khóa ${N(c)} vừa sức bạn`, d: 'Bạn biết một phần từ vựng của khóa này, học tiếp sẽ tiến bộ nhanh. Bắt đầu thôi!', go: [c] };
-    return L.indexOf(r) > L.indexOf(c)
-      ? { t: `Bạn có thể học khóa cao hơn: ${N(r)}`, d: `Bạn đã nắm khá tốt từ vựng ${N(c)}. Khóa ${N(r)} sẽ giúp bạn tiến bộ hơn; vẫn có thể học ${N(c)} để ôn chắc.`, go: [r, c] }
-      : { t: `Nên bắt đầu từ ${N(r)}`, d: `Khóa ${N(c)} hơi khó lúc này. Học ${N(r)} trước rồi lên dần sẽ đỡ nản hơn.`, go: [r, c] };
-  }
+  // Mở bài test từ nơi khác (màn chào người mới…)
+  A.placement = () => { CS.test = { who: 1 }; A.go('khoa-hoc'); };
+
   function renderTest(main) {
-    const T = CS.test, c = T.course;
-    const head = `<div class="sec-h"><div><button class="back" data-x="t-back">← Khóa học</button><div class="eyebrow">Test trình độ</div><h2>${esc(A.LEVELS[c])}</h2>
-      <span class="muted">Bài test nhanh bằng từ vựng, khoảng 2–4 phút, chỉ để tham khảo. Không tính điểm, không ảnh hưởng tiến độ.</span></div></div>`;
-    if (T.rec) { const a = advice(T);
-      main.innerHTML = `<div class="view crs-view">${head}<section class="card crs-res"><div class="eyebrow">Kết quả</div><h3>${a.t}</h3><p>${a.d}</p>
-        <div class="crs-lvres">${T.ladder.filter((k) => T.res[k]).map((k) => { const [r, n] = T.res[k]; return `<div class="${r >= PASS ? 'ok' : 'no'}"><b>${esc(A.LEVELS[k])}</b><span>${r}/${n}</span><small>${r >= PASS ? 'Vững' : 'Chưa vững'}</small></div>`; }).join('')}</div>
-        <div class="row">${a.go.map((k, i) => `<button class="btn${i ? '' : ' primary'}" data-crs="${k}">${k === A.LV ? 'Học tiếp' : 'Học'} ${esc(A.LEVELS[k])} →</button>`).join('')}<button class="btn ghost" data-x="t-again">Làm lại</button></div>
+    const T = CS.test, N = (k) => esc(A.LEVELS[k]);
+    const head = `<div class="sec-h"><div><button class="back" data-x="t-back">← Chọn khóa học</button><div class="eyebrow">Test trình độ</div>
+      <h2>${T.who ? 'Ai sẽ học?' : T.fam === 'kid' ? 'Trẻ em' : 'Người lớn'}</h2>
+      <span class="muted">Bài test nhanh bằng từ vựng, 3–5 phút, chỉ để gợi ý khóa vừa sức. Không tính điểm, không ảnh hưởng tiến độ.</span></div></div>`;
+    if (T.who) {
+      main.innerHTML = `<div class="view crs-view">${head}<div class="crs-who">
+        <button class="crs-whob" data-fam="adult" style="--cc:${FAMS[0].c};--cs:${FAMS[0].s}"><span class="crs-ic" aria-hidden="true">${E('🧑')}</span><b>Người lớn</b><small>Từ mới bắt đầu (A1) đến thành thạo (C2)</small></button>
+        <button class="crs-whob" data-fam="kid" style="--cc:${FAMS[1].c};--cs:${FAMS[1].s}"><span class="crs-ic" aria-hidden="true">${E('🧒')}</span><b>Trẻ em</b><small>Bé nghe và chọn hình, bố mẹ ngồi cạnh</small></button></div></div>`;
+      return;
+    }
+    if (T.rec) {
+      const r = T.rec, L = T.ladder, ri = L.indexOf(r), prev = ri > 0 ? L[ri - 1] : null;
+      const d = T.top ? 'Bạn trả lời tốt cả trình độ cao nhất. Học khóa này để giữ phong độ và mở rộng vốn từ.'
+        : prev ? `Bạn đã vững ${N(prev)}. Học ${N(r)} sẽ vừa sức và tiến bộ nhanh nhất.` : `Bắt đầu từ ${N(r)} là vừa sức nhất, đi từ từng bước nhỏ.`;
+      // khóa luyện thi/chuyên ngành đủ nền: trình độ đầu vào đã vững
+      const solid = (k) => T.res[k] && T.res[k][0] >= PASS;
+      const more = T.fam === 'adult' ? Object.keys(NEED).filter((c) => A.LEVELS[c] && A.BYLV[c] && A.BYLV[c].length && solid(NEED[c]) && NEED[c] !== 'a1') : [];
+      main.innerHTML = `<div class="view crs-view">${head}<section class="card crs-res"><div class="eyebrow">Kết quả</div><h3>Bạn nên học: ${N(r)}</h3><p>${d}</p>
+        <div class="crs-lvres">${L.filter((k) => T.res[k]).map((k) => { const [n, t] = T.res[k]; return `<div class="${n >= PASS ? 'ok' : 'no'}"><b>${N(k)}</b><span>${n}/${t}</span><small>${n >= PASS ? 'Vững' : 'Chưa vững'}</small></div>`; }).join('')}</div>
+        ${more.length ? `<p class="muted">Bạn cũng đủ nền để học: ${more.map((c) => `<button class="chip" data-crs="${c}">${N(c)}</button>`).join(' ')}</p>` : ''}
+        <div class="row"><button class="btn primary" data-crs="${r}">${r === A.LV ? 'Học tiếp' : 'Học'} ${N(r)} →</button><button class="btn" data-x="t-back">Xem tất cả khóa học</button><button class="btn ghost" data-x="t-again">Làm lại</button></div>
         <p class="note">Kết quả dựa trên một số ít câu từ vựng nên chỉ là gợi ý. Học thử vài ngày, thấy quá dễ hay quá khó thì đổi khóa bất cứ lúc nào.</p></section></div>`;
-      return; }
+      return;
+    }
     const q = T.qs[T.qi]; if (!q) { endBlock(); return renderTest(main); }
-    const total = Math.min(MAXLV, T.ladder.length) * PER, done = (T.n - 1) * PER + T.qi;
     const opt = (o, j) => { const st = T.pick == null ? '' : o === q.w ? ' right' : j === T.pick ? ' wrong' : '';
       return q.kind === 'pic' ? `<button class="opt crs-pic${st}" data-o="${j}" ${T.pick != null ? 'disabled' : ''} aria-label="Hình ${j + 1}">${A.pic(o, 'lg')}</button>`
         : `<button class="opt${st}" data-o="${j}" ${T.pick != null ? 'disabled' : ''}>${esc(q.label(o))}</button>`; };
     main.innerHTML = `<div class="view crs-view">${head}<section class="card crs-q-card">
-      <div class="crs-prog"><span class="crs-bar"><i style="width:${Math.max(4, Math.round(done / total * 100))}%"></i></span><small class="muted">Câu ${T.qi + 1}/${T.qs.length} · mức ${esc(A.LEVELS[q.lv])}</small></div>
-      ${q.kind === 'pic' ? `<p class="crs-ask">Nghe và chọn hình đúng ${A.playBtn(q.say)}</p>${A.PRE || q.lv === 'pre' ? '' : `<p class="crs-word">${esc(q.say)}</p>`}`
+      <div class="crs-prog"><span class="crs-steps">${T.ladder.map((k, i) => `<i class="${i < T.i ? 'ok' : i === T.i ? 'now' : ''}">${N(k)}</i>`).join('')}</span><small class="muted">Câu ${T.qi + 1}/${T.qs.length} · mức ${N(q.lv)}</small></div>
+      ${q.kind === 'pic' ? `<p class="crs-ask">Nghe và chọn hình đúng ${A.playBtn(q.say)}</p>${q.lv === 'pre' ? '' : `<p class="crs-word">${esc(q.say)}</p>`}`
         : q.kind === 'gap' ? `<p class="crs-ask">Chọn từ điền vào chỗ trống</p><p class="crs-word sm">${esc(q.text)}</p>`
         : `<p class="crs-ask">Từ này nghĩa là gì? ${A.playBtn(q.text)}</p><p class="crs-word">${esc(q.text)}</p>`}
       <div class="opts${q.kind === 'pic' ? ' crs-pics' : ''}">${q.opts.map(opt).join('')}</div>
@@ -132,63 +126,70 @@
     if (q.kind === 'pic' && T.pick == null && !q.said) { q.said = 1; A.speak(q.say); }
   }
 
+  /* ---------- Thẻ ---------- */
+  const card = (x, f) => `<div class="crs${x.k === A.LV ? ' on' : ''}" style="--cc:${f.c};--cs:${f.s}">
+      <span class="crs-ic" aria-hidden="true">${cic(x)}</span>
+      <span class="crs-b"><b>${esc(x.name)}${PT.rec === x.k ? ' <span class="crs-rec">Hợp với bạn</span>' : ''}</b><small class="crs-tag">${esc(x.tag)}</small><span class="crs-d">${esc(x.desc)}</span>
+        ${x.learned ? `<span class="crs-bar" aria-label="Đã học ${x.pct}%"><i style="width:${Math.max(3, x.pct)}%"></i></span><small class="muted">Đã học ${x.learned}/${x.words} từ</small>` : ''}</span>
+      <button class="crs-go" data-crs="${x.k}">${x.k === A.LV ? 'Đang học ✓' : x.learned ? 'Học tiếp →' : 'Bắt đầu →'}</button></div>`;
+  const xcard = ([ic, name, tag, desc, go, btn, done, total]) => `<div class="crs" style="--cc:${XF.c};--cs:${XF.s}"><span class="crs-ic" aria-hidden="true">${E(ic)}</span>
+      <span class="crs-b"><b>${name}</b><small class="crs-tag">${tag}</small><span class="crs-d">${desc}</span>
+        ${done ? `<span class="crs-bar"><i style="width:${Math.max(3, Math.round(done / total * 100))}%"></i></span><small class="muted">Đã xong ${done}/${total} bài</small>` : ''}</span>
+      <button class="crs-go" data-go="${go}">${btn}</button></div>`;
+  const extras = () => {
+    const G = A.GRAMMAR || [], gd = G.filter((x) => A.S.fin['gram:' + x.id]).length;
+    return [
+      G.length && ['📐', 'Ngữ pháp tiếng Anh', `${G.length} bài · A1 → B2`, 'Từ các thì cơ bản đến câu bị động, câu tường thuật, mệnh đề quan hệ, cụm động từ. Giải thích tiếng Việt, ví dụ có đọc mẫu, 6 câu luyện tập mỗi bài.', 'ngu-phap', gd ? 'Học tiếp →' : 'Bắt đầu →', gd, G.length],
+      window.PH_STATIONS && ['🚂', 'Phonics Easy', 'Đọc theo âm · cho bé từ 4 tuổi và người mới bắt đầu', 'Nhìn chữ đọc được từ cùng chuyến tàu Easy Express.', 'phonics', 'Lên tàu →'],
+      ['🔤', 'Chữ cái & phiên âm', '26 chữ cái · 44 âm IPA', 'Bảng chữ cái, đánh vần tên và email, đọc phiên âm, đuôi -s/-es, -ed.', 'bang-chu-cai', 'Mở →'],
+      ['📋', 'Động từ bất quy tắc', `${(window.A1_IRR || '').trim().split('\n').length} động từ · V1, V2, V3`, 'Bảng đầy đủ có nghĩa, nghe phát âm, học theo nhóm dễ nhớ và luyện gõ.', 'dong-tu-bat-quy-tac', 'Mở →']
+    ].filter(Boolean);
+  };
+
   A.R['khoa-hoc'] = (main) => {
+    const rr = () => A.R['khoa-hoc'](main);
     if (CS.test) {
       renderTest(main);
-      const T = CS.test, rr = () => A.R['khoa-hoc'](main);
-      main.querySelector('[data-x="t-back"]').onclick = () => { CS.test = null; A.stopSpeak(); rr(); };
-      const ag = main.querySelector('[data-x="t-again"]'); if (ag) ag.onclick = () => { startTest(T.course); rr(); };
+      const T = CS.test;
+      main.querySelectorAll('[data-x="t-back"]').forEach((b) => (b.onclick = () => { CS.test = null; A.stopSpeak(); rr(); scrollTo(0, 0); }));
+      main.querySelectorAll('[data-fam]').forEach((b) => (b.onclick = () => { startTest(b.dataset.fam); rr(); }));
+      const ag = main.querySelector('[data-x="t-again"]'); if (ag) ag.onclick = () => { startTest(T.fam); rr(); };
       main.querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => { const q = T.qs[T.qi]; T.pick = +b.dataset.o; const ok = q.opts[T.pick] === q.w; if (ok) T.right++; if (A.sfx) A.sfx(ok ? 'ok' : 'no'); rr(); }));
       const sk = main.querySelector('[data-x="t-skip"]'); if (sk) sk.onclick = () => { T.pick = -1; rr(); };
       const nx = main.querySelector('[data-x="t-next"]'); if (nx) nx.onclick = () => { T.qi++; T.pick = null; rr(); };
-      main.querySelectorAll('[data-crs]').forEach((b) => (b.onclick = () => { const k = b.dataset.crs; CS.test = null; if (k === A.LV) A.go(A.PRE ? 'be-mam' : 'hom-nay'); else A.setLevel(k); }));
+      main.querySelectorAll('[data-crs]').forEach((b) => (b.onclick = () => { const k = b.dataset.crs; CS.test = null; if (k === A.LV) home(); else A.setLevel(k); }));
       return;
     }
     const all = list(), cur = all.find((x) => x.k === A.LV), cf = FAMS.find((f) => f.id === (cur && cur.fam)) || FAMS[0];
-    const q = fold(CS.q.trim());
-    const match = (x) => (CS.fam === 'all' || x.fam === CS.fam) && (!q || fold(x.name + ' ' + x.desc + ' ' + x.tag).includes(q));
-    const fams = FAMS.map((f) => ({ f, items: all.filter((x) => x.fam === f.id && match(x)), soon: SOON.filter((s) => s[2] === f.id && (CS.fam === 'all' || CS.fam === f.id) && (!q || fold(s[1]).includes(q))) }))
-      .filter((g) => g.items.length || g.soon.length);
+    const show = (id) => CS.fam === 'all' || CS.fam === id;
+    const fams = FAMS.filter((f) => show(f.id)).map((f) => ({ f, items: all.filter((x) => x.fam === f.id), soon: SOON.filter((s) => s[2] === f.id) })).filter((g) => g.items.length || g.soon.length);
+    const recName = PT.rec && A.LEVELS[PT.rec];
+    const testBox = PT.rec && recName
+      ? `<section class="crs-pt done"><span class="crs-ic" aria-hidden="true">${E('🧪')}</span><div><b>Kết quả test: nên học ${esc(recName)}</b><small class="muted">Làm ngày ${esc(PT.at.split('-').reverse().join('/'))}</small></div>
+          <div class="crs-pt-acts">${PT.rec !== A.LV ? `<button class="btn sm primary" data-crs="${PT.rec}">Học ${esc(recName)} →</button>` : ''}<button class="btn sm ghost" data-x="pt">Làm lại</button></div></section>`
+      : PT.skip ? ''
+      : `<section class="crs-pt"><span class="crs-ic" aria-hidden="true">${E('🧪')}</span><div><b>Chưa biết nên học khóa nào?</b><small class="muted">Làm bài test 3–5 phút để web gợi ý khóa vừa sức. Không bắt buộc.</small></div>
+          <div class="crs-pt-acts"><button class="btn sm primary" data-x="pt">Làm bài test</button><button class="btn sm ghost" data-x="pt-skip">Bỏ qua</button></div></section>`;
     main.innerHTML = `<div class="view crs-view">
-      <div class="sec-h"><div><div class="eyebrow">Khóa học</div><h2>Chọn khóa học phù hợp</h2>
-        <span class="muted">${all.length} khóa học miễn phí. Đổi khóa bất cứ lúc nào: XP, chuỗi ngày và từ đã thuộc vẫn giữ nguyên.</span></div></div>
-      <ol class="crs-how" aria-label="Cách bắt đầu"><li><b>Chọn khóa</b><span>Chưa biết trình độ? Bấm 🧪 Test trình độ.</span></li>
-        <li><b>Bấm Bắt đầu</b><span>Web mở màn <i>Hôm nay</i> với bài của ngày.</span></li>
-        <li><b>Làm lần lượt từng bước</b><span>Xong bước nào, thanh xanh phía trên chỉ bước tiếp theo.</span></li></ol>
+      <div class="sec-h"><div><div class="eyebrow">Chọn khóa học</div><h2>Bạn muốn học gì?</h2>
+        <span class="muted">${all.length} khóa miễn phí. Đổi khóa lúc nào cũng được: điểm, chuỗi ngày và từ đã thuộc vẫn giữ nguyên.</span></div></div>
       ${cur ? `<section class="crs-now" style="--cc:${cf.c};--cs:${cf.s}"><span class="crs-ic big" aria-hidden="true">${cic(cur)}</span>
-        <div><div class="eyebrow">Đang học</div><h3>${esc(cur.name)}</h3><p class="muted">${esc(cur.desc)}</p>
+        <div><div class="eyebrow">Đang học</div><h3>${esc(cur.name)}</h3>
           <span class="crs-bar"><i style="width:${Math.max(3, cur.pct)}%"></i></span><small class="muted">Đã học ${cur.learned}/${cur.words} từ (${cur.pct}%)</small></div>
-        <button class="btn primary" data-go="${A.PRE ? 'be-mam' : 'hom-nay'}">Học tiếp →</button></section>` : ''}
-      <div class="crs-tools">
-        <div class="chips" role="group" aria-label="Lọc theo nhóm"><button class="chip" data-cf="all" aria-pressed="${CS.fam === 'all'}">Tất cả</button>${FAMS.filter((f) => all.some((x) => x.fam === f.id)).map((f) => `<button class="chip" data-cf="${f.id}" aria-pressed="${CS.fam === f.id}"><span aria-hidden="true">${f.ic}</span> ${f.name}</button>`).join('')}</div>
-        <input class="crs-q" type="search" placeholder="Tìm khóa học: trẻ em, TOEIC, B1…" aria-label="Tìm khóa học" value="${esc(CS.q)}">
-      </div>
-      ${CS.fam === 'all' && A.GRAMMAR && A.GRAMMAR.length && (!q || fold('ngu phap grammar thi cau bi dong menh de quan he gioi tu phrasal verbs a1 a2 b1 b2').includes(q)) ? ((G, gd) => `<section class="crs-fam">
-        <div class="crs-fh" style="--cc:#6C4FD8"><h3><span aria-hidden="true">📐</span> Ngữ pháp</h3><span class="muted">Chương trình riêng, học song song với mọi khóa</span></div>
-        <div class="crs-grid"><div class="crs" style="--cc:#6C4FD8;--cs:#EFEAFF"><span class="crs-ic" aria-hidden="true">${A.emo ? A.emo('📐') : '📐'}</span>
-          <span class="crs-b"><b>Ngữ pháp tiếng Anh</b><small class="crs-tag">${G.length} bài · A1 → B2 · ${A.GRAMMAR_SECS.length} nhóm chủ điểm</small><span class="crs-d">Từ các thì cơ bản đến câu bị động, câu tường thuật, mệnh đề quan hệ, giới từ, cụm động từ. Mỗi bài có giải thích tiếng Việt, câu ví dụ có đọc mẫu và 6 câu luyện tập.</span>
-          <span class="crs-bar"><i style="width:${Math.max(3, Math.round(gd / G.length * 100))}%"></i></span><small class="muted">Đã xong ${gd}/${G.length} bài</small></span>
-          <span class="crs-acts"><button class="crs-go" data-go="ngu-phap">${gd ? 'Học tiếp →' : 'Bắt đầu →'}</button></span></div></div></section>`)(A.GRAMMAR, A.GRAMMAR.filter((x) => A.S.fin['gram:' + x.id]).length) : ''}
-      ${CS.fam === 'all' && (!q || fold('phonics easy doc theo am chu cai phien am ipa bang chu cai danh van dong tu bat quy tac irregular verbs v2 v3 be tre em nguoi lon').includes(q)) ? `<section class="crs-fam">
-        <div class="crs-fh" style="--cc:#2FA34A"><h3><span aria-hidden="true">🔤</span> Kỹ năng đọc</h3><span class="muted">Học song song với mọi khóa, không đổi khóa đang học</span></div>
-        <div class="crs-grid">${window.PH_STATIONS ? `<div class="crs" style="--cc:#2FA34A;--cs:#E9FFD9"><span class="crs-ic" aria-hidden="true">${A.emo ? A.emo('🚂') : '🚂'}</span>
-          <span class="crs-b"><b>Phonics Easy</b><small class="crs-tag">Đọc theo âm · 5 chặng · ${Object.keys(window.PH_LESSONS || {}).length} bài đã mở</small><span class="crs-d">Học đọc theo âm cùng Bé Mầm và chuyến tàu Easy Express: nhìn chữ đọc được từ. Cho bé từ 4 tuổi và người lớn mới bắt đầu.</span></span>
-          <span class="crs-acts"><button class="crs-go" data-go="phonics">Lên tàu →</button></span></div>` : ''}
-          <div class="crs" style="--cc:#2FA34A;--cs:#E9FFD9"><span class="crs-ic" aria-hidden="true">${A.emo ? A.emo('🔤') : '🔤'}</span>
-          <span class="crs-b"><b>Chữ cái & phiên âm</b><small class="crs-tag">26 chữ cái · 44 âm IPA · luyện tập</small><span class="crs-d">Bảng chữ cái, đánh vần tên và email, đọc phiên âm IPA, đuôi -s/-es, -ed. Dùng chung cho mọi khóa.</span></span>
-          <span class="crs-acts"><button class="crs-go" data-go="bang-chu-cai">Mở bảng →</button></span></div>
-          <div class="crs" style="--cc:#2FA34A;--cs:#E9FFD9"><span class="crs-ic" aria-hidden="true">${A.emo ? A.emo('📋') : '📋'}</span>
-          <span class="crs-b"><b>Động từ bất quy tắc</b><small class="crs-tag">${(window.A1_IRR || '').trim().split('\n').length} động từ · V1, V2, V3 · luyện tập</small><span class="crs-d">Bảng đầy đủ có nghĩa tiếng Việt, nghe phát âm, học theo nhóm dễ nhớ (cut – cut – cut, buy – bought – bought…) và luyện gõ V2, V3.</span></span>
-          <span class="crs-acts"><button class="crs-go" data-go="dong-tu-bat-quy-tac">Mở bảng →</button></span></div></div></section>` : ''}
-      ${fams.length ? fams.map(({ f, items, soon }) => `<section class="crs-fam">
-        <div class="crs-fh" style="--cc:${f.c}"><h3><span aria-hidden="true">${f.ic}</span> ${f.name}</h3><span class="muted">${f.desc}</span></div>
-        <div class="crs-grid">${items.map((x) => card(x, f)).join('')}${soon.map(([ic, n]) => `<div class="crs soon" style="--cc:${f.c};--cs:${f.s}"><span class="crs-ic" aria-hidden="true">${A.emo ? A.emo(ic) : ic}</span><span class="crs-b"><b>${esc(n)}</b><span class="crs-d">Đang chuẩn bị</span></span><span class="crs-go">Sắp có</span></div>`).join('')}</div>
-      </section>`).join('') : '<p class="muted">Không tìm thấy khóa học phù hợp.</p>'}
+        <button class="btn primary" data-x="home">Học tiếp →</button></section>` : ''}
+      ${testBox}
+      <div class="chips crs-chips" role="group" aria-label="Lọc theo nhóm"><button class="chip" data-cf="all" aria-pressed="${CS.fam === 'all'}">Tất cả</button>${[...FAMS.filter((f) => all.some((x) => x.fam === f.id)), XF].map((f) => `<button class="chip" data-cf="${f.id}" aria-pressed="${CS.fam === f.id}"><span aria-hidden="true">${E(f.ic)}</span> ${f.name}</button>`).join('')}${PT.skip ? `<button class="chip" data-x="pt"><span aria-hidden="true">${E('🧪')}</span> Test trình độ</button>` : ''}</div>
+      ${fams.map(({ f, items, soon }) => `<section class="crs-fam">
+        <div class="crs-fh" style="--cc:${f.c}"><h3><span aria-hidden="true">${E(f.ic)}</span> ${f.name}</h3><span class="muted">${f.desc}</span></div>
+        <div class="crs-grid">${items.map((x) => card(x, f)).join('')}${soon.map(([ic, n]) => `<div class="crs soon" style="--cc:${f.c};--cs:${f.s}"><span class="crs-ic" aria-hidden="true">${E(ic)}</span><span class="crs-b"><b>${esc(n)}</b><span class="crs-d">Đang chuẩn bị</span></span><span class="crs-go">Sắp có</span></div>`).join('')}</div>
+      </section>`).join('')}
+      ${show('extra') ? `<section class="crs-fam"><div class="crs-fh" style="--cc:${XF.c}"><h3><span aria-hidden="true">${E(XF.ic)}</span> ${XF.name}</h3><span class="muted">${XF.desc}</span></div>
+        <div class="crs-grid">${extras().map(xcard).join('')}</div></section>` : ''}
     </div>`;
-    main.querySelectorAll('[data-cf]').forEach((b) => (b.onclick = () => { CS.fam = b.dataset.cf; A.R['khoa-hoc'](main); }));
-    const inp = main.querySelector('.crs-q');
-    inp.oninput = () => { CS.q = inp.value; const pos = inp.selectionStart; A.R['khoa-hoc'](main); const n = main.querySelector('.crs-q'); n.focus(); n.setSelectionRange(pos, pos); };
-    main.querySelectorAll('[data-crs]').forEach((b) => (b.onclick = () => { if (b.dataset.crs === A.LV) A.go(A.PRE ? 'be-mam' : 'hom-nay'); else A.setLevel(b.dataset.crs); }));
-    main.querySelectorAll('[data-test]').forEach((b) => (b.onclick = () => { startTest(b.dataset.test); A.R['khoa-hoc'](main); scrollTo(0, 0); }));
+    main.querySelectorAll('[data-cf]').forEach((b) => (b.onclick = () => { CS.fam = b.dataset.cf; rr(); }));
+    main.querySelectorAll('[data-crs]').forEach((b) => (b.onclick = () => { if (b.dataset.crs === A.LV) home(); else A.setLevel(b.dataset.crs); }));
+    main.querySelectorAll('[data-x="pt"]').forEach((b) => (b.onclick = () => { CS.test = { who: 1 }; rr(); scrollTo(0, 0); }));
+    const sk = main.querySelector('[data-x="pt-skip"]'); if (sk) sk.onclick = () => { PT = { skip: 1 }; savePT(); rr(); };
+    const hm = main.querySelector('[data-x="home"]'); if (hm) hm.onclick = home;
   };
 })(window.TA1APP);

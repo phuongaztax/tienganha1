@@ -267,7 +267,7 @@
 
   /* ---------- khung giao diện ---------- */
   const VIEWS = [
-    ['khoa-hoc', 'Khóa học'], ['hom-nay', 'Hôm nay'], ['be-mam', 'Bé Mầm Tí Hon'], ['lo-trinh', 'Lộ trình'], ['tu-vung', 'Từ vựng'], ['ngu-phap', 'Ngữ pháp'], ['bang-chu-cai', 'Chữ cái & phiên âm'], ['dong-tu-bat-quy-tac', 'Động từ bất quy tắc'], ['phonics', 'Phonics Easy'], ['tro-choi', 'Trò chơi'], ['to-mau', 'Tô màu'],
+    ['khoa-hoc', 'Chọn khóa học'], ['hom-nay', 'Hôm nay'], ['be-mam', 'Bé Mầm Tí Hon'], ['lo-trinh', 'Lộ trình'], ['tu-vung', 'Từ vựng'], ['ngu-phap', 'Ngữ pháp'], ['bang-chu-cai', 'Chữ cái & phiên âm'], ['dong-tu-bat-quy-tac', 'Động từ bất quy tắc'], ['phonics', 'Phonics Easy'], ['tro-choi', 'Trò chơi'], ['to-mau', 'Tô màu'],
     ['nghe', 'Nghe hiểu'], ['chinh-ta', 'Chính tả'], ['truyen', 'Truyện ngắn'], ['giao-tiep', 'Giao tiếp'], ['thi-thu', 'Thi thử'], ['doi-qua', 'Đổi quà'],
     ['phat-am', 'Phát âm'], ['on-tap', 'Ôn tập'], ['xep-hang', 'Xếp hạng'], ['thanh-tich', 'Thành tích'],
     // không thuộc nhóm menu nào: mở từ chân trang, Cài đặt, hộp đăng ký (views-help.js)
@@ -312,7 +312,7 @@
     const st = A.curStreak();
     A.$('[data-x="streak"]').textContent = st;
     A.$('[data-x="streak-pill"]').classList.toggle('cold', !st);
-    if (A.levelOf) { const lv = A.levelOf(A.S.xp); A.$('[data-x="lv"]').textContent = lv.L; A.$('[data-x="lv-ic"]').textContent = A.rankOf(lv.L)[2];
+    if (A.levelOf) { const lv = A.levelOf(A.S.xp); A.$('[data-x="lv"]').textContent = lv.L; A.$('[data-x="lv-ic"]').innerHTML = A.emo ? A.emo(A.rankOf(lv.L)[2]) : A.rankOf(lv.L)[2];
       A.$('[data-x="lv-bar"]').style.width = (lv.pct * 100) + '%'; }
   };
   A.route = () => {
@@ -421,13 +421,13 @@
     root.innerHTML = `
       <div class="top"><div class="inner">
         <div class="bar">
-          <button class="brand" data-go="hom-nay" aria-label="Về trang Hôm nay">${A.mascot ? A.mascot('hi', 38) : ''}<span class="bt">${esc(CFG.title || 'Học Tiếng Anh Easy')}</span></button>
-          <button class="lvl crsbtn" data-go="khoa-hoc" title="Xem và đổi khóa học" aria-label="Khóa học đang học: ${esc(A.LVN)}. Bấm để xem tất cả khóa học"><span class="cb-ic" aria-hidden="true">🎓</span><span class="cb-t"><small>Khóa học</small><b class="lvf">${esc(A.LVN)}</b><b class="lvs" aria-hidden="true">${A.TOEIC ? 'TOEIC' : A.PRE ? 'Tí Hon' : A.PROF ? esc({ it: 'IT', gt: 'GT' }[A.LV] || A.LVN) : esc(A.LVN.slice(0, 2).toUpperCase())}</b></span><span class="lva" aria-hidden="true">▾</span></button>
+          <button class="brand" data-go="hom-nay" aria-label="Về trang Hôm nay"><img class="logo" src="/assets/img/logo-96.webp" alt="" width="40" height="40"><span class="bt">${esc(CFG.title || 'Học Tiếng Anh Easy')}</span></button>
+          <button class="lvl crsbtn" data-go="khoa-hoc" title="Chọn khóa học" aria-label="Đang học khóa ${esc(A.LVN)}. Bấm để chọn khóa học khác"><span class="cb-ic" aria-hidden="true">${A.emo ? A.emo('🎓') : '🎓'}</span><span class="cb-t"><small>Chọn khóa học</small><b class="lvf">${esc(A.LVN)}</b><b class="lvs" aria-hidden="true">${A.TOEIC ? 'TOEIC' : A.PRE ? 'Tí Hon' : A.PROF ? esc({ it: 'IT', gt: 'GT' }[A.LV] || A.LVN) : esc(A.LVN.slice(0, 2).toUpperCase())}</b></span><span class="lva" aria-hidden="true">▾</span></button>
           <nav class="gnav" aria-label="Mục chính"></nav>
           <div class="pills">
-            <span class="pill fire" data-x="streak-pill" title="Chuỗi ngày học liên tiếp"><span aria-hidden="true">🔥</span><span data-x="streak">0</span></span>
-            <button class="pill lvp" data-go="thanh-tich" title="Cấp độ và thành tích"><span data-x="lv-ic" aria-hidden="true">🌱</span><span class="hide-s">Cấp </span><span data-x="lv">1</span><span class="lvmini"><i data-x="lv-bar"></i></span></button>
-            <span class="pill xp hide-s" title="Tổng điểm kinh nghiệm"><span aria-hidden="true">⚡</span><span data-x="xp">0</span></span>
+            <span class="pill fire" data-x="streak-pill" title="Chuỗi ngày học liên tiếp"><span aria-hidden="true">${A.emo ? A.emo('🔥') : '🔥'}</span><span data-x="streak">0</span></span>
+            <button class="pill lvp" data-go="thanh-tich" title="Cấp độ và thành tích"><span data-x="lv-ic" aria-hidden="true">${A.emo ? A.emo('🌱') : '🌱'}</span><span class="hide-s">Cấp </span><span data-x="lv">1</span><span class="lvmini"><i data-x="lv-bar"></i></span></button>
+            <span class="pill xp hide-s" title="Tổng điểm kinh nghiệm"><span aria-hidden="true">${A.emo ? A.emo('⚡') : '⚡'}</span><span data-x="xp">0</span></span>
             ${userBox()}
             <button class="icon-btn" data-x="open-settings" aria-label="Cài đặt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button>
           </div>
