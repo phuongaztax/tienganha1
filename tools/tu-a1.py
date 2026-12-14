@@ -41,6 +41,9 @@ GHEP = {
     'mao-tu': [('dai-tu/this', (0, 0, 382, 512)), ('dai-tu/that', (392, 0, 779, 512)), ('dai-tu/these', (789, 0, 1163, 512)),
                ('dai-tu/those', (1172, 0, 1536, 512)), ('dai-tu/a', (0, 528, 492, 1014)), ('dai-tu/an', (503, 528, 965, 1014)),
                ('dai-tu/the', (975, 528, 1536, 1014))],
+    # 12 đại từ: lưới 4 cột × 3 hàng dưới dải tiêu đề
+    'dai-tu': [('dai-tu/' + w, (x0, y0, x1, y1)) for (y0, y1), row in zip(((104, 412), (420, 697), (703, 1018)), (('I', 'you', 'he', 'she'), ('it', 'we', 'they', 'me'), ('him', 'her', 'us', 'them')))
+               for (x0, x1), w in zip(((4, 383), (389, 766), (771, 1149), (1154, 1533)), row)],
 }
 ghep = {}
 for name, boxes in GHEP.items():
@@ -48,7 +51,7 @@ for name, boxes in GHEP.items():
     if not os.path.exists(p): continue
     im = Image.open(p).convert('RGB')
     for k, box in boxes:
-        f = 'a1/' + k.split('/', 1)[1].replace(' ', '-')
+        f = 'a1/' + k.split('/', 1)[1].replace(' ', '-').lower()
         out = os.path.join(IMGROOT, 'words', f + '.webp')
         square(im.crop(box), 480).save(out, 'WEBP', quality=86)
         ghep[k] = f'words/{f}.webp'
