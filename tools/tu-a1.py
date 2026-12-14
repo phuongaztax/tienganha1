@@ -54,6 +54,12 @@ GHEP = {
         ((586, 828), ((4, 283), (287, 531), (535, 777), (781, 1043), (1047, 1303), (1307, 1533)), ('then', 'together', 'maybe', 'probably', 'quickly', 'hard')),
         ((830, 1020), ((70, 435), (439, 765), (769, 1121), (1125, 1483)), ('so', 'not', 'tinh-tu-2/possible', 'tinh-tu-2/extra')))
         for (x0, x1), w in zip(xs, row)],
+    # 17 lượng từ: hàng 6 – 5 – 6
+    'luong-tu': [('dai-tu/' + w, (x0, y0, x1, y1)) for (y0, y1), xs, row in (
+        ((98, 402), ((4, 281), (285, 531), (535, 778), (782, 1031), (1035, 1286), (1290, 1533)), ('some', 'any', 'every', 'each', 'all', 'both')),
+        ((408, 712), ((4, 302), (306, 598), (602, 898), (902, 1196), (1200, 1533)), ('other', 'another', 'many', 'much', 'a lot of')),
+        ((718, 1018), ((4, 264), (268, 508), (512, 770), (774, 1026), (1030, 1280), (1284, 1533)), ('few', 'little', 'more', 'most', 'enough', 'else')))
+        for (x0, x1), w in zip(xs, row)],
 }
 ghep = {}
 for name, boxes in GHEP.items():
