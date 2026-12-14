@@ -5,6 +5,11 @@
   "chao-hoi/yes": "pre/yes.webp",
   "chao-hoi/no": "pre/no.webp",
   "chao-hoi/friend": "pre/friend.webp",
+  "so-dem/one": "pre/one.webp",
+  "so-dem/two": "pre/two.webp",
+  "so-dem/three": "pre/three.webp",
+  "so-dem/four": "pre/four.webp",
+  "so-dem/five": "pre/five.webp",
   "mau-sac/red": "pre/red.webp",
   "mau-sac/blue": "pre/blue.webp",
   "mau-sac/green": "pre/green.webp",
@@ -181,6 +186,7 @@
   "giao-thong/holiday": "words/mv-the-thao/holiday.webp",
   "giao-thong/beach": "words/st-the-thao/beach.webp",
   "giao-thong/left": "words/mv-duong-di/left.webp",
+  "giao-thong/right": "words/mv-duong-di/right.webp",
   "giao-thong/straight": "words/mv-tinh-tu/straight.webp",
   "nghe-nghiep/job": "words/mv-nghe-nghiep/job.webp",
   "nghe-nghiep/teacher": "pre/teacher.webp",
@@ -303,6 +309,7 @@
   "tinh-tu/new": "words/st-tinh-tu/new.webp",
   "tinh-tu/early": "words/fl-thoi-gian/early.webp",
   "tinh-tu/late": "words/fl-thoi-gian/late.webp",
+  "tinh-tu/important": "words/fl-tinh-tu/important.webp",
   "tinh-tu/famous": "words/fl-tinh-tu/famous.webp",
   "gioi-tu/in": "words/st-vi-tri/in.webp",
   "gioi-tu/on": "words/st-vi-tri/on.webp",
@@ -385,6 +392,7 @@
   "dong-tu-2/love": "cam-xuc/love",
   "tinh-tu/open": "mua-sam/open",
   "dong-tu-3/plan": "cuoc-song/plan",
+  "tinh-tu-2/wrong": "tinh-tu/wrong",
   "a1-ox-01/lie": "dong-tu-3/lie"
  },
  "sheets": [
@@ -1721,6 +1729,91 @@
     "a1/policeman",
     "a1/thank",
     "a1/wake"
+   ]
+  },
+  {
+   "f": "a1-42",
+   "cols": 3,
+   "rows": 4,
+   "keys": [
+    "so-dem/zero",
+    "so-dem/six",
+    "so-dem/seven",
+    "so-dem/eight",
+    "so-dem/nine",
+    "so-dem/ten",
+    "quan-ao/size",
+    "thoi-gian/half",
+    "thoi-tiet/degree",
+    "mua-sam/dong",
+    "mua-sam/dollar",
+    "tinh-tu/right"
+   ],
+   "files": [
+    "a1/zero",
+    "a1/six",
+    "a1/seven",
+    "a1/eight",
+    "a1/nine",
+    "a1/ten",
+    "a1/size",
+    "a1/half",
+    "a1/degree",
+    "a1/dong",
+    "a1/dollar",
+    "a1/right"
+   ]
+  },
+  {
+   "f": "a1-43",
+   "cols": 3,
+   "rows": 4,
+   "keys": [
+    "tinh-tu/wrong",
+    "tinh-tu/same",
+    "tinh-tu/different",
+    "quoc-gia/Vietnam",
+    "quoc-gia/England",
+    "quoc-gia/the UK",
+    "quoc-gia/the USA",
+    "quoc-gia/America",
+    "quoc-gia/Australia",
+    "quoc-gia/China",
+    "quoc-gia/Japan",
+    "quoc-gia/Korea"
+   ],
+   "files": [
+    "a1/wrong",
+    "a1/same",
+    "a1/different",
+    "a1/vietnam",
+    "a1/england",
+    "a1/the-uk",
+    "a1/the-usa",
+    "a1/america",
+    "a1/australia",
+    "a1/china",
+    "a1/japan",
+    "a1/korea"
+   ]
+  },
+  {
+   "f": "a1-44",
+   "cols": 3,
+   "rows": 4,
+   "keys": [
+    "quoc-gia/France",
+    "quoc-gia/Thailand",
+    "do-an-2/pound",
+    "do-an-2/euro",
+    "do-an-2/cent"
+   ],
+   "files": [
+    "a1/france",
+    "a1/thailand",
+    "a1/pound",
+    "a1/euro",
+    "a1/cent"
    ]
   }
  ]
