@@ -30,6 +30,7 @@
     "de-bai-tu-a1": "node tools/de-bai-tu-a1.mjs",
     "tu-a1": "python tools/tu-a1.py",
     "de-bai-de-thi": "node tools/de-bai-de-thi.mjs",
-    "de-thi-tam": "python tools/de-thi-tam.py"
+    "de-thi-tam": "python tools/de-thi-tam.py",
+    "indexnow": "node tools/indexnow.mjs"
   }
 }

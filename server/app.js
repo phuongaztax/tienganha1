@@ -504,8 +504,16 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
   }
 
   /* ---------- trang và file tĩnh ---------- */
+  // Gắn ?v=<thời điểm sửa file> vào JS/CSS của trang chủ: trình duyệt được lưu 1 năm (serveStatic), sửa file thì v đổi nên tải bản mới
+  const ASSET_RE = /(src|href)="(\/assets\/[^"?]+\.(?:js|css))"/g;
+  async function versioned(html) {
+    const list = [...new Set([...html.matchAll(ASSET_RE)].map((m) => m[2]))], v = {};
+    await Promise.all(list.map(async (p) => { const st = await stat(path.join(publicDir, p)).catch(() => null); if (st) v[p] = Math.floor(st.mtimeMs / 1000).toString(36); }));
+    return html.replace(ASSET_RE, (m, a, p) => (v[p] ? `${a}="${p}?v=${v[p]}"` : m));
+  }
+
   async function serveIndex(req, res) {
-    const html = await readFile(path.join(publicDir, 'index.html'), 'utf8');
+    const html = await versioned(await readFile(path.join(publicDir, 'index.html'), 'utf8'));
     const u = currentUser(req);
     const cfg = {
       rest: '/api/', title,
@@ -538,7 +546,8 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
     return true;
   }
 
-  async function serveStatic(req, res, pathname) {
+  const LONG = new Set(['.webp', '.png', '.jpg', '.jpeg', '.gif', '.svg', '.ico', '.mp3', '.woff2']);
+  async function serveStatic(req, res, pathname, search = '') {
     let rel;
     try { rel = decodeURIComponent(pathname); } catch { throw new HttpError(404, 'not_found', ''); }
     if (rel.includes('\0') || rel.split('/').some((s) => s.startsWith('.'))) throw new HttpError(404, 'not_found', '');
@@ -548,7 +557,10 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
     if (!st || !st.isFile()) throw new HttpError(404, 'not_found', '');
     const mtime = new Date(Math.floor(st.mtimeMs / 1000) * 1000);
     const since = Date.parse(req.headers['if-modified-since'] || '');
-    const headers = { 'Cache-Control': 'no-cache', 'Last-Modified': mtime.toUTCString() };
+    // file có ?v= (đã gắn phiên bản) lưu 1 năm; hình, âm thanh lưu 1 ngày; còn lại hỏi lại máy chủ mỗi lần
+    const ext = path.extname(file).toLowerCase();
+    const cc = /[?&]v=/.test(search) ? 'public, max-age=31536000, immutable' : LONG.has(ext) ? 'public, max-age=86400' : 'no-cache';
+    const headers = { 'Cache-Control': cc, 'Last-Modified': mtime.toUTCString() };
     if (since && mtime.getTime() <= since) { res.writeHead(304, headers); res.end(); return; }
     res.writeHead(200, { ...headers, 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Content-Length': st.size });
     if (req.method === 'HEAD') { res.end(); return; }
@@ -568,7 +580,7 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
       if (url.pathname === '/robots.txt') return serveSeo(req, res, 'robots');
       if (url.pathname === '/sitemap.xml') return serveSeo(req, res, 'sitemap');
       if (!url.pathname.startsWith('/assets/') && servePage(req, res, url.pathname)) return;
-      return await serveStatic(req, res, url.pathname);
+      return await serveStatic(req, res, url.pathname, url.search);
     } catch (e) {
       const known = e instanceof HttpError;
       if (!known) console.error(e);
