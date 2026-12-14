@@ -47,6 +47,13 @@ GHEP = {
     # 9 từ để hỏi: lưới 3 × 3 dưới dải tiêu đề
     'tu-de-hoi': [('gioi-tu/' + w, (x0, y0, x1, y1)) for (y0, y1), row in zip(((104, 402), (408, 694), (700, 1020)), (('what', 'who', 'where'), ('when', 'why', 'how'), ('which', 'how many', 'how old')))
                   for (x0, x1), w in zip(((4, 504), (509, 1008), (1013, 1533)), row)],
+    # 22 trạng từ (possible, extra thuộc Tính từ mở rộng): 3 hàng × 6 + hàng cuối 4, cột mỗi hàng lệch nhau
+    'trang-tu': [(w if '/' in w else 'trang-tu/' + w, (x0, y0, x1, y1)) for (y0, y1), xs, row in (
+        ((88, 342), ((4, 281), (285, 521), (525, 779), (783, 1028), (1032, 1285), (1289, 1533)), ('also', 'too', 'very', 'really', 'quite', 'just')),
+        ((344, 584), ((4, 254), (258, 512), (516, 773), (777, 1041), (1045, 1289), (1293, 1533)), ('only', 'still', 'even', 'again', 'soon', 'later')),
+        ((586, 828), ((4, 283), (287, 531), (535, 777), (781, 1043), (1047, 1303), (1307, 1533)), ('then', 'together', 'maybe', 'probably', 'quickly', 'hard')),
+        ((830, 1020), ((70, 435), (439, 765), (769, 1121), (1125, 1483)), ('so', 'not', 'tinh-tu-2/possible', 'tinh-tu-2/extra')))
+        for (x0, x1), w in zip(xs, row)],
 }
 ghep = {}
 for name, boxes in GHEP.items():
