@@ -1,4 +1,4 @@
-/* Màn hình: Luyện thi (#luyen-thi, Luyện → Luyện thi, thẻ trong Chọn khóa học). Gom đề thi thử của MỌI khóa: màn chính chia nhóm
+/* Màn hình: Đề thi thử (#luyen-thi, Luyện → Đề thi thử, thẻ đầu nhóm Luyện thi trong Chọn khóa học). Gom đề thi thử của MỌI khóa: màn chính chia nhóm
    (Cambridge người lớn, trẻ em, TOEIC, kiểm tra cuối khóa), chọn một khóa thì vào danh sách đề của khóa đó mà không đổi khóa đang học.
    #thi-thu (link cũ) mở thẳng đề của khóa đang học. Dữ liệu: window.<MÃ>_EXAMS (định dạng ghi ở đầu data/starters/exam-st.js, data/a1/exam-a1.js).
    Làm từng phần, bấm "Kiểm tra" để xem đúng/sai, hết đề thì chấm điểm theo kỹ năng (1–5 sao) và lưu điểm cao nhất vào A.S.exams. */
@@ -225,14 +225,14 @@
   function list(main, rr) {
     if (!C.exams.length) {
       main.innerHTML = `<div class="view">
-        <div class="sec-h"><div><button class="back" data-x="hub">← Luyện thi</button><div class="eyebrow">Luyện thi ${esc(C.name)}</div><h2>Kỳ thi cho trình độ ${esc(C.name)}</h2></div></div>
+        <div class="sec-h"><div><button class="back" data-x="hub">← Đề thi thử</button><div class="eyebrow">Đề thi thử ${esc(C.name)}</div><h2>Kỳ thi cho trình độ ${esc(C.name)}</h2></div></div>
         <p class="muted">Đề thi thử cho trình độ này đang được soạn. Trong lúc chờ, hãy tìm hiểu kỳ thi thật bên dưới và luyện đều Ôn tập, Nghe hiểu, Ngữ pháp.</p>
         ${infoHtml(true)}</div>`;
       hubBack(main); return;
     }
     const st = store();
     main.innerHTML = `<div class="view">
-      <div class="sec-h"><div><button class="back" data-x="hub">← Luyện thi</button><div class="eyebrow">Luyện thi ${esc(C.name)}</div><h2>Làm bài thi như thật</h2></div></div>
+      <div class="sec-h"><div><button class="back" data-x="hub">← Đề thi thử</button><div class="eyebrow">Đề thi thử ${esc(C.name)}</div><h2>Làm bài thi như thật</h2></div></div>
       <p class="muted">${C.toeic ? 'Mỗi đề mô phỏng đủ 7 phần của bài thi TOEIC: 🎧 Nghe (phần 1–4) và 📖 Đọc (phần 5–7), ít câu hơn đề thật. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án và lời thoại. Hết đề có <b>điểm ước tính</b> theo thang 990.' : C.prof ? 'Mỗi giai đoạn (cơ bản, tiêu chuẩn, nâng cao) có một bài kiểm tra gồm các tình huống công việc thật: 🎧 nghe cuộc gọi, 📖 đọc chứng từ và email, ✍️ viết email, 🗣️ trả lời câu hỏi. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án. Đây là bài tự luyện, không phải kỳ thi cấp chứng chỉ.' : C.kid ? 'Mỗi đề có 3 kỹ năng: 🎧 Nghe, 📖 Đọc & Viết, 🗣️ Nói. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án. Hết đề, mỗi kỹ năng được chấm từ 1 đến 5 sao.' : 'Mỗi đề mô phỏng bài thi Cambridge ' + (C.exams[0] && C.exams[0].cam ? '' : '(mức dễ hơn, để làm quen) ') + 'với 4 kỹ năng: 🎧 Nghe, 📖 Đọc, ✍️ Viết, 🗣️ Nói, ít câu hơn đề thật. Làm xong từng phần thì bấm <b>Kiểm tra</b> để xem đáp án, lời thoại và bài mẫu.' + (C.exams[0] && C.exams[0].cam ? ' Hết đề có <b>điểm ước tính</b> theo thang Cambridge English Scale.' : '')} Làm xong đề lần đầu được <b>+40 XP</b>.</p>
       <div class="xlist">${C.exams.map((e) => { const b = st[e.id];
         return `<button class="card xcard" data-ex="${e.id}"><span class="xcic" aria-hidden="true">📝</span><span class="xct"><b>${esc(e.title)}</b>
@@ -294,7 +294,7 @@
         <span class="muted">${esc(CERT[lv] || '')}</span><span class="note">${ex.length ? `${ex.length} đề · đã làm ${done}/${ex.length}` : 'Thông tin kỳ thi thật'}</span></span>
         <span class="btn sm primary">${done ? 'Luyện tiếp' : 'Vào luyện'}</span></button>`; };
     main.innerHTML = `<div class="view">
-      <div class="sec-h"><div><div class="eyebrow">Luyện thi</div><h2>Đề thi thử cho mọi khóa</h2></div></div>
+      <div class="sec-h"><div><div class="eyebrow">Đề thi thử</div><h2>Đề thi thử cho mọi khóa</h2></div></div>
       <p class="muted">${total} đề mô phỏng đúng khuôn kỳ thi thật: Nghe, Đọc, Viết, Nói (TOEIC: Nghe và Đọc). Chọn kỳ thi bạn muốn luyện, không cần đổi khóa đang học. Mỗi đề có đáp án, lời thoại và điểm ước tính.</p>
       ${HUB.map(([ic, name, lvs]) => { const L = lvs.filter(hasExam); return L.length ? `<section class="xhub"><h3><span aria-hidden="true">${A.emo ? A.emo(ic) : ic}</span> ${esc(name)}</h3><div class="xlist">${L.map(card).join('')}</div></section>` : ''; }).join('')}</div>`;
     main.querySelectorAll('[data-lv]').forEach((b) => (b.onclick = () => { XS.lv = b.dataset.lv; EX.cur = null; A.R['luyen-thi'](main); window.scrollTo(0, 0); }));

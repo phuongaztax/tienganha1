@@ -132,15 +132,16 @@
       <span class="crs-b"><b>${esc(x.name)}${PT.rec === x.k ? ' <span class="crs-rec">Hợp với bạn</span>' : ''}</b><small class="crs-tag">${esc(x.tag)}</small><span class="crs-d">${esc(x.desc)}</span>
         ${x.learned ? `<span class="crs-bar" aria-label="Đã học ${x.pct}%"><i style="width:${Math.max(3, x.pct)}%"></i></span><small class="muted">Đã học ${x.learned}/${x.words} từ</small>` : ''}</span>
       <button class="crs-go" data-crs="${x.k}">${x.k === A.LV ? 'Đang học ✓' : x.learned ? 'Học tiếp →' : 'Bắt đầu →'}</button></div>`;
-  const xcard = ([ic, name, tag, desc, go, btn, done, total]) => `<div class="crs" style="--cc:${XF.c};--cs:${XF.s}"><span class="crs-ic" aria-hidden="true">${E(ic)}</span>
+  const xcard = ([ic, name, tag, desc, go, btn, done, total], f = XF) => `<div class="crs" style="--cc:${f.c};--cs:${f.s}"><span class="crs-ic" aria-hidden="true">${E(ic)}</span>
       <span class="crs-b"><b>${name}</b><small class="crs-tag">${tag}</small><span class="crs-d">${desc}</span>
         ${done ? `<span class="crs-bar"><i style="width:${Math.max(3, Math.round(done / total * 100))}%"></i></span><small class="muted">Đã xong ${done}/${total} bài</small>` : ''}</span>
       <button class="crs-go" data-go="${go}">${btn}</button></div>`;
+  // Đề thi thử của mọi khóa (#luyen-thi, views-exam.js): đứng đầu nhóm Luyện thi
+  const examCard = () => A.EXAM_TOTAL && A.EXAM_TOTAL() ? ['📝', 'Đề thi thử', `${A.EXAM_TOTAL()} đề · mọi khóa`, 'Đề mô phỏng Cambridge A1–C2, Starters, Movers, Flyers, TOEIC và bài kiểm tra các khóa chuyên ngành. Có đáp án, lời thoại, điểm ước tính.', 'luyen-thi', 'Vào làm đề →'] : null;
   const extras = () => {
     const G = A.GRAMMAR || [], gd = G.filter((x) => A.S.fin['gram:' + x.id]).length;
     return [
       G.length && ['📐', 'Ngữ pháp tiếng Anh', `${G.length} bài · A1 → B2`, 'Từ các thì cơ bản đến câu bị động, câu tường thuật, mệnh đề quan hệ, cụm động từ. Giải thích tiếng Việt, ví dụ có đọc mẫu, 6 câu luyện tập mỗi bài.', 'ngu-phap', gd ? 'Học tiếp →' : 'Bắt đầu →', gd, G.length],
-      A.EXAM_TOTAL && A.EXAM_TOTAL() && ['📝', 'Luyện thi', `${A.EXAM_TOTAL()} đề thi thử · mọi khóa`, 'Đề mô phỏng Cambridge A1–C2, Starters, Movers, Flyers, TOEIC và bài kiểm tra các khóa chuyên ngành. Có đáp án, lời thoại, điểm ước tính.', 'luyen-thi', 'Vào luyện →'],
       window.PH_STATIONS && ['🚂', 'Phonics Easy', 'Đọc theo âm · cho bé từ 4 tuổi và người mới bắt đầu', 'Nhìn chữ đọc được từ cùng chuyến tàu Easy Express.', 'phonics', 'Lên tàu →'],
       ['🔤', 'Chữ cái & phiên âm', '26 chữ cái · 44 âm IPA', 'Bảng chữ cái, đánh vần tên và email, đọc phiên âm, đuôi -s/-es, -ed.', 'bang-chu-cai', 'Mở →'],
       ['📋', 'Động từ bất quy tắc', `${(window.A1_IRR || '').trim().split('\n').length} động từ · V1, V2, V3`, 'Bảng đầy đủ có nghĩa, nghe phát âm, học theo nhóm dễ nhớ và luyện gõ.', 'dong-tu-bat-quy-tac', 'Mở →']
@@ -182,7 +183,7 @@
       <div class="chips crs-chips" role="group" aria-label="Lọc theo nhóm"><button class="chip" data-cf="all" aria-pressed="${CS.fam === 'all'}">Tất cả</button>${[...FAMS.filter((f) => all.some((x) => x.fam === f.id)), XF].map((f) => `<button class="chip" data-cf="${f.id}" aria-pressed="${CS.fam === f.id}"><span aria-hidden="true">${E(f.ic)}</span> ${f.name}</button>`).join('')}${PT.skip ? `<button class="chip" data-x="pt"><span aria-hidden="true">${E('🧪')}</span> Test trình độ</button>` : ''}</div>
       ${fams.map(({ f, items, soon }) => `<section class="crs-fam">
         <div class="crs-fh" style="--cc:${f.c}"><h3><span aria-hidden="true">${E(f.ic)}</span> ${f.name}</h3><span class="muted">${f.desc}</span></div>
-        <div class="crs-grid">${items.map((x) => card(x, f)).join('')}${soon.map(([ic, n]) => `<div class="crs soon" style="--cc:${f.c};--cs:${f.s}"><span class="crs-ic" aria-hidden="true">${E(ic)}</span><span class="crs-b"><b>${esc(n)}</b><span class="crs-d">Đang chuẩn bị</span></span><span class="crs-go">Sắp có</span></div>`).join('')}</div>
+        <div class="crs-grid">${f.id === 'exam' && examCard() ? xcard(examCard(), f) : ''}${items.map((x) => card(x, f)).join('')}${soon.map(([ic, n]) => `<div class="crs soon" style="--cc:${f.c};--cs:${f.s}"><span class="crs-ic" aria-hidden="true">${E(ic)}</span><span class="crs-b"><b>${esc(n)}</b><span class="crs-d">Đang chuẩn bị</span></span><span class="crs-go">Sắp có</span></div>`).join('')}</div>
       </section>`).join('')}
       ${show('extra') ? `<section class="crs-fam"><div class="crs-fh" style="--cc:${XF.c}"><h3><span aria-hidden="true">${E(XF.ic)}</span> ${XF.name}</h3><span class="muted">${XF.desc}</span></div>
         <div class="crs-grid">${extras().map(xcard).join('')}</div></section>` : ''}
