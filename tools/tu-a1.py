@@ -89,6 +89,25 @@ GHEP = {
         ((90, 418), ((4, 222), (226, 442), (446, 662), (666, 880), (884, 1098), (1102, 1316), (1320, 1533)), ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')),
         ((518, 766), C4, ('always', 'usually', 'often', 'sometimes')), ((772, 1020), C4, ('never', 'ever', 'once', 'twice'))],
         {d: 'thoi-gian' for d in ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')}),
+    'so-dem': bang('so-dem', [
+        ((90, 340), ((4, 178), (184, 352), (356, 524), (528, 696), (700, 864), (868, 1034), (1038, 1200), (1204, 1368), (1372, 1533)),
+         ('eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen')),
+        ((350, 636), ((4, 200), (206, 386), (392, 572), (578, 762), (768, 952), (958, 1142), (1148, 1334), (1340, 1533)),
+         ('twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety')),
+        ((648, 1018), ((4, 328), (334, 632), (638, 994), (1000, 1533)), ('hundred', 'thousand', 'million', 'number'))],
+        {w: 'thang-nam' for w in ('thirteen', 'fourteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'sixty', 'seventy', 'eighty', 'ninety', 'million')})
+        + [('van-phong/number', (1000, 648, 1533, 1018))],
+    'so-thu-tu': bang('thang-nam', [((108, 546), ((4, 388), (394, 770), (776, 1150), (1156, 1533)), ('first', 'second', 'third', 'fourth')),
+                                    ((556, 1018), None, ('fifth', 'last', 'next', 'quarter'))], {'first': 'so-dem', 'second': 'so-dem'}),
+    'bat-dinh': bang('dai-tu', [((100, 402), ((4, 392), (398, 774), (780, 1158), (1164, 1533)), ('everyone', 'everybody', 'everything', 'someone')),
+                                ((410, 708), None, ('somebody', 'something', 'anyone', 'anything')),
+                                ((714, 1018), None, ('nobody', 'nothing', 'no one', 'thing'))], {'no one': 'a1-ox-01'}),
+    'dong-tu': bang('dong-tu-1', [
+        ((92, 392), ((4, 262), (266, 516), (520, 770), (774, 1022), (1026, 1278), (1282, 1533)), ('be', 'have', 'do', 'know', 'think', 'understand')),
+        ((400, 690), None, ('need', 'get', 'use', 'can', 'try', 'let')),
+        ((698, 1018), ((4, 308), (312, 614), (618, 922), (926, 1228), (1232, 1533)), ('mean', 'meaning', 'have to', 'main', 'final'))],
+        {'get': 'dong-tu-2', 'use': 'dong-tu-2', 'can': 'dong-tu-2', 'try': 'dong-tu-2', 'let': 'dong-tu-3', 'mean': 'giao-tiep-y-kien',
+         'meaning': 'giao-tiep-y-kien', 'have to': 'a1-ox-01', 'main': 'tinh-tu-2', 'final': 'tinh-tu-2'}),
 }
 ghep = {}
 for name, boxes in GHEP.items():
