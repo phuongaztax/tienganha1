@@ -3,6 +3,7 @@
 Đầu vào (không lên Git): ../image-tu-a1/a1-N.png, Codex vẽ theo LENH-TU-A1.md + de-bai-tu-a1/<tấm>.md.
 Thứ tự ô, lưới, danh sách dùng lại hình đã có (reuse) và từ trùng trong A1 (same) đọc từ de-bai-tu-a1/tam.json (npm run de-bai-tu-a1).
 Hình vẽ lại lẻ ở ../image-tu-a1/le/<từ>.png (tên file giống cột files trong tam.json, bỏ "a1/"), ghi đè hình cắt từ tấm.
+Ảnh ghép người dùng tự đưa (nhiều khung, có chữ giải thích) ở ../image-tu-a1/ghep/<tên>.png, vùng cắt khai báo trong GHEP, lưu 480px để đọc được chữ.
 Kết quả: public/assets/img/words/a1/<từ>.webp (320px) + data/chung/word-img-a1.js (nối thêm vào WORD_IMG, nạp sau word-img.js).
 """
 import json, os, sys
@@ -35,11 +36,29 @@ for k, f in FILE.items():
     for ext in ('.png', '.jpg', '.jpeg', '.webp'):
         p = os.path.join(LE, f.split('/', 1)[1] + ext)
         if os.path.exists(p): save(k, Image.open(p).convert('RGB')); print(f'le: {k}'); break
+# ảnh ghép: tên file → [(chủ đề/từ, (trái, trên, phải, dưới))]
+GHEP = {
+    'mao-tu': [('dai-tu/this', (0, 0, 382, 512)), ('dai-tu/that', (392, 0, 779, 512)), ('dai-tu/these', (789, 0, 1163, 512)),
+               ('dai-tu/those', (1172, 0, 1536, 512)), ('dai-tu/a', (0, 528, 492, 1014)), ('dai-tu/an', (503, 528, 965, 1014)),
+               ('dai-tu/the', (975, 528, 1536, 1014))],
+}
+ghep = {}
+for name, boxes in GHEP.items():
+    p = os.path.join(SRC, 'ghep', name + '.png')
+    if not os.path.exists(p): continue
+    im = Image.open(p).convert('RGB')
+    for k, box in boxes:
+        f = 'a1/' + k.split('/', 1)[1].replace(' ', '-')
+        out = os.path.join(IMGROOT, 'words', f + '.webp')
+        square(im.crop(box), 480).save(out, 'WEBP', quality=86)
+        ghep[k] = f'words/{f}.webp'
+    print(f'ghep/{name}: {len(boxes)} hình')
 data = {k: v for k, v in cfg['reuse'].items() if os.path.exists(os.path.join(IMGROOT, v))}
 drawn = {k: f'words/{f}.webp' for k, f in FILE.items() if os.path.exists(os.path.join(IMGROOT, 'words', f + '.webp'))}
 data.update(drawn)
+data.update(ghep)
 data.update({k: data[s] for k, s in cfg['same'].items() if s in data})
 with open(DATA, 'w', encoding='utf-8') as fp:
     fp.write('/* Từ vựng A1 có hình vẽ (tools/tu-a1.py, đừng sửa tay): "<chủ đề>/<từ>" → đường dẫn trong /assets/img/. Nạp sau word-img.js. */\n'
              'window.WORD_IMG = Object.assign(window.WORD_IMG || {}, ' + json.dumps(dict(sorted(data.items())), ensure_ascii=False) + ');\n')
-print(f"A1: {len(data)} từ có hình ({len([k for k in data if k in cfg['reuse']])} dùng lại, {len(drawn)}/{len(FILE)} hình vẽ mới).")
+print(f"A1: {len(data)} từ có hình ({len([k for k in data if k in cfg['reuse']])} dùng lại, {len(drawn)}/{len(FILE)} hình vẽ mới, {len(ghep)} từ ảnh ghép).")
