@@ -37,6 +37,16 @@ for k, f in FILE.items():
         p = os.path.join(LE, f.split('/', 1)[1] + ext)
         if os.path.exists(p): save(k, Image.open(p).convert('RGB')); print(f'le: {k}'); break
 # ảnh ghép: tên file → [(chủ đề/từ, (trái, trên, phải, dưới))]
+def bang(topic, rows, other=None):
+    """rows: [((trên, dưới), cột | None = cột hàng trước, (từ…))]; chủ đề mặc định topic, từ nằm ở chủ đề khác ghi trong other."""
+    out, xs = [], None
+    for (y0, y1), cols, words in rows:
+        xs = cols or xs
+        out += [((other or {}).get(w, topic) + '/' + w, (x0, y0, x1, y1)) for (x0, x1), w in zip(xs, words)]
+    return out
+
+
+C4 = ((4, 384), (388, 766), (770, 1150), (1154, 1533))
 GHEP = {
     'mao-tu': [('dai-tu/this', (0, 0, 382, 512)), ('dai-tu/that', (392, 0, 779, 512)), ('dai-tu/these', (789, 0, 1163, 512)),
                ('dai-tu/those', (1172, 0, 1536, 512)), ('dai-tu/a', (0, 528, 492, 1014)), ('dai-tu/an', (503, 528, 965, 1014)),
@@ -63,6 +73,22 @@ GHEP = {
     # 8 từ sở hữu: lưới 4 × 2
     'so-huu': [('dai-tu/' + w, (x0, y0, x1, y1)) for (y0, y1), row in zip(((106, 542), (552, 1020)), (('my', 'your', 'his', 'its'), ('our', 'their', 'own', 'yourself')))
                for (x0, x1), w in zip(((4, 384), (388, 766), (770, 1148), (1152, 1533)), row)],
+    'gioi-tu': bang('trang-tu', [
+        ((88, 322), ((4, 310), (316, 614), (620, 918), (924, 1224), (1230, 1533)), ('into', 'out', 'up', 'down', 'over')),
+        ((328, 556), None, ('through', 'across', 'around', 'away', 'above')),
+        ((562, 786), None, ('below', 'outside', 'inside', 'opposite', 'upstairs')),
+        ((792, 1020), None, ('downstairs', 'at', 'from', 'to', 'off'))], {'at': 'gioi-tu', 'from': 'gioi-tu', 'to': 'gioi-tu', 'off': 'a1-ox-01'}),
+    'tu-noi': bang('trang-tu', [
+        ((98, 406), ((4, 262), (266, 518), (522, 768), (772, 1026), (1030, 1282), (1286, 1533)), ('and', 'but', 'or', 'because', 'if', 'than')),
+        ((412, 700), None, ('however', 'as', 'before', 'after', 'during', 'until')),
+        ((706, 1020), None, ('about', 'for', 'by', 'of', 'with', 'without'))],
+        {w: 'gioi-tu' for w in ('and', 'but', 'or', 'because', 'with')} | {'as': 'dai-tu'}),
+    'thang': bang('thang-nam', [((104, 404), C4, ('January', 'February', 'March', 'April')), ((408, 694), C4, ('May', 'June', 'July', 'August')),
+                                ((700, 1020), C4, ('September', 'October', 'November', 'December'))]),
+    'thu-tan-suat': bang('trang-tu', [
+        ((90, 418), ((4, 222), (226, 442), (446, 662), (666, 880), (884, 1098), (1102, 1316), (1320, 1533)), ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')),
+        ((518, 766), C4, ('always', 'usually', 'often', 'sometimes')), ((772, 1020), C4, ('never', 'ever', 'once', 'twice'))],
+        {d: 'thoi-gian' for d in ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')}),
 }
 ghep = {}
 for name, boxes in GHEP.items():
