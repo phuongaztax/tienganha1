@@ -44,6 +44,9 @@ GHEP = {
     # 12 đại từ: lưới 4 cột × 3 hàng dưới dải tiêu đề
     'dai-tu': [('dai-tu/' + w, (x0, y0, x1, y1)) for (y0, y1), row in zip(((104, 412), (420, 697), (703, 1018)), (('I', 'you', 'he', 'she'), ('it', 'we', 'they', 'me'), ('him', 'her', 'us', 'them')))
                for (x0, x1), w in zip(((4, 383), (389, 766), (771, 1149), (1154, 1533)), row)],
+    # 9 từ để hỏi: lưới 3 × 3 dưới dải tiêu đề
+    'tu-de-hoi': [('gioi-tu/' + w, (x0, y0, x1, y1)) for (y0, y1), row in zip(((104, 402), (408, 694), (700, 1020)), (('what', 'who', 'where'), ('when', 'why', 'how'), ('which', 'how many', 'how old')))
+                  for (x0, x1), w in zip(((4, 504), (509, 1008), (1013, 1533)), row)],
 }
 ghep = {}
 for name, boxes in GHEP.items():
