@@ -17,7 +17,12 @@
   const setCtx = (lv) => { C = ctxOf(lv); EPIC = (XI.pic || {})[lv] || {}; SK = { L: ['🎧', 'Nghe'], R: ['📖', C.kid ? 'Đọc & Viết' : 'Đọc'], W: ['✍️', 'Viết'], S: ['🗣️', 'Nói'] }; };
   setCtx(A.LV);
   // "img:<đường dẫn trong /assets/img/>" = dùng thẳng hình đó, vd quả bóng đen trắng "img:exam/ball-black-white.webp"
-  const emo = (t) => /^img:/.test(t) ? `<img class="wimg" src="/assets/img/${esc(String(t).slice(4))}" alt="" draggable="false" loading="lazy">` : EPIC[nE(t)] ? `<img class="wimg" src="/assets/img/${EPIC[nE(t)]}" alt="" draggable="false" loading="lazy">` : (A.emo ? A.emo(t) : esc(t));
+  const wimg = (p) => `<img class="wimg" src="/assets/img/${esc(p)}" alt="" draggable="false" loading="lazy">`;
+  const SEG = window.Intl && Intl.Segmenter ? new Intl.Segmenter('en', { granularity: 'grapheme' }) : null;
+  // Nhiều emoji trong một ô (vd "🍎🍎🍎" câu đếm, "🐘🐭" câu so sánh): tra hình vẽ từng emoji, emoji chưa có hình thì dùng hình 3D
+  const emo = (t) => /^img:/.test(t) ? wimg(String(t).slice(4)) : EPIC[nE(t)] ? wimg(EPIC[nE(t)])
+    : SEG && [...SEG.segment(String(t))].length > 1 ? [...SEG.segment(String(t))].map(({ segment: g }) => EPIC[nE(g)] ? wimg(EPIC[nE(g)]) : (A.emo ? A.emo(g) : esc(g))).join('')
+    : (A.emo ? A.emo(t) : esc(t));
   // Phần "Listen and colour": lựa chọn là emoji màu → hình vệt màu (img/exam/mau/), hình bên loa vẽ thành tranh tô màu (nét viền),
   // chọn màu nào thì canvas tô hình bằng màu đó (giữ nét và bóng). 🩶 = màu xám.
   const COL = { '🔴': ['red', '#E53935'], '🟠': ['orange', '#FB8C00'], '🟡': ['yellow', '#FDD835'], '🟢': ['green', '#43A047'], '🔵': ['blue', '#1E88E5'], '🟣': ['purple', '#8E24AA'],

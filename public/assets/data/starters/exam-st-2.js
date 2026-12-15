@@ -6,7 +6,7 @@ window.ST_EXAMS.push(
 ["Look at my new shoes.",["👟","🧢","🧦"],0],
 ["There's a duck on the water.",["🐔","🐟","🦆"],2],
 ["My dad has got a red car.",["🚗","🚂","🚁"],0],
-["I like oranges.",["🍇","🍊","🍋"],1]]},
+["I like orange juice.",["🥛","🧃","🚰"],1]]},
 {sk:"L",kind:"listen-write",title:"Listen and write",vi:"Nghe và viết tên hoặc số.",items:[
 ["What's the boy's name? His name is Sam. S, A, M.","Sam","Tên bạn trai là gì?"],
 ["How old is Anna's sister? She's five.","5|five","Em gái Anna mấy tuổi?"],
