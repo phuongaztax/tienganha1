@@ -337,6 +337,10 @@
     if (C.lv !== XS.lv) setCtx(XS.lv);
     exam(main);
   };
+  // Bấm menu / thẻ "Đề thi thử" (mọi lối vào đi qua A.go) luôn về màn chính, không mở lại khóa đã chọn lần trước.
+  // Nút Quay lại của trình duyệt và các lần vẽ lại khác (đóng Cài đặt, tải tiến độ) giữ nguyên màn đang làm.
+  const go0 = A.go;
+  A.go = (v) => { if (v === 'luyen-thi') { XS.lv = null; EX.cur = null; } go0(v); };
   // link cũ #thi-thu: mở thẳng đề của khóa đang học
-  A.R['thi-thu'] = () => { XS.lv = A.LV; A.go('luyen-thi'); };
+  A.R['thi-thu'] = () => { XS.lv = A.LV; EX.cur = null; go0('luyen-thi'); };
 })(window.TA1APP);

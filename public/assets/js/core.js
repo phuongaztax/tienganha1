@@ -285,7 +285,7 @@
     { id: 'vang', name: 'Bảng vàng', ic: '🏆', views: ['xep-hang', 'thanh-tich', 'quan-tri'] }
   ];
   A.GROUPS = GROUPS;
-  // Bé Mầm Tí Hon (pre): chỉ Góc phụ huynh, Từ vựng, Chữ cái, Truyện tranh (máy đọc), nhóm Chơi, Bảng vàng (không lộ trình)
+  // Bé Mầm Tí Hon (pre): menu chỉ có Góc phụ huynh, Từ vựng, Chữ cái, Truyện tranh (máy đọc), nhóm Chơi, Bảng vàng (không lộ trình)
   const PRE_V = ['be-mam', 'khoa-hoc', 'tu-vung', 'bang-chu-cai', 'dong-tu-bat-quy-tac', 'phonics', 'truyen', 'tro-choi', 'to-mau', 'doi-qua', 'xep-hang', 'thanh-tich', 'quan-tri', 'huong-dan', 'dieu-khoan', 'bao-mat'];
   const shown = (id) => id === 'be-mam' ? LV === 'pre' : LV === 'pre' && !PRE_V.includes(id) ? false : id === 'quan-tri' ? !!CFG.isAdmin : id === 'to-mau' ? Object.keys(window.A1_COLOR_IMG || {}).length > 0 : id !== 'thi-thu' || A.EXAMS.length > 0 || !!(window.EXAM_INFO && window.EXAM_INFO[A.LV]);
   GROUPS.forEach((g) => (g.views = g.views.filter(shown)));
@@ -296,7 +296,8 @@
   A.$$ = (s) => root.querySelectorAll(s);
   let toastT;
   A.toast = (m) => { const t = A.$('.toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); };
-  A.currentView = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) && shown(h) ? h : LV === 'pre' ? 'be-mam' : 'hom-nay'; };
+  // #luyen-thi mở được ở mọi trình độ (cả Bé Mầm, dù không có trong menu): thẻ Đề thi thử ở Chọn khóa học trỏ tới đây
+  A.currentView = () => { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) && (shown(h) || h === 'luyen-thi') ? h : LV === 'pre' ? 'be-mam' : 'hom-nay'; };
   A.go = (v) => { if (location.hash === '#' + v) A.route(); else location.hash = v; };
   A.renderTabs = (cur) => {
     const due = A.dueWords().length;
