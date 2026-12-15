@@ -1,4 +1,4 @@
-/* Màn hình: Đổi quà (Chơi → Đổi quà), dùng chung cho mọi trình độ. Dùng XP để: lật thẻ xếp hình, trồng cây, phối đồ cho linh vật (views-dress.js), hình nền học từ vựng (views-wall.js).
+/* Màn hình: Đổi quà (nút 🎁 Đổi điểm cạnh ô điểm trên đầu trang, không nằm trong menu), dùng chung cho mọi trình độ. Dùng XP để: lật thẻ xếp hình, trồng cây, phối đồ cho linh vật (views-dress.js), hình nền học từ vựng (views-wall.js).
    Điểm đổi quà = tổng XP đã kiếm + thưởng (thu hoạch, xong tranh) − đã tiêu. Không trừ vào XP nên bảng xếp hạng, cấp độ không đổi.
    Trạng thái lưu trong A.S.shop = {spent, bonus, pz:{done:[], got:[]}, gd:{plots:[], can, inv:{}, basket:{}}, od:{own:[], wear:{}}} */
 (function (A) {

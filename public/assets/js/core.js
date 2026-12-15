@@ -281,7 +281,7 @@
   const GROUPS = [
     { id: 'hoc', name: 'Học', ic: '📘', views: ['be-mam', 'hom-nay', 'lo-trinh', 'tu-vung', 'on-tap'] }, // Ngữ pháp: chương trình riêng trong Khóa học; Chữ cái & phiên âm, Phonics: nhóm Kỹ năng đọc trong Khóa học
     { id: 'luyen', name: 'Luyện', ic: '🎧', views: ['nghe', 'chinh-ta', 'phat-am', 'truyen', 'giao-tiep', 'luyen-thi'] }, // Đề thi thử: đề của mọi khóa (views-exam.js); #thi-thu cũ chuyển sang đây
-    { id: 'choi', name: 'Chơi', ic: '🎮', views: ['tro-choi', 'to-mau', 'doi-qua'] },
+    { id: 'choi', name: 'Chơi', ic: '🎮', views: ['tro-choi', 'to-mau'] }, // Đổi quà (#doi-qua) không nằm trong menu: mở bằng nút 🎁 Đổi điểm cạnh ô điểm
     { id: 'vang', name: 'Bảng vàng', ic: '🏆', views: ['xep-hang', 'thanh-tich', 'quan-tri'] }
   ];
   A.GROUPS = GROUPS;
@@ -307,6 +307,7 @@
     const sub = A.$('.tabrow');
     sub.innerHTML = g && g.views.length > 1 ? g.views.map((id) => `<button class="tab" data-go="${id}" ${id === cur ? 'aria-current="page"' : ''}>${VNAME[id]}${id === 'on-tap' && due ? `<span class="badge">${due}</span>` : ''}</button>`).join('') : '';
     sub.hidden = !g || g.views.length <= 1;
+    const sp = A.$('.pill.shopp'); if (sp) { if (cur === 'doi-qua') sp.setAttribute('aria-current', 'page'); else sp.removeAttribute('aria-current'); }
   };
   A.renderHeader = () => {
     A.$('[data-x="xp"]').textContent = A.S.xp.toLocaleString('vi-VN');
@@ -429,6 +430,7 @@
             <span class="pill fire" data-x="streak-pill" title="Chuỗi ngày học liên tiếp"><span aria-hidden="true">${A.emo ? A.emo('🔥') : '🔥'}</span><span data-x="streak">0</span></span>
             <button class="pill lvp" data-go="thanh-tich" title="Cấp độ và thành tích"><span data-x="lv-ic" aria-hidden="true">${A.emo ? A.emo('🌱') : '🌱'}</span><span class="hide-s">Cấp </span><span data-x="lv">1</span><span class="lvmini"><i data-x="lv-bar"></i></span></button>
             <span class="pill xp hide-s" title="Tổng điểm kinh nghiệm"><span aria-hidden="true">${A.emo ? A.emo('⚡') : '⚡'}</span><span data-x="xp">0</span></span>
+            <button class="pill shopp" data-go="doi-qua" title="Đổi điểm lấy quà" aria-label="Đổi điểm lấy quà"><span aria-hidden="true">${A.emo ? A.emo('🎁') : '🎁'}</span><span class="hide-s">Đổi điểm</span></button>
             ${userBox()}
             <button class="icon-btn" data-x="open-settings" aria-label="Cài đặt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button>
           </div>

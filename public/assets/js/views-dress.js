@@ -1,4 +1,4 @@
-/* Bé Mầm Fashion (Chơi → Đổi quà → Thời trang Bé Mầm): phối đồ cho linh vật, đăng ảnh nhận lượt thích, người theo dõi.
+/* Bé Mầm Fashion (🎁 Đổi điểm → Thời trang Bé Mầm): phối đồ cho linh vật, đăng ảnh nhận lượt thích, người theo dõi.
    - Đồ mua bằng điểm đổi quà (A.coins); món hiếm cần đủ người theo dõi mới mở.
    - Mỗi ngày một chủ đề: phối đúng đồ, đúng phông nền thì được nhiều lượt thích hơn. Mỗi ngày đăng tối đa 3 ảnh.
    - Sau mỗi lần đăng có một tin nhắn của fan bằng tiếng Anh: chọn câu trả lời phù hợp để tăng uy tín (luyện tiếng Anh).

@@ -1,4 +1,4 @@
-/* Hình nền học từ vựng (Chơi → Đổi quà → Hình nền): mở khóa hình nền bằng điểm, chọn từ rồi tải ảnh PNG đúng cỡ điện thoại/máy tính.
+/* Hình nền học từ vựng (🎁 Đổi điểm → Hình nền): mở khóa hình nền bằng điểm, chọn từ rồi tải ảnh PNG đúng cỡ điện thoại/máy tính.
    Ảnh nền (không chữ) do Codex vẽ: danh sách ở data/chung/wallpapers.js, ảnh đã có ở wallpaper-img.js (npm run hinh-nen).
    Web ghép thẻ từ vựng (hình 3D, từ, phiên âm, nghĩa) vào vùng yên tĩnh của ảnh bằng canvas:
    điện thoại 1080×1920: ngang 7–93%, dọc 50–82% (chừa đồng hồ phía trên, biểu tượng phía dưới); máy tính 1920×1080: ngang 58–94%, dọc 15–85%.

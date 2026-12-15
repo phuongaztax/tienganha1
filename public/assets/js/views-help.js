@@ -31,7 +31,7 @@
       ${sec('2. Các mục trong menu', ul([
         '<b>Học</b>: Hôm nay, Lộ trình, Từ vựng (theo chủ đề), Ôn tập. <b>Khóa học</b> (nút 🎓) có thêm các chương trình dùng chung: Ngữ pháp (bài học + 6 câu luyện tập), Chữ cái & phiên âm (26 chữ cái, 44 âm IPA, quy tắc đọc đuôi -s/-ed, đánh vần tên/email), Động từ bất quy tắc, Phonics Easy. <b>Mới bắt đầu học</b> thì nên xem mục Chữ cái & phiên âm trước để đọc được phiên âm của từ.',
         '<b>Luyện</b>: Nghe hiểu, Chính tả, Phát âm, Truyện ngắn (bấm vào từ để xem nghĩa, có thể tải PDF), Giao tiếp, Thi thử (đề làm quen và thông tin kỳ thi thật).',
-        '<b>Chơi</b>: Trò chơi ôn từ; Đổi quà (lật thẻ xếp hình, vườn cây, thời trang Bé Mầm, hình nền học từ vựng).',
+        '<b>Chơi</b>: Trò chơi ôn từ, Tô màu.', '<b>🎁 Đổi điểm</b> (nút cạnh ô điểm trên đầu trang): đổi điểm lấy quà (lật thẻ xếp hình, vườn cây, thời trang Bé Mầm, hình nền học từ vựng).',
         '<b>Bảng vàng</b>: Xếp hạng (cần tài khoản) và Thành tích (cấp độ, huy hiệu).'
       ]))}
       ${sec('3. Giọng đọc và luyện nói', ul([

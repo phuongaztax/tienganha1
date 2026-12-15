@@ -39,7 +39,6 @@
 .ta1 .brand .logo{width:40px;height:40px;flex:none;transition:transform .2s}
 .ta1 .brand:hover .logo{transform:rotate(-6deg) scale(1.06)}
 @media (max-width:400px){.ta1 .brand .logo{width:32px;height:32px}.ta1 .pills{gap:4px}}
-@media (max-width:380px){.ta1 .pill.lvp{display:none}} /* màn rất hẹp: cấp độ xem trong Thành tích */
 .ta1 .pill > span[aria-hidden] img,.ta1 .crsbtn .cb-ic img{width:1.2em;height:1.2em;vertical-align:-.2em;display:inline-block}
 .ta1 .brand:hover .mascot{transform:rotate(-8deg) scale(1.06)}
 .ta1 .brand .bt{font-family:var(--f-display);font-weight:700;font-size:1.12rem;white-space:nowrap}
@@ -62,6 +61,7 @@
 .ta1 .pill.uname{max-width:170px;cursor:pointer;color:var(--ink)}
 .ta1 .pill.uname span[data-x="uname"]{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ta1 .pill.xp{color:#B07A00;border-color:#FBE7A6;background:#FFFAE6}
+.ta1 .pill.shopp{color:#C2185B;border-color:#F8D2E2;background:#FFF2F7;cursor:pointer}.ta1 .pill.shopp:hover,.ta1 .pill.shopp[aria-current]{border-color:#E91E63}
 .ta1 .icon-btn{border:2px solid var(--line);background:var(--surface);border-radius:12px;width:38px;height:38px;display:grid;place-items:center;flex:none}
 .ta1 .icon-btn:hover{border-color:var(--line-d)}
 .ta1 .tabrow{display:flex;gap:4px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
@@ -84,7 +84,7 @@
   .ta1 .lvmini,.ta1 .pills .hide-m:not(.uname){display:none!important}
   .ta1 .pill.uname{max-width:120px}
 }
-@media (min-width:821px) and (max-width:880px){.ta1 .pill.uname span[data-x="uname"]{display:none}}
+@media (min-width:821px) and (max-width:1000px){.ta1 .pill.uname span[data-x="uname"]{display:none}}
 /* Điện thoại, máy tính bảng dọc: menu chính thành thanh tab cố định ở đáy */
 @media (max-width:820px){
   .ta1 .bar{gap:8px}
@@ -1419,7 +1419,8 @@ html.kid-on,html.kid-on body{overflow:hidden}
 .ta1 .crs-steps i{font:700 .72rem var(--f-display);font-style:normal;padding:2px 8px;border-radius:999px;background:#E9ECF5;color:var(--muted)}
 .ta1 .crs-steps i.ok{background:var(--good);color:#fff}
 .ta1 .crs-steps i.now{background:var(--accent);color:#fff}
-@media (min-width:821px) and (max-width:1320px){.ta1 .pill.xp,.ta1 .crsbtn .lva{display:none}.ta1 .gtab{padding:8px 8px}} /* nhường chỗ cho nút Chọn khóa học + Đăng ký */
+@media (min-width:821px){.ta1 .crsbtn small,.ta1 .crsbtn .lva,.ta1 .pill.shopp .hide-s,.ta1 .pill.lvp .hide-s{display:none}.ta1 .gtab{padding:8px 6px}.ta1 .pills{gap:4px}.ta1 .pill{padding:3px 8px}} /* khung web rộng tối đa 1100px: thanh trên luôn gọn một hàng */
+@media (min-width:821px) and (max-width:1180px){.ta1 .pill.xp{display:none}} /* ô điểm chỉ hiện khi khung đủ rộng */
 /* ---------- Phonics Easy (views-phonics.js) ---------- */
 .ta1 .ph img[src*="/img/emoji/"]{width:1em;height:1em;vertical-align:-.15em}
 .ta1 .ph-pic{font-size:2.6rem;line-height:1;display:inline-grid;place-items:center}
@@ -1641,3 +1642,8 @@ html.kid-on,html.kid-on body{overflow:hidden}
 .ta1 .boot p{margin:0;color:var(--muted)}
 .ta1 .boot .boot-l{font-weight:700;color:var(--accent);animation:bootp 1.2s ease-in-out infinite}
 @keyframes bootp{50%{opacity:.4}}
+/* Thanh trên vừa một hàng ở mọi cỡ màn (đặt cuối file để thắng quy tắc gốc) */
+@media (max-width:540px){.ta1 .pill.lvp,.ta1 .crsbtn .lva{display:none}.ta1 .pills{gap:3px}.ta1 .pills .pill{padding:3px 6px}.ta1 .pills .btn.sm{padding:5px 8px;font-size:.82rem}} /* màn hẹp: cấp độ xem trong Thành tích */
+@media (max-width:360px){.ta1 .pill.fire{display:none}} /* màn rất hẹp: chuỗi ngày xem trong Thành tích */
+@media (max-width:820px){.ta1 .brand .bt,.ta1 .crsbtn small{display:none}} /* điện thoại, máy tính bảng dọc: thanh trên vừa một hàng */
+@media (min-width:821px) and (max-width:900px){.ta1 .gtab{padding:8px 3px}.ta1 .pills{gap:3px}.ta1 .pill.lvp{display:none}} /* máy tính bảng ngang: cấp độ xem trong Thành tích */
