@@ -110,7 +110,7 @@
     const fb = (ii, right) => chk && !isRight(part, part.items[ii], ans[ii]) ? `<div class="xfix">Đáp án: <b>${esc(right)}</b></div>` : '';
     const sel = (ii, v) => ans[ii] === v ? ' sel' : '';
     let body = '';
-    const sc = part.scene ? `<div class="xscene">${xscene(ex.id + '/' + pi, part.scene)}</div>` : '';
+    const sc = part.scene ? `<div class="xscene">${xscene(part.img || ex.id + '/' + pi, part.scene)}</div>` : '';
     switch (part.kind) {
       case 'listen-pick':
         body = part.items.map((it, ii) => { const col = it[1].every(colOf), cs = col && it[3] ? srcOf(it[3]) : '', pk = ans[ii] != null && colOf(it[1][ans[ii]]);

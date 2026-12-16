@@ -15,6 +15,8 @@ Câu hỏi nghe, nhìn trong đề thi thử đã dùng lại hình từ vựng 
 | "Đọc de-bai-de-thi/dt-3.md, vẽ tấm dt-3" | 4 tranh cảnh đề Flyers | `image-de-thi\dt-3.png` |
 | "Đọc de-bai-de-thi/dt-4.md, vẽ tấm dt-4" | 9 hình lẻ (câu cá, pizza, tóc xoăn, người hói, kính bơi, hòm thư, quyển vở, hoa hồng, xương rồng) | `image-de-thi\dt-4.png` (1024×1024) |
 | "Đọc de-bai-de-thi/dt-5.md, vẽ tấm dt-5" | 9 hình lẻ (cú, chuột máy tính, kính hiển vi, đồng xu, tàu thủy, nắng có mây, bí ngô, bao lì xì, cây thông Noel) | `image-de-thi\dt-5.png` |
+| "Đọc de-bai-de-thi/dt-7.md, vẽ tấm dt-7" … tới dt-21 (mỗi lần một tấm) | dt-7 → dt-14: tranh cảnh đề 3–8; dt-15 → dt-21: 55 hình lẻ | `image-de-thi\dt-N.png` |
+| "Đọc de-bai-de-thi/dt-22.md, vẽ tấm dt-22" … tới dt-27 | 24 tranh **dùng chung** cho 100 đề Starters tự sinh (đề 9–108): mỗi tranh được nhiều đề hỏi, nên mọi câu ĐÚNG/SAI trong đề bài đều phải khớp | `image-de-thi\dt-N.png` (1536×1024) |
 
 Tranh cảnh phải khớp câu hỏi: vật trong câu đúng phải thấy rõ, câu sai thì tranh phải làm câu đó sai (đề bài ghi rõ từng câu).
 

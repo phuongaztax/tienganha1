@@ -12,7 +12,7 @@ const OUT = path.join(ROOT, 'de-bai-de-thi');
 const ctx = { window: {} }; ctx.window.window = ctx.window; vm.createContext(ctx);
 // mọi file đề (gốc + -2, -3 nối bằng push), đúng thứ tự nạp
 for (const f of ['chung/word-img.js', 'starters/vocab-st.js', 'movers/vocab-mv.js', 'flyers/vocab-fl.js',
-  ...['starters/exam-st', 'movers/exam-mv', 'flyers/exam-fl'].flatMap((b) => [b + '.js', b + '-2.js', b + '-3.js'])])
+  ...['starters/exam-st', 'movers/exam-mv', 'flyers/exam-fl'].flatMap((b) => [b + '.js', b + '-2.js', b + '-3.js', b + '-bank.js'])])
   if (fs.existsSync(path.join(DATA, f))) vm.runInContext(fs.readFileSync(path.join(DATA, f), 'utf8'), ctx, { filename: f });
 const W = ctx.window, WI = W.WORD_IMG;
 const n = (e) => String(e).replace(/\uFE0F/g, '').trim();
@@ -173,13 +173,16 @@ for (const lv of ['st', 'mv', 'fl']) {
   for (const [e, en] of Object.entries(OVR[lv])) { const w = en && all.find((x) => x.en === en && WI[x.key]); M[n(e)] = w ? WI[w.key] : null; }
   auto[lv] = {};
   for (const ex of W[lv.toUpperCase() + '_EXAMS']) ex.parts.forEach((p, pi) => {
-    if (p.scene) scenes.push([`${ex.id}/${pi}`, p]);
+    // tranh ngân hàng (part.img = "bank/<id>", đề tự sinh exam-st-bank.js) dùng chung cho nhiều đề: xuất một lần
+    if (p.scene) { const k = p.img || `${ex.id}/${pi}`; if (!scenes.some(([x]) => x === k)) scenes.push([k, p]); }
     for (const it of p.items) {
       const pics = p.kind === 'listen-pick' ? [...it[1], it[3]].filter(Boolean) : ['look-tick', 'spell', 'speak'].includes(p.kind) ? [it[0]] : [];
       for (const x of pics.flatMap((y) => /^img:/.test(y) ? [y] : [...SEG.segment(String(y))].map((g) => g.segment).filter((g) => g.trim()))) { const e = n(x); if (/^img:/.test(x) || COLOR.has(e)) continue; if (M[e]) auto[lv][e] = M[e]; else if (PIC[e]) (need[e] = need[e] || []).push(lv); else if (M[e] !== null) unknown.add(e + ' (' + ex.id + ')'); }
     }
   });
 }
+const BANK = W.ST_SCENE_BANK || {};
+for (const [k, b] of Object.entries(BANK)) SCENE['bank/' + k] = b.desc + ' (Scene bank: many tests ask different questions about this same picture, so EVERY sentence below must be right.)';
 const miss = scenes.filter(([k]) => !SCENE[k]).map(([k]) => k);
 if (miss.length || unknown.size) { if (miss.length) console.error('Thiếu mô tả tranh (SCENE):', miss.join(', ')); if (unknown.size) console.error('Emoji chưa có hình, thêm vào PIC (hoặc OVR = null để giữ hình 3D):', [...unknown].join(' ')); process.exit(1); }
 
@@ -194,7 +197,7 @@ const newScenes = scenes.filter(([k]) => !done.has(k));
 for (let i = 0; i < newScenes.length; i += 4) {
   const ks = newScenes.slice(i, i + 4), f = `dt-${sheets.length + 1}`;
   sheets.push({ f, kind: 'scene', cols: 2, rows: 2, keys: ks.map(([k]) => k), files: ks.map(([k]) => k.replace('/', '-')) });
-  const rows = ks.map(([k, p], j) => `| ${j + 1} | ${k} (${LVN[k.slice(0, 2)]}) | ${SCENE[k]} | ${p.items.map((it) => it[0] + (p.kind === 'yes-no' ? (it[1] ? ' → tranh phải làm câu này ĐÚNG' : ' → tranh phải làm câu này SAI') : ' → đáp án: ' + String(it[1]).split('|')[0])).join('<br>')} |`).join('\n');
+  const rows = ks.map(([k, p], j) => `| ${j + 1} | ${k} (${LVN[k.slice(0, 2)] || 'Starters, tranh dùng chung'}) | ${SCENE[k]} | ${BANK[k.slice(5)] && k.startsWith('bank/') ? [...BANK[k.slice(5)].yes.map((x) => x + ' → ĐÚNG'), ...BANK[k.slice(5)].no.map((x) => x + ' → SAI'), ...BANK[k.slice(5)].ans.map(([q, a]) => q + ' → đáp án: ' + a.split('|')[0])].join('<br>') : p.items.map((it) => it[0] + (p.kind === 'yes-no' ? (it[1] ? ' → tranh phải làm câu này ĐÚNG' : ' → tranh phải làm câu này SAI') : ' → đáp án: ' + String(it[1]).split('|')[0])).join('<br>')} |`).join('\n');
   fs.writeFileSync(path.join(OUT, f + '.md'), `# Tranh đề thi thử trẻ em: tấm ${f}
 
 Cách gọi Codex: **"Đọc de-bai-de-thi/${f}.md, vẽ tấm ${f}"**.

@@ -800,6 +800,114 @@
    "files": [
     "roller-coaster"
    ]
+  },
+  {
+   "f": "dt-22",
+   "kind": "scene",
+   "cols": 2,
+   "rows": 2,
+   "keys": [
+    "bank/music-stage",
+    "bank/bedroom-boy",
+    "bank/living-tv",
+    "bank/party-cake"
+   ],
+   "files": [
+    "bank-music-stage",
+    "bank-bedroom-boy",
+    "bank-living-tv",
+    "bank-party-cake"
+   ]
+  },
+  {
+   "f": "dt-23",
+   "kind": "scene",
+   "cols": 2,
+   "rows": 2,
+   "keys": [
+    "bank/cafe-lunch",
+    "bank/market-fruit",
+    "bank/class-draw",
+    "bank/station-train"
+   ],
+   "files": [
+    "bank-cafe-lunch",
+    "bank-market-fruit",
+    "bank-class-draw",
+    "bank-station-train"
+   ]
+  },
+  {
+   "f": "dt-24",
+   "kind": "scene",
+   "cols": 2,
+   "rows": 2,
+   "keys": [
+    "bank/street-bike",
+    "bank/picnic-family",
+    "bank/rain-walk",
+    "bank/beach-ball"
+   ],
+   "files": [
+    "bank-street-bike",
+    "bank-picnic-family",
+    "bank-rain-walk",
+    "bank-beach-ball"
+   ]
+  },
+  {
+   "f": "dt-25",
+   "kind": "scene",
+   "cols": 2,
+   "rows": 2,
+   "keys": [
+    "bank/bath-baby",
+    "bank/farm-cow",
+    "bank/garden-grandma",
+    "bank/sky-plane"
+   ],
+   "files": [
+    "bank-bath-baby",
+    "bank-farm-cow",
+    "bank-garden-grandma",
+    "bank-sky-plane"
+   ]
+  },
+  {
+   "f": "dt-26",
+   "kind": "scene",
+   "cols": 2,
+   "rows": 2,
+   "keys": [
+    "bank/park-kite",
+    "bank/zoo-giraffe",
+    "bank/park-football",
+    "bank/zoo-tiger"
+   ],
+   "files": [
+    "bank-park-kite",
+    "bank-zoo-giraffe",
+    "bank-park-football",
+    "bank-zoo-tiger"
+   ]
+  },
+  {
+   "f": "dt-27",
+   "kind": "scene",
+   "cols": 2,
+   "rows": 2,
+   "keys": [
+    "bank/lake-boat",
+    "bank/class-read",
+    "bank/kitchen-dad",
+    "bank/toys-room"
+   ],
+   "files": [
+    "bank-lake-boat",
+    "bank-class-read",
+    "bank-kitchen-dad",
+    "bank-toys-room"
+   ]
   }
  ]
 }
