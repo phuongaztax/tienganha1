@@ -1001,6 +1001,7 @@
 /* ---------- chân trang, trang thông tin (views-help.js), đồng ý điều khoản ---------- */
 .ta1 .foot{border-top:1px solid var(--line);padding-block:16px 28px;color:var(--muted);font-size:.86rem;text-align:center;display:grid;gap:8px}
 .ta1 .foot p{margin:0}
+.ta1 .foot .ver{font-size:.76rem;opacity:.8;font-variant-numeric:tabular-nums}
 .ta1 .foot nav{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap}
 .ta1 .foot a,.ta1 .doc a,.ta1 .setlinks a,.ta1 .agree a,.ta1 .termsbar a{color:var(--accent-d);font-weight:600}
 .ta1 .doc-sec h3{font-size:1.05rem;margin:0 0 8px}

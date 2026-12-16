@@ -442,6 +442,7 @@
       <footer class="foot inner">
         <p><b>Chương trình học tiếng Anh miễn phí.</b> Nội dung được tạo với sự hỗ trợ của AI nên có thể có sai sót: báo lỗi qua <a href="mailto:${A.CONTACT_MAIL}?subject=${encodeURIComponent('Báo lỗi nội dung - Học Tiếng Anh Easy')}">${A.CONTACT_MAIL}</a> để Ban quản trị chỉnh sửa.</p>
         <nav aria-label="Thông tin"><a href="#huong-dan">Hướng dẫn</a><a href="#dieu-khoan">Điều khoản sử dụng</a><a href="#bao-mat">Bảo vệ dữ liệu cá nhân</a></nav>
+        ${CFG.ver ? `<p class="ver" title="Mã phiên bản: ghi kèm khi báo lỗi">Phiên bản ${CFG.ver.c} · cập nhật ${CFG.ver.d}</p>` : ''}
       </footer>
       <dialog data-x="settings">
         <h2 style="font-size:1.2rem;margin-bottom:14px">Cài đặt</h2>

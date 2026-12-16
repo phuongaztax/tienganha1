@@ -1,6 +1,7 @@
 // Xử lý mọi yêu cầu HTTP: API (/api/...) và file tĩnh trong public/.
 import { readFile, stat } from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { createSeo } from './seo.js';
 import { hashPassword, verifyPassword, DUMMY_HASH, newToken, hashToken, createLimiter } from './auth.js';
@@ -9,6 +10,17 @@ const SID = 'ta1_sid';
 const SESSION_MS = 30 * 24 * 3600 * 1000;
 // Phiên bản Điều khoản sử dụng + Chính sách bảo vệ dữ liệu cá nhân hiện hành (trùng TERMS_VER trong public/assets/js/views-help.js).
 export const TERMS_VER = '2026-12-09';
+
+// Phiên bản đang chạy (hiện ở chân trang): mã commit git + giờ commit theo giờ Việt Nam, đọc một lần khi khởi động
+function readVersion(dir) {
+  try {
+    const [c, t] = execFileSync('git', ['-C', dir, 'log', '-1', '--format=%h %ct'], { encoding: 'utf8', timeout: 3000, stdio: ['ignore', 'pipe', 'ignore'] }).trim().split(' ');
+    const f = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date(+t * 1000)).map((x) => [x.type, x.value]));
+    const d = `${f.day}/${f.month}/${f.year} ${f.hour}:${f.minute}`;
+    return c ? { c, d } : null;
+  } catch { return null; }
+}
 const RESET_MS = 30 * 60 * 1000; // link lấy lại mật khẩu dùng được 30 phút
 const MAX_BODY = 1_200_000;
 const MAX_STATE = 1_000_000; // tiến độ đã lưu gọn (core.js packState): học hết mọi khóa hiện có khoảng 130 KB
@@ -112,6 +124,7 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
   appUrl = String(appUrl).replace(/\/+$/, '');
   publicDir = path.resolve(publicDir);
   const seo = createSeo({ publicDir, appUrl, siteName: title });
+  const VERSION = readVersion(publicDir);
   const q = {
     userByEmail: db.prepare('SELECT id, email, password_hash, display_name, status FROM users WHERE email = ?'),
     userById: db.prepare('SELECT id, password_hash FROM users WHERE id = ?'),
@@ -517,7 +530,7 @@ export function createApp({ db, publicDir, cookieSecure = false, trustProxy = fa
     const u = currentUser(req);
     const cfg = {
       rest: '/api/', title,
-      loggedIn: !!u, userId: u ? u.id : null, userName: u ? u.name : '', userEmail: u ? u.email : '', isAdmin: !!u && ADMINS.has(u.email), termsOk: !u || u.terms_ver === TERMS_VER,
+      loggedIn: !!u, userId: u ? u.id : null, userName: u ? u.name : '', userEmail: u ? u.email : '', isAdmin: !!u && ADMINS.has(u.email), termsOk: !u || u.terms_ver === TERMS_VER, ver: VERSION,
     };
     const script = `<script>window.TA1 = ${JSON.stringify(cfg).replace(/</g, '\\u003c')};</script>`;
     res.writeHead(200, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-store' });

@@ -66,7 +66,7 @@ tieng-anh-a1-vscode/
 
 ## Kiến trúc
 
-- `GET /` trả `public/index.html`, chèn `window.TA1 = { rest, loggedIn, userId, userName, userEmail, title }`.
+- `GET /` trả `public/index.html`, chèn `window.TA1 = { rest, loggedIn, userId, userName, userEmail, title, ver }`. `ver = {c: mã commit, d: giờ commit theo giờ VN}` do máy chủ đọc bằng `git log -1` một lần khi khởi động (`readVersion` trong `app.js`), hiện ở chân trang "Phiên bản … · cập nhật …" để nhận biết bản đang chạy; không đọc được git thì ẩn dòng này.
 - API dưới `/api/` (chi tiết trong đặc tả 01). Lỗi trả `{ code, message }`, `message` bằng tiếng Việt để hiện thẳng cho người dùng.
 - Phiên đăng nhập: cookie `ta1_sid` (HttpOnly, SameSite=Lax, Secure khi production); bảng `sessions` chỉ lưu SHA-256 của mã.
 - Chống CSRF: API ghi bắt buộc `Content-Type: application/json` và kiểm tra header `Origin`.
