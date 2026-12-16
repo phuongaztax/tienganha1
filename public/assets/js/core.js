@@ -281,7 +281,7 @@
   const GROUPS = [
     { id: 'hoc', name: 'Học', ic: '📘', views: ['be-mam', 'hom-nay', 'lo-trinh', 'tu-vung', 'on-tap'] }, // Ngữ pháp: chương trình riêng trong Khóa học; Chữ cái & phiên âm, Phonics: nhóm Kỹ năng đọc trong Khóa học
     { id: 'luyen', name: 'Luyện', ic: '🎧', views: ['nghe', 'chinh-ta', 'phat-am', 'truyen', 'giao-tiep', 'luyen-thi'] }, // Đề thi thử: đề của mọi khóa (views-exam.js); #thi-thu cũ chuyển sang đây
-    { id: 'choi', name: 'Chơi', ic: '🎮', views: ['tro-choi', 'to-mau'] }, // Đổi quà (#doi-qua) không nằm trong menu: mở bằng nút 🎁 Đổi điểm cạnh ô điểm
+    { id: 'choi', name: 'Chơi', ic: '🎮', views: ['tro-choi'] }, // Đổi quà (#doi-qua) và Tô màu (#to-mau, tab trong Đổi quà) không nằm trong menu: mở bằng nút 🎁 Đổi điểm
     { id: 'vang', name: 'Bảng vàng', ic: '🏆', views: ['xep-hang', 'thanh-tich', 'quan-tri'] }
   ];
   A.GROUPS = GROUPS;
@@ -307,7 +307,7 @@
     const sub = A.$('.tabrow');
     sub.innerHTML = g && g.views.length > 1 ? g.views.map((id) => `<button class="tab" data-go="${id}" ${id === cur ? 'aria-current="page"' : ''}>${VNAME[id]}${id === 'on-tap' && due ? `<span class="badge">${due}</span>` : ''}</button>`).join('') : '';
     sub.hidden = !g || g.views.length <= 1;
-    const sp = A.$('.pill.shopp'); if (sp) { if (cur === 'doi-qua') sp.setAttribute('aria-current', 'page'); else sp.removeAttribute('aria-current'); }
+    const sp = A.$('.pill.shopp'); if (sp) { if (cur === 'doi-qua' || cur === 'to-mau') sp.setAttribute('aria-current', 'page'); else sp.removeAttribute('aria-current'); }
   };
   A.renderHeader = () => {
     A.$('[data-x="xp"]').textContent = A.S.xp.toLocaleString('vi-VN');

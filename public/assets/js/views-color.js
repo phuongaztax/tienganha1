@@ -270,7 +270,7 @@
   const lvName = (k) => LVS[k] ? `${LVS[k][1]} ${LVS[k][0]}` : '';
   function gallery(main) {
     const items = LIST.filter((p) => C.lv === 'all' || p.lv === C.lv);
-    main.innerHTML = `<div class="view"><div class="sec-h"><div><div class="eyebrow">Chơi</div><h2>Tô màu 🎨</h2>
+    main.innerHTML = `<div class="view"><div class="sec-h"><div><button class="back" data-go="doi-qua">← Đổi quà</button><div class="eyebrow">Đổi quà</div><h2>Tô màu 🎨</h2>
       <p class="muted">Chọn tranh, tô bằng thùng sơn hoặc bút. Mỗi màu đều có tên tiếng Anh, bấm chọn là nghe đọc. ${A.spend ? `Mở khóa tranh bằng điểm đổi quà (${Object.keys(COST).filter((k) => LVS[k]).map((k) => LVS[k][0].toLowerCase() + ' ' + COST[k]).join(', ')} điểm; ${FREE.length} tranh đầu miễn phí). ` : ''}Tô xong một tranh lần đầu được +${XP} XP.</p></div>${A.coins ? `<span class="pill coins" title="Điểm đổi quà">💰 ${A.coins().toLocaleString('vi-VN')} điểm</span>` : ''}</div>
       <div class="chips" role="group" aria-label="Lọc theo mức">${[['all', 'Tất cả']].concat(Object.entries(LVS).map(([k, v]) => [k, v[1] + ' ' + v[0]])).map(([k, n]) =>
         `<button class="chip${C.lv === k ? ' on' : ''}" data-tlv="${k}" aria-pressed="${C.lv === k}">${esc(n)}</button>`).join('')}</div>

@@ -122,6 +122,8 @@
     const TABS = [['pz', '🧩', 'Lật thẻ xếp hình'], ['gd', '🌱', 'Vườn cây'], ['od', '👒', 'Thời trang Bé Mầm']];
     const WALL = A.wall && A.wall.has(); // tab Hình nền chỉ hiện khi đã có ảnh (views-wall.js)
     if (WALL) TABS.push(['wp', '🖼️', 'Hình nền']); else if (T.tab === 'wp') T.tab = 'pz';
+    // Tô màu (views-color.js, #to-mau) là màn riêng, mở từ tab này; chỉ có khi đã có tranh
+    if (Object.keys(window.A1_COLOR_IMG || {}).length) TABS.push(['tm', '🎨', 'Tô màu']);
     let body = T.tab === 'gd' ? gardenHtml() : T.tab === 'od' && A.dress ? A.dress.html() : T.tab === 'wp' ? A.wall.html() : puzzleHtml();
     if (T.view && T.view.plant != null) {
       const gd = s.gd;
@@ -134,7 +136,7 @@
       <div class="seg shop-tabs">${TABS.map(([k, ic, n]) => `<button data-tab="${k}" aria-pressed="${T.tab === k}"><span aria-hidden="true">${ic}</span> ${n}</button>`).join('')}</div>
       <section class="card shop-body">${body}</section></div>`;
     const $$ = (q) => main.querySelectorAll(q), on = (q, f) => $$(q).forEach((b) => (b.onclick = () => f(b)));
-    on('[data-tab]', (b) => { T.tab = b.dataset.tab; T.view = null; rr(); });
+    on('[data-tab]', (b) => { if (b.dataset.tab === 'tm') { A.go('to-mau'); return; } T.tab = b.dataset.tab; T.view = null; rr(); });
     on('[data-x="pz-flip"]', () => flipCard(rr));
     on('[data-pzv]', (b) => { const p = pictures().find((x) => x.id === b.dataset.pzv); if (p && A.celebrate) A.celebrate({ mood: 'hi', eyebrow: 'Bộ sưu tập', title: 'Tranh đã ghép', text: bigPic(p), btn: 'Đóng' }); });
     on('[data-x="cancel"]', () => { T.view = null; rr(); });
